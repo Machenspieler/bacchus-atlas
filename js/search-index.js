@@ -49,6 +49,12 @@
 
   const aliasRegexCache = new Map();
 
+  // Russian text is written both with and without ё ("утёс" / "утес"): fold it
+  // to е on both sides of every match — index and query alike (QA LQA-02).
+  function foldText(str) {
+    return String(str == null ? '' : str).toLowerCase().replace(/ё/g, 'е');
+  }
+
   function wordStartRegex(term) {
     let re = aliasRegexCache.get(term);
     if (!re) {
@@ -91,13 +97,13 @@
     const adversaries = env.potential_adversaries
       ? [...(env.potential_adversaries.en || []), ...(env.potential_adversaries.ru || [])]
       : [];
-    const aliasText = [
+    const aliasText = foldText([
       env.name.en, env.name.ru,
       ...(env.impulses ? [...(env.impulses.en || []), ...(env.impulses.ru || [])] : []),
       ...featureText, ...rawText, ...loreText,
-    ].filter(Boolean).join(' ').toLowerCase();
+    ].filter(Boolean).join(' '));
     const literalText = adversaries.length
-      ? aliasText + ' ' + adversaries.join(' ').toLowerCase()
+      ? aliasText + ' ' + foldText(adversaries.join(' '))
       : aliasText;
     return { aliasText, literalText };
   }
@@ -116,7 +122,7 @@
    * per environment, never built from the raw user query itself.
    */
   function prepareSearchQuery(rawQuery) {
-    const normalized = (rawQuery || '').trim().toLowerCase();
+    const normalized = foldText((rawQuery || '').trim());
     if (!normalized) return { normalized: '', empty: true, aliasTerms: [], aliasMatchers: [] };
     const aliasTerms = aliasTermsFor(normalized);
     return {

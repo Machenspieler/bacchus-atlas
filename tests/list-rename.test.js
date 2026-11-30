@@ -243,3 +243,23 @@ test('a list name is capped at MAX_NAME_LENGTH code points and never ends in a s
   assert.equal(Array.from(emoji).length, MAX_NAME_LENGTH);
   assert.ok(!/[\ud800-\udbff]$/.test(emoji), 'no cut surrogate pair');
 });
+
+/* ---------------- duplicate names (QA LQA-10) ---------------- */
+
+test('a rename to another list’s name is refused and keeps the current name', () => {
+  const r = ListUtils.resolveListRename('Swamp', '  forest arc ', ['Forest Arc', 'Bog']);
+  assert.deepEqual(r, { status: 'duplicate', value: 'Swamp' });
+});
+
+test('the duplicate check ignores case, surrounding spaces and ё/е', () => {
+  assert.equal(ListUtils.isNameTaken(' Тёмный лес ', ['темный ЛЕС']), true);
+  assert.equal(ListUtils.isNameTaken('Bog', ['Bogs']), false);
+  assert.equal(ListUtils.isNameTaken('', ['']), false);
+  assert.equal(ListUtils.isNameTaken('Bog', undefined), false);
+});
+
+test('without other names, or with a fresh name, a rename still changes', () => {
+  assert.equal(ListUtils.resolveListRename('Swamp', 'Bog').status, 'changed');
+  assert.equal(ListUtils.resolveListRename('Swamp', 'Bog', ['Forest']).status, 'changed');
+  assert.equal(ListUtils.resolveListRename('Swamp', 'Swamp', ['Swamp']).status, 'unchanged');
+});

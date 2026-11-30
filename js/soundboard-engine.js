@@ -60,6 +60,7 @@
     var onChange = options.onChange || function () {};
     var onError = options.onError || function () {};
     var log = options.log || (typeof console !== 'undefined' ? console : { warn: function () {} });
+    var RETRY_DELAY_MS = options.retryDelayMs == null ? 800 : options.retryDelayMs;
 
     var ctx = null;
     var masterGain = null;
@@ -157,12 +158,24 @@
       if (e.status === 'ready' || e.loading) return e.loading || Promise.resolve();
       e.status = 'loading';
       var url = resolveUrl(e.sound.src);
-      e.loading = Promise.resolve()
-        .then(function () { return fetchFn(url); })
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + (response.statusText || ''));
-          return response.arrayBuffer();
-        })
+      // One quiet retry for a transient failure — a network error or a 5xx
+      // (GitHub Pages answers the odd 503 for a large file, QA LQA-08) — before
+      // the sound is reported as failed. A 4xx is final at once.
+      function attempt(retriesLeft) {
+        return Promise.resolve()
+          .then(function () { return fetchFn(url); })
+          .then(function (response) {
+            if (response.ok) return response.arrayBuffer();
+            var err = new Error('HTTP ' + response.status + ' ' + (response.statusText || ''));
+            err.transient = response.status >= 500;
+            throw err;
+          }, function (err) { if (err && typeof err === 'object') err.transient = true; throw err; })
+          .catch(function (err) {
+            if (!retriesLeft || !(err && err.transient)) throw err;
+            return new Promise(function (resolve) { setTimeout(resolve, RETRY_DELAY_MS); }).then(function () { return attempt(retriesLeft - 1); });
+          });
+      }
+      e.loading = attempt(1)
         .then(decode)
         .then(function (buffer) {
           e.buffer = buffer;

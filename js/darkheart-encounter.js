@@ -101,18 +101,18 @@
     'budget': function (p) { return { en: 'Battle Points budget ' + p.available + ' (base ' + p.base + ', adjustments ' + signed(p.available - p.base) + '); composition spends ' + p.spent + '. Guidance only, not a guarantee of difficulty.', ru: 'Бюджет очков боя ' + p.available + ' (база ' + p.base + ', поправки ' + signed(p.available - p.base) + '); состав тратит ' + p.spent + '. Это ориентир, а не гарантия сложности.' }; },
     'pick-locked': function (p) { return { en: p.name + ': kept as locked by the Master.', ru: p.nameRu + ': оставлен Мастером (закреплён).' }; },
     'pick-environment': function (p) { return { en: p.name + ': listed in this environment’s Potential Adversaries.', ru: p.nameRu + ': указан среди возможных противников этого окружения.' }; },
-    'pick-gm-theme': function (p) { return { en: p.name + ': fits the theme you chose (' + p.themes + ').', ru: p.nameRu + ': подходит к выбранной вами теме (' + p.themes + ').' }; },
-    'pick-narrative': function (p) { return { en: p.name + ': fits the scene’s ' + p.themes + ' theme.', ru: p.nameRu + ': подходит к теме сцены (' + p.themes + ').' }; },
-    'pick-filler': function (p) { return { en: p.name + ': fills a missing combat role (' + p.role + ') at the party’s tier.', ru: p.nameRu + ': закрывает недостающую боевую роль (' + p.role + ') того же ранга, что и отряд.' }; },
+    'pick-gm-theme': function (p) { return { en: p.name + ': fits the theme you chose (' + p.themes + ').', ru: p.nameRu + ': подходит к выбранной вами теме (' + p.themesRu + ').' }; },
+    'pick-narrative': function (p) { return { en: p.name + ': fits the scene’s theme (' + p.themes + ').', ru: p.nameRu + ': подходит к теме сцены (' + p.themesRu + ').' }; },
+    'pick-filler': function (p) { return { en: p.name + ': fills a missing combat role (' + p.role + ') at the party’s tier.', ru: p.nameRu + ': закрывает недостающую боевую роль (' + p.roleRu + ') того же ранга, что и отряд.' }; },
     'cross-tier': function (p) { return { en: p.name + ' is one tier below the party; the Battle Points lower-tier adjustment (+1) applies.', ru: p.nameRu + ' на ранг ниже отряда; действует поправка очков боя за низший ранг (+1).' }; },
-    'minion-group': function (p) { return { en: p.name + ': taken as ' + p.groups + ' full Minion group(s) of ' + p.size + ' (a group equal to the party size costs 1).', ru: p.nameRu + ': ' + p.groups + ' полная группа приспешников по ' + p.size + ' (группа, равная размеру отряда, стоит 1).' }; },
+    'minion-group': function (p) { return { en: p.name + ': taken as ' + p.groups + ' full Minion ' + enPlural(p.groups, 'group', 'groups') + ' of ' + p.size + ' (a group equal to the party size costs 1).', ru: p.nameRu + ': ' + p.groups + ' ' + ruPlural(p.groups, 'полная группа', 'полные группы', 'полных групп') + ' приспешников по ' + p.size + ' (группа, равная размеру отряда, стоит 1).' }; },
     'no-environment-adversaries': function () { return { en: 'This environment lists no Potential Adversaries that resolve to the catalogue.', ru: 'В этом окружении нет возможных противников, которые нашлись бы в каталоге.' }; },
-    'higher-tier-excluded': function (p) { return { en: 'Left out because they are above the party’s tier: ' + p.names + '.', ru: 'Не включены, так как их ранг выше ранга отряда: ' + p.names + '.' }; },
-    'too-low-tier-excluded': function (p) { return { en: 'Left out because they are below the party’s tier: ' + p.names + '.', ru: 'Не включены, так как их ранг ниже ранга отряда: ' + p.names + '.' }; },
+    'higher-tier-excluded': function (p) { return { en: 'Left out because they are above the party’s tier: ' + p.names + '.', ru: 'Не включены, так как их ранг выше ранга отряда: ' + p.namesRu + '.' }; },
+    'too-low-tier-excluded': function (p) { return { en: 'Left out because they are below the party’s tier: ' + p.names + '.', ru: 'Не включены, так как их ранг ниже ранга отряда: ' + p.namesRu + '.' }; },
     'pick-neutral': function (p) { return { en: p.name + ': a neutral forest adversary of the party’s tier, added so you have a choice.', ru: p.nameRu + ': нейтральный противник леса того же ранга, что и отряд, добавлен для выбора.' }; },
-    'neutral-top-up': function (p) { return { en: 'Only ' + p.found + ' fitting adversaries of this tier; ' + p.added + ' neutral forest adversaries of the same tier were added to the choice.', ru: 'Подходящих противников этого ранга только ' + p.found + '; для выбора добавлено ещё ' + p.added + ' нейтральных противников леса того же ранга.' }; },
-    'insufficient-thematic-candidates': function (p) { return { en: 'Not enough fitting adversaries to use the whole budget (' + p.remaining + ' Battle Points left); a partial recommendation is returned instead of unrelated filler.', ru: 'Подходящих противников не хватает, чтобы потратить весь бюджет (осталось ' + p.remaining + ' очков боя); вместо посторонних «затычек» возвращён неполный состав.' }; },
-    'variety-limits': function (p) { return { en: p.remaining + ' Battle Points are left unspent: the variety limits (few distinct adversaries, no large repeated groups) were reached before the budget. Add more only if you want a bigger fight.', ru: 'Неизведёнными остались ' + p.remaining + ' очков боя: достигнуты ограничения разнообразия (немного разных противников, без больших одинаковых групп). Добавляйте ещё, только если хотите более крупный бой.' }; },
+    'neutral-top-up': function (p) { return { en: 'Only ' + p.found + ' fitting ' + enPlural(p.found, 'adversary', 'adversaries') + ' of this tier; ' + p.added + ' neutral forest ' + enPlural(p.added, 'adversary', 'adversaries') + ' of the same tier ' + enPlural(p.added, 'was', 'were') + ' added to the choice.', ru: 'Подходящих противников этого ранга: ' + p.found + '; для выбора добавлены нейтральные противники леса того же ранга: ' + p.added + '.' }; },
+    'insufficient-thematic-candidates': function (p) { return { en: 'Not enough fitting adversaries to use the whole budget (' + p.remaining + ' Battle Points left); a partial recommendation is returned instead of unrelated filler.', ru: 'Подходящих противников не хватает, чтобы потратить весь бюджет (не израсходовано очков боя: ' + p.remaining + '); вместо посторонних «затычек» возвращён неполный состав.' }; },
+    'variety-limits': function (p) { return { en: p.remaining + ' Battle ' + enPlural(p.remaining, 'Point is', 'Points are') + ' left unspent: the variety limits (few distinct adversaries, no large repeated groups) were reached before the budget. Add more only if you want a bigger fight.', ru: 'Не израсходовано очков боя: ' + p.remaining + ' — достигнуты ограничения разнообразия (немного разных противников, без больших одинаковых групп). Добавляйте ещё, только если хотите более крупный бой.' }; },
     'no-encounter-theme': function () { return { en: 'This scene names no adversary theme, so none is suggested; the danger is the scene itself.', ru: 'У этой сцены нет темы противников, поэтому никто не предложен: опасность — сама сцена.' }; },
     'nothing-fits': function () { return { en: 'No candidate fits the budget for this party; nothing was recommended.', ru: 'Ни один кандидат не вписывается в бюджет этого отряда; ничего не рекомендовано.' }; },
     'no-candidates': function () { return { en: 'No thematically fitting adversary was found in the catalogue.', ru: 'В каталоге не нашлось подходящих по теме противников.' }; },
@@ -124,6 +124,29 @@
     'unknown-fragment-feature': function (p) { return { en: 'Feature "' + p.name + '" is not part of this environment and was ignored.', ru: 'Особенности «' + p.name + '» нет в этом окружении; она проигнорирована.' }; },
     'party-size-clamped': function (p) { return { en: 'Party size was adjusted to ' + p.value + '.', ru: 'Размер отряда скорректирован до ' + p.value + '.' }; },
   };
+  /* Count agreement (QA LQA-04): English one/other; Russian one/few/many, a
+   * fractional count (Battle Points can be 2.5) takes the "few" form. */
+  function enPlural(n, one, other) { return Number(n) === 1 ? one : other; }
+  function ruPlural(n, one, few, many) {
+    var x = Number(n);
+    if (!isFinite(x)) return many;
+    if (x !== Math.floor(x)) return few;
+    var a = Math.abs(x) % 100, b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b === 1) return one;
+    if (b >= 2 && b <= 4) return few;
+    return many;
+  }
+  /* Adversary roles, named in both languages (the engine owns its own bilingual sentences; data/i18n.json's
+   * adversary_type_* carry the same words for the rest of the site). */
+  var ROLE_NAMES = {
+    bruiser: { en: 'Bruiser', ru: 'Громила' }, horde: { en: 'Horde', ru: 'Орда' }, leader: { en: 'Leader', ru: 'Лидер' },
+    minion: { en: 'Minion', ru: 'Приспешник' }, ranged: { en: 'Ranged', ru: 'Дальнобойный' }, skulk: { en: 'Skulk', ru: 'Скрытный' },
+    social: { en: 'Social', ru: 'Социальный' }, solo: { en: 'Solo', ru: 'Одиночка' }, standard: { en: 'Standard', ru: 'Рядовой' },
+    support: { en: 'Support', ru: 'Поддержка' },
+  };
+  function roleName(role, lang) { var r = ROLE_NAMES[role]; return r ? r[lang] : String(role || ''); }
+
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
   function say(code, params) { return TEXT[code](params || {}); }
   function note(code, params, extra) { return Object.assign({ code: code, text: say(code, params) }, extra || {}); }
@@ -287,13 +310,21 @@
     var fragment = fragmentFeatures(env, inp.featureNames, warnings);
     var sceneText = textOfScene(env, fragment);
     var pool = new Map(); // id -> { adv, source, themes }
+    /* Theme ids are data keys ("beasts"); a sentence names them as the affinity file does, per language (QA LQA-03). */
+    function themeNames(ids, lang) {
+      return (ids || []).map(function (id) { var th = c.affinity.themes[id]; return (th && th.name && (th.name[lang] || th.name.en)) || id; }).join(', ');
+    }
+    function namesOf(advs) {
+      var shown = advs.slice(0, 6);
+      return { names: shown.map(function (a) { return nameOf(a, 'en'); }).join(', '), namesRu: shown.map(function (a) { return nameOf(a, 'ru'); }).join(', ') };
+    }
     var higher = [], tooLow = [];
     function consider(id, source, themes) {
       var adv = c.adversaryById.get(id);
       if (!adv || seenLocked.has(id) || pool.has(id)) return;
       var rel = tierRelation(adv.tier, tier);
-      if (rel === 'higher') { higher.push(nameOf(adv, 'en')); return; }
-      if (rel === 'too-low') { tooLow.push(nameOf(adv, 'en')); return; }
+      if (rel === 'higher') { higher.push(adv); return; }
+      if (rel === 'too-low') { tooLow.push(adv); return; }
       pool.set(id, { adv: adv, source: source, themes: themes || [], rel: rel });
     }
 
@@ -345,8 +376,8 @@
         if (pool.size > found) reasoning.push(note('neutral-top-up', { found: found, added: pool.size - found }));
       }
       if (!pool.size && !themes.length && !firstPick.length) warnings.push(note('no-encounter-theme', {}, { severity: 'info' }));
-      if (higher.length) warnings.push(note('higher-tier-excluded', { names: higher.slice(0, 6).join(', ') }, { severity: 'info' }));
-      if (tooLow.length) warnings.push(note('too-low-tier-excluded', { names: tooLow.slice(0, 6).join(', ') }, { severity: 'info' }));
+      if (higher.length) warnings.push(note('higher-tier-excluded', namesOf(higher), { severity: 'info' }));
+      if (tooLow.length) warnings.push(note('too-low-tier-excluded', namesOf(tooLow), { severity: 'info' }));
     }
 
     /* ---- search ---- */
@@ -448,7 +479,8 @@
         lineCost: lineCost(adv, qty, pcs),
       };
       if (adv.type === 'minion') { line.minionGroups = l.minionGroups; line.groupSize = pcs; }
-      var p = { name: line.name.en, nameRu: line.name.ru, role: adv.type, themes: (l.themes || []).join(', ') };
+      var p = { name: line.name.en, nameRu: line.name.ru, role: roleName(adv.type, 'en'), roleRu: roleName(adv.type, 'ru'),
+        themes: themeNames(l.themes, 'en'), themesRu: themeNames(l.themes, 'ru') };
       line.reason = say(l.source === 'locked' ? 'pick-locked' : l.source === 'environment' ? 'pick-environment' : l.source === 'narrative' ? (gmTheme ? 'pick-gm-theme' : 'pick-narrative') : l.source === 'neutral' ? 'pick-neutral' : 'pick-filler', p);
       return line;
     });

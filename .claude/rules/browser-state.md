@@ -74,6 +74,8 @@ paths:
 - **A malformed route component falls back independently.** A bad `/env/<id>`
   suffix must not discard a valid base route underneath it, and a bad list
   ID must not discard a valid environment overlay on top of it.
+- **An unknown address is repaired to the catalogue** it shows (PD-114):
+  `parseRouteHash('#/nope')` returns `canonicalHash: ''`.
 - **Repair a malformed address with `history.replaceState()`**, never
   `location.hash = …`, `pushState()`, or a reload — that's what keeps a
   repair from adding a history entry or firing a second `hashchange`.
@@ -95,6 +97,18 @@ paths:
 - **A list name is at most `ListUtils.MAX_NAME_LENGTH` (80) code points.** `normalizeName()` cuts to it (so create, rename and the Add-to-list modal all agree) and the three name inputs carry the same `maxlength`; an older, longer stored name is left as saved and is cut only if it is edited.
 - **List IDs and routes never change on rename** — a rename is a name-field
   update only, never a re-keying of the list.
+- **List names are unique** (PD-114): create and rename refuse a name another
+  list already has — `ListUtils.isNameTaken()` / `resolveListRename(current,
+  raw, otherNames)` → `'duplicate'`, compared trimmed, case-insensitive, ё = е.
+
+## Other tabs (Prep and Lists, PD-114)
+
+- A `storage` event for `dhcodex_session_prep` / `dhcodex_lists` /
+  `dhcodex_env_lists` is adopted through `SafeStorage.peekStoredJson()`
+  (`adoptOtherTabStorage()` in `js/app.js`) before the tab writes again. Never
+  re-read those keys with `loadStoredJson()` after startup (it backs up and
+  repairs — the other tab owns that), and never repaint a page under a focused
+  text field (the repaint waits for `focusout`).
 
 ## Journey map storage (internal name "Journey 2")
 

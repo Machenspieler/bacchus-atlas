@@ -206,6 +206,26 @@
     return result.value;
   }
 
+  /** Re-reads a key another browser tab has just written (a `storage` event),
+   * with no side effect at all: no backup, no repair write, no recovery toast —
+   * the tab that wrote the value owns its recovery. Returns
+   * { ok: true, value } for an absent key (the fallback) or a value the
+   * validator accepts, and { ok: false } for anything unreadable, so the
+   * caller keeps its own in-memory state rather than adopting garbage. */
+  function peekStoredJson(storage, key, options) {
+    options = options || {};
+    var fallbackFactory = options.fallback || function () { return null; };
+    if (!storage) return { ok: false };
+    var raw;
+    try { raw = storage.getItem(key); } catch (err) { return { ok: false }; }
+    if (raw === null || raw === undefined) return { ok: true, value: fallbackFactory() };
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (err) { return { ok: false }; }
+    var result = options.validate ? options.validate(parsed) : { ok: true, value: parsed };
+    if (!result || !result.ok) return { ok: false };
+    return { ok: true, value: result.value };
+  }
+
   /** For the one flag that is not JSON at all (dhcodex_storage_notice_dismissed
    * stores the bare string "1"). Guards the getItem() call only — the value
    * itself has no shape to validate, and any unexpected string safely reads
@@ -826,6 +846,7 @@
   return {
     getStorage: getStorage,
     loadStoredJson: loadStoredJson,
+    peekStoredJson: peekStoredJson,
     readRawFlag: readRawFlag,
     writeJson: writeJson,
     writeRaw: writeRaw,

@@ -241,7 +241,8 @@ function syncFiltersToUrl() {
  * replaceEnv()/dismissDetail() replaceState() call sites below. */
 function readCurrentRoute() {
   const parsed = RouteUtils.parseRouteHash(location.hash);
-  if (parsed.malformed || parsed.canonicalHash) repairHash(parsed.canonicalHash);
+  // '' is a real canonical address (the bare catalogue), so test against null.
+  if (parsed.malformed || parsed.canonicalHash !== null) repairHash(parsed.canonicalHash || '');
   return parsed.route;
 }
 
@@ -1690,7 +1691,7 @@ function renderToolbar() {
             <line x1="13.6" y1="13.6" x2="18" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
           <input type="text" id="f-search" aria-label="${t('search_label')}" placeholder="${t('search_placeholder')}" value="${escapeAttr(state.filters.search)}">
-          <button type="button" class="icon-btn icon-btn--reach search-clear-btn" id="f-search-clear" aria-label="${t('clear_filters')}" style="${state.filters.search ? '' : 'display:none;'}">${ICON_CLOSE}</button>
+          <button type="button" class="icon-btn icon-btn--reach search-clear-btn" id="f-search-clear" aria-label="${t('clear_search')}" style="${state.filters.search ? '' : 'display:none;'}">${ICON_CLOSE}</button>
         </div>
       </div>
       <button type="button" class="btn filter-toggle" id="f-toggle"
@@ -2259,8 +2260,8 @@ function cardHtml(env) {
               class="card-add-btn${isEnvInAnyList(env.id) ? ' is-listed' : ''}"
               data-add-to-list="${env.id}"
               data-env-list-indicator="${env.id}"
-              aria-label="${escapeAttr(t('add_to_list'))}"
-              data-tip="${escapeAttr(t('add_to_list'))}"
+              aria-label="${escapeAttr(listButtonLabel(env.id))}"
+              data-tip="${escapeAttr(listButtonLabel(env.id))}"
               aria-haspopup="dialog"
             >${ICON_BOOKMARK}</button>
           </div>
@@ -2353,8 +2354,19 @@ function isEnvInAnyList(envId) {
  * teardown the add-to-list popup relies on. */
 function syncEnvListIndicators(envId) {
   const listed = isEnvInAnyList(envId);
+  const label = listButtonLabel(envId);
   document.querySelectorAll(`[data-env-list-indicator="${CSS.escape(envId)}"]`)
-    .forEach(button => button.classList.toggle('is-listed', listed));
+    .forEach(button => {
+      button.classList.toggle('is-listed', listed);
+      button.setAttribute('aria-label', label);
+      button.dataset.tip = label;
+    });
+}
+
+/** The bookmark's name says whether the environment is already in a list, so a
+ * screen reader hears the same state the gold bookmark shows (QA LQA-11). */
+function listButtonLabel(envId) {
+  return t(isEnvInAnyList(envId) ? 'in_lists' : 'add_to_list');
 }
 
 /* ---------------- quick "current Prep" action for an environment ----------------
@@ -2524,7 +2536,9 @@ function renderListsHome() {
   function createList() {
     const name = ListUtils.normalizeName(newListInput.value);
     // An empty name used to fail silently — the button simply did nothing.
-    if (!name) {
+    const taken = !!name && ListUtils.isNameTaken(name, state.lists.map(l => l.name));
+    if (!name || taken) {
+      newListError.querySelector('span').textContent = t(taken ? 'list_name_taken' : 'list_name_required');
       newListError.hidden = false;
       newListInput.setAttribute('aria-invalid', 'true');
       newListInput.focus();
@@ -2638,9 +2652,11 @@ function bindListRename(input) {
   function commitListRename() {
     const list = state.lists.find(l => l.id === listId);
     if (!list) return null;
-    const result = ListUtils.resolveListRename(list.name, input.value);
-    if (result.status === 'invalid') {
+    const others = state.lists.filter(l => l.id !== listId).map(l => l.name);
+    const result = ListUtils.resolveListRename(list.name, input.value, others);
+    if (result.status === 'invalid' || result.status === 'duplicate') {
       restoreCommittedName(input, list);
+      errorEl.querySelector('span').textContent = t(result.status === 'duplicate' ? 'list_rename_taken' : 'list_rename_required');
       showRenameError(input, errorEl);
       return result;
     }
@@ -2659,7 +2675,7 @@ function bindListRename(input) {
     if (e.key === 'Enter') {
       e.preventDefault();
       const result = commitListRename();
-      if (result && result.status === 'invalid') input.select();
+      if (result && (result.status === 'invalid' || result.status === 'duplicate')) input.select();
       else input.blur();
     } else if (e.key === 'Escape') {
       e.preventDefault();
@@ -2906,7 +2922,9 @@ function openAddToListPopup(envId) {
 
   function createAndAdd() {
     const name = ListUtils.normalizeName(newInput.value);
-    if (!name) {
+    const taken = !!name && ListUtils.isNameTaken(name, state.lists.map(l => l.name));
+    if (!name || taken) {
+      newError.querySelector('span').textContent = t(taken ? 'list_name_taken' : 'list_name_required');
       newError.hidden = false;
       newInput.setAttribute('aria-invalid', 'true');
       newInput.focus();
@@ -3487,6 +3505,84 @@ window.addEventListener('pagehide', flushPrepNotesSave);
 window.addEventListener('beforeunload', flushPrepNotesSave);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') flushPrepNotesSave();
+});
+
+/* ---------------- other tabs (Prep and Lists) ----------------
+ * Prep and Lists write their whole in-memory store on every change, so a tab
+ * opened earlier used to overwrite a session or list another tab had just
+ * created (QA LQA-01). A `storage` event — fired in every *other* tab of this
+ * origin on each write — now re-reads the changed key through
+ * SafeStorage.peekStoredJson() and adopts it before this tab writes again.
+ * This tab keeps its own active session (when it still exists) and any notes
+ * typed but not yet flushed; an unreadable value is ignored (the writing tab
+ * owns its recovery). While a text field is being edited the page is not
+ * rebuilt under the cursor: the state is adopted at once, the repaint waits
+ * for focus to leave the field. */
+const CROSS_TAB_KEYS = new Set([LS_KEYS.prep, LS_KEYS.lists, LS_KEYS.envLists]);
+let crossTabRepaintPending = null;
+
+function adoptOtherTabStorage(key) {
+  const changed = { prep: false, lists: false };
+  if (key === null || key === LS_KEYS.prep) {
+    const read = SafeStorage.peekStoredJson(lsStorage, LS_KEYS.prep, {
+      fallback: () => PrepUtils.createDefaultStore(),
+      validate: SafeStorage.validators.prep,
+    });
+    if (read.ok) {
+      const local = activePrep();
+      let next = read.value;
+      if (local && next.sessions.some(s => s.id === local.id)) {
+        next = PrepUtils.setActivePrep(next, local.id);
+        if (prepNotesDirty) next = PrepUtils.setPrepNotes(next, local.id, local.notes);
+      } else {
+        prepNotesDirty = false;
+      }
+      state.prep = next;
+      changed.prep = true;
+    }
+  }
+  if (key === null || key === LS_KEYS.lists) {
+    const read = SafeStorage.peekStoredJson(lsStorage, LS_KEYS.lists, { fallback: () => [], validate: SafeStorage.validators.lists });
+    if (read.ok) { state.lists = read.value; changed.lists = true; }
+  }
+  if (key === null || key === LS_KEYS.envLists) {
+    const read = SafeStorage.peekStoredJson(lsStorage, LS_KEYS.envLists, { fallback: () => ({}), validate: SafeStorage.validators.envLists });
+    if (read.ok) { state.envLists = read.value; changed.lists = true; }
+  }
+  if (changed.prep || changed.lists) repaintAfterOtherTab(changed);
+}
+
+function isEditingText() {
+  const el = document.activeElement;
+  return !!(el && el.matches && el.matches('textarea, input:not([type]), input[type="text"], input[type="search"], input[type="number"]'));
+}
+
+function repaintAfterOtherTab(changed) {
+  if (isEditingText()) {
+    crossTabRepaintPending = {
+      prep: changed.prep || !!(crossTabRepaintPending && crossTabRepaintPending.prep),
+      lists: changed.lists || !!(crossTabRepaintPending && crossTabRepaintPending.lists),
+    };
+    return;
+  }
+  crossTabRepaintPending = null;
+  const route = state.route.name;
+  if (route === 'prep' && changed.prep) { renderPrepPage(); return; }
+  if ((route === 'lists' || route === 'list') && changed.lists) { render(); return; }
+  if (changed.prep) { syncEnvPrepControls(); paintSessionControl(); }
+  if (changed.lists) {
+    document.querySelectorAll('[data-env-list-indicator]').forEach(btn => syncEnvListIndicators(btn.dataset.envListIndicator));
+  }
+}
+
+window.addEventListener('storage', e => {
+  if (lsStorage && e.storageArea && e.storageArea !== lsStorage) return;
+  if (e.key === null || CROSS_TAB_KEYS.has(e.key)) adoptOtherTabStorage(e.key);
+});
+document.addEventListener('focusout', () => {
+  if (!crossTabRepaintPending) return;
+  // After the field's own blur/change commit has run on the adopted state.
+  setTimeout(() => { if (crossTabRepaintPending && !isEditingText()) repaintAfterOtherTab(crossTabRepaintPending); }, 0);
 });
 
 /* ---------------- prep lifecycle (create / switch / rename / duplicate / delete) ----------------
@@ -5686,6 +5782,9 @@ function beginPrepRename() {
   closeActivePrepMenu();
   hideTip();
   input.value = prepDisplayTitle(prep);
+  // The rename belongs to this prep: a blur that fires after the page was
+  // rebuilt for another one (New session, another tab) must not rename it.
+  input.dataset.prepId = prep.id;
   btn.hidden = true;
   input.hidden = false;
   input.focus();
@@ -5704,7 +5803,7 @@ function finishPrepRename(commit, returnFocus) {
   input.hidden = true;
   btn.hidden = false;
   const prep = activePrep();
-  if (commit && prep) {
+  if (commit && prep && input.dataset.prepId === prep.id) {
     const outcome = PrepUtils.resolvePrepRename(prepDisplayTitle(prep), raw, PREP_TITLE_MAX);
     if (outcome.status === 'changed') savePrepTitle(outcome.value);
   }
@@ -6895,7 +6994,7 @@ function openDetailOverlay(envId, carry = null) {
           <h2 id="detail-title">${escapeHtml(envName(env))}</h2>
           <div class="env-actions">
             ${envPrepButtonHtml(env)}
-            <button type="button" class="card-add-btn${isEnvInAnyList(env.id) ? ' is-listed' : ''}" id="detail-add-to-list" data-env-list-indicator="${env.id}" aria-label="${t('add_to_list')}" data-tip="${t('add_to_list')}" aria-haspopup="dialog">${ICON_BOOKMARK}</button>
+            <button type="button" class="card-add-btn${isEnvInAnyList(env.id) ? ' is-listed' : ''}" id="detail-add-to-list" data-env-list-indicator="${env.id}" aria-label="${escapeAttr(listButtonLabel(env.id))}" data-tip="${escapeAttr(listButtonLabel(env.id))}" aria-haspopup="dialog">${ICON_BOOKMARK}</button>
           </div>
         </div>
         <div class="rank-pills detail-tier-pills" id="detail-tier-pills" role="group" aria-label="${t('view_as_tier')}">${tierPillsHtml}</div>

@@ -489,3 +489,19 @@ test('index.html loads js/search-index.js with the automatic cache-version marke
   assert.ok(!/[?&]v=/.test(searchIndexTag[0]), 'manual ?v= query parameter must not be added');
   assert.ok(html.indexOf(searchIndexTag[0]) < html.indexOf(appTag[0]), 'search-index.js must load before app.js');
 });
+
+/* ---------------- ё / е (QA LQA-02) ---------------- */
+
+test('ё and е match each other in either direction', () => {
+  const withYo = buildEnvironmentSearchRecord(makeEnv({ name: { en: 'Perilous Cliff', ru: 'Опасный Утёс' } }));
+  const withoutYo = buildEnvironmentSearchRecord(makeEnv({ name: { en: 'Cliff', ru: 'Опасный утес' } }));
+  for (const q of ['утёс', 'утес', 'УТЁС', 'Утес']) {
+    assert.ok(matches(withYo, prepareSearchQuery(q)), `${q} vs ё text`);
+    assert.ok(matches(withoutYo, prepareSearchQuery(q)), `${q} vs е text`);
+  }
+});
+
+test('ё folding reaches the adversary tail too', () => {
+  const r = buildEnvironmentSearchRecord(makeEnv({ potential_adversaries: { en: ['Ghost'], ru: ['Призрак Пещёры'] } }));
+  assert.ok(matches(r, prepareSearchQuery('пещеры')));
+});

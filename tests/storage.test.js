@@ -904,3 +904,25 @@ test('prepItemView validator accepts only gallery/compact', () => {
   assert.deepStrictEqual(v('gallery'), { ok: true, value: 'gallery', changed: false });
   for (const bad of ['grid', '', null, 3, {}, ['compact']]) assert.strictEqual(v(bad).ok, false);
 });
+
+/* ---------------- peekStoredJson: another tab's write (PD-114) ---------------- */
+
+test('peekStoredJson adopts a valid value and has no side effect', () => {
+  const lists = [{ id: 'list-a', name: 'Bog' }];
+  const storage = new FakeStorage({ dhcodex_lists: JSON.stringify(lists) });
+  const r = SafeStorage.peekStoredJson(storage, 'dhcodex_lists', { fallback: () => [], validate: SafeStorage.validators.lists });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.value, lists);
+  assert.deepEqual([...storage.data.keys()], ['dhcodex_lists'], 'no backup or repair key written');
+});
+
+test('peekStoredJson returns the fallback for a removed key and refuses garbage silently', () => {
+  const storage = new FakeStorage({ dhcodex_session_prep: '{bad' });
+  assert.deepEqual(SafeStorage.peekStoredJson(storage, 'dhcodex_lists', { fallback: () => [] }), { ok: true, value: [] });
+  const bad = SafeStorage.peekStoredJson(storage, 'dhcodex_session_prep', { fallback: () => null, validate: SafeStorage.validators.prep });
+  assert.deepEqual(bad, { ok: false });
+  assert.equal(storage.data.get('dhcodex_session_prep'), '{bad', 'the corrupt value is left for its owner');
+  assert.equal(storage.data.size, 1, 'no corrupt backup written');
+  assert.deepEqual(SafeStorage.peekStoredJson(new FakeStorage().throwFrom('getItem'), 'dhcodex_lists', {}), { ok: false });
+  assert.deepEqual(SafeStorage.peekStoredJson(null, 'dhcodex_lists', {}), { ok: false });
+});

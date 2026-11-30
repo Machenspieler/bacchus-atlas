@@ -117,6 +117,9 @@
       legacy = true;
     } else {
       route = { name: 'catalog', env: env };
+      // An address the app has no page for (#/nope) shows the catalogue and is
+      // repaired to it, so the address bar never names a page that isn't there.
+      if (working !== '' && working !== '#' && working !== '#/') legacy = true;
     }
 
     return {

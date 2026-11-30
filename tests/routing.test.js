@@ -110,6 +110,12 @@ test('unknown but safely encoded routes preserve the existing catalog fallback',
   const r = parseRouteHash('#/something-unknown');
   assert.deepEqual(r.route, { name: 'catalog', env: null });
   assert.equal(r.malformed, false);
+  // …and the address is repaired to the catalogue it shows (QA LQA-14).
+  assert.equal(r.canonicalHash, '');
+  assert.equal(parseRouteHash('#/something-unknown/env/bastion').canonicalHash, '#/env/bastion');
+  assert.equal(parseRouteHash('').canonicalHash, null);
+  assert.equal(parseRouteHash('#').canonicalHash, null);
+  assert.equal(parseRouteHash('#/').canonicalHash, null);
 });
 
 /* ---------------- 14-21: malformed encoding never throws ---------------- */

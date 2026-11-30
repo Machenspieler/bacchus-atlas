@@ -22,6 +22,13 @@ body[data-route="journey"] #footer,
 body[data-route="playermap"] .catalog-bar-wrap,
 body[data-route="playermap"] #catalog-more,
 body[data-route="playermap"] #footer { display: none; }
+/* PD-067 (QA LQA-05): the player page has no text under 12px, and on a touch screen the RU / EN
+   switch is a thumb-sized target like every tool. */
+body[data-route="playermap"] { --fs-micro: var(--fs-xs); }
+@media (pointer: coarse) {
+  body[data-route="playermap"] .header-utils .lang-switch { height: 44px; }
+  body[data-route="playermap"] .lang-switch button { min-width: 44px; }
+}
 /* #grid-wrap is the card grid on every other route. */
 body[data-route="journey"] #grid-wrap,
 body[data-route="playermap"] #grid-wrap { display: block; }

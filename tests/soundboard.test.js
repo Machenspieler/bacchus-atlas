@@ -181,12 +181,14 @@ function makeEngine(overrides) {
   const created = [];
   const events = { changes: 0, errors: [], fetched: [] };
   const failing = new Set(o.failing || []);
+  const flaky = new Map((o.flaky || []).map(u => [u, 1]));   // url -> remaining 503 answers
   const engine = Engine.create({
     sounds: Manifest.SOUNDS,
     createContext: () => { const c = new FakeContext(o.state || 'suspended'); created.push(c); return c; },
     fetchFn: url => {
       events.fetched.push(url);
       if (failing.has(url)) return Promise.resolve({ ok: false, status: 404, statusText: 'Not Found' });
+      if (flaky.get(url) > 0) { flaky.set(url, flaky.get(url) - 1); return Promise.resolve({ ok: false, status: 503, statusText: 'Service Unavailable' }); }
       return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(url) });
     },
     resolveUrl: src => `https://example.test/atlas/${src}`,
@@ -195,6 +197,7 @@ function makeEngine(overrides) {
     onChange: () => { events.changes++; },
     onError: e => events.errors.push(e),
     log: { warn() {} },
+    retryDelayMs: 0,
   });
   return { engine, created, events, failing };
 }
@@ -389,4 +392,16 @@ test('without Web Audio every sound reports unavailable and nothing throws', asy
   assert.ok(Object.values(engine.getState().sounds).every(s => s.status === 'failed'));
   assert.equal(engine.play(FIRE), 'unavailable');
   engine.stopAll();
+});
+
+test('a transient 503 is retried once quietly; a 404 is not retried (QA LQA-08)', async () => {
+  const flakyUrl = 'https://example.test/atlas/sound/explosion-with-rocks-debris.wav';
+  const bad = 'https://example.test/atlas/sound/hawk-call-squawk.wav';
+  const { engine, events } = makeEngine({ flaky: [flakyUrl], failing: [bad] });
+  await engine.load();
+  const s = engine.getState().sounds;
+  assert.equal(s['explosion-with-rocks-debris'].status, 'ready', 'the second try succeeded');
+  assert.equal(events.fetched.filter(u => u === flakyUrl).length, 2);
+  assert.equal(s['hawk-call-squawk'].status, 'failed');
+  assert.equal(events.fetched.filter(u => u === bad).length, 1, 'a 404 is final');
 });

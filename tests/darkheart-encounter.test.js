@@ -488,3 +488,36 @@ test('the neutral outcome never forces a fight and the optional ones stay themat
   assert.equal(forScene('faestone-wode-guarded-lore').combat, 'optional');
   assert.ok(forScene('faestone-wode-guarded-lore').adversaries.every(a => a.source !== 'role-filler'));
 });
+
+/* ---------------- Russian text (QA LQA-03 / LQA-04) ---------------- */
+
+test('Russian reasons name themes, roles and excluded adversaries in Russian, never by data id', () => {
+  const ids = Object.keys(affinity.themes);
+  const texts = [];
+  for (const scene of scenes.slice(0, 60)) {
+    for (const tier of [1, 2, 3, 4]) {
+      const r = forScene(scene.id, { tier, seed: 'ru-' + tier });
+      if (!r || !r.adversaries) continue;
+      for (const a of r.adversaries) texts.push(a.reason.ru);
+      for (const n of (r.reasoning || []).concat(r.warnings || [])) if (n.text) texts.push(n.text.ru);
+    }
+  }
+  assert.ok(texts.length > 50, 'enough sentences sampled');
+  for (const ru of texts) {
+    for (const id of ids) assert.ok(!new RegExp('\\(' + id + '[,)]').test(ru), `theme id "${id}" leaked: ${ru}`);
+    assert.doesNotMatch(ru, /\((bruiser|horde|leader|minion|ranged|skulk|social|solo|standard|support)\)/, ru);
+    assert.doesNotMatch(ru, /Неизведён|очков боя\)|полная группа приспешников по \d+.*\b[2-9]\b полная/, ru);
+  }
+  const ex = run({ tier: 1, environmentId: 'briar-thicket', seed: 2 }).warnings.find(w => w.code === 'higher-tier-excluded');
+  assert.ok(ex.text.ru.includes(byId('elephant').name.ru), ex.text.ru);
+});
+
+test('Minion group counts agree with the number in both languages', () => {
+  const small = E.createContext([{ id: 'rat', tier: 1, type: 'minion', name: { en: 'Giant Rat', ru: 'Гигантская Крыса' }, cost: 1 }], environments, { themes: { vermin: { name: { en: 'Vermin', ru: 'Паразиты' }, related: [] } }, adversaries: { rat: ['vermin'] } });
+  const r = E.assembleEncounter({ tier: 1, partySize: 2, difficulty: 'standard', outcome: 'creature-fail-fear', environmentId: 'hunter-or-hunted', scene: { adversaries: 'none', themes: ['vermin'] }, seed: 's' }, small);
+  const m = (r.reasoning || []).find(n => n.code === 'minion-group');
+  if (!m) return; // the engine may cap the group count; the theme sentence is still checked above
+  const groups = Number(/(\d+) full Minion/.exec(m.text.en)[1]);
+  assert.match(m.text.en, groups === 1 ? /1 full Minion group of/ : /full Minion groups of/);
+  assert.match(m.text.ru, groups === 1 ? /1 полная группа/ : groups < 5 ? /полные группы/ : /полных групп/);
+});

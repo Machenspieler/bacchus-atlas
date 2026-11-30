@@ -462,7 +462,15 @@
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.decoding = 'async';
-        img.onload = () => resolve(img);
+        // Keep the loading state up until the raster is decoded, not just downloaded: on a phone the big picture
+        // could otherwise take seconds to paint, leaving players a blank grey map (QA LQA-07).
+        // A browser may hold decode() back while the tab is hidden, so it never waits more than a few seconds.
+        img.onload = () => {
+          if (typeof img.decode !== 'function') { resolve(img); return; }
+          const done = () => resolve(img);
+          setTimeout(done, 4000);
+          img.decode().then(done, done);
+        };
         img.onerror = () => reject(new Error('World raster failed to load: ' + src));
         img.src = src;
       });

@@ -38,19 +38,38 @@
    * - "unchanged": rawValue trims to exactly `currentName`. `value` is
    *   `currentName` — nothing to persist, but the input may still need its
    *   whitespace normalized away.
+   * - "duplicate": the new name is already used by one of `otherNames`
+   *   (optional; the other lists' names). `value` is `currentName`.
    * - "changed": rawValue trims to a new, non-empty name. `value` is the
    *   trimmed name to commit and persist.
    */
-  function resolveListRename(currentName, rawValue) {
+  function resolveListRename(currentName, rawValue, otherNames) {
     const trimmed = normalizeName(rawValue);
     if (!trimmed) return { status: 'invalid', value: currentName };
     if (trimmed === currentName) return { status: 'unchanged', value: currentName };
+    if (isNameTaken(trimmed, otherNames)) return { status: 'duplicate', value: currentName };
     return { status: 'changed', value: trimmed };
+  }
+
+  /** The comparison key for "is this the same list name?": trimmed, case-
+   * insensitive, ё folded to е — "Болото" and " болото " are one name. */
+  function nameKey(name) {
+    return normalizeName(name).toLocaleLowerCase().replace(/ё/g, 'е');
+  }
+
+  /** Whether `name` collides with any of `names` (QA LQA-10: two lists with the
+   * same name were indistinguishable in the Add-to-list dialog). */
+  function isNameTaken(name, names) {
+    const key = nameKey(name);
+    if (!key || !Array.isArray(names)) return false;
+    return names.some(n => nameKey(n) === key);
   }
 
   return {
     MAX_NAME_LENGTH: MAX_NAME_LENGTH,
     normalizeName: normalizeName,
     resolveListRename: resolveListRename,
+    nameKey: nameKey,
+    isNameTaken: isNameTaken,
   };
 });
