@@ -295,3 +295,16 @@ test('core and Hope & Fear references: plurals, curly apostrophes, families insi
   assert.equal(names('Any Undead (Skeleton, Zombie, Spectral Guardian)').includes('Skeleton Knight'), true);
   assert.deepEqual(names('None'), []);
 });
+
+test('"Oozes (Green, Tiny Green)" resolves to the full Ooze names', () => {
+  assert.deepEqual(names('Oozes (Green, Tiny Green)'), ['Green Ooze', 'Tiny Green Ooze']);
+  assert.deepEqual(names('Oozes (Green, Red, Tiny Green, Tiny Red)'),
+    ['Green Ooze', 'Red Ooze', 'Tiny Green Ooze', 'Tiny Red Ooze']);
+});
+
+test('an "(as …)" re-skin note is an annotation, not a member list', () => {
+  assert.deepEqual(PAU.parsePotentialAdversaryEntry('Rotted Zombie (as Acid Burrower hatchlings)'),
+    { label: 'Rotted Zombie', members: ['Rotted Zombie'], isGroup: false, annotation: 'as Acid Burrower hatchlings' });
+  assert.deepEqual(names('Siren (as Harpy)'), ['Siren']);
+  assert.deepEqual(PAU.parsePotentialAdversaryEntry('Гнилой Зомби (как детёныши Кислотного Землекопа)').members, ['Гнилой Зомби']);
+});

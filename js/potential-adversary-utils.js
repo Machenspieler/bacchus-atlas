@@ -49,7 +49,10 @@
     if (tierMatch) return { label: tierMatch[1].trim(), members: splitAdversaryMembers(tierMatch[2]), isGroup: true, style: 'tier' };
     const match = text.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
     if (!match) return { label: text, members: text ? [text] : [], isGroup: false };
-    if (/^(?:tier|ранг)\s*\d+/i.test(match[2].trim()) || /^(?:trap|ловушка)$/i.test(match[2].trim())) {
+    /* "Siren (as Harpy)", "Rotted Zombie (as Acid Burrower hatchlings)": a re-skin
+     * note about the adversary named before it, not a list of members. */
+    if (/^(?:tier|ранг)\s*\d+/i.test(match[2].trim()) || /^(?:trap|ловушка)$/i.test(match[2].trim())
+      || /^(?:as|как)\s+\S/i.test(match[2].trim())) {
       const label = match[1].trim();
       return { label, members: label ? [label] : [], isGroup: false, annotation: match[2].trim() };
     }
@@ -163,6 +166,9 @@
     'Minor Elementals': { Fire: 'Minor Fire Elemental', Chaos: 'Minor Chaos Elemental' },
     /* "Water Elementals (Greater, Medium, Minor)": only the Greater one is in the catalogue. */
     'Water Elementals': { Greater: 'Greater Water Elemental', Medium: 'Medium Water Elemental', Minor: 'Minor Water Elemental' },
+    /* "Oozes (Green, Tiny Green)": the shared trailing noun is dropped from every
+     * member, and the catalogue holds all four of these (not Clear). */
+    Oozes: { Green: 'Green Ooze', Red: 'Red Ooze', 'Tiny Green': 'Tiny Green Ooze', 'Tiny Red': 'Tiny Red Ooze' },
     /* "Fallen (Shock Troop, Sorcerer, Warlord)" — bare "Warlord" doesn't
      * prefix cleanly since the bestiary has no plain "Fallen Warlord", only
      * subtitled variants. Confirmed this environment (Fortress) means the
