@@ -62,6 +62,12 @@
     { id: 'emberkin', shape: 'round', name: B('Emberkin', 'Игнис') },
     { id: 'skykin', shape: 'pointed', name: B('Skykin', 'Аэрис') },
     { id: 'tidekin', shape: 'pointed', name: B('Tidekin', 'Акван') },
+    { id: 'ribbet', shape: 'round', name: B('Ribbet', 'Риббет') },
+    { id: 'simiah', shape: 'pointed', name: B('Simiah', 'Симиан') },
+    { id: 'infernis', shape: 'horns', name: B('Infernis', 'Инфернис') },
+    { id: 'clank', shape: 'round', name: B('Clank', 'Кланк') },
+    { id: 'drakona', shape: 'round', name: B('Drakona', 'Дракона') },
+    { id: 'giant', shape: 'round', name: B('Giant', 'Великан') },
   ];
 
   var LOOKS = [

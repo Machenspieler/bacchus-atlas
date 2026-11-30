@@ -10,7 +10,7 @@
    gets no picture and no request — the established text-only / SVG-avatar fallback stays.
 
    Status: all twelve outcome banners are approved (use: 'approved', each focal point checked in the
-   real 180 px hero under the nav ribbons, desktop and phone). Sixteen portraits are approved (each
+   real 180 px hero under the nav ribbons, desktop and phone). Twenty-two portraits are approved (each
    crop checked in the real 64 px circle: horns, cap, ears and flame kept, faces about the same size);
    firbolg and aetheris remain pilots; any other ancestry is one more entry here, with no UI change.
 
@@ -66,6 +66,12 @@
     halfling:{ master: 'ancestry-halfling.png', width: 1254, height: 1254, crop: { left: 180, top: 20, size: 860 }, use: 'approved' },
     human:   { master: 'ancestry-human.png', width: 1254, height: 1254, crop: { left: 155, top: 60, size: 860 }, use: 'approved' },
     katari:  { master: 'ancestry-katari.png', width: 1254, height: 1254, crop: { left: 100, top: 0, size: 1000 }, use: 'approved' },
+    ribbet:  { master: 'ancestry-ribbet.png', width: 1254, height: 1254, crop: { left: 240, top: 60, size: 850 }, use: 'approved' },
+    simiah:  { master: 'ancestry-simiah.png', width: 1254, height: 1254, crop: { left: 200, top: 20, size: 900 }, use: 'approved' },
+    infernis:{ master: 'ancestry-infernis.png', width: 1254, height: 1254, crop: { left: 130, top: 0, size: 950 }, use: 'approved' },
+    clank:   { master: 'ancestry-clank.png', width: 1254, height: 1254, crop: { left: 220, top: 0, size: 900 }, use: 'approved' },
+    drakona: { master: 'ancestry-drakona.png', width: 1254, height: 1254, crop: { left: 250, top: 0, size: 950 }, use: 'approved' },
+    giant:   { master: 'ancestry-giant.png', width: 1254, height: 1254, crop: { left: 150, top: 0, size: 950 }, use: 'approved' },
     orc:     { master: 'ancestry-orc.png', width: 1254, height: 1254, crop: { left: 135, top: 70, size: 900 }, use: 'approved' },
   };
 

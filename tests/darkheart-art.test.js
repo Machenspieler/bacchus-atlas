@@ -25,9 +25,9 @@ test('every one of the twelve outcomes has its own banner, keyed by a real outco
   for (const junk of [undefined, null, '', 'creature', 'Creature-Fail-Fear', '__proto__', 'toString']) assert.equal(Art.outcomeArt(junk), null, String(junk));
 });
 
-test('portraits: exactly the eighteen painted ancestries; no other (nor Mixed Ancestry, names or junk) gets one', () => {
-  assert.deepEqual(Object.keys(Art.ANCESTRIES).sort(), ['aetheris', 'dwarf', 'earthkin', 'elf', 'emberkin', 'faerie', 'faun', 'firbolg', 'fungril', 'galapa', 'gnome', 'goblin', 'halfling', 'human', 'katari', 'orc', 'skykin', 'tidekin']);
-  assert.equal(new Set(Object.values(Art.ANCESTRIES).map(a => a.master)).size, 18, 'no master serves two ancestries');
+test('portraits: exactly the twenty-four painted ancestries; no other (nor Mixed Ancestry, names or junk) gets one', () => {
+  assert.deepEqual(Object.keys(Art.ANCESTRIES).sort(), ['aetheris', 'clank', 'drakona', 'dwarf', 'earthkin', 'elf', 'emberkin', 'faerie', 'faun', 'firbolg', 'fungril', 'galapa', 'giant', 'gnome', 'goblin', 'halfling', 'human', 'infernis', 'katari', 'orc', 'ribbet', 'simiah', 'skykin', 'tidekin']);
+  assert.equal(new Set(Object.values(Art.ANCESTRIES).map(a => a.master)).size, 24, 'no master serves two ancestries');
   assert.match(Art.portraitArt('firbolg').src, /ancestry-firbolg-64\.webp$/);
   assert.match(Art.portraitArt('aetheris').src, /ancestry-aetheris-64\.webp$/);
   for (const a of Npc.ANCESTRIES) if (!(a.id in Art.ANCESTRIES)) assert.equal(Art.portraitArt(a.id), null, a.id);
