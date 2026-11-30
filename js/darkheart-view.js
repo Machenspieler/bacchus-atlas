@@ -775,6 +775,14 @@ const DarkheartView = (function () {
     </svg>`;
   }
 
+  /** The ancestry's name from the current table by id: a saved or locked NPC keeps the spelling it was rolled with,
+   * so a corrected translation would otherwise never reach it. Falls back to the stored name. */
+  function ancestryName(npc) {
+    const a = npc.ancestry || {};
+    const cur = DarkheartNpc.ANCESTRIES.find(x => x.id === a.id);
+    return cur ? cur.name : a;
+  }
+
   /** The ancestry's representative portrait (not this individual's likeness), chosen by the ancestry id alone; null keeps the SVG
    * silhouette. Decorative: the ancestry name sits beside it as text. */
   function portraitHtml(npc) {
@@ -805,7 +813,7 @@ const DarkheartView = (function () {
         ${(portrait => portrait ? `<div class="dh-avatar has-portrait">${portrait}</div>` : `<div class="dh-avatar">${avatarSvg(npc)}</div>`)(portraitHtml(npc))}
         <div class="dh-npc-id">
           <p class="dh-npc-name">${esc(bi(npc.name))}</p>
-          <p class="dh-npc-anc"><span class="dh-chip">${esc(bi(npc.ancestry))}</span></p>
+          <p class="dh-npc-anc"><span class="dh-chip">${esc(bi(ancestryName(npc)))}</span></p>
         </div>
       </div>
       <blockquote class="dh-quote"><p>“${esc(bi(npc.line))}”</p></blockquote>
