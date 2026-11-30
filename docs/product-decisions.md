@@ -1934,3 +1934,14 @@ Where: `js/darkheart-expedition.js`, `js/darkheart-view.js`, `js/safe-storage.js
 8. Each Wayfinder die is ONE tile, not a picture floating over an empty box: the die picture sits inside the field on the left, the number (display font) beside it; the tile owns the edge and focus ring (Hope gold, Fear violet, Modifier neutral), the input inside is bare. The gold d12 is gone from the roll panel's title again — it only repeated the Hope die right under it. Supersedes the title-die half of item 6.
 
 Where: `js/darkheart-view.js`, `css/darkheart.css`, `data/i18n.json`, `img/ui/`, `tests/darkheart-art.test.js`.
+
+## PD-113: NPC names follow the ancestry and the portrait's gender
+
+**Decision (owner, 2026-11-30).** An NPC's name is drawn from names that belong to its ancestry and match the portrait it wears; before, one pool of 24 names and surnames was dealt regardless of ancestry, so a bearded Simiah could be "Brisa Mossfoot".
+
+1. Each of the 24 ancestries in `js/darkheart-npc.js` `ANCESTRIES` carries a `gender` — the portrait's apparent gender: `m`, `f`, or `n` where it reads as neither (Galapa, Katari, Ribbet, Clank, Drakona). The portrait stays one per ancestry (PD-099); `gender` follows it, not the other way round.
+2. `js/darkheart-names.js` holds ten or more given names per ancestry and gender, English and Russian. `m` draws from the masculine list, `f` from the feminine, `n` from both. Human, Halfling, Gnome and Faun also take one of the shared surnames; every other ancestry is known by a given name alone.
+3. The names are original. fantasynamegenerators.com's per-ancestry pages were used only as a reference for how each ancestry should sound; no list was copied (they are another site's compilation).
+4. Generation order is now ancestry, then name, so a seed gives a different NPC than before; a saved or locked NPC keeps its name. Dialogue, needs and looks are unchanged and carry no grammatical gender, so they fit any portrait.
+
+Where: `js/darkheart-names.js`, `js/darkheart-npc.js`, `index.html`, `tests/darkheart-names.test.js`.

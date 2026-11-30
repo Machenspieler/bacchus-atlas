@@ -15,9 +15,9 @@
    the character), and nothing here touches the catalogues or campaign state.
    ============================================================ */
 (function (root, factory) {
-  if (typeof module !== 'undefined' && module.exports) module.exports = factory();
-  else root.DarkheartNpc = factory();
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('./darkheart-names.js'));
+  else root.DarkheartNpc = factory(root.DarkheartNames);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Names) {
   'use strict';
 
   var B = function (en, ru) { return { en: en, ru: ru }; };
@@ -30,44 +30,39 @@
     'creature-fail-hope': 'neutral-creature',
   };
 
-  var NAMES = [
-    B('Aldric', 'Альдрик'), B('Brisa', 'Бриза'), B('Corwin', 'Корвин'), B('Dessa', 'Десса'), B('Edrik', 'Эдрик'), B('Fenna', 'Фенна'),
-    B('Garrick', 'Гаррик'), B('Hesper', 'Хеспер'), B('Ilsa', 'Илса'), B('Joren', 'Йорен'), B('Kestrel', 'Кестрел'), B('Lowen', 'Ловен'),
-    B('Marrow', 'Мэрроу'), B('Nessa', 'Несса'), B('Orrin', 'Оррин'), B('Pell', 'Пелл'), B('Quill', 'Квилл'), B('Rowan', 'Роуэн'),
-    B('Sable', 'Сейбл'), B('Tamsin', 'Тамсин'), B('Ulric', 'Ульрик'), B('Vesna', 'Весна'), B('Wren', 'Рен'), B('Yara', 'Яра'),
-  ];
   var SURNAMES = [
     B('Bracken', 'Папоротник'), B('Thistledown', 'Чертополох'), B('Hollow', 'Дупло'), B('Lantern', 'Фонарь'), B('Ashgrove', 'Ясенёва'),
     B('Mossfoot', 'Мшанка'), B('Cinder', 'Зола'), B('Fennick', 'Фенник'), B('Greywater', 'Серая Вода'), B('Larkspur', 'Живокость'),
     B('Nightshade', 'Паслён'), B('Underhill', 'Подхолмье'),
   ];
 
-  /* `shape` tells the view which silhouette to draw (js/darkheart-view.js). */
+  /* `shape` tells the view which silhouette to draw (js/darkheart-view.js). `gender` is the portrait's apparent gender
+   ('m' | 'f' | 'n' for one that reads as neither): the name is drawn from js/darkheart-names.js to match it (PD-113). */
   var ANCESTRIES = [
-    { id: 'human', shape: 'round', name: B('Human', 'Человек') },
-    { id: 'elf', shape: 'pointed', name: B('Elf', 'Эльф') },
-    { id: 'dwarf', shape: 'beard', name: B('Dwarf', 'Дварф') },
-    { id: 'halfling', shape: 'curls', name: B('Halfling', 'Полурослик') },
-    { id: 'goblin', shape: 'bigears', name: B('Goblin', 'Гоблин') },
-    { id: 'orc', shape: 'tusks', name: B('Orc', 'Орк') },
-    { id: 'faun', shape: 'horns', name: B('Faun', 'Фавн') },
-    { id: 'katari', shape: 'cat', name: B('Katari', 'Катари') },
-    { id: 'faerie', shape: 'wings', name: B('Faerie', 'Фейри') },
-    { id: 'firbolg', shape: 'antlers', name: B('Firbolg', 'Фирболг') },
-    { id: 'fungril', shape: 'cap', name: B('Fungril', 'Фангрил') },
-    { id: 'galapa', shape: 'shell', name: B('Galapa', 'Галапа') },
-    { id: 'aetheris', shape: 'wings', name: B('Aetheris', 'Эфирис') },
-    { id: 'gnome', shape: 'pointed', name: B('Gnome', 'Гном') },
-    { id: 'earthkin', shape: 'beard', name: B('Earthkin', 'Терран') },
-    { id: 'emberkin', shape: 'round', name: B('Emberkin', 'Игнис') },
-    { id: 'skykin', shape: 'pointed', name: B('Skykin', 'Аэрис') },
-    { id: 'tidekin', shape: 'pointed', name: B('Tidekin', 'Акван') },
-    { id: 'ribbet', shape: 'round', name: B('Ribbet', 'Риббет') },
-    { id: 'simiah', shape: 'pointed', name: B('Simiah', 'Симиан') },
-    { id: 'infernis', shape: 'horns', name: B('Infernis', 'Инфернис') },
-    { id: 'clank', shape: 'round', name: B('Clank', 'Кланк') },
-    { id: 'drakona', shape: 'round', name: B('Drakona', 'Дракона') },
-    { id: 'giant', shape: 'round', name: B('Giant', 'Великан') },
+    { id: 'human', shape: 'round', gender: 'm', name: B('Human', 'Человек') },
+    { id: 'elf', shape: 'pointed', gender: 'm', name: B('Elf', 'Эльф') },
+    { id: 'dwarf', shape: 'beard', gender: 'f', name: B('Dwarf', 'Дварф') },
+    { id: 'halfling', shape: 'curls', gender: 'm', name: B('Halfling', 'Полурослик') },
+    { id: 'goblin', shape: 'bigears', gender: 'f', name: B('Goblin', 'Гоблин') },
+    { id: 'orc', shape: 'tusks', gender: 'm', name: B('Orc', 'Орк') },
+    { id: 'faun', shape: 'horns', gender: 'm', name: B('Faun', 'Фавн') },
+    { id: 'katari', shape: 'cat', gender: 'n', name: B('Katari', 'Катари') },
+    { id: 'faerie', shape: 'wings', gender: 'f', name: B('Faerie', 'Фейри') },
+    { id: 'firbolg', shape: 'antlers', gender: 'm', name: B('Firbolg', 'Фирболг') },
+    { id: 'fungril', shape: 'cap', gender: 'f', name: B('Fungril', 'Фангрил') },
+    { id: 'galapa', shape: 'shell', gender: 'n', name: B('Galapa', 'Галапа') },
+    { id: 'aetheris', shape: 'wings', gender: 'f', name: B('Aetheris', 'Эфирис') },
+    { id: 'gnome', shape: 'pointed', gender: 'm', name: B('Gnome', 'Гном') },
+    { id: 'earthkin', shape: 'beard', gender: 'm', name: B('Earthkin', 'Терран') },
+    { id: 'emberkin', shape: 'round', gender: 'f', name: B('Emberkin', 'Игнис') },
+    { id: 'skykin', shape: 'pointed', gender: 'f', name: B('Skykin', 'Аэрис') },
+    { id: 'tidekin', shape: 'pointed', gender: 'f', name: B('Tidekin', 'Акван') },
+    { id: 'ribbet', shape: 'round', gender: 'n', name: B('Ribbet', 'Риббет') },
+    { id: 'simiah', shape: 'pointed', gender: 'm', name: B('Simiah', 'Симиан') },
+    { id: 'infernis', shape: 'horns', gender: 'm', name: B('Infernis', 'Инфернис') },
+    { id: 'clank', shape: 'round', gender: 'n', name: B('Clank', 'Кланк') },
+    { id: 'drakona', shape: 'round', gender: 'n', name: B('Drakona', 'Дракона') },
+    { id: 'giant', shape: 'round', gender: 'f', name: B('Giant', 'Великан') },
   ];
 
   var LOOKS = [
@@ -240,14 +235,15 @@
     var offered = Array.isArray(inp.situations) ? inp.situations.filter(function (k) { return situations[k]; }) : [];
     var situation = hinted && situations[hinted] ? hinted : pick(offered.length ? offered : keys, rng);
     var s = situations[situation];
-    var first = pick(NAMES, rng), last = pick(SURNAMES, rng);
     var ancestry = pick(ANCESTRIES, rng);
+    var first = pick(Names.givenNames(ancestry.id, ancestry.gender), rng);
+    var last = Names.takesSurname(ancestry.id) ? pick(SURNAMES, rng) : null;
     return {
       role: role,
       situation: situation,
       seed: Number.isInteger(inp.seed) ? inp.seed : 0,
-      name: B(first.en + ' ' + last.en, first.ru + ' ' + last.ru),
-      ancestry: { id: ancestry.id, shape: ancestry.shape, en: ancestry.name.en, ru: ancestry.name.ru },
+      name: last ? B(first.en + ' ' + last.en, first.ru + ' ' + last.ru) : B(first.en, first.ru),
+      ancestry: { id: ancestry.id, shape: ancestry.shape, gender: ancestry.gender, en: ancestry.name.en, ru: ancestry.name.ru },
       look: pick(LOOKS, rng),
       line: pick(s.lines, rng),
       need: s.need,
@@ -262,7 +258,7 @@
 
   return {
     ROLE_FOR_OUTCOME: ROLE_FOR_OUTCOME, ANCESTRIES: ANCESTRIES, SITUATIONS: SITUATIONS, SCENE_SITUATION: SCENE_SITUATION,
-    LOOK_COUNT: LOOKS.length, NAME_COUNT: NAMES.length, PALETTE_COUNT: PALETTES.length,
+    LOOK_COUNT: LOOKS.length, SURNAME_COUNT: SURNAMES.length, PALETTE_COUNT: PALETTES.length,
     roleForOutcome: roleForOutcome, generateNpc: generateNpc, paletteColors: paletteColors,
   };
 });
