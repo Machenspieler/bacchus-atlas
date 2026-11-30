@@ -76,8 +76,13 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
     `by.biome = N - 99 - 5 - 5`) and `tests/prep-art.test.js` ("Catalog output
     pinned": `biome: N - 99 - 5 - 5`). A new environment with no thematic
     picture / painting / crop takes the biome strip, so each new one adds 1 to
-    both `ENVS.length` and the biome count (410 / 301 after Basilisk
-    Graveyard). Update the comments' numbers too. After pushing, confirm the
+    both `ENVS.length` and the biome count (418 / 309 after The Harborfront —
+    read the tests' current pins, they are the authority). A PDF/book often
+    holds only one environment among encounters and adversary stat blocks:
+    import only real Environment Stat Blocks and say what was skipped.
+    On Windows `node` may be missing; see the memory note on the portable
+    Node in `~\tools\node` and run the baseline (`git stash`) before blaming
+    a failing test on the change. Update the comments' numbers too. After pushing, confirm the
     "Deploy to GitHub Pages" run is green — a red run means nothing deployed.
 12a. **Check the Darkheart review queue** (read-only):
     `node scripts/darkheart-review-report.js --env <id>`. A new environment
