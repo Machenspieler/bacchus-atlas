@@ -46774,6 +46774,58 @@
         "universal"
       ],
       "source": "Pistolheart"
+    },
+    {
+      "id": "the-harborfront",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "The Harborfront",
+        "ru": "Портовая Набережная"
+      },
+      "lore": {
+        "en": "Stretched along the coast, a large portion of what comes in or goes out of the city starts or ends its journey in the Harborfront...",
+        "ru": "Раскинувшись вдоль побережья, значительная часть того, что ввозится в город или вывозится из него, начинает или заканчивает свой путь на Портовой Набережной..."
+      },
+      "impulses": {
+        "en": [
+          "Take to the sea",
+          "party like a sailor"
+        ],
+        "ru": [
+          "Выйти в море",
+          "кутить как матрос"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Possessed Lightfoot",
+          "Steelfang’s Crew"
+        ],
+        "ru": [
+          "Одержимый Лайтфут",
+          "Команда Стального Клыка"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Crowd Closes In",
+            "ru": "Толпа смыкается"
+          },
+          "description": {
+            "en": "When a PC splits from the party, the density and flow of the crowd shifts to cut them off completely from the rest of their party members.",
+            "ru": "Когда персонаж отделяется от отряда, плотность и движение толпы меняются так, что полностью отрезают его от остальных членов отряда."
+          }
+        }
+      ],
+      "biomes": [
+        "aquatic",
+        "settlement"
+      ],
+      "source": "Harborfront"
     }
   ]
 }
