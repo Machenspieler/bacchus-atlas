@@ -46819,6 +46819,61 @@
             "en": "When a PC splits from the party, the density and flow of the crowd shifts to cut them off completely from the rest of their party members.",
             "ru": "Когда персонаж отделяется от отряда, плотность и движение толпы меняются так, что полностью отрезают его от остальных членов отряда."
           }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Seaside Market",
+            "ru": "Приморский рынок"
+          },
+          "description": {
+            "en": "The Seaside Market is the center of commercial activity in the Harborfront. The market is a massive, open-air bazaar where vendors sell all manner of goods, from fresh fish to exotic spices to hand-crafted goods from across the land.",
+            "ru": "Приморский рынок — центр торговой жизни Портовой Набережной. Это огромный базар под открытым небом, где продавцы торгуют всевозможными товарами: от свежей рыбы и экзотических специй до изделий ручной работы со всех концов страны."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Harborfront Lighthouse",
+            "ru": "Маяк Портовой Набережной"
+          },
+          "description": {
+            "en": "The Harborfront Lighthouse is a towering structure that stands at the edge of the harbor, casting its light out over the sea through one of Ardenfell’s largest lenses ever crafted, guiding ships safely into port.",
+            "ru": "Маяк Портовой Набережной — высокая башня на краю гавани. Её свет, проходящий сквозь одну из крупнейших линз, когда-либо изготовленных в Арденфелле, разливается над морем и безопасно проводит корабли в порт."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Fisherman’s Wharf",
+            "ru": "Рыбацкая пристань"
+          },
+          "description": {
+            "en": "A bustling dock where the local fishermen bring in their daily catch, the Fisherman’s Wharf is a lively, communal space, where fishers fill the day chatting while boats bob in the water and seagulls squawk overhead.",
+            "ru": "Шумный причал, куда местные рыбаки привозят дневной улов, — Рыбацкая пристань — оживлённое общее место, где рыбаки целыми днями болтают, лодки покачиваются на воде, а над головой кричат чайки."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hightide Inn",
+            "ru": "Постоялый двор «Высокий прилив»"
+          },
+          "description": {
+            "en": "The Hightide Inn is a frequently traveled inn that is popular with locals and visitors alike. A large, multi-story building with a large drinking lounge, and a welcoming hearth. The inn is known for its comfortable beds, charismatic bartenders, and delicious seafood stews.",
+            "ru": "Постоялый двор «Высокий прилив» — часто посещаемое заведение, популярное и у местных, и у приезжих. Большое многоэтажное здание с просторным залом для выпивки и гостеприимным очагом. Двор славится удобными постелями, обаятельными барменами и вкусными рыбными похлёбками."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Driftwood Trading Company",
+            "ru": "Торговая компания «Плавник»"
+          },
+          "description": {
+            "en": "The Driftwood Trading Company is a massive, multi-story building that is second only to the colossal Skyport in terms of size. As one of the largest trading companies in all of Cealla, it is a well-known hub of commerce and trade, with merchants from across the land coming to buy and sell their wares.",
+            "ru": "Торговая компания «Плавник» — огромное многоэтажное здание, уступающее по размерам лишь колоссальному Скайпорту. Будучи одной из крупнейших торговых компаний во всей Сеалле, она известна как центр коммерции и торговли: сюда съезжаются купцы со всей страны, чтобы покупать и продавать свои товары."
+          }
         }
       ],
       "biomes": [
