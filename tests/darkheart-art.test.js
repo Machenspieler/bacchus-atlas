@@ -65,5 +65,5 @@ test('every portrait ancestry is a real NPC ancestries, and generation can deal 
   for (let seed = 0; seed < 1500; seed++) seen.add(Npc.generateNpc({ outcome: 'creature-success-hope', sceneId: 's', seed }).ancestry.id);
   for (const k of Object.keys(Art.ANCESTRIES)) assert.ok(seen.has(k), k);
   const a = Npc.ANCESTRIES.find(x => x.id === 'aetheris');
-  assert.deepEqual([a.name.en, a.name.ru], ['Aetheris', 'Аэтерис']);
+  assert.deepEqual([a.name.en, a.name.ru], ['Aetheris', 'Эфирис']);
 });

@@ -52,16 +52,16 @@
     { id: 'orc', shape: 'tusks', name: B('Orc', 'Орк') },
     { id: 'faun', shape: 'horns', name: B('Faun', 'Фавн') },
     { id: 'katari', shape: 'cat', name: B('Katari', 'Катари') },
-    { id: 'faerie', shape: 'wings', name: B('Faerie', 'Фея') },
+    { id: 'faerie', shape: 'wings', name: B('Faerie', 'Фейри') },
     { id: 'firbolg', shape: 'antlers', name: B('Firbolg', 'Фирболг') },
-    { id: 'fungril', shape: 'cap', name: B('Fungril', 'Фунгрил') },
+    { id: 'fungril', shape: 'cap', name: B('Fungril', 'Фангрил') },
     { id: 'galapa', shape: 'shell', name: B('Galapa', 'Галапа') },
-    { id: 'aetheris', shape: 'wings', name: B('Aetheris', 'Аэтерис') },
+    { id: 'aetheris', shape: 'wings', name: B('Aetheris', 'Эфирис') },
     { id: 'gnome', shape: 'pointed', name: B('Gnome', 'Гном') },
-    { id: 'earthkin', shape: 'beard', name: B('Earthkin', 'Эрткин') },
-    { id: 'emberkin', shape: 'round', name: B('Emberkin', 'Эмберкин') },
-    { id: 'skykin', shape: 'pointed', name: B('Skykin', 'Скайкин') },
-    { id: 'tidekin', shape: 'pointed', name: B('Tidekin', 'Тайдкин') },
+    { id: 'earthkin', shape: 'beard', name: B('Earthkin', 'Терран') },
+    { id: 'emberkin', shape: 'round', name: B('Emberkin', 'Игнис') },
+    { id: 'skykin', shape: 'pointed', name: B('Skykin', 'Аэрис') },
+    { id: 'tidekin', shape: 'pointed', name: B('Tidekin', 'Акван') },
   ];
 
   var LOOKS = [
