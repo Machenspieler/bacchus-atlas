@@ -1580,7 +1580,12 @@ function renderHeader() {
   }
   // A real <button> now, so Enter and Space come for free — the old div carried
   // role="button" and tabindex but no key handler, and did nothing when focused.
-  document.getElementById('brand-home').addEventListener('click', () => navigate(''));
+  document.getElementById('brand-home').addEventListener('click', () => {
+    // The brand is "home": the bare catalogue, with every filter cleared.
+    state.filters = { search: '', tiers: new Set(), types: new Set(), sources: new Set(), biomes: new Set(), regionOnly: false, stormOnly: false };
+    resetCatalogVisibility();
+    navigate('');
+  });
   // The route lives in location.hash, so letting the anchor write "#grid-wrap"
   // there would parse as the catalog and navigate away from the lists page.
   // Move focus by hand and leave the hash alone.
