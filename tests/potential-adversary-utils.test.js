@@ -308,3 +308,23 @@ test('an "(as …)" re-skin note is an annotation, not a member list', () => {
   assert.deepEqual(names('Siren (as Harpy)'), ['Siren']);
   assert.deepEqual(PAU.parsePotentialAdversaryEntry('Гнилой Зомби (как детёныши Кислотного Землекопа)').members, ['Гнилой Зомби']);
 });
+
+/* BUG-DAT-562: house style curls the apostrophes in potential_adversaries too ("Jack-o’-Lanterns");
+ * the family tables are keyed with the straight one, and both spellings must resolve alike. */
+test('a curly apostrophe in a family or alias member resolves like the straight one', () => {
+  for (const member of ["Jack-o'-Lanterns", 'Jack-o’-Lanterns']) {
+    const env = { potential_adversaries: { en: [`The Witch’s Victims (${member}, Redcap Biters)`] } };
+    assert.deepEqual(PAU.envAdversaryNames(env), ['Jack-O’-Lantern', 'Redcap Biters'], member);
+  }
+  const witch = require('../data/environments.json').environments.find(e => e.id === 'witchs-hut');
+  assert.ok(PAU.envAdversaryNames(witch).includes('Jack-O’-Lantern'));
+});
+
+/* BUG-DAT-563 (PD-082): an adversary a feature summons or uses the stat block of is in Potential Adversaries. */
+test('summoned adversaries are listed where the feature names them', () => {
+  const envs = require('../data/environments.json').environments;
+  for (const [id, name] of [['convergence-city-of-portals', 'Temporal Enforcer'], ['shatter-the-heart', 'Failed Experiment'],
+    ['thunderstorm', 'Failed Experiment'], ['to-leave-or-not-to-leave', 'Head Guard']]) {
+    assert.ok(PAU.envAdversaryNames(envs.find(e => e.id === id)).includes(name), `${id}: ${name}`);
+  }
+});

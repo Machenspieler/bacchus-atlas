@@ -390,6 +390,31 @@ test('a non-empty RU/EN potential-adversary length mismatch fails', () => {
   assert.ok(errorsOf(result).some(d => d.path === '$.environments[0].potential_adversaries'));
 });
 
+/* BUG-DAT-559: an empty prompt is a placeholder, not an optional field. */
+test('an empty feature prompt fails; an absent or one-sided prompt passes', () => {
+  const feature = prompt => Object.assign({ type: 'passive', name: bi('N', 'Н'), description: bi('D', 'Д') }, prompt === undefined ? {} : { prompt });
+  const run = prompt => validateRepositoryData(buildFixture({ environments: v => { v.environments[0].features = [feature(prompt)]; } }));
+  assert.ok(errorsOf(run(bi('', ''))).some(d => d.path === '$.environments[0].features[0].prompt'));
+  assert.ok(errorsOf(run(bi('  ', ''))).some(d => d.path === '$.environments[0].features[0].prompt'));
+  for (const ok of [undefined, bi('Why?', 'Почему?'), bi('Why?', '')]) {
+    assert.ok(!errorsOf(run(ok)).some(d => d.path === '$.environments[0].features[0].prompt'), JSON.stringify(ok));
+  }
+});
+
+/* BUG-DAT-562: house style is curly apostrophes and quotes in English text. */
+test('a straight apostrophe or quote in English environment text warns; curly ones and Russian text do not', () => {
+  const result = validateRepositoryData(buildFixture({
+    environments: v => {
+      const env = v.environments[0];
+      env.lore = bi('The PCs\' camp', 'Лагерь "героев"');
+      env.impulses = { en: ['Say "hi"'], ru: ['Сказать'] };
+      env.features = [{ type: 'passive', name: bi('Witches’ Brew', 'Н'), description: bi('They shout “Blade!”', 'Д') }];
+    },
+  }));
+  const paths = warningsOf(result).filter(d => /straight quote/.test(d.message)).map(d => d.path).sort();
+  assert.deepEqual(paths, ['$.environments[0].impulses.en[0]', '$.environments[0].lore.en']);
+});
+
 /* ---------------- 12: unknown featured adversary reference ---------------- */
 
 test('unknown featured adversary reference fails', () => {

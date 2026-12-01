@@ -186,7 +186,7 @@
   function fullAdversaryName(groupLabel, memberName) {
     /* Source text mixes straight and curly apostrophes ("Ne’er-Do-Wells"); the
      * alias table is keyed with the straight one. */
-    const alias = ADVERSARY_GROUP_MEMBER_ALIASES[String(groupLabel).replace(/[‘’]/g, "'")]?.[memberName];
+    const alias = ADVERSARY_GROUP_MEMBER_ALIASES[String(groupLabel).replace(/[‘’]/g, "'")]?.[String(memberName).replace(/[‘’]/g, "'")];
     if (alias) return alias;
     const prefix = ADVERSARY_GROUP_NAME_PREFIXES[groupLabel];
     if (!prefix) return memberName;
@@ -358,12 +358,15 @@
       return looksLikeAdversaryName(phrase) ? [phrase] : [];
     }
     const trimmed = String(memberName).trim();
+    /* The family tables are keyed with straight apostrophes ("Jack-o'-Lanterns"); house style writes
+     * the curly one ("Jack-o’-Lanterns"), so both spellings resolve the same way. */
+    const key = trimmed.replace(/[‘’]/g, "'");
     if (groupLabel == null) {
-      const bareFamily = ADVERSARY_FAMILY_MEMBERS[trimmed];
+      const bareFamily = ADVERSARY_FAMILY_MEMBERS[key];
       if (bareFamily) return bareFamily;
-    } else if (BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(trimmed) || GROUP_MEMBER_FAMILY_ALIASES.has(trimmed)
-      || GROUP_MEMBER_FAMILY_BY_LABEL[groupLabel]?.has(trimmed)) {
-      return ADVERSARY_FAMILY_MEMBERS[trimmed];
+    } else if (BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(key) || GROUP_MEMBER_FAMILY_ALIASES.has(key)
+      || GROUP_MEMBER_FAMILY_BY_LABEL[groupLabel]?.has(key)) {
+      return ADVERSARY_FAMILY_MEMBERS[key];
     } else if (/^(?:any|all)$/i.test(trimmed) && BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(groupLabel)) {
       // "Jagged Knife Bandits (all)": the qualifier asks for the whole gang. Only the Bandit
       // labels — other families' "(any)" is left to the card, as before.
