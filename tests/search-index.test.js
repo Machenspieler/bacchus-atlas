@@ -505,3 +505,36 @@ test('ё folding reaches the adversary tail too', () => {
   const r = buildEnvironmentSearchRecord(makeEnv({ potential_adversaries: { en: ['Ghost'], ru: ['Призрак Пещёры'] } }));
   assert.ok(matches(r, prepareSearchQuery('пещеры')));
 });
+
+test('a decomposed ё / й (NFD, pasted text) matches like the typed letter (BUG-CAT-106)', () => {
+  const r = buildEnvironmentSearchRecord(makeEnv({ name: { en: 'Perilous Cliff', ru: 'Опасный Утёс у зелёной рощи' } }));
+  assert.ok(matches(r, prepareSearchQuery('утёс')), 'NFD утёс');
+  assert.ok(matches(r, prepareSearchQuery('зелёной')), 'NFD зелёной');
+  assert.ok(matches(r, prepareSearchQuery('утес')), 'plain утес');
+  const nfdIndex = buildEnvironmentSearchRecord(makeEnv({ name: { en: 'Sea', ru: 'Морской край' } }));
+  assert.ok(matches(nfdIndex, prepareSearchQuery('край')), 'NFD text in the index, typed query');
+});
+
+test('straight and curly apostrophes / quotes match each other in either direction (BUG-DAT-562)', () => {
+  const curled = buildEnvironmentSearchRecord(makeEnv({ name: { en: 'Witches’ Brew', ru: '«Ведьмино» зелье' } }));
+  const straight = buildEnvironmentSearchRecord(makeEnv({ name: { en: "Witches' Brew", ru: '"Ведьмино" зелье' } }));
+  for (const q of ["witches' brew", 'witches’ brew', 'Witchesʼ Brew', 'witches‘ brew']) {
+    assert.ok(matches(curled, prepareSearchQuery(q)), `${q} vs curled data`);
+    assert.ok(matches(straight, prepareSearchQuery(q)), `${q} vs straight data`);
+  }
+  for (const q of ['"ведьмино"', '«ведьмино»', '“ведьмино”']) {
+    assert.ok(matches(curled, prepareSearchQuery(q)), `${q} vs «» data`);
+    assert.ok(matches(straight, prepareSearchQuery(q)), `${q} vs straight data`);
+  }
+  assert.equal(matches(curled, prepareSearchQuery("witch's")), false, 'a different word still does not match');
+});
+
+test('the shipped catalogue: a straight apostrophe finds an environment whose name is curled', () => {
+  const envs = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'data', 'environments.json'), 'utf8'));
+  const list = Array.isArray(envs) ? envs : envs.environments;
+  const curled = list.find(e => e.name && /\w’\w/.test(e.name.en || ''));
+  assert.ok(curled, 'the data has at least one curled apostrophe in an English name');
+  const record = buildEnvironmentSearchRecord(curled);
+  const typed = curled.name.en.replace(/’/g, "'");
+  assert.ok(matches(record, prepareSearchQuery(typed)), typed);
+});
