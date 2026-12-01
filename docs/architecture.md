@@ -45,7 +45,7 @@ js/app.js               — everything else: state, rendering, event wiring
 ```
 
 `css/styles.css` (site-wide, design tokens) and `css/journey2.css` (scoped to the Journey editor and player page) are both linked from `index.html`.
-Fonts come from Google Fonts; everything else is local.
+Fonts come from Google Fonts; everything else is local. The Google Fonts stylesheet is a `rel="preload" as="style"` that turns itself into a stylesheet on load (plus a `<noscript>` copy), so a slow or stalled fonts host never blocks the first paint or app start — the page renders with the fallback stacks in `css/styles.css` and swaps when the fonts arrive (`display=swap`).
 
 ```
 

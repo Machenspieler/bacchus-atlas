@@ -119,8 +119,10 @@ test('#main is marked aria-busy in source HTML', () => {
 });
 
 test('a bilingual no-script fallback exists and contains no catalog data', () => {
-  const noscriptStart = INDEX_HTML.indexOf('<noscript>');
-  const noscriptEnd = INDEX_HTML.indexOf('</noscript>');
+  // The body's fallback (the <head> also has a <noscript> copy of the font stylesheet).
+  const bodyStart = INDEX_HTML.indexOf('<body');
+  const noscriptStart = INDEX_HTML.indexOf('<noscript>', bodyStart);
+  const noscriptEnd = INDEX_HTML.indexOf('</noscript>', bodyStart);
   assert.ok(noscriptStart !== -1 && noscriptEnd !== -1);
   const region = INDEX_HTML.slice(noscriptStart, noscriptEnd);
   assert.match(region, /JavaScript/);
@@ -209,4 +211,25 @@ test('a #/journey (or legacy #/journey2) URL gets its own static skeleton, chose
   const css = fs.readFileSync(path.join(ROOT, 'css', 'journey2.css'), 'utf8');
   assert.match(css, /html\[data-boot-route="journey2"\] #grid-wrap > \.sk-card \{ display: none; \}/);
   assert.match(css, /\.sk-j2 \{ display: none; \}/);
+});
+
+/* BUG-SEC-568: a slow or black-holed Google Fonts host must not block rendering or app start. */
+test('the Google Fonts stylesheet is a non-render-blocking preload with a <noscript> fallback', () => {
+  const head = INDEX_HTML.slice(0, INDEX_HTML.indexOf('</head>'));
+  const fontLinks = head.match(/<link\b[^>]*fonts\.googleapis\.com\/css2[^>]*>/g) || [];
+  assert.equal(fontLinks.length, 2, 'one preload + one <noscript> copy');
+  const preload = fontLinks.find(l => /rel="preload"/.test(l));
+  assert.ok(preload, 'preload link');
+  assert.match(preload, /as="style"/);
+  assert.match(preload, /onload="this\.onload=null;this\.rel='stylesheet'"/);
+  assert.match(preload, /display=swap/);
+  const noscript = head.match(/<noscript>\s*(<link\b[^>]*>)\s*<\/noscript>/);
+  assert.ok(noscript && /rel="stylesheet"/.test(noscript[1]) && /fonts\.googleapis\.com/.test(noscript[1]));
+  assert.equal(noscript[1].match(/href="([^"]+)"/)[1], preload.match(/href="([^"]+)"/)[1], 'same URL');
+  // No render-blocking third-party stylesheet outside <noscript>.
+  const outside = head.replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+  assert.doesNotMatch(outside, /<link\b[^>]*rel="stylesheet"[^>]*href="https?:/);
+  // The fallback stacks stay behind every web font.
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8');
+  for (const v of ['--font-display', '--font-body', '--font-mono', '--font-map']) assert.match(css, new RegExp(v + ":\\s*'[^']+',\\s*[^;]+;"), v);
 });
