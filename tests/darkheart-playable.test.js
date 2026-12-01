@@ -949,3 +949,39 @@ test('PD-111: a save from before the Quest Board migrates silently; a bad quest 
   assert.equal(bad.changed, true);
   assert.deepEqual(bad.value.quests, { heart: 20, rescue: 6, rescueStart: 6, found: null });
 });
+
+/* QA run 20261130T1905Z-fa25afe (BUG-DHF-306): a die or modifier the GM types out of range is validated at input. It is never
+ * stored, so the page's own save never reloads as damaged data and is never clamped into a different, valid roll; the validator
+ * stays strict for genuinely corrupt saves. */
+test('a typed out-of-range die or modifier is reported at input and never reaches storage', () => {
+  assert.deepEqual(X.readDieInput('hope', '13'), { value: null, error: 'hope-range' });
+  assert.deepEqual(X.readDieInput('fear', '-3'), { value: null, error: 'fear-range' });
+  assert.deepEqual(X.readDieInput('hope', '0'), { value: null, error: 'hope-range' });
+  assert.deepEqual(X.readDieInput('modifier', '25'), { value: 0, error: 'modifier-range' });
+  assert.deepEqual(X.readDieInput('modifier', '−20'), { value: -20, error: null });   // a typographic minus reads as a minus
+  assert.deepEqual(X.readDieInput('modifier', '+4'), { value: 4, error: null });
+  assert.deepEqual(X.readDieInput('hope', ' 12 '), { value: 12, error: null });
+  assert.deepEqual(X.readDieInput('hope', ''), { value: null, error: null });
+  assert.deepEqual(X.readDieInput('modifier', ''), { value: 0, error: null });
+  assert.deepEqual(X.readDieInput('hope', '1.5'), { value: null, error: 'whole' });
+  assert.deepEqual(X.readDieInput('fear', 'e'), { value: null, error: 'whole' });
+
+  // setDice itself never stores an out-of-range value, whoever calls it
+  const s = X.setDice(X.defaults(), { hope: 13, fear: -3, modifier: 25 }).state;
+  assert.deepEqual(s.dice, { hope: null, fear: null, modifier: 0 });
+  assert.deepEqual(X.setDice(X.defaults(), { hope: 3, fear: 5, modifier: -21 }).state.dice, { hope: 3, fear: 5, modifier: 0 });
+  // so the page's own save is clean: no repair, no warning on reload
+  for (const patch of [{ hope: 13 }, { hope: -3 }, { hope: 3, fear: 5, modifier: 25 }]) {
+    const saved = JSON.parse(JSON.stringify(X.setDice(X.defaults(), patch).state));
+    assert.equal(SafeStorage.validators.darkheart(saved).changed, false, JSON.stringify(patch));
+  }
+  // a genuinely corrupt save is still repaired and flagged
+  const corrupt = Object.assign(X.defaults(), { dice: { hope: 13, fear: 5, modifier: 25 } });
+  const r = SafeStorage.validators.darkheart(JSON.parse(JSON.stringify(corrupt)));
+  assert.equal(r.changed, true);
+  assert.equal(r.value.dice.hope, null);
+});
+
+test('the Darkheart page renders inside the shell\'s one <main>, never a second one (BUG-DHF-501)', () => {
+  assert.equal(/<main[\s>]/.test(read('js/darkheart-view.js')), false);
+});

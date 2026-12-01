@@ -668,7 +668,7 @@ what changes at each):
 
 - [ ] The fifth bookmark "Darkheart" (ember orange) sits after Journey; it drops in and sways like the others, is marked by length and `aria-current="page"`, and the header does not overflow at 1440, 1040, 800, 640, 375 and 360px (title gone below 1040px, icons only below 641px). The other four ribbons look unchanged.
 - [ ] Typing both dice shows total vs Forest Difficulty, Success/Failure, with Hope/Fear (or Critical), the category and the outcome, and the consequences (FD → next value, Fear). Nothing in the counters changes until **Confirm Arrival**; typing a die never loses focus.
-- [ ] All twelve dice outcomes (see tests/darkheart-playable.test.js for a table), matching dice (critical), a modifier that crosses the threshold, a value of 0 or 13 (red message, Confirm absent), a decimal, a blank field.
+- [ ] All twelve dice outcomes (see tests/darkheart-playable.test.js for a table), matching dice (critical), a modifier that crosses the threshold, a value of 0 or 13 or a modifier of 25 (red message, Confirm absent; a reload afterwards shows no storage warning and never a clamped roll), a decimal, a blank field; a negative total reads with a typographic minus (−16).
 - [ ] Confirm once: FD +1, hexes +1, Fear +1 only after a roll with Fear (checkbox declines it); a failed Landmark asks FD or Fear. The roll fields lock, **Next traversal** reopens them; Undo restores the roll and its dice exactly.
 - [ ] FD 29 + arrival → 30: the trapped banner shows and Confirm is disabled until Undo or a manual FD correction. FD cannot go below 15; Fear stays within 0–12.
 - [ ] Rest buttons obey the hex: a dark omen cannot rest, a tragic place does not lower FD, a campfire does, FD never below 15.
