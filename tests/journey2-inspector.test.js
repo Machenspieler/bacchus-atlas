@@ -351,3 +351,28 @@ test('deleteUnplacedBatches removes only regions with no placed hex; none left t
   assert.equal(r.doc.tiles.length, doc.tiles.length);
   assert.equal(M.apply(r.doc, { type: 'deleteUnplacedBatches', at: AT }, ctx).doc, r.doc);
 });
+
+test('placement (BUG-JRN-232): a `slide` rectangle under the hex (the Shadowblight bubble) is cleared by sliding the side panel, caret still on the hex', () => {
+  const view = { w: 1300, h: 760 }, size = { w: 380, h: 456 };
+  const anchor = { x: 650, y: 470, r: 36, ry: 31 };
+  const bubble = { x: 585, y: 509, w: 130, h: 42, slide: true };   // centred just under the hex, wider than it
+  const p = Geo.placeInspector({ view: view, size: size, anchor: anchor, blocked: [bubble] });
+  assert.ok(p.side === 'right' || p.side === 'left', 'still beside the hex, not clamped into a corner: ' + p.side);
+  const covers = p.x < bubble.x + bubble.w && p.x + size.w > bubble.x && p.y < bubble.y + bubble.h && p.y + size.h > bubble.y;
+  assert.equal(covers, false, 'the bubble (and its ×) stays uncovered');
+  assert.ok(p.caret && anchor.y - p.y >= 18 && anchor.y - p.y <= size.h - 18, 'the caret still points at the hex');
+  // without the flag the same rectangle is a plain obstacle: no sliding, exactly the old behaviour
+  const plain = Geo.placeInspector({ view: view, size: size, anchor: anchor, blocked: [Object.assign({}, bubble, { slide: false })] });
+  assert.equal(plain.side, 'clamped');
+});
+
+test('placement (BUG-JRN-232): a panel too tall to slide past the bubble vertically is pushed sideways past it instead, centred on the hex', () => {
+  const view = { w: 1360, h: 800 }, size = { w: 380, h: 456 };
+  const anchor = { x: 650, y: 410, r: 36, ry: 31 };
+  const bubble = { x: 585, y: 449, w: 130, h: 42, slide: true };
+  const p = Geo.placeInspector({ view: view, size: size, anchor: anchor, blocked: [bubble] });
+  assert.equal(p.side, 'right');
+  assert.equal(p.x, bubble.x + bubble.w + 14, 'just clear of the bubble');
+  assert.ok(p.x + size.w <= view.w - 12);
+  assert.equal(p.caret.edge, 'left');
+});

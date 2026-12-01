@@ -102,6 +102,7 @@
   const MAX_ZOOM = 8;
   const CLICK_SLOP_PX = 4;
   const TOUCH_SLOP_PX = 10;                         // a fingertip jitters: a tap moves less than this (PD-052)
+  const PHONE_MQ = '(max-width: 640px), (max-height: 500px) and (pointer: coarse)';   // the player page's phone layout (css/journey2.css mirrors it): narrow, or a phone held sideways
   const MARKER_HIT_SCREEN_PX = 14;
   const GLYPH_SCALE = 0.55;                         // native symbol px -> world px
   const BLIGHT_X_HALF = 7;                           // half-size of the blight X drawn at the top of a blighted tile
@@ -610,9 +611,19 @@
     const ECHO_SCALE_PRINT = ECHO_SCALE * RUIN_SCALE_PRINT / RUIN_SCALE;   // the spent Echo grows with the print's ruin: the page shrinks the map, the icons beside it stay readable
 
     /** One destroyed sanctuary on the screen map: the animated canvas plume and fire (one still frame under prefers-reduced-motion). Where canvas is missing, the still drawing at screen scale. */
+    /** Whether a 2D canvas can actually draw here (the API may exist yet hand back no context: privacy hardening, context exhaustion). Probed once. */
+    let canvas2dOk = null;
+    function canDraw2d() {
+      if (canvas2dOk === null) {
+        try { const cv = root.document.createElement('canvas'); canvas2dOk = !!(cv.getContext && cv.getContext('2d')); }
+        catch (e) { canvas2dOk = false; }
+      }
+      return canvas2dOk;
+    }
+
     function ruinFxMarkup(s) {
       const Fx = root.Journey2RuinFx;
-      if (!Fx || !root.document.createElement('canvas').getContext) return ruinMarkup(s, false);
+      if (!Fx || !canDraw2d()) return ruinMarkup(s, false);   // no drawing canvas: the still drawing, never a bare intact-looking icon
       return '<g class="j2-ruin j2-ruin2" data-ruin="' + esc(s.id) + '" data-glyph="' + esc(s.glyph || 'G1') + '" transform="translate(' + fmt(s.x, 1) + ' ' + fmt(s.y, 1) + ') scale(' + RUIN_SCALE + ')">' + Fx.markup(s.id) + '</g>';
     }
 
@@ -858,7 +869,7 @@
                   <span class="j2-rail-count" data-j2-rail-count></span>
                 </div>
                 <div class="j2-menu-wrap j2-camp j2-disp">
-                  ${railBtn('data-j2-menu-btn="display" aria-haspopup="menu" aria-expanded="false" data-t-aria="journey2_display_aria"', LI.display, 'journey2_rail_display')}
+                  ${railBtn('data-j2-menu-btn="display" aria-haspopup="menu" aria-expanded="false" data-t-aria="journey2_display_aria" data-t-title="journey2_display_title"', LI.display, 'journey2_rail_display')}
                   <div class="j2-menu j2-camp-menu" role="menu" data-j2-menu="display" data-t-aria="journey2_display_aria" hidden>
                     <div class="j2-menu-h j2-menu-h--sheet" role="presentation"><span data-t="journey2_rail_display"></span><button type="button" class="btn btn-ghost btn-sm j2-btn-icon j2-menu-close" data-j2-menu-close data-t-aria="journey2_display_close" data-t-title="journey2_display_close">${LI.close}</button></div>
                     <button type="button" class="j2-menu-item j2-mi" role="menuitemcheckbox" aria-checked="true" data-j2-biome-colors><span class="j2-mi-ico" aria-hidden="true">${LI.palette}</span><span data-t="journey2_biome_label"></span><span class="j2-mi-sw" aria-hidden="true"></span></button>
@@ -870,7 +881,7 @@
                   </div>
                 </div>
                 <div class="j2-menu-wrap j2-camp" data-j2-gm-row>
-                  ${railBtn('data-j2-menu-btn="campaign" aria-haspopup="menu" aria-expanded="false" data-t-aria="journey2_campaign_aria"', LI.campaign, 'journey2_rail_campaign')}
+                  ${railBtn('data-j2-menu-btn="campaign" aria-haspopup="menu" aria-expanded="false" data-t-aria="journey2_campaign_aria" data-t-title="journey2_campaign_title"', LI.campaign, 'journey2_rail_campaign')}
                   <div class="j2-menu j2-camp-menu" role="menu" data-j2-menu="campaign" data-t-aria="journey2_campaign_aria" hidden>
                     <p class="j2-menu-h" role="presentation" data-t="journey2_echo_group"></p>
                     <button type="button" class="j2-menu-item j2-mi" role="menuitem" data-j2-echo-place data-t-title="journey2_echo_place_title"><span class="j2-mi-ico" aria-hidden="true">${LI.echo}</span><span data-t="journey2_menu_echo_place"></span></button>
@@ -1085,6 +1096,7 @@
       showRegions = playerMode ? !!(linked && linked.regionIcons) : !!prefs.regionIcons;
       ui.root.toggleAttribute('data-sepia', showSepia);
       applyMotion();
+      watchSystemMotion();
       ui.partyMark.hidden = !playerMode;
       showOutline = !!prefs.showPlacedOutline;
       savedView = prefs.view;
@@ -1315,8 +1327,8 @@
 
     /* ---- sidebar overlay ---- */
 
-    /** The player page's phone composition (css/journey2.css, <= 640px): a bottom bar and a legend that opens above it. */
-    function isPhoneWidth() { return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); }
+    /** The player page's phone composition (css/journey2.css: <= 640px wide, or a short touch screen — a phone held sideways): a bottom bar and a legend that opens above it. */
+    function isPhoneWidth() { return !!(window.matchMedia && window.matchMedia(PHONE_MQ).matches); }
 
     function applySideState(persistIt) {
       ui.stage.setAttribute('data-side', sideCollapsed ? 'collapsed' : 'expanded');
@@ -1593,6 +1605,7 @@
 
     function renderInventory(full) {
       if (!ui.cards || !doc) return;
+      if (previewMode) { clearInventory(); return; }        // Player Preview: the stock (region ids, names, hex counts) is absent, not hidden; leaving rebuilds it
       const counts = Model.derive(doc).counts;
       const holes = Model.holeCounts(doc, data.ctx);
       const seen = new Set();
@@ -1623,6 +1636,14 @@
       ui.generate.disabled = editLocked;
       ui.clearUnplaced.hidden = !unplacedBatchIds().length;
       ui.clearUnplaced.disabled = editLocked;
+    }
+
+    /** Removes every stock card and count from the DOM (Player Preview holds no GM region data, PD-052 "absent, not hidden"). */
+    function clearInventory() {
+      for (const refs of cardRefs.values()) refs.root.remove();
+      cardRefs.clear();
+      ui.stockCount.textContent = ''; ui.stockCount.title = ''; ui.stockCount.removeAttribute('aria-label'); ui.stockCount.classList.remove('has-left');
+      ui.railCount.textContent = ''; ui.railCount.removeAttribute('aria-label');
     }
 
     function unplacedBatchIds() {
@@ -1754,9 +1775,7 @@
       encRoll = null;
       envPicker = null;
       if (was.tileId && sel.tileId === was.tileId) sel.tileId = null;
-      if (ui.inspector) { ui.inspector.hidden = true; ui.inspector.style.transform = ''; }
-      inspectorShown = null;
-      clearHexEnvironment();
+      if (ui.inspector) { clearInspectorPanel(); ui.inspector.style.transform = ''; }
       renderSelection();
       renderInventory(false);
       if (!o.quiet) announce(t('journey2_live_inspector_closed'));
@@ -1838,11 +1857,30 @@
       applyArt(ui.inspector, art ? biome : '', art && art.pos);
     }
 
+    /**
+     * Empties a closed inspector: no region name, Encounter, Rumor, Terrain or roll stays in the hidden DOM (absent, not hidden — so Player Preview,
+     * which always closes the inspector, holds none of the last inspected region's GM text).
+     */
+    function clearInspectorPanel() {
+      if (!ui.inspector) return;
+      const I = ui.i;
+      ui.inspector.hidden = true; inspectorShown = null; clearHexEnvironment();
+      applyArt(ui.inspector, '');
+      I.img.removeAttribute('src'); I.img.removeAttribute('data-sym');
+      I.name.textContent = ''; I.ord.textContent = ''; I.examples.textContent = ''; I.examples.hidden = true; I.blight.textContent = ''; I.blight.hidden = true;
+      I.dots.innerHTML = ''; I.dots.removeAttribute('aria-label');
+      I.terrainName.textContent = ''; I.terrainN.textContent = ''; I.terrainText.textContent = ''; I.terrainText.hidden = true; I.summary.classList.remove('has-more');
+      I.enc.innerHTML = ''; I.rumor.textContent = '';
+      I.rollLabel.textContent = ''; I.roll.removeAttribute('aria-label'); I.rollOut.hidden = true; I.rollDice.textContent = ''; I.rollDice.removeAttribute('data-n'); I.rollDice.removeAttribute('aria-label'); I.rollVerdict.textContent = '';
+      I.encFlag.hidden = true; I.encSec.classList.remove('is-triggered');
+      I.tileText.textContent = ''; ui.inspTile.hidden = true;
+    }
+
     /** Paints the open inspector from the committed document. */
     function renderInspector() {
       if (!ui.inspector) return;
       const b = inspectorOpen() ? Model.batchById(doc, inspector.batchId) : null;
-      if (!b) { ui.inspector.hidden = true; inspectorShown = null; clearHexEnvironment(); return; }
+      if (!b) { clearInspectorPanel(); return; }
       const I = ui.i, idx = doc.batches.indexOf(b), sym = symbolFor(b);
       ui.inspector.hidden = false;
       applyHeaderArt(b);
@@ -1905,12 +1943,13 @@
     }
 
     /** The rectangles (map-area px) the inspector must stay clear of: the actual visible sidebar/rail and diagnostics drawer. */
-    function inspectorBlocked(wrap) {
+    function inspectorBlocked(wrap, extra) {
       const out = [];
-      for (const node of [ui.rail, sideCollapsed ? null : ui.side, ui.mapbar, ui.panel]) {
+      const ex = extra || [];
+      for (const node of [ui.rail, sideCollapsed ? null : ui.side, ui.mapbar, ui.panel].concat(ex)) {
         if (!node || node.hidden) continue;
         const r = node.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) out.push({ x: r.left - wrap.left, y: r.top - wrap.top, w: r.width, h: r.height });
+        if (r.width > 0 && r.height > 0) out.push({ x: r.left - wrap.left, y: r.top - wrap.top, w: r.width, h: r.height, slide: ex.includes(node) });   // `slide`: a small control under the hex (the bubble) the panel may slide past
       }
       return out;
     }
@@ -1930,7 +1969,7 @@
     }
 
     /** Places one screen-space panel (the Region Inspector or the sanctuary overlay) beside its anchor, clear of the sidebar and the drawer. */
-    function positionPanel(node, anchorOf, key) {
+    function positionPanel(node, anchorOf, key, avoid) {
       const wrap = ui.mapwrap.getBoundingClientRect();
       const view = { w: wrap.width, h: wrap.height };
       if (!view.w || !view.h) return;
@@ -1938,7 +1977,7 @@
       const kept = key != null && node._j2side && node._j2side.key === key ? node._j2side.side : null;
       const pos = Geo.placeInspector({
         view: view, size: { w: node.offsetWidth, h: node.offsetHeight }, anchor: anchorOf(view),
-        blocked: inspectorBlocked(wrap), narrow: window.innerWidth <= 900, left: narrowLeftInset(wrap), bottom: narrowBottomLimit(wrap), prefer: kept,
+        blocked: inspectorBlocked(wrap, avoid), narrow: window.innerWidth <= 900, left: narrowLeftInset(wrap), bottom: narrowBottomLimit(wrap), prefer: kept,
       });
       if (key != null && (pos.side === 'right' || pos.side === 'left' || pos.side === 'above' || pos.side === 'below')) node._j2side = { key: key, side: pos.side };
       // A panel that grows or shrinks in place (an expanded section, the environment picker) keeps its top edge where it was and grows downward
@@ -2210,7 +2249,6 @@
       const Fx = root.Journey2ShadowblightFx;
       if (!Fx || !ui.viewport) return;
       try {
-        const reduce = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;   // only watched for a change: the resolved choice is `staticFx`
         const fx = Fx.create({
           grid: data.grid, worldSize: data.template.worldSizePx, shadowGroup: ui.g.blight, rimGroup: ui.g.tear, defs: container.querySelector('[data-j2-sbfx-defs]'),   // its own <defs>: ui.defs is rebuilt by the fog layers
           ground: container.querySelector('[data-j2-ground]'), world: ui.world, cosmos: container.querySelector('[data-j2-cosmos]'),
@@ -2220,11 +2258,20 @@
         if (!fx.available) { fx.destroy(); return; }
         sbfx = fx;
         cleanups.push(() => { if (sbfx) { sbfx.destroy(); sbfx = null; } });
-        if (reduce && typeof reduce.addEventListener === 'function') listen(reduce, 'change', () => { if (motionPref === null) applyMotion(); });
       } catch (err) {
         sbfx = null;                                           // a failing effect never breaks the map: the glyphs stay
       }
       if (ui.root) ui.root.toggleAttribute('data-sbfx', !!sbfx);
+    }
+    /**
+     * PD-076: with no stored choice a live change of the system's reduced motion applies at once — to the three effects AND to the Display menu's
+     * switch, which states the resolved value (so the next click stores the opposite of what the user sees). Watched whether or not the shadow FX exist.
+     */
+    function watchSystemMotion() {
+      try {
+        const reduce = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        if (reduce && typeof reduce.addEventListener === 'function') listen(reduce, 'change', () => { if (inst.disposed || motionPref !== null) return; applyMotion(); updateFogUi(); });
+      } catch (err) { /* no matchMedia: the system setting is read once */ }
     }
     /** Hands the FX the cells it may draw: the document (GM) or the player projection (Player Preview, player page) — never both, never hidden cells to players. */
     function syncShadowFx() {
@@ -2543,7 +2590,14 @@
       if (inst.disposed) return;
       if (second !== 'clear' || conflictBlocks()) { back(); return; }   // cancelled (or another tab saved meanwhile): nothing changed
       if (keepsRecovery && !store.savePrevious(doc).ok) {
-        await openDialog({ title: t('journey2_clearmap_title_dlg'), lines: [t('journey2_import_recovery_failed'), t('journey2_import_error_hint')], actions: [{ label: t('journey2_close'), kind: 'btn-primary', value: 'close', autofocus: true }] });
+        // nothing is cleared without a recovery copy (PD-074); the message asks for a download, so the dialog offers it
+        await openDialog({
+          title: t('journey2_clearmap_title_dlg'), lines: [t('journey2_clearmap_recovery_failed')],
+          actions: [
+            { label: t('journey2_import_download_first'), kind: 'btn-ghost', keepOpen: true, run: () => download(Model.serializeBackup(doc), backupFileName()) },
+            { label: t('journey2_close'), kind: 'btn-primary', value: 'close', autofocus: true },
+          ],
+        });
         if (!inst.disposed) back();
         return;
       }
@@ -2563,7 +2617,9 @@
       ui.echoLocate.setAttribute('aria-disabled', String(!a.ok));
       ui.echoLocate.setAttribute('aria-pressed', String(active));
       ui.echoLocate.title = a.ok ? t('journey2_echo_locate_title') : t(a.key);
-      ui.locateReason.textContent = a.ok ? '' : t(a.key);
+      // the reason describes a GM tool: Player Preview and the player page (where the tool is hidden) carry none of it, not even for screen readers
+      ui.locateReason.textContent = a.ok || previewMode ? '' : t(a.key);
+      ui.locateReason.hidden = previewMode;
     }
 
     /** One button, nine Echoes: rolls the book's placement rule once, then commits those exact ids as ONE undoable command. */
@@ -2911,7 +2967,9 @@
 
     function positionLocate() {
       if (!ui.locate || ui.locate.hidden || !data || !locateSession.state) return;
-      positionPanel(ui.locate, locateAnchor);
+      // the Shadowblight bubble opened by the same press sits under the party's hex: the compass keeps clear of it, so its × stays clickable (PD-041)
+      const bubble = ui.seek && !ui.seek.hidden ? (positionSeekers(), [ui.seek]) : null;
+      positionPanel(ui.locate, locateAnchor, null, bubble);
     }
 
     /** Starts the needle: one CSS transition from the start angle to the frozen final angle (>= 720 + bearing; direct with reduced motion). */
@@ -4497,6 +4555,7 @@
       ui.outlineBtn.hidden = !on || playerMode;                // the placed-hex outline is a GM aid: a Display item of Player Preview only
       ui.fogTool.hidden = !on || playerMode;
       ui.echoLocate.hidden = on;
+      updateEchoUi();                                          // its screen-reader reason leaves with it (and comes back with the GM view)
       ui.previewBack.setAttribute('aria-pressed', String(!on));
       ui.previewBtn.setAttribute('aria-pressed', String(on));
       ui.modeToggle.setAttribute('aria-pressed', String(on));
@@ -4531,7 +4590,7 @@
       clearHint();
       previewMode = true;
       saveUiPrefs();
-      renderTiles(); renderFog(); renderSelection(); paintFogStroke(); renderSanctuaryRings();
+      renderTiles(); renderFog(); renderSelection(); renderInventory(false); paintFogStroke(); renderSanctuaryRings();   // renderInventory: the stock leaves the DOM
       applyPreviewChrome(); applyLayerVisibility(); updateFogUi();
       if (playerMode) return;                                  // the player page simply opens on the map: nothing to announce or focus
       announce(t('journey2_live_preview_on'));
@@ -4652,9 +4711,12 @@
     function paintPrintPreview(keep) {
       if (!printOpen || !pp || !doc || !data) return;
       const focused = pp.el.contains(document.activeElement) ? document.activeElement.hasAttribute('data-pp-title') ? 'title' : document.activeElement.hasAttribute('data-pp-back') ? 'back' : document.activeElement.hasAttribute('data-pp-print') ? 'print' : document.activeElement.hasAttribute('data-pp-retry') ? 'retry' : null : null;
-      try { pp.model = Print.buildPrintModel(doc, data.ctx, data.template); pp.failed = false; }
-      catch (err) { pp.model = null; pp.failed = true; pp.ready = false; }
+      // two independent failures: the model (from the document) and the assets (raster, symbols, fonts); a rebuild never clears an asset failure
+      try { pp.model = Print.buildPrintModel(doc, data.ctx, data.template); pp.modelFailed = false; }
+      catch (err) { pp.model = null; pp.modelFailed = true; pp.ready = false; }
       if (!keep) pp.ready = false;
+      pp.failed = pp.modelFailed || pp.assetsFailed;
+      if (pp.failed) pp.ready = false;
       pp.el.innerHTML = printPreviewMarkup();
       if (focused) { const b = pp.el.querySelector(focused === 'title' ? '[data-pp-title]' : focused === 'back' ? '[data-pp-back]' : focused === 'print' ? '[data-pp-print]:not([disabled])' : '[data-pp-retry]'); if (b) b.focus({ preventScroll: true }); }
     }
@@ -4675,13 +4737,13 @@
 
     function preparePrintAssets() {
       const token = ++pp.token;
-      pp.ready = false; pp.failed = !pp.model;
+      pp.ready = false; pp.assetsFailed = false;
       paintPrintPreview(true);
       if (pp.failed) { announce(t('journey2_pp_failed')); return; }
       announce(t('journey2_pp_preparing'));
       printAssetsReady().then(ok => {
         if (inst.disposed || !printOpen || !pp || pp.token !== token) return;
-        pp.ready = ok; pp.failed = !ok;
+        pp.ready = ok; pp.assetsFailed = !ok;
         paintPrintPreview(true);
         announce(ok ? t('journey2_pp_ready') : t('journey2_pp_failed'));
       });
@@ -4694,7 +4756,7 @@
       printOpen = true;
       if (sbfx) sbfx.setPaused(true);                         // the pages cover the map: no shadow updates behind them
       const host = el('div', { class: 'j2-printpreview', 'data-j2-printpreview': '' });
-      pp = { el: host, model: null, ready: false, failed: false, token: 0 };
+      pp = { el: host, model: null, ready: false, failed: false, modelFailed: false, assetsFailed: false, token: 0 };
       host.addEventListener('click', e => {
         const b = e.target.closest('button');
         if (!b || b.disabled) return;
@@ -4705,6 +4767,9 @@
       document.body.appendChild(host);
       document.body.classList.add('j2-printpreview-mode');
       ui.root.inert = true;
+      // the preview covers the whole page, the site header included: everything behind it leaves the tab order (WCAG 2.4.11), restored on close
+      pp.inerted = [];
+      for (const c of document.body.children) if (c !== host && !c.inert && c.tagName !== 'SCRIPT') { c.inert = true; pp.inerted.push(c); }
       preparePrintAssets();
       announce(t('journey2_pp_live_on'));
       const h = pp.el.querySelector('[data-pp-title]');
@@ -4716,7 +4781,7 @@
       if (!printOpen) return;
       printOpen = false;
       if (sbfx) sbfx.setPaused(false);
-      if (pp) { pp.token++; pp.el.remove(); }
+      if (pp) { pp.token++; pp.el.remove(); for (const c of pp.inerted || []) c.inert = false; }
       pp = null;
       document.body.classList.remove('j2-printpreview-mode');
       if (ui.root) ui.root.inert = false;
@@ -4731,7 +4796,7 @@
       const token = pp.token;
       printAssetsReady().then(ok => {
         if (inst.disposed || !printOpen || !pp || pp.token !== token) return;
-        if (!ok) { pp.ready = false; pp.failed = true; paintPrintPreview(true); announce(t('journey2_pp_failed')); return; }
+        if (!ok) { pp.ready = false; pp.assetsFailed = true; paintPrintPreview(true); announce(t('journey2_pp_failed')); return; }
         window.print();
       });
     }
@@ -5381,6 +5446,14 @@
         // a fog tool takes the primary drag, so Space held = temporary pan (the key must not also press a focused toolbar button)
         spaceDown = true; ui.viewport.classList.add('is-space'); e.preventDefault(); return;
       }
+      if (e.key === ' ' && !printOpen && ui.viewport && !isEditableTarget(e.target) && fogSpaceTarget(e.target) && !document.querySelector('dialog[open], .modal-overlay')) {
+        // Space held = temporary pan wherever focus sits (the page, the map, a rail button), so a press on the party marker pans too (PD-045: the one
+        // press the marker lets through). Only the page body's own Space (a scroll) is swallowed: a focused rail button still activates on release
+        // unless the drag moved focus to the map.
+        spaceDown = true; ui.viewport.classList.add('is-space');
+        if (e.target === document.body) e.preventDefault();
+        return;
+      }
       if (isEditableTarget(e.target) || e.defaultPrevented) return;
       if (!(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) && onToolHotkey(e)) return;
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
@@ -5442,9 +5515,10 @@
       }
       else if (b.hasAttribute('data-j2-card-toggle')) toggleCard(b.closest('[data-batch]').getAttribute('data-batch'));
       else if (b.hasAttribute('data-j2-inspect')) {
+        // PD-018: Inspect never toggles — the same region keeps it open (switching a hex-opened one to card mode), another replaces it;
+        // closing is explicit (Close, Escape, empty-map click)
         const id = b.closest('[data-batch]').getAttribute('data-batch');
-        if (inspectorOpen() && inspector.batchId === id) closeInspector({ focus: true });
-        else { openInspectorFromCard(id); focusRegion(id); }
+        openInspectorFromCard(id); focusRegion(id);
       }
       else if (b.hasAttribute('data-j2-insp-close')) closeInspector({ focus: true });
       else if (b.hasAttribute('data-j2-roll')) rollEncounter();
@@ -5527,8 +5601,12 @@
       btn.setAttribute('aria-expanded', 'true');
       openMenu = { btn: btn, menu: menu };
       syncNav();
-      const first = menu.querySelector('.j2-menu-item');
+      const first = menuItems(menu)[0];
       if (first) first.focus();
+    }
+    /** The items the arrows can reach: enabled and shown (a disabled button cannot take focus, so including it would be a dead end — APG menu, skip). */
+    function menuItems(menu) {
+      return Array.from(menu.querySelectorAll('.j2-menu-item')).filter(x => !x.disabled && !x.closest('[hidden]') && x.getClientRects().length > 0);
     }
     function closeMenus() {
       if (!openMenu) return;
@@ -5548,10 +5626,11 @@
 
     function onMenuKey(e) {
       if (!openMenu || !openMenu.menu.contains(document.activeElement)) return;
-      const items = Array.from(openMenu.menu.querySelectorAll('.j2-menu-item'));
+      const items = menuItems(openMenu.menu);
+      if (!items.length) return;
       const i = items.indexOf(document.activeElement);
       if (e.key === 'ArrowDown') { items[(i + 1) % items.length].focus(); e.preventDefault(); }
-      else if (e.key === 'ArrowUp') { items[(i - 1 + items.length) % items.length].focus(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { items[i < 0 ? items.length - 1 : (i - 1 + items.length) % items.length].focus(); e.preventDefault(); }
       else if (e.key === 'Home') { items[0].focus(); e.preventDefault(); }
       else if (e.key === 'End') { items[items.length - 1].focus(); e.preventDefault(); }
       else if (e.key === 'Tab') { const b = openMenu.btn; closeMenus(); b.focus({ preventScroll: true }); }   // leaving the menu closes it; Tab then continues from its button
