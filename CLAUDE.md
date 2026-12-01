@@ -307,8 +307,9 @@ node scripts/check-unlisted-build.js      # verify dist/ still holds the unliste
 node scripts/check-journey2-build.js      # verify no Journey development material is in dist/
 ```
 
-This is the exact sequence `.github/workflows/deploy.yml` runs before every
-deploy. Run the first two after any `data/`/`js/`/`css/` change; run the
+Except `darkheart-review-report.js` (a read-only review aid, not a CI step),
+these are, in this order, the exact sequence `.github/workflows/deploy.yml`
+runs before every deploy. Run the first two after any `data/`/`js/`/`css/` change; run the
 full chain after touching `index.html`, the build scripts, or the
 versioning wiring itself.
 
