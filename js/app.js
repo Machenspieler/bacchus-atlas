@@ -278,9 +278,14 @@ window.addEventListener('hashchange', () => {
   else { adoptRouteFilters(next); render(); }
 });
 
+/** The active language, then English (docs/architecture.md "Localization"),
+ * and only then the bare key — a key missing in one language never shows a
+ * programmer identifier there (BUG-NAV-402). */
 function t(key) {
   const dict = state.i18n[state.lang] || {};
-  return dict[key] || key;
+  if (dict[key]) return dict[key];
+  const en = state.i18n.en || {};
+  return en[key] || key;
 }
 
 function allEnvs() {
@@ -901,6 +906,7 @@ function reportStorageWriteFailure(result) {
 function persist(key, value) {
   const result = SafeStorage.writeJson(lsStorage, key, value);
   if (!result.ok) reportStorageWriteFailure({ ...result, failedKey: key });
+  else noteStoredText(key, value);
   return result;
 }
 
@@ -915,7 +921,32 @@ function persistRaw(key, value) {
 function persistBatch(entries) {
   const result = SafeStorage.writeJsonBatch(lsStorage, entries);
   if (!result.ok) reportStorageWriteFailure(result);
+  else entries.forEach(e => noteStoredText(e.key, e.value));
   return result;
+}
+
+/* What this tab last read or wrote under each key another tab may also write
+ * (Prep, Lists, memberships), as the JSON text SafeStorage stores. A pre-write
+ * re-read adopts the stored value only when it differs from this, i.e. when
+ * another tab wrote meanwhile — never after this tab's own failed write, whose
+ * change lives on in memory only. */
+const lastStoredText = new Map();
+function noteStoredText(key, value) {
+  if (key === LS_KEYS.prep || key === LS_KEYS.lists || key === LS_KEYS.envLists) lastStoredText.set(key, JSON.stringify(value));
+}
+noteStoredText(LS_KEYS.prep, state.prep);
+noteStoredText(LS_KEYS.lists, state.lists);
+noteStoredText(LS_KEYS.envLists, state.envLists);
+
+/** The stored value of `key` when another tab has written it since this tab
+ * last read or wrote it; otherwise null. Never repairs (peekStoredJson). */
+function peekChangedByOtherTab(key, validate) {
+  const read = SafeStorage.peekStoredJson(lsStorage, key, { fallback: () => null, validate });
+  if (!read.ok || read.value == null) return null;
+  const text = JSON.stringify(read.value);
+  if (text === lastStoredText.get(key)) return null;
+  lastStoredText.set(key, text);
+  return read.value;
 }
 
 /* ---------------- tooltip ---------------- */
@@ -1047,13 +1078,17 @@ function focusableIn(root) {
 function trapItems(overlay) {
   const float = document.getElementById('lang-float');
   const sb = SoundboardUI.openPanelElement();
-  return [...focusableIn(overlay), ...(float ? focusableIn(float) : []), ...(sb ? focusableIn(sb) : [])];
+  // A card's countdown widgets float in their own stack outside the card but
+  // belong to it: Tab reaches their − / + / × right after the card (BUG-CAT-501).
+  const countdowns = (overlay._countdownOverlays || []).flatMap(p => focusableIn(p));
+  return [...focusableIn(overlay), ...countdowns, ...(float ? focusableIn(float) : []), ...(sb ? focusableIn(sb) : [])];
 }
 
 function trapHolds(overlay, node) {
   const float = document.getElementById('lang-float');
   const sb = SoundboardUI.openPanelElement();
-  return overlay.contains(node) || !!(float && float.contains(node)) || !!(sb && sb.contains(node));
+  return overlay.contains(node) || (overlay._countdownOverlays || []).some(p => p.contains(node))
+    || !!(float && float.contains(node)) || !!(sb && sb.contains(node));
 }
 
 /* position:fixed rather than overflow:hidden — iOS Safari ignores the latter on
@@ -1087,7 +1122,15 @@ function registerOverlay(overlay, closeFn) {
 
   function onKeyDown(e) {
     if (overlayStack[overlayStack.length - 1] !== overlay) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeFn(); return; }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      // The newest countdown widget is the topmost layer: one Escape closes it
+      // and hands focus back to its button; the next one closes the card.
+      const countdowns = overlay._countdownOverlays || [];
+      if (countdowns.length && countdowns[countdowns.length - 1]._dismiss) { countdowns[countdowns.length - 1]._dismiss(); return; }
+      closeFn();
+      return;
+    }
     if (e.key !== 'Tab') return;
     const items = trapItems(overlay);
     if (!items.length) { e.preventDefault(); return; }
@@ -1372,8 +1415,11 @@ function mountToTop() {
 function render() {
   document.documentElement.lang = state.lang;
   if (state.route.name === 'list' && !state.lists.some(l => l.id === state.route.id)) {
-    state.route = { name: 'lists' };
-    if (location.hash !== '#/lists') location.hash = '#/lists';
+    // An unknown (or just deleted) list falls back to the overview in place:
+    // replaceState, never a push (Back would land on it again and loop), and
+    // the environment card on top of it stays open (BUG-NAV-401).
+    state.route = { name: 'lists', env: state.route.env || null };
+    repairHash(RouteUtils.routeToHash(state.route));
   }
   document.body.dataset.route = state.route.name;
   document.title = routeTitle();
@@ -1494,7 +1540,7 @@ function routeTitle() {
   if (state.route.name === 'darkheart') return `${t('dh_title')} — ${t('app_title')}`;
   if (state.route.name === 'list') {
     const list = state.lists.find(l => l.id === state.route.id);
-    if (list) return `${list.name} — ${t('app_title')}`;
+    if (list) return `${ListUtils.stripBidiControls(list.name)} — ${t('app_title')}`;
   }
   return `${t('lists_title')} — ${t('app_title')}`;
 }
@@ -1673,7 +1719,7 @@ function renderToolbar() {
     const list = state.lists.find(l => l.id === state.route.id);
     return `<div class="list-context-bar">
       <button class="btn btn-sm btn-ghost" id="btn-back-to-lists">${t('back_to_lists')}</button>
-      <h2 class="list-context-title">${escapeHtml(list ? list.name : '')}</h2>
+      <h2 class="list-context-title"><bdi>${escapeHtml(list ? ListUtils.stripBidiControls(list.name) : '')}</bdi></h2>
     </div>`;
   })() : '';
 
@@ -1682,7 +1728,10 @@ function renderToolbar() {
   const activeGroups = (state.filters.tiers.size ? 1 : 0) + (state.filters.types.size ? 1 : 0)
     + (state.filters.sources.size ? 1 : 0) + (state.filters.biomes.size ? 1 : 0) + (state.filters.regionOnly ? 1 : 0) + (state.filters.stormOnly ? 1 : 0);
 
-  el.innerHTML = listBar + `
+  // The catalogue's page heading, for the outline only (BUG-CAT-504): the
+  // brand is the h1 and every card title an h3, like the other pages' h2.
+  const catalogHeading = state.route.name === 'catalog' ? `<h2 class="sr-only">${t('nav_catalog')}</h2>` : '';
+  el.innerHTML = catalogHeading + listBar + `
     <div class="toolbar" data-filters-open="${state.filtersOpen}">
       <div class="field search-field">
         <div class="search-input-wrap">
@@ -2017,7 +2066,15 @@ function handleCatalogShowMore() {
   const columnCount = state.catalogLastColumnCount ?? getRenderedColumnCount(document.getElementById('grid-wrap'));
   const total = sortedFilteredEnvs().length;
   state.catalogVisibleCount = CatalogProgressive.calculateNextVisibleCount(state.catalogVisibleCount ?? 0, total, columnCount);
+  const shownBefore = document.querySelectorAll('#grid-wrap a[data-open-env]').length;
+  const fromKeyboard = document.activeElement && document.activeElement.id === 'catalog-more-btn';
   renderGrid();
+  // The button is rebuilt, so focus would drop to <body> (BUG-CAT-503): it
+  // moves to the first newly shown card, where reading carries on.
+  if (fromKeyboard) {
+    const next = document.querySelectorAll('#grid-wrap a[data-open-env]')[shownBefore] || document.getElementById('catalog-more-btn');
+    if (next) next.focus();
+  }
 }
 
 /** Fills (or, given null, empties) #catalog-more, the status/button pair
@@ -2212,20 +2269,47 @@ function catalogArtHtml(env) {
   if (art.kind === 'override') {
     return stripHtml(ART_WIDTHS.map(w => ({ path: `img/biomes/settlement-${w}.avif`, w })), 'img/biomes/settlement-200.webp');
   }
+  if (art.kind !== 'crop' && failedStrips.has(art.imageId)) return biomeArtHtml(env);
   const pic = CatalogArt.PICTURES[art.imageId];
   const f = CatalogArt.files(pic.stem, pic.widths);
-  return stripHtml(f.avif, f.fallback, art.kind === 'crop' ? art.imageId : '');
+  return stripHtml(f.avif, f.fallback, art.kind === 'crop' ? art.imageId : '', art.kind === 'crop' ? '' : art.imageId);
 }
 
-function stripHtml(avifSet, fallback, cropId) {
+function stripHtml(avifSet, fallback, cropId, stripId) {
   const avif = avifSet.map(a => `${a.path} ${a.w}w`).join(', ');
   return `
       <div class="card-art">
         <picture>
           <source type="image/avif" sizes="${ART_SIZES}" srcset="${avif}">
-          <img src="${fallback}" alt="" loading="lazy" decoding="async"${cropId ? ` data-crop="${cropId}"` : ''}>
+          <img src="${fallback}" alt="" loading="lazy" decoding="async"${cropId ? ` data-crop="${cropId}"` : ''}${stripId ? ` data-strip="${escapeAttr(stripId)}"` : ''}>
         </picture>
       </div>`;
+}
+
+/* Thematic catalogue strips (an environment's own painting, an archetype
+ * picture) whose file failed to load this page load: their cards wear the
+ * biome strip instead, now and on every later render (BUG-CAT-506). */
+const failedStrips = new Set();
+
+/* Capture phase (image errors do not bubble). A thematic strip falls back to
+ * the biome strip; a biome strip that fails too leaves the panel's own plain
+ * background, never a broken-image glyph. Crops are bindCropFallback()'s. */
+function bindStripFallback(root) {
+  root.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.crop) return;
+    const holder = img.closest('.card .card-art');
+    if (!holder) return;
+    const card = holder.closest('.card');
+    const env = card && allEnvs().find(x => x.id === card.dataset.id);
+    if (img.dataset.strip) {
+      failedStrips.add(img.dataset.strip);
+      const biome = env ? biomeArtHtml(env) : '';
+      if (biome) { holder.outerHTML = biome; return; }
+    }
+    const picture = img.closest('picture');
+    if (picture) picture.remove();
+  }, true);
 }
 
 function cardHtml(env) {
@@ -2307,8 +2391,11 @@ function handleRandomCardActivate() {
   if (env) showEnv(env.id);
 }
 
-/* Every book the catalog draws on. Titles are proper names, so they are the
- * same in both languages and live here rather than twice in i18n.json. */
+/* The books named first in the Sources dialog, in this order. Titles are
+ * proper names, so they are the same in both languages and live here rather
+ * than twice in i18n.json. Every other `source` an environment is credited to
+ * is added from the data itself (sourcesForDialog()), so a newly imported
+ * supplement can never be left out of the attribution (BUG-CAT-105). */
 const SOURCES = [
   'Daggerheart SRD 2.0',
   'Shalassa Desert',
@@ -2323,6 +2410,28 @@ const SOURCES = [
   'StarHeart',
   'Atlas of Adventure',
 ];
+
+/** Folds spelling variants of one title ("Pistol Heart" / "Pistolheart",
+ * ’ / ') so the curated name and the data's name count once. */
+function sourceKey(name) {
+  return String(name).normalize('NFKC').toLowerCase().replace(/[’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
+}
+
+/** SOURCES first, then every other distinct environment `source`, sorted. */
+function sourcesForDialog() {
+  const seen = new Set(SOURCES.map(sourceKey));
+  const extra = [];
+  allEnvs().forEach(env => {
+    const name = typeof env.source === 'string' ? env.source.trim() : '';
+    const key = name && sourceKey(name);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    extra.push(name);
+  });
+  const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  extra.sort((a, b) => collator.compare(a.replace(/^the\s+/i, ''), b.replace(/^the\s+/i, '')));
+  return SOURCES.concat(extra);
+}
 
 function renderFooter() {
   const el = document.getElementById('footer');
@@ -2455,14 +2564,18 @@ function toggleEnvironmentInActivePrep(envId) {
   const prep = activePrep();
   const env = allEnvs().find(e => e.id === envId);
   if (!prep || !env) return null;
-  const outcome = PrepUtils.toggleEnvironment(prep, envId);
-  if (outcome.limitReached) {
+  // Decided against the stored Prep (updatePrep() re-reads it first), so a
+  // stale control can never overwrite another tab's pick (BUG-PRP-103).
+  const { prep: saved, result, refused } = updatePrep(fresh => {
+    const outcome = PrepUtils.toggleEnvironment(fresh, envId);
+    return outcome.limitReached ? null : outcome.prep;
+  });
+  if (refused) {
     // Only reachable from a stale control: re-sync it and say why.
     syncEnvPrepControls();
-    showToast(envPrepFullText(prep), 'error');
+    if (saved) showToast(envPrepFullText(saved), 'error');
     return null;
   }
-  const { prep: saved, result } = updatePrep(() => outcome.prep);
   updateSaveStatusDisplay(result);
   const selected = saved.environmentIds.includes(envId);
   syncEnvPrepControls();
@@ -2471,7 +2584,7 @@ function toggleEnvironmentInActivePrep(envId) {
     const key = selected ? 'prep_env_added_toast' : 'prep_env_removed_toast';
     showToast(t(key)
       .replace('{environment}', () => envName(env))
-      .replace('{prep}', () => prepDisplayTitle(saved)), selected ? 'success' : 'removed');
+      .replace('{prep}', () => isolateUserText(prepDisplayTitle(saved))), selected ? 'success' : 'removed');
   }
   return { selected, result };
 }
@@ -2511,7 +2624,7 @@ function renderListsHome() {
       </div>`}
       <div>
         <div class="new-list-row">
-          <input type="text" id="new-list-input" maxlength="${ListUtils.MAX_NAME_LENGTH}" placeholder="${t('new_list_name')}"
+          <input type="text" id="new-list-input" maxlength="${ListUtils.INPUT_MAX_LENGTH}" dir="auto" placeholder="${t('new_list_name')}"
                  aria-label="${t('new_list_name')}" aria-describedby="new-list-error">
           <button type="button" class="btn btn-primary" id="new-list-btn">${t('create')}</button>
         </div>
@@ -2534,6 +2647,7 @@ function renderListsHome() {
   const newListError = document.getElementById('new-list-error');
 
   function createList() {
+    syncListsBeforeWrite();
     const name = ListUtils.normalizeName(newListInput.value);
     // An empty name used to fail silently — the button simply did nothing.
     const taken = !!name && ListUtils.isNameTaken(name, state.lists.map(l => l.name));
@@ -2547,7 +2661,7 @@ function renderListsHome() {
     state.lists.push({ id: 'list-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name });
     const result = persist(LS_KEYS.lists, state.lists);
     renderListsHome();
-    if (result.ok) showToast(t('list_created').replace('{n}', name));
+    if (result.ok) showToast(t('list_created').replace('{n}', () => isolateUserText(name)));
     const input = document.getElementById('new-list-input');
     if (input) input.focus();
   }
@@ -2575,6 +2689,8 @@ function renderListsHome() {
 }
 
 function deleteList(id) {
+  syncListsBeforeWrite();
+  const index = state.lists.findIndex(l => l.id === id);
   state.lists = state.lists.filter(l => l.id !== id);
   Object.keys(state.envLists).forEach(envId => {
     setEnvLists(envId, (state.envLists[envId] || []).filter(lid => lid !== id));
@@ -2584,6 +2700,11 @@ function deleteList(id) {
     { key: LS_KEYS.envLists, value: state.envLists },
   ]);
   renderListsHome();
+  // The card that took the deleted one's place (or the one before it), else
+  // the new-list field — never <body> (BUG-LST-501).
+  const opens = document.querySelectorAll('.list-card-open');
+  const next = opens[Math.min(Math.max(index, 0), opens.length - 1)] || document.getElementById('new-list-input');
+  if (next) next.focus();
 }
 
 /** Confirmation dialog for Delete list, same shape as openPrepDeleteConfirm():
@@ -2597,7 +2718,7 @@ function openListDeleteConfirm(list, onConfirm) {
     <div class="modal modal-sm" data-overlay-card role="alertdialog" aria-modal="true"
          aria-labelledby="list-delete-title" aria-describedby="list-delete-body">
       <div class="modal-header">
-        <h2 id="list-delete-title">${escapeHtml(t('list_delete_confirm_title').replace('{name}', list.name))}</h2>
+        <h2 id="list-delete-title">${escapeHtml(t('list_delete_confirm_title').replace('{name}', () => isolateUserText(list.name)))}</h2>
       </div>
       <div class="modal-body">
         <p class="prep-confirm-body" id="list-delete-body">${escapeHtml(t('list_delete_confirm_body'))}</p>
@@ -2650,6 +2771,7 @@ function bindListRename(input) {
   const errorEl = card.querySelector('.list-rename-error');
 
   function commitListRename() {
+    syncListsBeforeWrite();
     const list = state.lists.find(l => l.id === listId);
     if (!list) return null;
     const others = state.lists.filter(l => l.id !== listId).map(l => l.name);
@@ -2790,6 +2912,7 @@ function bindCropFallback(root) {
 }
 bindCropFallback(document);
 bindCoverFallback(document);
+bindStripFallback(document);
 
 function listCardHtml(list) {
   const cover = listCoverHtml(list);
@@ -2807,7 +2930,7 @@ function listCardHtml(list) {
   return `
     <div class="list-card" data-list="${list.id}">${cover}
       <div class="list-card-top">
-        <input type="text" value="${escapeAttr(list.name)}" maxlength="${ListUtils.MAX_NAME_LENGTH}" class="list-rename" aria-label="${t('rename_list_label')}" aria-describedby="${errorId}">
+        <input type="text" value="${escapeAttr(ListUtils.stripBidiControls(list.name))}" maxlength="${ListUtils.INPUT_MAX_LENGTH}" dir="auto" class="list-rename" aria-label="${t('rename_list_label')}" aria-describedby="${errorId}">
         <button type="button" class="icon-btn icon-btn--danger icon-btn--reach list-card-del" data-del-list="${list.id}"
                 aria-label="${t('delete')}" data-tip="${t('delete')}">${ICON_TRASH}</button>
       </div>
@@ -2835,7 +2958,7 @@ function openAddToListPopup(envId) {
     return state.lists.map(l => `
       <label class="atl-row">
         <input type="checkbox" data-list-toggle="${l.id}" ${membership.has(l.id) ? 'checked' : ''}>
-        <span>${escapeHtml(l.name)}</span>
+        <span><bdi>${escapeHtml(ListUtils.stripBidiControls(l.name))}</bdi></span>
       </label>`).join('') || `<p class="hint">${t('no_lists_yet')}</p>`;
   }
 
@@ -2852,7 +2975,7 @@ function openAddToListPopup(envId) {
         </section>
         <div style="margin-top:var(--s-4)">
           <div class="new-list-row">
-            <input type="text" id="atl-new-input" maxlength="${ListUtils.MAX_NAME_LENGTH}" placeholder="${t('new_list_name')}"
+            <input type="text" id="atl-new-input" maxlength="${ListUtils.INPUT_MAX_LENGTH}" dir="auto" placeholder="${t('new_list_name')}"
                    aria-label="${t('new_list_name')}" aria-describedby="atl-new-error">
             <button type="button" class="btn btn-primary" id="atl-new-btn">${t('create')}</button>
           </div>
@@ -2878,10 +3001,27 @@ function openAddToListPopup(envId) {
     closeTimer = setTimeout(() => closeOverlayAnimated(overlay, close), ATL_CLOSE_DELAY_MS);
   }
 
+  function repaintRows() {
+    const container = overlay.querySelector('#atl-list');
+    if (!container) return;
+    container.innerHTML = listRowsHtml();
+    container.querySelectorAll('[data-list-toggle]').forEach(bindToggle);
+  }
+  // Another tab's change to the lists repaints the open popup (BUG-LST-401).
+  refreshOpenListPopup = repaintRows;
+
   function bindToggle(cb) {
     cb.addEventListener('change', () => {
       const listId = cb.dataset.listToggle;
+      // Decided against the stored lists: a list deleted in another tab is
+      // never ticked into (no orphan membership, no "Added to “”").
+      syncListsBeforeWrite();
       const list = state.lists.find(l => l.id === listId);
+      if (!list) {
+        repaintRows();
+        showToast(t('list_deleted_elsewhere'), 'error');
+        return;
+      }
       const set = new Set(state.envLists[envId] || []);
       if (cb.checked) set.add(listId); else set.delete(listId);
       setEnvLists(envId, [...set]);
@@ -2890,7 +3030,7 @@ function openAddToListPopup(envId) {
       // A failed write already reported its own warning inside persist() —
       // showing "Added"/"Removed" on top of that would be a false success.
       if (result.ok) {
-        showToast((cb.checked ? t('added_to_list') : t('removed_from_list')).replace('{n}', list ? list.name : ''), cb.checked ? 'success' : 'removed');
+        showToast((cb.checked ? t('added_to_list') : t('removed_from_list')).replace('{n}', () => isolateUserText(list.name)), cb.checked ? 'success' : 'removed');
       }
       // Unticking is not the job finishing, and it also undoes a tick that has
       // a close already pending — either way the popup stays up.
@@ -2903,6 +3043,7 @@ function openAddToListPopup(envId) {
     if (closed) return;
     closed = true;
     clearTimeout(closeTimer);
+    if (refreshOpenListPopup === repaintRows) refreshOpenListPopup = null;
     window.removeEventListener('hashchange', close);
     overlay.remove();
     teardown();
@@ -2921,6 +3062,7 @@ function openAddToListPopup(envId) {
   const newError = overlay.querySelector('#atl-new-error');
 
   function createAndAdd() {
+    syncListsBeforeWrite();
     const name = ListUtils.normalizeName(newInput.value);
     const taken = !!name && ListUtils.isNameTaken(name, state.lists.map(l => l.name));
     if (!name || taken) {
@@ -2940,10 +3082,8 @@ function openAddToListPopup(envId) {
       { key: LS_KEYS.envLists, value: state.envLists },
     ]);
     newInput.value = '';
-    const container = overlay.querySelector('#atl-list');
-    container.innerHTML = listRowsHtml();
-    container.querySelectorAll('[data-list-toggle]').forEach(bindToggle);
-    if (result.ok) showToast(t('added_to_list').replace('{n}', name));
+    repaintRows();
+    if (result.ok) showToast(t('added_to_list').replace('{n}', () => isolateUserText(name)));
     newInput.focus();
     closeAfterAdd();
   }
@@ -3405,9 +3545,14 @@ function activePrep() { return PrepUtils.getActivePrep(state.prep); }
  * toast — see reportStorageWriteFailure()), and hands back the structured
  * result so the caller can also refresh the inline save-status line. */
 function updatePrep(mutator) {
+  syncPrepBeforeWrite();
   const current = activePrep();
   if (!current) return { prep: null, result: { ok: false, reason: 'no-prep' } };
-  const mutated = Object.assign({}, mutator(current), { updatedAt: new Date().toISOString() });
+  // A mutator returns null to refuse against the freshly adopted state
+  // (e.g. the environment cap another tab just filled): nothing is written.
+  const proposed = mutator(current);
+  if (!proposed) return { prep: current, result: null, refused: true };
+  const mutated = Object.assign({}, proposed, { updatedAt: new Date().toISOString() });
   state.prep = PrepUtils.withActivePrep(state.prep, mutated);
   const result = persist(LS_KEYS.prep, state.prep);
   return { prep: mutated, result };
@@ -3453,6 +3598,7 @@ function paintSaveStatus(el) {
  * The status line lives in the Prep Bar (see prepBarHtml()), directly
  * under the prep title. */
 function updateSaveStatusDisplay(result) {
+  if (!result) return; // a refused updatePrep() wrote nothing
   state.prepUI.saveFailed = !result.ok;
   if (result.ok) state.prepUI.lastSavedAt = new Date();
   const statusEl = document.getElementById('prep-save-status');
@@ -3497,6 +3643,7 @@ function flushPrepNotesSave() {
   clearTimeout(prepNotesSaveTimer);
   prepNotesSaveTimer = null;
   if (!prepNotesDirty) return;
+  syncPrepBeforeWrite(); // keeps the typed notes, adopts everything else
   prepNotesDirty = false;
   updateSaveStatusDisplay(persist(LS_KEYS.prep, state.prep));
 }
@@ -3529,28 +3676,56 @@ function adoptOtherTabStorage(key) {
       validate: SafeStorage.validators.prep,
     });
     if (read.ok) {
-      const local = activePrep();
-      let next = read.value;
-      if (local && next.sessions.some(s => s.id === local.id)) {
-        next = PrepUtils.setActivePrep(next, local.id);
-        if (prepNotesDirty) next = PrepUtils.setPrepNotes(next, local.id, local.notes);
-      } else {
-        prepNotesDirty = false;
-      }
-      state.prep = next;
+      const adopted = PrepUtils.adoptStoredPrep(state.prep, read.value, { notesDirty: prepNotesDirty });
+      if (!adopted.notesKept) prepNotesDirty = false;
+      state.prep = adopted.store;
+      lastStoredText.set(LS_KEYS.prep, JSON.stringify(read.value));
       changed.prep = true;
     }
   }
   if (key === null || key === LS_KEYS.lists) {
     const read = SafeStorage.peekStoredJson(lsStorage, LS_KEYS.lists, { fallback: () => [], validate: SafeStorage.validators.lists });
-    if (read.ok) { state.lists = read.value; changed.lists = true; }
+    if (read.ok) { state.lists = read.value; lastStoredText.set(LS_KEYS.lists, JSON.stringify(read.value)); changed.lists = true; }
   }
   if (key === null || key === LS_KEYS.envLists) {
     const read = SafeStorage.peekStoredJson(lsStorage, LS_KEYS.envLists, { fallback: () => ({}), validate: SafeStorage.validators.envLists });
-    if (read.ok) { state.envLists = read.value; changed.lists = true; }
+    if (read.ok) { state.envLists = read.value; lastStoredText.set(LS_KEYS.envLists, JSON.stringify(read.value)); changed.lists = true; }
   }
   if (changed.prep || changed.lists) repaintAfterOtherTab(changed);
 }
+
+/** Re-reads the stored Prep right before this tab writes it (BUG-PRP-103):
+ * another tab's `storage` event can still be queued when the user acts here,
+ * and a write computed from the old in-memory store would silently drop that
+ * tab's change (or slip past the three-environment cap). Same merge as the
+ * event path (PrepUtils.adoptStoredPrep). Returns true when the store changed;
+ * the caller's own targeted refresh then runs on the adopted state, and a
+ * full repaint is queued so every other surface catches up too. */
+function syncPrepBeforeWrite() {
+  const stored = peekChangedByOtherTab(LS_KEYS.prep, SafeStorage.validators.prep);
+  if (!stored) return false;
+  const before = JSON.stringify(state.prep);
+  const adopted = PrepUtils.adoptStoredPrep(state.prep, stored, { notesDirty: prepNotesDirty });
+  if (JSON.stringify(adopted.store) === before) return false;
+  if (!adopted.notesKept) prepNotesDirty = false;
+  state.prep = adopted.store;
+  queueMicrotask(() => repaintAfterOtherTab({ prep: true, lists: false }));
+  return true;
+}
+
+/** The Lists counterpart of syncPrepBeforeWrite(): adopts the stored lists and
+ * memberships right before this tab writes either, so a write never brings
+ * back a list another tab deleted or drops one it created (BUG-LST-401). The
+ * page itself is repainted by that tab's queued `storage` event. */
+function syncListsBeforeWrite() {
+  const lists = peekChangedByOtherTab(LS_KEYS.lists, SafeStorage.validators.lists);
+  if (lists) state.lists = lists;
+  const memberships = peekChangedByOtherTab(LS_KEYS.envLists, SafeStorage.validators.envLists);
+  if (memberships) state.envLists = memberships;
+}
+
+/** Set while an Add-to-list popup is open: repaints its rows from state.lists. */
+let refreshOpenListPopup = null;
 
 function isEditingText() {
   const el = document.activeElement;
@@ -3567,6 +3742,7 @@ function repaintAfterOtherTab(changed) {
   }
   crossTabRepaintPending = null;
   const route = state.route.name;
+  if (changed.lists && refreshOpenListPopup) refreshOpenListPopup();
   if (route === 'prep' && changed.prep) { renderPrepPage(); return; }
   if ((route === 'lists' || route === 'list') && changed.lists) { render(); return; }
   if (changed.prep) { syncEnvPrepControls(); paintSessionControl(); }
@@ -3602,12 +3778,30 @@ function generatePrepId() {
   return 'prep-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
+/** A user-written name (a list, a session) inside the app's own text: bidi
+ * controls removed and the name isolated (FSI … PDI, the plain-text <bdi>),
+ * so it can never reorder the words around it (BUG-SEC-564). */
+function isolateUserText(name) {
+  return '\u2068' + ListUtils.stripBidiControls(String(name == null ? '' : name)) + '\u2069';
+}
+
+/* The three list-name fields are cut to ListUtils.MAX_NAME_LENGTH code points
+ * as they are typed: their `maxlength` (twice that, in UTF-16 units) is only a
+ * backstop, because it would refuse an emoji in the last place (BUG-LST-106). */
+document.addEventListener('input', e => {
+  const field = e.target;
+  if (e.isComposing || !field.matches || !field.matches('#new-list-input, #atl-new-input, .list-rename')) return;
+  const clamped = ListUtils.clampNameInput(field.value);
+  if (clamped !== field.value) field.value = clamped;
+});
+
 function prepDisplayTitle(prep) {
   return PrepUtils.resolvePrepTitle(prep && prep.title, t('prep_name_placeholder'));
 }
 
 function createPrep() {
   flushPrepNotesSave();
+  syncPrepBeforeWrite();
   const now = new Date().toISOString();
   const prep = PrepUtils.createDefaultPrep(generatePrepId(), now);
   state.prep = PrepUtils.addPrep(state.prep, prep);
@@ -3619,6 +3813,7 @@ function createPrep() {
  * PrepUtils.setActivePrep() itself. */
 function switchPrep(prepId) {
   flushPrepNotesSave();
+  syncPrepBeforeWrite();
   const next = PrepUtils.setActivePrep(state.prep, prepId);
   if (next === state.prep) return null;
   state.prep = next;
@@ -3633,12 +3828,13 @@ function switchPrep(prepId) {
  * duplicate. */
 function duplicatePrep(prepId) {
   flushPrepNotesSave();
+  syncPrepBeforeWrite();
   const source = state.prep.sessions.find(s => s.id === prepId);
   if (!source) return null;
   const now = new Date().toISOString();
   const duplicate = Object.assign({}, source, {
     id: generatePrepId(),
-    title: t('prep_copy_of').replace('{name}', prepDisplayTitle(source)),
+    title: t('prep_copy_of').replace('{name}', () => prepDisplayTitle(source)),
     createdAt: now,
     updatedAt: now,
     environmentIds: source.environmentIds.slice(),
@@ -3656,6 +3852,7 @@ function duplicatePrep(prepId) {
  * last saved prep gets a fresh empty one instead of an unusable page. */
 function deletePrep(prepId) {
   flushPrepNotesSave();
+  syncPrepBeforeWrite();
   let next = PrepUtils.removePrep(state.prep, prepId);
   if (!next.sessions.length) {
     const now = new Date().toISOString();
@@ -3663,6 +3860,15 @@ function deletePrep(prepId) {
   }
   state.prep = next;
   return persist(LS_KEYS.prep, state.prep);
+}
+
+/** Checkbox intent for an id list: present when `wanted`, absent otherwise —
+ * applied to the stored Prep, so a box ticked in a stale tab adds (never
+ * toggles away) an id another tab already added. */
+function setIdPresence(ids, id, wanted) {
+  const has = ids.includes(id);
+  if (wanted) return has ? ids : ids.concat([id]);
+  return has ? PrepUtils.removeId(ids, id) : ids;
 }
 
 function escapeSelectorAttrValue(value) { return String(value).replace(/(["\\])/g, '\\$1'); }
@@ -5102,9 +5308,12 @@ function refreshRecommendBulkAction() {
 function addRecommendedAdversariesToActivePrep() {
   const prep = activePrep();
   if (!prep) return;
-  const outcome = PrepUtils.addRecommendedAdversaries(prep, [...prepRecommendations(prep).keys()]);
-  if (!outcome.changed) return;
-  const { result } = updatePrep(() => outcome.prep);
+  let outcome = null;
+  const { result, refused } = updatePrep(fresh => {
+    outcome = PrepUtils.addRecommendedAdversaries(fresh, [...prepRecommendations(fresh).keys()]);
+    return outcome.changed ? outcome.prep : null;
+  });
+  if (refused) return;
   updateSaveStatusDisplay(result);
   // Central list, count, warning, FreshCutGrass link, Battle Points and the
   // bulk button itself.
@@ -5200,7 +5409,16 @@ function syncAddedSelection(kind, id) {
 function commitPrepOrder({ kind, ids, id, mode }) {
   const field = PREP_ID_FIELD[kind];
   if (!field) return;
-  const { result } = updatePrep(prep => Object.assign({}, prep, { [field]: ids }));
+  // A reorder is computed from the ids this tab shows; if another tab changed
+  // which ids the category holds meanwhile, the order is not written over it
+  // (the page is repainted from the stored Prep instead).
+  const { result, refused } = updatePrep(prep => {
+    const shown = new Set(ids.filter(x => !(mode === 'add' && x === id)));
+    const stored = prep[field];
+    if (stored.length !== shown.size || stored.some(x => !shown.has(x))) return null;
+    return Object.assign({}, prep, { [field]: ids });
+  });
+  if (refused) return;
   updateSaveStatusDisplay(result);
   if (kind === 'environments') refreshCentralEnvironments();
   else if (kind === 'adversaries') refreshCentralAdversaries();
@@ -5233,8 +5451,8 @@ function clearPrepCategory(kind) {
   const field = { environments: 'environmentIds', adversaries: 'adversaryIds', items: 'itemIds' }[kind];
   const prep = activePrep();
   if (!field || !prep || !prep[field].length) return;
-  const removed = prep[field];
-  const { result } = updatePrep(p => Object.assign({}, p, { [field]: [] }));
+  let removed = prep[field];
+  const { result } = updatePrep(p => { removed = p[field]; return Object.assign({}, p, { [field]: [] }); });
   updateSaveStatusDisplay(result);
   if (kind === 'environments') {
     refreshCentralEnvironments();
@@ -5595,7 +5813,7 @@ function openPrepDeleteConfirm(prep) {
     <div class="modal modal-sm" data-overlay-card role="alertdialog" aria-modal="true"
          aria-labelledby="prep-delete-title" aria-describedby="prep-delete-body">
       <div class="modal-header">
-        <h2 id="prep-delete-title">${escapeHtml(t('prep_delete_confirm_title').replace('{name}', name))}</h2>
+        <h2 id="prep-delete-title">${escapeHtml(t('prep_delete_confirm_title').replace('{name}', () => isolateUserText(name)))}</h2>
       </div>
       <div class="modal-body">
         <p class="prep-confirm-body" id="prep-delete-body">${escapeHtml(t('prep_delete_confirm_body'))}</p>
@@ -5671,7 +5889,7 @@ function resolveSharedPrep(shared) {
   const total = shared.environmentIds.length + shared.adversaryIds.length + shared.itemIds.length;
   const kept = capped.length + adversaryIds.length + items.length;
   return {
-    title: shared.title.slice(0, PREP_TITLE_MAX),
+    title: PrepUtils.stripBidiControls(shared.title).slice(0, PREP_TITLE_MAX),
     notes: shared.notes,
     environmentIds: capped,
     adversaryIds,
@@ -5697,6 +5915,7 @@ function handleSharedPrepLink() {
 
 function importSharedPrep(resolved) {
   flushPrepNotesSave();
+  syncPrepBeforeWrite();
   const now = new Date().toISOString();
   const prep = Object.assign(PrepUtils.createDefaultPrep(generatePrepId(), now), {
     title: resolved.title,
@@ -5732,7 +5951,7 @@ function openSharedPrepDialog(resolved) {
       </div>
       <div class="modal-body">
         <div class="prep-confirm-body" id="prep-share-body">
-          <p>${escapeHtml(t('prep_share_import_body').replace('{name}', name))}<br>${escapeHtml(counts)}${hasNotes ? `<br>${escapeHtml(t('prep_share_import_notes_included'))}` : ''}</p>
+          <p>${escapeHtml(t('prep_share_import_body').replace('{name}', () => isolateUserText(name)))}<br>${escapeHtml(counts)}${hasNotes ? `<br>${escapeHtml(t('prep_share_import_notes_included'))}` : ''}</p>
           <p>${escapeHtml(t('prep_share_import_explain'))}</p>
         </div>
         <div class="prep-confirm-actions">
@@ -6019,13 +6238,20 @@ function bindPrepDelegation(el) {
     const envCb = e.target.closest('[data-sp-toggle-env]');
     if (envCb) {
       const envId = envCb.dataset.spToggleEnv;
-      const outcome = PrepUtils.toggleEnvironment(activePrep(), envId);
-      if (outcome.limitReached) {
+      const wanted = envCb.checked;
+      // The checkbox states the intent; it is applied to the stored Prep
+      // (re-read by updatePrep()), where the cap is checked again.
+      const { result, refused } = updatePrep(fresh => {
+        if (!wanted) return PrepUtils.removeEnvironment(fresh, envId).prep;
+        if (fresh.environmentIds.includes(envId)) return fresh;
+        const outcome = PrepUtils.toggleEnvironment(fresh, envId);
+        return outcome.limitReached ? null : outcome.prep;
+      });
+      if (refused) {
         envCb.checked = false;
         showToast(t('prep_environment_limit'), 'error');
         return;
       }
-      const { result } = updatePrep(() => outcome.prep);
       updateSaveStatusDisplay(result);
       refreshCentralEnvironments();
       const env = allEnvs().find(e => e.id === envId);
@@ -6036,8 +6262,9 @@ function bindPrepDelegation(el) {
     const advCb = e.target.closest('[data-sp-toggle-adv]');
     if (advCb) {
       const advId = advCb.dataset.spToggleAdv;
+      const wanted = advCb.checked;
       const { result } = updatePrep(prep => Object.assign({}, prep, {
-        adversaryIds: PrepUtils.toggleId(prep.adversaryIds, advId),
+        adversaryIds: setIdPresence(prep.adversaryIds, advId, wanted),
       }));
       updateSaveStatusDisplay(result);
       refreshCentralAdversaries();
@@ -6048,8 +6275,9 @@ function bindPrepDelegation(el) {
     const itemCb = e.target.closest('[data-sp-toggle-item]');
     if (itemCb) {
       const itemId = itemCb.dataset.spToggleItem;
+      const wanted = itemCb.checked;
       const { result } = updatePrep(prep => Object.assign({}, prep, {
-        itemIds: PrepUtils.toggleId(prep.itemIds, itemId),
+        itemIds: setIdPresence(prep.itemIds, itemId, wanted),
       }));
       updateSaveStatusDisplay(result);
       refreshCentralItems();
@@ -6122,8 +6350,7 @@ function bindPrepDelegation(el) {
     const removeEnv = e.target.closest('[data-sp-remove-env]');
     if (removeEnv) {
       const envId = removeEnv.dataset.spRemoveEnv;
-      const outcome = PrepUtils.removeEnvironment(activePrep(), envId);
-      const { result } = updatePrep(() => outcome.prep);
+      const { result } = updatePrep(fresh => PrepUtils.removeEnvironment(fresh, envId).prep);
       updateSaveStatusDisplay(result);
       refreshCentralEnvironments();
       syncPickerCheckbox('data-sp-toggle-env', envId, false);
@@ -6228,12 +6455,13 @@ function bindPrepDelegation(el) {
     if (target.matches('[data-adv-thumb-img]')) {
       const wrap = target.closest('.prep-adv-thumb');
       if (wrap) {
-        wrap.innerHTML = ICON_ADVERSARY_FALLBACK;
-        wrap.classList.remove('prep-adv-thumb-btn');
-        wrap.classList.add('prep-thumb-fallback');
-        wrap.removeAttribute('data-sp-open-adv-art');
-        wrap.removeAttribute('aria-label');
-        if (wrap.tagName === 'BUTTON') wrap.disabled = true;
+        // Exactly the markup a missing `art` gets at build time: a decorative
+        // span, not a nameless disabled button (BUG-PRP-503).
+        const fallback = document.createElement('span');
+        fallback.className = 'prep-adv-thumb prep-thumb-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.innerHTML = ICON_ADVERSARY_FALLBACK;
+        wrap.replaceWith(fallback);
       }
     } else if (target.matches('[data-sel-thumb-img]')) {
       if (target.dataset.prepFell) { delete target.dataset.prepFell; return; }
@@ -6344,11 +6572,16 @@ function paintSessionControl() {
   else btn.dataset.tip = `${name} · ${status.text}`;
   // The name stays on the pill whether the popover is open or not: the panel is a
   // popover now, not a row that already shows it.
-  btn.innerHTML =
+  // Rewritten only when it actually changes: the hint is dismissed on the
+  // pointerdown of the very press that should open the popover, and replacing
+  // the node under the pointer between mousedown and mouseup makes the
+  // browser drop that click (BUG-PRP-601).
+  const html =
     `<span class="sp-session-label" aria-hidden="true">${escapeHtml(t('prep_session_label'))} ·</span>` +
     `<span class="sp-session-name">${escapeHtml(name)}</span>` +
     `<span class="sp-session-status" data-state="${status.kind}" aria-hidden="true">${icon}</span>` +
     `<span class="sp-session-chevron" aria-hidden="true">${compact ? ICON_CHEVRON_DOWN : ICON_CHEVRON_UP}</span>`;
+  if (c.paintedHtml !== html) { btn.innerHTML = html; c.paintedHtml = html; }
   // The save status is conveyed to assistive tech as a polite live region
   // beside the button, not inside it (the aria-label above replaces the
   // button's content), so a save never re-announces the whole control.
@@ -6416,16 +6649,28 @@ function prepChromeSetMode(next) {
   c.mode = next;
   if (next === 'expanded') {
     dismissPrepSessionHint();
+    // A layer above the popover owns its own presses and Escape: a dialog
+    // opened from it (Delete) or one of its menus. Only when none is open does
+    // Escape / an outside press close the popover (BUG-PRP-102/104/530).
     c.popOnPointer = e => {
       if (e.target.closest('#prep-bar, #sp-chrome-toggle')) return;
+      if (overlayStack.length) return;
       prepChromeSetMode('compact');
     };
-    c.popOnKey = e => { if (e.key === 'Escape') { prepChromeSetMode('compact'); c.toggleEl.focus(); } };
+    // Bubble phase, after the target's own handler: the rename field's Escape
+    // (cancel) stops propagation, a menu's Escape closes only that menu.
+    c.popOnKey = e => {
+      const layerAbove = overlayStack.length || (activePrepMenu && activePrepMenu.isOpen());
+      if (e.key === 'Escape' && !e.defaultPrevented && !layerAbove) {
+        prepChromeSetMode('compact');
+        c.toggleEl.focus();
+      }
+    };
     document.addEventListener('pointerdown', c.popOnPointer, true);
-    document.addEventListener('keydown', c.popOnKey, true);
+    document.addEventListener('keydown', c.popOnKey);
   } else {
     document.removeEventListener('pointerdown', c.popOnPointer, true);
-    document.removeEventListener('keydown', c.popOnKey, true);
+    document.removeEventListener('keydown', c.popOnKey);
   }
   applyPrepChromeDom();
 }
@@ -6554,7 +6799,7 @@ function openSourcesPopup() {
       </div>
       <div class="modal-body">
         <ul class="sources-list">
-          ${SOURCES.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+          ${sourcesForDialog().map(s => `<li>${escapeHtml(s)}</li>`).join('')}
         </ul>
       </div>
     </div>`;
@@ -7241,7 +7486,7 @@ function openItemDetail(itemId, { quiet = false } = {}) {
                   data-tip="${escapeAttr(t('copy_image'))}" aria-label="${escapeAttr(t('copy_image'))}">${ITEM_IMAGE_ICON}<span>${escapeHtml(t('copy_image_label'))}</span></button>` : ''}
           <button type="button" class="btn btn-ghost btn-sm" data-copy-text
                   data-tip="${escapeAttr(t('copy_text'))}" aria-label="${escapeAttr(t('copy_text'))}">${ITEM_COPY_ICON}<span>${escapeHtml(t('copy_text_label'))}</span></button>
-          <a class="btn btn-sm" href="${escapeAttr(itemUrl(itemId))}" target="_blank" rel="noopener">${ITEM_EXT_ICON}${t('open_in_loot')}</a>
+          <a class="btn btn-sm" href="${escapeAttr(itemUrl(itemId))}" target="_blank" rel="noopener noreferrer">${ITEM_EXT_ICON}${t('open_in_loot')}</a>
         </div>
         <p class="hint loot-src-note">${t('loot_src_note')}</p>
       </div>
@@ -8018,12 +8263,14 @@ function openCountdownOverlay(btn) {
 
   const panel = document.createElement('div');
   panel.className = 'countdown-overlay';
+  panel.setAttribute('role', 'group');
+  panel.setAttribute('aria-label', t('countdown_widget'));
   panel.innerHTML = `
-    <button type="button" class="icon-btn icon-btn--reach countdown-overlay-close" aria-label="${t('close')}">${ICON_CLOSE}</button>
-    <div class="countdown-overlay-value">${btn.dataset.count}</div>
+    <button type="button" class="icon-btn icon-btn--reach countdown-overlay-close" aria-label="${escapeAttr(t('countdown_close'))}">${ICON_CLOSE}</button>
+    <div class="countdown-overlay-value" aria-live="polite">${btn.dataset.count}</div>
     <div class="countdown-overlay-actions">
-      <button type="button" class="icon-btn icon-btn--circle countdown-overlay-btn" data-op="dec" aria-label="-">&minus;</button>
-      <button type="button" class="icon-btn icon-btn--circle countdown-overlay-btn" data-op="inc" aria-label="+">+</button>
+      <button type="button" class="icon-btn icon-btn--circle countdown-overlay-btn" data-op="dec" aria-label="${escapeAttr(t('countdown_decrease'))}">&minus;</button>
+      <button type="button" class="icon-btn icon-btn--circle countdown-overlay-btn" data-op="inc" aria-label="${escapeAttr(t('countdown_increase'))}">+</button>
     </div>`;
   let stack = document.getElementById('countdown-stack');
   if (!stack) {
@@ -8054,13 +8301,18 @@ function openCountdownOverlay(btn) {
       modalOverlay._countdownOverlays = modalOverlay._countdownOverlays.filter(p => p !== panel);
     }
   }
-  panel.querySelector('.countdown-overlay-close').addEventListener('click', closePanel);
+  // Closing from the widget's own × or Escape returns focus to the countdown
+  // button it came from, never to <body>.
+  panel._dismiss = () => { closePanel(); if (document.contains(btn)) btn.focus({ preventScroll: true }); };
+  panel.querySelector('.countdown-overlay-close').addEventListener('click', panel._dismiss);
 
   const modalOverlay = btn.closest('.modal-overlay');
   if (modalOverlay) {
     if (!modalOverlay._countdownOverlays) modalOverlay._countdownOverlays = [];
     modalOverlay._countdownOverlays.push(panel);
   }
+  // Into the widget, like a second open of the same countdown (above).
+  panel.querySelector('.countdown-overlay-close').focus({ preventScroll: true });
 }
 
 function rollDice(btn, count, sides, mod, label) {

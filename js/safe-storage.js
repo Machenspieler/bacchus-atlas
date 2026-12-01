@@ -384,12 +384,28 @@
     if (!Array.isArray(parsed)) return { ok: false };
     var kept = [];
     var changed = false;
+    var seen = Object.create(null);
     parsed.forEach(function (entry) {
       if (isPlainObject(entry) && isNonEmptyString(entry.id) && typeof entry.name === 'string') {
         kept.push(entry);
+        seen[entry.id] = true;
       } else {
         changed = true;
       }
+    });
+    // Two lists sharing one id (a damaged or hand-edited store) could not be
+    // told apart: a rename of the second landed on the first (BUG-LST-107).
+    // A later duplicate keeps its name but gets its own id, derived from the
+    // original one and its position so every tab arrives at the same id. Its
+    // memberships stay with the first list, which owns the original id.
+    kept = kept.map(function (entry, index) {
+      if (kept.findIndex(function (e) { return e.id === entry.id; }) === index) return entry;
+      var n = 2;
+      var id = entry.id + '-' + n;
+      while (seen[id]) { n += 1; id = entry.id + '-' + n; }
+      seen[id] = true;
+      changed = true;
+      return Object.assign({}, entry, { id: id });
     });
     return { ok: true, value: kept, changed: changed };
   }

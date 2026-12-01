@@ -19,11 +19,35 @@
   /** Longest list name kept; the name inputs carry the same limit as `maxlength`. */
   const MAX_NAME_LENGTH = 80;
 
-  /** Trims a raw input value to a usable list name, at most MAX_NAME_LENGTH characters. Treats a missing or
+  /* Bidirectional control characters (embeddings, overrides, isolates and
+   * the invisible marks). Typed into a name they reverse how it — and the
+   * app's own text after it — is drawn ("‮evil" shows as "live"), BUG-SEC-564.
+   * A name never needs them: the display isolates every user name instead. */
+  const BIDI_CONTROLS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
+  /** `value` without bidi control characters. Non-strings read as ''. */
+  function stripBidiControls(value) {
+    return typeof value === 'string' ? value.replace(BIDI_CONTROLS, '') : '';
+  }
+
+  /** What a name field may hold while it is being typed in: at most
+   * MAX_NAME_LENGTH code points, nothing trimmed. The browser's `maxlength`
+   * counts UTF-16 units, so an emoji in the last place would be refused by it
+   * (BUG-LST-106); the field carries twice the limit as a backstop and is cut
+   * to the real limit by this. Returns `value` itself when it already fits. */
+  function clampNameInput(value) {
+    const text = String(value == null ? '' : value);
+    if (text.length <= MAX_NAME_LENGTH) return text;
+    const points = Array.from(text);
+    return points.length <= MAX_NAME_LENGTH ? text : points.slice(0, MAX_NAME_LENGTH).join('');
+  }
+
+  /** Trims a raw input value to a usable list name, at most MAX_NAME_LENGTH
+   * code points, with bidi controls removed. Treats a missing or
    * non-string value as empty rather than throwing, so a caller never has
    * to guard the type first. */
   function normalizeName(rawValue) {
-    const trimmed = String(rawValue == null ? '' : rawValue).trim();
+    const trimmed = stripBidiControls(String(rawValue == null ? '' : rawValue)).trim();
     // By code point, so a surrogate pair is never cut in half.
     return Array.from(trimmed).slice(0, MAX_NAME_LENGTH).join('').trim();
   }
@@ -67,6 +91,9 @@
 
   return {
     MAX_NAME_LENGTH: MAX_NAME_LENGTH,
+    INPUT_MAX_LENGTH: MAX_NAME_LENGTH * 2,
+    stripBidiControls: stripBidiControls,
+    clampNameInput: clampNameInput,
     normalizeName: normalizeName,
     resolveListRename: resolveListRename,
     nameKey: nameKey,

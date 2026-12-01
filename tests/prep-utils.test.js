@@ -944,3 +944,53 @@ test("a duplicated prep (the app's Object.assign copy) carries notes by value", 
   assert.equal(edited.sessions[0].notes, 'copied text');
   assert.equal(edited.sessions[1].notes, 'edited copy');
 });
+
+/* ---------------- another tab's write (BUG-PRP-103, PD-114 item 1) ---------------- */
+
+function storeOf(sessions, activeSessionId) {
+  return { schemaVersion: SPU.SCHEMA_VERSION, activeSessionId, sessions };
+}
+
+test('adoptStoredPrep: the stored selection wins, this tab keeps its active session', () => {
+  const a = basePrep({ id: 'a', title: 'A', environmentIds: ['e1', 'e2'] });
+  const b = basePrep({ id: 'b', title: 'B' });
+  const local = storeOf([a, b], 'a');
+  const stored = storeOf([Object.assign({}, a, { environmentIds: ['e1', 'e2', 'e3'] }), b], 'b');
+  const out = SPU.adoptStoredPrep(local, stored, { notesDirty: false });
+  assert.equal(out.store.activeSessionId, 'a');
+  assert.deepEqual(SPU.getActivePrep(out.store).environmentIds, ['e1', 'e2', 'e3']);
+  assert.equal(out.notesKept, false);
+  assert.equal(local.sessions[0].environmentIds.length, 2, 'never mutates the local store');
+});
+
+test('adoptStoredPrep then toggleEnvironment: a stale tab is refused at the cap instead of overwriting', () => {
+  const local = storeOf([basePrep({ id: 'two', environmentIds: ['bandit-hideout', 'raging-river'] })], 'two');
+  const stored = storeOf([basePrep({ id: 'two', environmentIds: ['bandit-hideout', 'raging-river', 'harsh-desert'] })], 'two');
+  // Without re-reading, the stale tab would have room and drop harsh-desert's tab's write.
+  assert.equal(SPU.toggleEnvironment(SPU.getActivePrep(local), 'bastion').limitReached, false);
+  const fresh = SPU.getActivePrep(SPU.adoptStoredPrep(local, stored).store);
+  const outcome = SPU.toggleEnvironment(fresh, 'bastion');
+  assert.equal(outcome.limitReached, true);
+  assert.deepEqual(outcome.prep.environmentIds, ['bandit-hideout', 'raging-river', 'harsh-desert']);
+});
+
+test('adoptStoredPrep then a different pick: both tabs\' environments survive', () => {
+  const local = storeOf([basePrep({ id: 'p', environmentIds: ['x'] })], 'p');
+  const stored = storeOf([basePrep({ id: 'p', environmentIds: ['x', 'y'] })], 'p');
+  const fresh = SPU.getActivePrep(SPU.adoptStoredPrep(local, stored).store);
+  assert.deepEqual(SPU.toggleEnvironment(fresh, 'z').prep.environmentIds, ['x', 'y', 'z']);
+});
+
+test('adoptStoredPrep: unsaved notes are kept only while dirty and only for a session that still exists', () => {
+  const local = storeOf([basePrep({ id: 'p', notes: 'typed here' })], 'p');
+  const stored = storeOf([basePrep({ id: 'p', notes: 'old', title: 'Renamed elsewhere' })], 'p');
+  const dirty = SPU.adoptStoredPrep(local, stored, { notesDirty: true });
+  assert.equal(SPU.getActivePrep(dirty.store).notes, 'typed here');
+  assert.equal(SPU.getActivePrep(dirty.store).title, 'Renamed elsewhere');
+  assert.equal(dirty.notesKept, true);
+  const clean = SPU.adoptStoredPrep(local, stored, { notesDirty: false });
+  assert.equal(SPU.getActivePrep(clean.store).notes, 'old');
+  const gone = SPU.adoptStoredPrep(local, storeOf([basePrep({ id: 'other' })], 'other'), { notesDirty: true });
+  assert.equal(gone.store.activeSessionId, 'other');
+  assert.equal(gone.notesKept, false);
+});

@@ -21,7 +21,7 @@
   }
 
   function clear(bar) {
-    items(bar).forEach(el => { el.style.marginLeft = ''; el.style.maxWidth = ''; });
+    items(bar).forEach(el => { el.style.marginLeft = ''; el.style.maxWidth = ''; el.style.minWidth = ''; });
   }
 
   function apply() {
@@ -45,19 +45,43 @@
     const gap = (parseFloat(getComputedStyle(bar).columnGap) || 0) * zoom;
     const left = r.left - gap, right = r.right + gap;
 
-    for (const el of items(bar)) {
-      if (!el.offsetParent) continue;
-      let b = el.getBoundingClientRect();
-      if (b.top >= bottom || b.right <= left || b.left >= right) continue;
-      /* The narrow-layout search field grows to fill the row: stop it at the ribbon
-       * rather than pushing it past (unless that would leave it too small). */
-      if (window.innerWidth < 901 && el.classList.contains('search-field') && b.left + 140 * zoom <= left) {
-        el.style.maxWidth = 'min(420px, ' + ((left - b.left) / zoom) + 'px)';
-        continue;
+    const place = () => {
+      for (const el of items(bar)) {
+        if (!el.offsetParent) continue;
+        let b = el.getBoundingClientRect();
+        if (b.top >= bottom || b.right <= left || b.left >= right) continue;
+        /* The narrow-layout search field grows to fill the row: stop it at the ribbon
+         * rather than pushing it past (unless that would leave it too small). */
+        if (window.innerWidth < 901 && el.classList.contains('search-field') && b.left + 140 * zoom <= left) {
+          el.style.maxWidth = 'min(420px, ' + ((left - b.left) / zoom) + 'px)';
+          continue;
+        }
+        el.style.marginLeft = ((right - b.left) / zoom) + 'px';
+        b = el.getBoundingClientRect();
+        if (b.top >= bottom) el.style.marginLeft = ''; /* wrapped below the ribbon */
       }
-      el.style.marginLeft = ((right - b.left) / zoom) + 'px';
-      b = el.getBoundingClientRect();
-      if (b.top >= bottom) el.style.marginLeft = ''; /* wrapped below the ribbon */
+    };
+    place();
+
+    /* Desktop (PD-047): the status stays on the controls' row. When stepping round
+     * the ribbon leaves it a few px short (1280-1366 px windows), the search
+     * field — the one control with slack — gives up some width instead of the
+     * status wrapping and the pinned bar growing a row (BUG-CAT-505). */
+    const all = items(bar);
+    const search = all.find(el => el.classList.contains('search-field'));
+    const status = all.find(el => el.classList.contains('result-count'));
+    const wrapped = () => status.getBoundingClientRect().top >= search.getBoundingClientRect().bottom;
+    if (window.innerWidth >= 901 && search && status && status.offsetParent && search.offsetParent && wrapped()) {
+      const full = search.getBoundingClientRect().width / zoom;
+      for (const width of [full - 30, full - 60, full - 90].filter(w => w >= 150)) {
+        clear(bar);
+        search.style.maxWidth = width + 'px';
+        search.style.minWidth = '150px';
+        place();
+        if (!wrapped()) return;
+      }
+      clear(bar);
+      place();
     }
   }
 

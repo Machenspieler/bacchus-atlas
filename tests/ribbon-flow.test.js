@@ -143,3 +143,44 @@ test('many update() calls in a row schedule a single measurement', () => {
   win.RibbonFlow.update(); win.RibbonFlow.update(); win.RibbonFlow.update();
   assert.equal(timers.length, 1);
 });
+
+/* A real flowing row: each item starts one gap after the previous one (plus its own margin), the
+   search field honours maxWidth, and whatever passes the bar's right edge wraps to row 2. */
+function flowRow(specs, barRight) {
+  const els = specs.map(([cls, width]) => ({
+    style: { marginLeft: '', maxWidth: '', minWidth: '' }, offsetParent: {},
+    classList: { contains: c => c === cls }, width,
+  }));
+  const layout = () => {
+    let x = BAR_LEFT, top = ROW1;
+    return els.map(el => {
+      const w = el.style.maxWidth ? Math.min(el.width, parseFloat(el.style.maxWidth)) : el.width;
+      let l = x + (parseFloat(el.style.marginLeft) || 0);
+      if (l + w > barRight && top === ROW1) { l = BAR_LEFT; top = ROW2; }
+      x = l + w + 10;
+      return { left: l, right: l + w, top, bottom: top + HEIGHT, width: w, height: HEIGHT };
+    });
+  };
+  els.forEach((el, i) => { el.getBoundingClientRect = () => layout()[i]; });
+  return els;
+}
+
+test('desktop: when stepping round the ribbon would wrap the status, the search field gives up width instead (BUG-CAT-505)', () => {
+  // the ribbon at 490..570 pushes the types filter past it and the status runs 56px over the 905px bar;
+  // a narrower search field lets the types filter fit before the ribbon instead
+  const els = flowRow([['search-field', 260], ['field', 150], ['field', 135], ['field', 135], ['result-count', 91]], 905);
+  const { win, flush } = setup({ width: 1280, ribbon: { left: 490, right: 570 }, items: els });
+  win.RibbonFlow.update(); flush();
+  const status = els[4].getBoundingClientRect();
+  assert.equal(status.top, ROW1, 'the status stays on the controls row');
+  assert.ok(parseFloat(els[0].style.maxWidth) >= 150, 'the search field keeps a usable width');
+  assert.ok(els.every(el => { const b = el.getBoundingClientRect(); return b.top !== ROW1 || b.right <= 480 || b.left >= 580; }), 'nothing sits under the ribbon');
+});
+
+test('desktop: when no narrower search field helps, the layout falls back to the plain wrap', () => {
+  const els = flowRow([['search-field', 260], ['field', 150], ['field', 135], ['field', 135], ['result-count', 400]], 905);
+  const { win, flush } = setup({ width: 1280, ribbon: { left: 490, right: 570 }, items: els });
+  win.RibbonFlow.update(); flush();
+  assert.equal(els[4].getBoundingClientRect().top, ROW2);
+  assert.equal(els[0].style.maxWidth, '');
+});
