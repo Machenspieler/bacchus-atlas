@@ -8,8 +8,9 @@
    These inspect source files (index.html, js/app.js) as plain text — no
    jsdom, no browser — plus the production artifact produced by the real
    scripts/build.js and scripts/check-unlisted-build.js (never
-   reimplemented here). Nothing under version control is modified; dist/
-   is gitignored build output and is rebuilt the same way CI rebuilds it.
+   reimplemented here). Nothing in the working tree is modified: the
+   artifact is built into a temporary directory (build.js --out) and
+   removed afterwards, so a locally stamped dist/ is left alone.
    ============================================================ */
 'use strict';
 
@@ -17,6 +18,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
@@ -185,14 +187,20 @@ test('i18n and application-data requests are started without an i18n-first water
 /* ---------------- production artifact ---------------- */
 
 test('the production build contains the same generic loading shell and passes the unlisted checks', () => {
-  execFileSync('node', ['scripts/build.js'], { cwd: ROOT, stdio: 'pipe' });
-  const distHtml = fs.readFileSync(path.join(ROOT, 'dist', 'index.html'), 'utf8');
-  assert.equal(countOccurrences(distHtml, 'data-initial-loading="toolbar"'), 1);
-  assert.equal(countOccurrences(distHtml, 'data-initial-loading="grid"'), 1);
-  assert.equal(countOccurrences(distHtml, 'class="sk sk-card"'), 6);
+  // Built into a temp dir, never the working tree's dist/ (which may hold a stamped artefact).
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-build-'));
+  try {
+    execFileSync('node', ['scripts/build.js', '--out', out], { cwd: ROOT, stdio: 'pipe' });
+    const distHtml = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.equal(countOccurrences(distHtml, 'data-initial-loading="toolbar"'), 1);
+    assert.equal(countOccurrences(distHtml, 'data-initial-loading="grid"'), 1);
+    assert.equal(countOccurrences(distHtml, 'class="sk sk-card"'), 6);
 
-  // Delegates to the real checker rather than reimplementing its rules here.
-  execFileSync('node', ['scripts/check-unlisted-build.js'], { cwd: ROOT, stdio: 'pipe' });
+    // Delegates to the real checker rather than reimplementing its rules here.
+    execFileSync('node', ['scripts/check-unlisted-build.js', '--dist', out], { cwd: ROOT, stdio: 'pipe' });
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
 });
 
 test('a #/journey (or legacy #/journey2) URL gets its own static skeleton, chosen pre-paint by an inline script', () => {

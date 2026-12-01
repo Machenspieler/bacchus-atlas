@@ -17,7 +17,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const DIST = path.join(ROOT, 'dist');
+/* `--dist <dir>` checks another build output (tests/loading-state.test.js builds into a temp dir);
+ * CI runs it without arguments against dist/. */
+const distArg = process.argv.indexOf('--dist');
+const DIST = distArg !== -1 && process.argv[distArg + 1] ? path.resolve(process.argv[distArg + 1]) : path.join(ROOT, 'dist');
 
 let failed = false;
 function fail(msg) { console.error(`FAIL: ${msg}`); failed = true; }

@@ -33,13 +33,22 @@ paths:
   prerenderer or start reading `environments.json` to bake HTML — that
   would break the public-but-unlisted deployment model (see
   [docs/product-decisions.md](../../docs/product-decisions.md) PD-003).
+- **`dist/` is the runtime set only.** `scripts/build.js` copies just the top-level entries in
+  `RUNTIME_ROOT_ENTRIES` (`index.html`, `css/`, `js/`, `data/`, `img/`, `sound/`, `.nojekyll`) and the favicon
+  files; `docs/`, `tests/`, `scripts/`, root `*.md`, `package*.json` and `.gitignore` never ship, and
+  `EXCLUDE_DIRS`/`EXCLUDE_FILES` (`node_modules`, `.DS_Store`, …) are skipped by name at any depth, before any
+  file-type test (a symlinked `node_modules` is skipped; other symlinks are followed). A new top-level runtime
+  file needs its name there — `tests/build.test.js` fails until every tracked top-level entry is classified.
+  `--out <dir>` builds elsewhere (tests build into a temp dir and pass `--dist <dir>` to
+  `check-unlisted-build.js`, never touching the working tree's `dist/`).
 - **Development-only material never reaches `dist/`.** `scripts/build.js`'s `EXCLUDE_PATHS`
   (`docs/journey2-*`, root `journey2-*` staging, `journey2*.zip`, any `stage-<n>[a].zip`) keeps the Journey 2
   handoff, reference PDFs, review packages and evidence out of the published site. Matching is
   host-independent (`normalizeRelPath()` folds `\` to `/`; never rely on `path.sep`).
   `scripts/check-journey2-build.js` (a CI step) fails if any of that — or a known Journey source/reference
   file by name — appears in `dist/`, or if a Journey 2 runtime file (`img/journey2/`, `data/journey2/`,
-  `js/journey2-*`, `css/journey2.css`) goes missing. It is scoped to Journey development inputs: an
+  `js/journey2-*`, `css/journey2.css`) goes missing — the required set is derived from the source tree plus every
+  literal `img/journey2/…`/`data/journey2/…` path named in the code (`requiredJourneyRuntimeFiles()`), not a hand list. It is scoped to Journey development inputs: an
   unrelated public PDF/ZIP is not rejected for its extension. Extend the pattern list (and its fixtures in
   `tests/journey2-build-guard.test.js`) rather than adding a second copy route. Art masters are excluded the
   same way (`img/biomes src/`, `biome-artwork-source/`, `ribbon-fabric-source/`, `cover-archetypes-source/`);

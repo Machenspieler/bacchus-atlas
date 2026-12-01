@@ -155,7 +155,9 @@ then publishes `dist/` to GitHub Pages with `actions/upload-pages-artifact` and
 
 The build is copy-and-version, not a compile step: `scripts/build.js` copies
 `index.html`, `css/`, `js/`, `data/`, `img/`, `sound/`, favicons and
-`.nojekyll` into `dist/` as-is, and `scripts/version-assets.js` writes
+`.nojekyll` into `dist/` as-is — an allow-list, so `docs/`, `tests/`,
+`scripts/`, the root Markdown files, `package*.json` and `.DS_Store` files
+never ship (`node scripts/build.js --out <dir>` builds elsewhere) — and `scripts/version-assets.js` writes
 deterministic content hashes (UI = `css/` + `js/`; data = `data/`) into
 `dist/index.html` only. Source `index.html` stays version-free; never add a
 hand-maintained `?v=`. `dist/` is generated and untracked. Details:

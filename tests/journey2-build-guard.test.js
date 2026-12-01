@@ -52,9 +52,11 @@ test('guard: an unrelated retained public PDF/ZIP is NOT rejected solely for its
   assert.deepEqual(guard.findForbiddenJourneyFiles(['docs/public-guide.pdf', 'downloads/starter-pack.zip', 'img/journey2/valloren-world.webp', 'data/journey2/symbols.json']), []);
 });
 
+const ROOT = path.join(__dirname, '..');
+const REQUIRED = guard.requiredJourneyRuntimeFiles(ROOT);
 function synthDist(extra) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'j2dist-'));
-  for (const f of guard.RUNTIME.concat(extra || [])) { const p = path.join(dir, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, 'x'); }
+  for (const f of REQUIRED.concat(extra || [])) { const p = path.join(dir, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, 'x'); }
   return dir;
 }
 function runQuiet(dist) {
@@ -71,4 +73,36 @@ test('guard (synthetic dist): retained unrelated public PDF passes; forbidden Jo
     assert.equal(runQuiet(bad), 1);
     assert.equal(runQuiet(missing), 1, 'a missing runtime resource still fails');
   } finally { for (const d of [ok, bad, missing]) fs.rmSync(d, { recursive: true, force: true }); }
+});
+
+/* BUG-BLD-556: the required set is derived from the sources, not a 4-of-38 sample. */
+test('guard: the required set covers every img/journey2 and data/journey2 source file and is a superset of RUNTIME', () => {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [normalizeRelPath(path.relative(ROOT, path.join(d, e.name)))]);
+  for (const f of walk(path.join(ROOT, 'img/journey2')).concat(walk(path.join(ROOT, 'data/journey2')))) {
+    if (path.basename(f) === '.DS_Store') continue;
+    assert.ok(REQUIRED.includes(f), f);
+  }
+  for (const f of guard.RUNTIME) assert.ok(REQUIRED.includes(f), f);
+  assert.ok(REQUIRED.includes('img/journey2/dice/d6-1.png'), 'dice faces are built by string concatenation, so only the tree finds them');
+  assert.ok(REQUIRED.includes('js/journey2-view.js') && REQUIRED.includes('css/journey2.css'));
+});
+
+test('guard (synthetic dist): a missing dice face or symbol fails', () => {
+  for (const victim of ['img/journey2/dice/d6-1.png', 'img/journey2/symbols/aquatic.png', 'img/journey2/headers/forest.webp']) {
+    const dist = synthDist([]);
+    try { fs.rmSync(path.join(dist, victim)); assert.equal(runQuiet(dist), 1, victim); } finally { fs.rmSync(dist, { recursive: true, force: true }); }
+  }
+});
+
+test('guard: a literal reference to a Journey file that does not exist in the sources is required (and so fails)', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'j2src-'));
+  try {
+    fs.mkdirSync(path.join(root, 'js'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'index.html'), '<html></html>');
+    fs.writeFileSync(path.join(root, 'js', 'journey2-view.js'), "img.src = 'img/journey2/legend-missing.webp'; // and 'img/journey2/dice/d6-' + n + '.png'");
+    const req = guard.requiredJourneyRuntimeFiles(root);
+    assert.ok(req.includes('img/journey2/legend-missing.webp'));
+    assert.ok(!req.some(f => f.endsWith('d6-')), 'a concatenated prefix is not a path');
+    assert.deepEqual(guard.referencedJourneyPaths("'img/journey2/headers/<file>.webp'"), []);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
