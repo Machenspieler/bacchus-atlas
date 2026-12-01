@@ -829,6 +829,14 @@ undo), `DarkheartComposer` (eligibility, no-repeat dealing, the encounter bounda
 `DarkheartEncounter` (adversaries and Battle Points on top of `BattlePoints`,
 `PotentialAdversaryUtils` and `FreshCutGrassUtils`), `DarkheartNpc`. The view re-renders by region
 (status, party, roll, scene, NPC, encounter, history), so typing a die never rebuilds its own field.
+A dice field's text is read by the pure `DarkheartExpedition.readDieInput()`: only an in-range value reaches
+`setDice()` and storage, while an invalid entry and its error live in view state (`ui.dieInput`), so the
+page's own save never reloads as repaired data. Every region rebuild goes through the view's `patch()`,
+which puts keyboard focus back on the same control and keeps one Tab stop per `role="radiogroup"`
+(arrow keys move and select). A re-render in place (the RU/EN switch re-renders the route) keeps the
+view state — open panels, typed rest dice, pending choices; leaving the route unmounts and the next
+visit starts fresh. `darkheartRaw` in `js/app.js` is captured after `state.darkheart` is loaded, so a
+startup repair is this tab's own text, not another tab's save.
 An environment card opens over the page as on every route (`#/darkheart/env/<id>`), the page staying
 mounted underneath. Contract: [docs/data-contracts/scene-composer.md](data-contracts/scene-composer.md).
 

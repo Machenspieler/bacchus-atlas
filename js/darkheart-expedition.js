@@ -218,10 +218,29 @@
     ['hope', 'fear', 'modifier'].forEach(function (k) {
       if (!(k in p)) return;
       var v = p[k];
+      // BUG-DHF-306: only a value inside the field's range is ever stored. Anything else stores the field's blank value
+      // (Hope/Fear unset, modifier 0), so a mistyped die never reaches storage, where it would reload as damaged data or be
+      // clamped into a different, valid roll. The view keeps what was typed (and its error) as view state.
       if (v === '' || v === null || v === undefined) next.dice[k] = k === 'modifier' ? 0 : null;
-      else if (isInt(v)) next.dice[k] = v;       // out-of-range stays visible so the field can say so; previewRoll refuses it
+      else if (inRange(k, v)) next.dice[k] = v;
+      else next.dice[k] = k === 'modifier' ? 0 : null;
     });
     return result(next, true);
+  }
+
+  function inRange(kind, v) { return kind === 'modifier' ? isInt(v) && v >= MOD_MIN && v <= MOD_MAX : isDie(v); }
+
+  /** Reads what the GM typed into one dice field ('hope' | 'fear' | 'modifier'): `{ value, error }`. `value` is what setDice may
+   * store (the blank value when the text is not a valid entry); `error` is null, 'whole' (not a whole number) or
+   * '<kind>-range' (a whole number outside the field's range), the same codes previewRoll reports. A typographic minus
+   * (U+2212) is read as a minus. Never clamps. */
+  function readDieInput(kind, text) {
+    var raw = String(text == null ? '' : text).trim().replace(/\u2212/g, '-');
+    var blank = kind === 'modifier' ? 0 : null;
+    if (raw === '') return { value: blank, error: null };
+    if (!/^[-+]?\d+$/.test(raw)) return { value: blank, error: 'whole' };
+    var n = Number(raw);
+    return inRange(kind, n) ? { value: n, error: null } : { value: blank, error: kind + '-range' };
   }
 
   /** Party Tier, number of heroes and the encounter difficulty: settings, not campaign events. */
@@ -563,7 +582,7 @@
     UNDO_LIMIT: UNDO_LIMIT, DIFFICULTIES: DIFFICULTIES, HEART_START: HEART_START, RESCUE_MAX: RESCUE_MAX,
     OUTCOME_RULES: OUTCOME_RULES, OUTCOME_KEYS: OUTCOME_KEYS,
     defaults: defaults, defaultSettings: defaultSettings, emptyScene: emptyScene, defaultQuests: defaultQuests,
-    previewRoll: previewRoll,
+    previewRoll: previewRoll, readDieInput: readDieInput,
     setDice: setDice, setParty: setParty, setEnvTier: setEnvTier, envReadTier: envReadTier, setSettings: setSettings,
     confirmArrival: confirmArrival, nextTraversal: nextTraversal,
     adjustFear: adjustFear, adjustFd: adjustFd, adjustQuest: adjustQuest, setRescueStart: setRescueStart, rest: rest,

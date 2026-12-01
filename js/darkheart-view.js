@@ -34,7 +34,9 @@ const DarkheartView = (function () {
   const bi = v => (v && (v[deps.lang()] || v.en)) || '';
   const S = () => deps.get();
 
-  function freshUi() { return { confirm: null, menuOpen: false, penalty: 'fd', gainFear: true, badDie: {}, restWhisper: true, restFear: true, manualFear: '', manualFd: '', npcOpen: false, encOpen: false, partyOpen: false, helpOpen: false, restOpen: false, sceneSig: '' }; }
+  /* `dieInput` holds a dice field's typed text only while it is not a valid entry ({ text, error }, BUG-DHF-306): storage never
+   * sees it, the field and its error survive a re-render, a reload starts from the stored (valid or blank) value. */
+  function freshUi() { return { confirm: null, confirmFrom: null, menuOpen: false, penalty: 'fd', gainFear: true, dieInput: {}, restWhisper: true, restFear: true, manualFear: '', manualFd: '', manualOpen: false, npcOpen: false, encOpen: false, partyOpen: false, helpOpen: false, restOpen: false, sceneSig: '', cycled: null }; }
   const fill = (key, vars) => Object.keys(vars).reduce((txt, k) => txt.split('{' + k + '}').join(String(vars[k])), t(key));
 
   /* ---------------- icons (inline, currentColor) ---------------- */
@@ -48,12 +50,21 @@ const DarkheartView = (function () {
     unlock: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     arrive: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6 20.1 7v10L12 21.4 3.9 17V7L12 2.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 21.5 20h-19L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
 
   /* ---------------- derived state ---------------- */
 
-  function previewNow() { const s = S(); return X.previewRoll(s.dice, s.fd); }
+  /** Errors of the dice fields' typed text (view state), in field order. */
+  function inputErrors() { return ['hope', 'fear', 'modifier'].map(k => ui.dieInput[k] && ui.dieInput[k].error).filter(Boolean); }
+  /** The roll being previewed: a field holding an invalid entry makes the whole preview invalid (no outcome, no Confirm),
+   * exactly as when the invalid value itself was stored. */
+  function previewNow() {
+    const s = S();
+    const errors = s.phase === 'roll' || s.phase === 'retreat' ? inputErrors() : [];
+    return errors.length ? { status: 'invalid', errors } : X.previewRoll(s.dice, s.fd);
+  }
   /** The outcome the scene region is about: the arrival's, or the roll being previewed. */
   function stageOutcome() {
     const s = S();
@@ -95,8 +106,13 @@ const DarkheartView = (function () {
     const id = cur.scene ? cur.scene.id : null;
     if (s.scene.outcome === outcome && s.scene.sceneId === id) return;
     const keep = s.scene.outcome === outcome;     // same outcome, scene replaced (tier change): keep NPC and locks
+    // BUG-DHF-307: a deal that had to start the pool again says so once (view state), and its new round's history starts empty,
+    // so the second round is again shown without repeats instead of every later press counting as another restart.
+    const dealt = Object.assign({}, s.scene.dealt);
+    if (cur.cycled) dealt[outcome] = [];
+    ui.cycled = cur.cycled && id ? outcome + '|' + id : null;
     const scene = Object.assign(X.emptyScene(), {
-      outcome, seed: s.scene.seed, sceneId: id, dealt: s.scene.dealt,
+      outcome, seed: s.scene.seed, sceneId: id, dealt,
       npc: keep ? s.scene.npc : { seed: initialNpcSeed(outcome, id), locked: false, value: null },
       encounter: keep ? s.scene.encounter : { seed: initialNpcSeed(outcome, id, 'enc'), locked: [], gmTheme: null },   // QA-005: not a fixed 0 either
     });
@@ -137,7 +153,37 @@ const DarkheartView = (function () {
   /* ---------------- region renderers ---------------- */
 
   function region(id) { return host && host.querySelector('#dh-' + id); }
-  function setRegion(id, html) { const el = region(id); if (el) el.innerHTML = html; }
+  function setRegion(id, html) { const el = region(id); if (el) patch(el, html); }
+
+  /* PD-102 "Controls rebuilt by a render keep keyboard focus" (BUG-DHF-507): a region rebuilt while it holds focus puts focus
+   * back on the same control (found again by its id or data attributes, a radio by name + value). An action that moves focus on
+   * purpose does so after the render, so it still wins. */
+  const cssq = v => String(v).replace(/["\\]/g, '\\$&');
+  function focusSelector(el) {
+    if (!el || !el.getAttribute || !host || !host.contains(el)) return null;
+    if (el.id) return `[id="${cssq(el.id)}"]`;
+    const parts = ['data-dh-act', 'data-dh-value', 'data-dh-setting', 'data-dh-gainfear', 'data-dh-die', 'name']
+      .filter(a => el.hasAttribute(a)).map(a => `[${a}="${cssq(el.getAttribute(a))}"]`);
+    if (el.type === 'radio') parts.push(`[value="${cssq(el.value)}"]`);
+    return parts.length ? el.tagName.toLowerCase() + parts.join('') : null;
+  }
+  function patch(el, html) {
+    const active = document.activeElement;
+    const sel = active && active !== el && el.contains(active) ? focusSelector(active) : null;
+    el.innerHTML = html;
+    rovingRadios(el);
+    if (!sel) return;
+    const again = el.querySelector(sel);
+    if (again && !again.disabled) again.focus({ preventScroll: true });
+  }
+  /** WAI-ARIA radio group (BUG-DHF-508): one Tab stop per segmented control — the checked radio, or the first when none is. */
+  function rovingRadios(root) {
+    root.querySelectorAll('[role="radiogroup"]').forEach(g => {
+      const radios = [...g.querySelectorAll('[role="radio"]')];
+      const on = radios.find(r => r.getAttribute('aria-checked') === 'true') || radios.find(r => !r.disabled);
+      radios.forEach(r => r.setAttribute('tabindex', r === on ? '0' : '-1'));
+    });
+  }
 
   /** PD-111: the Quest Board's Search and Rescue countdown is 1d6; an expedition without one gets it rolled now (not undoable,
    * like a scene deal; the Master corrects it with the counter's - and +). */
@@ -166,8 +212,8 @@ const DarkheartView = (function () {
   function confirmBlock() {
     if (!ui.confirm) return '';
     const kind = ui.confirm;
-    return `<div class="dh-confirm" role="alertdialog" aria-label="${esc(t('dh_confirm_' + kind + '_title'))}">
-      <span>${esc(t('dh_confirm_' + kind))}</span>
+    return `<div class="dh-confirm" role="alertdialog" aria-label="${esc(t('dh_confirm_' + kind + '_title'))}" aria-describedby="dh-confirm-text">
+      <span id="dh-confirm-text">${esc(t('dh_confirm_' + kind))}</span>
       <span class="dh-confirm-btns"><button type="button" class="btn btn-danger btn-sm" data-dh-act="${kind === 'campaign' ? 'campaign-yes' : 'expedition-yes'}">${esc(t('dh_confirm_' + kind + '_yes'))}</button>
       <button type="button" class="btn btn-ghost btn-sm" data-dh-act="confirm-no">${esc(t('dh_cancel'))}</button></span></div>`;
   }
@@ -193,12 +239,14 @@ const DarkheartView = (function () {
     const canRetreat = s.hexes > 0 && (s.phase === 'roll' || s.phase === 'arrived') && !trapped;
     const fdNote = inBastion ? t('dh_fd_resets_note') : t('dh_fd_note');
     const q = s.quests || X.defaultQuests();
-    const counter = (kind, labelKey, value, down, up, lo, hi, cls) => `
-        <div class="dh-counter dh-counter--${kind}${cls || ''}" role="group" aria-labelledby="dh-${kind}-label">
-          <span class="dh-counter-label" id="dh-${kind}-label">${esc(t(labelKey))}</span>
+    // BUG-DHF-506: the group is named by its caption AND its value ("Forest Difficulty 20"), so entering it says both.
+    // BUG-DHF-513: the FD danger state carries a warning sign and a word, not only a colour.
+    const counter = (kind, labelKey, value, down, up, lo, hi, cls, flag) => `
+        <div class="dh-counter dh-counter--${kind}${cls || ''}" role="group" aria-labelledby="dh-${kind}-label dh-${kind}-val">
+          <span class="dh-counter-label" id="dh-${kind}-label">${esc(t(labelKey))}${flag ? ` <span class="dh-counter-flag">${I.warn}<span class="dh-counter-flag-text">${esc(t(flag))}</span></span>` : ''}</span>
           <div class="dh-counter-row">
             <button type="button" class="dh-step-btn" data-dh-act="${kind}-" aria-label="${esc(t(down))}"${typeof value !== 'number' || value <= lo ? ' disabled' : ''}>${I.minus}</button>
-            <output class="dh-counter-num" aria-labelledby="dh-${kind}-label">${value}</output>
+            <output class="dh-counter-num" id="dh-${kind}-val" aria-labelledby="dh-${kind}-label dh-${kind}-val">${value}</output>
             <button type="button" class="dh-step-btn" data-dh-act="${kind}+" aria-label="${esc(t(up))}"${typeof value !== 'number' || value >= hi ? ' disabled' : ''}>${I.plus}</button>
           </div>
         </div>`;
@@ -206,7 +254,7 @@ const DarkheartView = (function () {
     // the expedition tally, the party and the rarer actions are a card under the Wayfinder roll; under the hero only the
     // notes that must not be missed (the help text when asked for, the trapped alarm).
     setRegion('counters', `
-        ${counter('fd', 'dh_forest_difficulty', s.fd, 'dh_fd_down', 'dh_fd_up', X.FD_START, X.FD_TRAPPED, (fdDanger ? ' is-danger' : '') + (trapped ? ' is-trapped' : ''))}
+        ${counter('fd', 'dh_forest_difficulty', s.fd, 'dh_fd_down', 'dh_fd_up', X.FD_START, X.FD_TRAPPED, (fdDanger ? ' is-danger' : '') + (trapped ? ' is-trapped' : ''), trapped ? 'dh_fd_flag_trapped' : fdDanger ? 'dh_fd_flag_danger' : '')}
         ${counter('fear', 'dh_gm_fear', s.fear, 'dh_fear_down', 'dh_fear_up', 0, X.FEAR_MAX, '')}
         ${counter('heart', 'dh_quest_heart', q.heart, 'dh_quest_heart_down', 'dh_quest_heart_up', 0, X.HEART_START, ' dh-counter--quest' + (q.heart === 0 ? ' is-done' : ''))}
         ${counter('rescue', 'dh_quest_rescue', q.rescue == null ? '–' : q.rescue, 'dh_quest_rescue_down', 'dh_quest_rescue_up', 0, X.RESCUE_MAX, ' dh-counter--quest' + (q.rescue === 0 ? ' is-done' : ''))}
@@ -271,11 +319,17 @@ const DarkheartView = (function () {
     return `<span class="dh-badge ${p.success ? 'is-success' : 'is-fail'}"><span aria-hidden="true">${p.success ? '✓' : '✕'}</span> ${esc(p.success ? t('dh_success') : t('dh_failure'))}</span><span class="dh-badge dh-badge--${p.rolledWith}">${esc(withWhat)}</span>`;
   }
 
+  /** The visible "FD", expanded for assistive technology (BUG-DHF-506: every occurrence, not only the roll's). */
+  function fdAbbr() {
+    const fdName = esc(t('dh_forest_difficulty'));
+    return `<abbr title="${fdName}"><span aria-hidden="true">${esc(t('dh_fd_short'))}</span><span class="sr-only">${fdName}</span></abbr>`;
+  }
+  /** A signed number with the typographic minus (U+2212), as the modifier term already is (BUG-DHF-301). */
+  const signed = n => (n < 0 ? '−' + Math.abs(n) : String(n));
   /** "7 + 7 = 14  vs FD 16": the roll, and the Forest Difficulty that roll was actually made against. */
   function mathHtml(r) {
-    const fdName = esc(t('dh_forest_difficulty'));
-    return `<p class="dh-result-math"><span class="dh-mono">${r.hope} + ${r.fear}${modText(r.modifier)} = <strong>${r.total}</strong></span>
-      <span class="dh-vs">${esc(t('dh_vs'))} <abbr title="${fdName}"><span aria-hidden="true">${esc(t('dh_fd_short'))}</span><span class="sr-only">${fdName}</span></abbr> ${r.difficulty}</span></p>`;
+    return `<p class="dh-result-math"><span class="dh-mono">${r.hope} + ${r.fear}${modText(r.modifier)} = <strong>${signed(r.total)}</strong></span>
+      <span class="dh-vs">${esc(t('dh_vs'))} ${fdAbbr()} ${r.difficulty}</span></p>`;
   }
   /** Status badges and the event on one wrapping line: "[Failure] [with Fear]  Creature · Hostile adversary". */
   function outcomeLineHtml(r, rule) {
@@ -292,11 +346,13 @@ const DarkheartView = (function () {
   const DIE_ICON = { hope: 'img/ui/d12-hope.png', fear: 'img/ui/d12-fear.png', modifier: 'img/journey2/dice/d6-3d.png' };
   function dieFields(s, disabled) {
     const face = (k, label) => `<span class="dh-die-face dh-die-face--${k}"><img src="${DIE_ICON[k]}" alt="" width="32" height="32" draggable="false"><span class="sr-only">${esc(label)}</span></span>`;
+    const shown = k => (ui.dieInput[k] ? ui.dieInput[k].text : s.dice[k] == null ? '' : s.dice[k]);
+    const invalid = k => (ui.dieInput[k] ? ' aria-invalid="true"' : '');
     const dieField = (k, label) => `
       <label class="dh-die dh-die--${k}" for="dh-die-${k}">
         ${face(k, label)}
         <input type="number" id="dh-die-${k}" class="dh-input" inputmode="numeric" min="1" max="12" step="1" data-dh-die="${k}"
-               value="${s.dice[k] == null ? '' : s.dice[k]}"${disabled} aria-describedby="dh-roll-errors">
+               value="${esc(shown(k))}"${disabled}${invalid(k)} aria-describedby="dh-roll-errors">
       </label>`;
     return `<div class="dh-dice">
         ${dieField('hope', t('dh_hope_die'))}
@@ -304,7 +360,7 @@ const DarkheartView = (function () {
         <label class="dh-die dh-die--mod" for="dh-die-mod">
           ${face('modifier', t('dh_modifier'))}
           <input type="number" id="dh-die-mod" class="dh-input" inputmode="numeric" min="${X.MOD_MIN}" max="${X.MOD_MAX}" step="1" data-dh-die="modifier"
-                 value="${s.dice.modifier}"${disabled} aria-describedby="dh-roll-errors">
+                 value="${esc(shown('modifier'))}"${disabled}${invalid('modifier')} aria-describedby="dh-roll-errors">
         </label>
       </div>`;
   }
@@ -341,27 +397,27 @@ const DarkheartView = (function () {
     if (!el) return;
     const s = S();
     if (s.phase === 'arrived' && s.arrival) {
-      el.innerHTML = arrivedHtml(s);
+      patch(el, arrivedHtml(s));
+      const m = el.querySelector('.dh-manual');
+      if (m) m.addEventListener('toggle', () => { ui.manualOpen = m.open; });
       const d = el.querySelector('#dh-rest-disc');
       if (d) d.addEventListener('toggle', () => { ui.restOpen = d.open; });
       return;
     }
-    if (s.phase === 'bastion') { el.innerHTML = ''; return; }
+    if (s.phase === 'bastion') { patch(el, ''); return; }
     const retreat = s.phase === 'retreat';
     const cancel = retreat ? `<button type="button" class="btn btn-ghost btn-sm dh-cancel-retreat" data-dh-act="retreat-cancel">${esc(t('dh_retreat_cancel'))}</button>` : '';
-    if (retreat && s.retreat.danger === null) { el.innerHTML = `<p class="dh-hint" id="dh-roll-errors">${esc(t('dh_retreat_pick'))}</p>${cancel}`; return; }
+    if (retreat && s.retreat.danger === null) { patch(el, `<p class="dh-hint" id="dh-roll-errors">${esc(t('dh_retreat_pick'))}</p>${cancel}`); return; }
     if (retreat && s.retreat.danger === false) {
-      el.innerHTML = `<span id="dh-roll-errors"></span><p class="dh-hint">${esc(t('dh_retreat_declare'))}</p>
-        <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="retreat-declare">${I.arrive}<span>${esc(t('dh_return_bastion'))}</span></button>${cancel}`;
+      patch(el, `<span id="dh-roll-errors"></span><p class="dh-hint">${esc(t('dh_retreat_declare'))}</p>
+        <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="retreat-declare">${I.arrive}<span>${esc(t('dh_return_bastion'))}</span></button>${cancel}`);
       return;
     }
     const p = previewNow();
-    const errs = [];
-    Object.keys(ui.badDie).forEach(k => { if (ui.badDie[k]) errs.push(t('dh_err_whole')); });
-    if (p.status === 'invalid') p.errors.forEach(e => errs.push(t('dh_err_' + e.replace('-range', '_range'))));
+    const errs = p.status === 'invalid' ? p.errors.map(e => t('dh_err_' + e.replace('-range', '_range'))) : [];
     const errHtml = errs.length ? `<ul class="dh-errors" id="dh-roll-errors" role="alert">${[...new Set(errs)].map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '<span id="dh-roll-errors"></span>';
     if (p.status !== 'ok') {
-      el.innerHTML = `${errHtml}<p class="dh-hint">${esc(t(errs.length ? 'dh_roll_fix' : (retreat ? 'dh_retreat_roll_prompt' : s.trapped ? 'dh_roll_trapped' : 'dh_roll_prompt')))}</p>${cancel}`;
+      patch(el, `${errHtml}<p class="dh-hint">${esc(t(errs.length ? 'dh_roll_fix' : (retreat ? 'dh_retreat_roll_prompt' : s.trapped ? 'dh_roll_trapped' : 'dh_roll_prompt')))}</p>${cancel}`);
       return;
     }
     const rule = X.OUTCOME_RULES[p.outcome];
@@ -373,9 +429,9 @@ const DarkheartView = (function () {
     if (retreat && p.success) {
       const gain = p.gainsFear && s.settings.fearOnRoll;
       const sim = X.completeRetreat(s, { gainFear: ui.gainFear });
-      el.innerHTML = `${head}<p class="dh-result-line"><span class="dh-result-badges">${rollBadge(p)}</span><strong>${esc(t('dh_retreat_escaped'))}</strong></p></div>
+      patch(el, `${head}<p class="dh-result-line"><span class="dh-result-badges">${rollBadge(p)}</span><strong>${esc(t('dh_retreat_escaped'))}</strong></p></div>
         ${gain ? `<div class="dh-changes"><label class="dh-check"><input type="checkbox" data-dh-gainfear${ui.gainFear ? ' checked' : ''}> ${esc(t('dh_gain_fear'))}</label>${sim.ok && sim.state.fear !== s.fear ? changesHtml('proposed', [`${esc(t('dh_gm_fear'))} ${s.fear} → <strong>${sim.state.fear}</strong>`]) : ''}</div>` : ''}
-        <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="retreat-escape">${I.arrive}<span>${esc(t('dh_return_bastion'))}</span></button>${cancel}`;
+        <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="retreat-escape">${I.arrive}<span>${esc(t('dh_return_bastion'))}</span></button>${cancel}`);
       return;
     }
     const choices = { penalty: ui.penalty, gainFear: ui.gainFear };
@@ -383,28 +439,30 @@ const DarkheartView = (function () {
     const after = sim.ok ? sim.state : s;
     const choicesHtml = [];
     if (rule.penalty > 0) {
-      const who = p.outcome === 'landmark-fail-fear' ? 'dh_penalty_players_choose' : 'dh_penalty_gm_decides';
-      choicesHtml.push(`<fieldset class="dh-choice"><legend>${esc(t('dh_penalty_choose'))}</legend>
+      // PD-101.4 (BUG-DHF-302): the dark omen's "the players choose" is the book's; for the tragic place the book assigns no one,
+      // so its legend asserts nothing and the hint says the table decides.
+      const playersChoose = p.outcome === 'landmark-fail-fear';
+      choicesHtml.push(`<fieldset class="dh-choice" aria-describedby="dh-penalty-who"><legend>${esc(t(playersChoose ? 'dh_penalty_choose' : 'dh_penalty_cost'))}</legend>
         <div class="dh-choice-opts">
-        <label><input type="radio" name="dh-penalty" value="fd"${ui.penalty === 'fd' ? ' checked' : ''}> +${rule.penalty} <abbr title="${esc(t('dh_forest_difficulty'))}"><span aria-hidden="true">${esc(t('dh_fd_short'))}</span><span class="sr-only">${esc(t('dh_forest_difficulty'))}</span></abbr></label>
+        <label><input type="radio" name="dh-penalty" value="fd"${ui.penalty === 'fd' ? ' checked' : ''}> +${rule.penalty} ${fdAbbr()}</label>
         <label><input type="radio" name="dh-penalty" value="fear"${ui.penalty === 'fear' ? ' checked' : ''}> +${rule.penalty} ${esc(t('dh_gm_fear'))}</label>
         </div>
-        ${p.outcome === 'landmark-fail-fear' ? '' : `<span class="dh-hint-inline">${esc(t(who))}</span>`}
+        <span class="dh-hint-inline" id="dh-penalty-who">${esc(t(playersChoose ? 'dh_penalty_players_choose' : 'dh_penalty_gm_decides'))}</span>
       </fieldset>`);
     }
     if (p.gainsFear && s.settings.fearOnRoll) {
       choicesHtml.push(`<label class="dh-check"><input type="checkbox" data-dh-gainfear${ui.gainFear ? ' checked' : ''}> ${esc(t('dh_gain_fear'))}</label>`);
     }
-    const items = [`${esc(t(retreat ? 'dh_retreat_adjacent' : 'dh_new_hex'))}: ${esc(t('dh_fd_short'))} ${s.fd} → <strong>${after.fd}</strong>`];
+    const items = [`${esc(t(retreat ? 'dh_retreat_adjacent' : 'dh_new_hex'))}: ${fdAbbr()} ${s.fd} → <strong>${after.fd}</strong>`];
     if (after.fear !== s.fear) items.push(`${esc(t('dh_gm_fear'))} ${s.fear} → <strong>${after.fear}</strong>`);
     const fdLine = after.trapped ? `<p class="dh-trapped" role="alert"><strong>${esc(t('dh_trapped_title'))}</strong> ${esc(t('dh_trapped_will'))}</p>` : '';
-    el.innerHTML = `${head}
+    patch(el, `${head}
         ${outcomeLineHtml(p, rule)}
       </div>
       <div class="dh-changes">${choicesHtml.join('')}${changesHtml('proposed', items)}</div>
       ${fdLine}
       <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="${retreat ? 'retreat-fail' : 'confirm'}"${s.trapped ? ' disabled' : ''}>${I.arrive}<span>${esc(t(retreat ? 'dh_retreat_enter_adjacent' : 'dh_confirm_arrival'))}</span></button>
-      ${retreat ? `<p class="dh-hint">${esc(t('dh_retreat_failed_hint'))}</p>` : ''}${cancel}`;
+      ${retreat ? `<p class="dh-hint">${esc(t('dh_retreat_failed_hint'))}</p>` : ''}${cancel}`);
   }
 
   function restHtml(s) {
@@ -436,7 +494,7 @@ const DarkheartView = (function () {
           <button type="button" class="btn btn-ghost" data-dh-act="rest" data-dh-value="long">${esc(t('dh_rest_long'))}</button>
         </div>
         ${limited ? `<p class="dh-hint" role="status">${esc(t('dh_rest_limit_reached'))}</p>` : (s.shortRests > 0 && s.settings.shortRestLimit ? `<p class="dh-hint">${esc(fill('dh_rest_limit_count', { n: s.shortRests }))}</p>` : '')}
-        <details class="dh-manual"><summary>${esc(t('dh_rest_more'))}</summary>
+        <details class="dh-manual"${ui.manualOpen ? ' open' : ''}><summary>${esc(t('dh_rest_more'))}</summary>
           <p class="dh-hint dh-hint--tight">${esc(t('dh_rest_whisper_hint'))}</p>
           <p class="dh-hint dh-hint--tight">${esc(t('dh_rest_manual'))}</p>
           <div class="dh-manual-row">
@@ -453,7 +511,7 @@ const DarkheartView = (function () {
   function arrivedHtml(s) {
     const a = s.arrival;
     const rule = X.OUTCOME_RULES[a.outcome];
-    const items = [`${esc(t('dh_fd_short'))} ${a.fdBefore} → <strong>${a.fdAfter}</strong>`];
+    const items = [`${fdAbbr()} ${a.fdBefore} → <strong>${a.fdAfter}</strong>`];
     if (a.fearAfter !== a.fearBefore) items.push(`${esc(t('dh_gm_fear'))} ${a.fearBefore} → <strong>${a.fearAfter}</strong>`);
     if (a.penaltyChoice) items.push(esc(t(a.penaltyChoice === 'fd' ? 'dh_penalty_took_fd' : 'dh_penalty_took_fear')));
     const r = { hope: a.hope, fear: a.fear, modifier: a.modifier, total: a.total, difficulty: a.difficulty, success: a.total >= a.difficulty || a.hope === a.fear, rolledWith: a.rolledWith };
@@ -572,13 +630,17 @@ const DarkheartView = (function () {
     slot.dataset.art = id;
     slot.classList.toggle('has-art', !!art);
     slot.innerHTML = art ? heroPictureHtml(art) : heroPlaceholderHtml();
+    // BUG-DHF-510 (PD-105.1): a banner that fails to load shows the placeholder label, never the browser's broken-image icon,
+    // and no other picture is swapped in. The slot keeps its key, so the same failed file is not requested again.
+    const img = slot.querySelector('img');
+    if (img) img.addEventListener('error', () => { if (slot.dataset.art !== id) return; slot.classList.remove('has-art'); slot.innerHTML = heroPlaceholderHtml(); }, { once: true });
   }
   let idleArtId = null;
   const heroPlaceholderHtml = () => `<span class="dh-hero-label">${esc(t('dh_art_placeholder'))}</span>`;
   /** Decorative (the rule text beside it says everything): empty alt, real dimensions reserved, the crop's focal point per picture. */
   function heroPictureHtml(art) {
     return `<picture><source type="image/avif" srcset="${esc(art.avifSrcset)}" sizes="100vw">`
-      + `<img class="dh-hero-img" src="${esc(art.src)}" alt="" width="${art.width}" height="${art.height}" decoding="async" style="object-position:${esc(art.position)}"></picture>`;
+      + `<img class="dh-hero-img" src="${esc(art.src)}" alt="" width="${art.width}" height="${art.height}" decoding="async" fetchpriority="low" style="object-position:${esc(art.position)}"></picture>`;
   }
 
   /** The note beside a source feature that names its own adversaries while this dashboard builds the encounter itself (`encounter.sourceRoster`). */
@@ -718,12 +780,12 @@ const DarkheartView = (function () {
         ${fitTags.length ? `<p class="dh-fit"><span class="dh-field-label">${esc(t('dh_suit_because'))}</span> ${fitTags.map(tg => `<span class="dh-chip dh-chip--fit">${esc(bi(DarkheartSuitability.TAG_LABELS[tg]))}</span>`).join(' ')}</p>` : ''}
       </div>
       <p class="dh-scene-summary">${esc(bi(entry.framing.summary))}</p>
-      ${cur.cycled ? `<p class="dh-hint">${esc(t('dh_pool_cycled'))}</p>` : ''}
+      ${cur.cycled || ui.cycled === outcome + '|' + scene.id ? `<p class="dh-hint dh-pool-cycled">${esc(t('dh_pool_cycled'))}</p>` : ''}
       ${ruleBlock(outcome)}
       ${DarkheartNpc.roleForOutcome(outcome) ? '<section id="dh-npc" class="dh-npc-card" aria-label="' + esc(t('dh_npc_title')) + '" hidden></section>' : ''}
       <section class="dh-features${features.length > 1 ? ' is-multi' : ''}" aria-labelledby="dh-feat-h">
         <h4 id="dh-feat-h" class="dh-block-label">${esc(t('dh_features_label'))}</h4>
-        <p class="dh-fd-note"><span class="dh-chip dh-chip--countdown">${esc(t('dh_fd_short'))} ${sf.fd}</span><span>${esc(fdLine)}</span></p>
+        <p class="dh-fd-note"><span class="dh-chip dh-chip--countdown">${fdAbbr()} ${sf.fd}</span><span>${esc(fdLine)}</span></p>
         ${rosterNoteHtml(scene)}
         ${lore}
         <div class="dh-feature-list">${featureList}</div>
@@ -867,7 +929,7 @@ const DarkheartView = (function () {
     el.classList.remove('dh-card--slim');
     if (posture === 'none' && !r.adversaries.length) {
       el.classList.add('dh-card--slim');
-      el.innerHTML = `<div class="dh-slim"><h3 class="dh-panel-title">${esc(t('dh_enc_title'))}</h3>${postureNote}</div>`;
+      patch(el, `<div class="dh-slim"><h3 class="dh-panel-title">${esc(t('dh_enc_title'))}</h3>${postureNote}</div>`);
       return;
     }
     const diff = ['easier', 'standard', 'harder'].map(d => `<button type="button" role="radio" class="dh-seg${s.difficulty === d ? ' is-on' : ''}" aria-checked="${s.difficulty === d}" data-dh-act="difficulty" data-dh-value="${d}">${esc(t('dh_diff_' + d))}</button>`).join('');
@@ -927,11 +989,11 @@ const DarkheartView = (function () {
         ${url ? `<a class="btn btn-ghost btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${I.external}<span>${esc(t('dh_fcg'))}</span></a>` : ''}
       </div>
       ${url && supported.some(e => e.quantity > 1) ? `<p class="dh-hint">${esc(t('dh_fcg_qty_note'))}</p>` : ''}`;
-    if (posture === 'recommended') el.innerHTML = `${heading}${postureNote}${body}`;
+    if (posture === 'recommended') patch(el, `${heading}${postureNote}${body}`);
     else {
       // Optional / prepared: never forced — one slim row until the Master asks for it.
       el.classList.toggle('dh-card--slim', !ui.encOpen);
-      el.innerHTML = `<details class="dh-opt"${ui.encOpen ? ' open' : ''}><summary><span class="dh-opt-title">${esc(t('dh_enc_title'))}</span><span class="dh-opt-sub">${esc(t('dh_enc_optional_summary'))}</span></summary>${postureNote}${body}</details>`;
+      patch(el, `<details class="dh-opt"${ui.encOpen ? ' open' : ''}><summary><span class="dh-opt-title">${esc(t('dh_enc_title'))}</span><span class="dh-opt-sub">${esc(t('dh_enc_optional_summary'))}</span></summary>${postureNote}${body}</details>`);
       const d = el.querySelector('details');
       if (d) d.addEventListener('toggle', () => { ui.encOpen = d.open; el.classList.toggle('dh-card--slim', !d.open); });
     }
@@ -943,8 +1005,8 @@ const DarkheartView = (function () {
   function renderHistory() {
     const s = S();
     const item = e => e.kind === 'bastion'
-      ? `<li><span class="dh-mono">#${e.n}</span> ${esc(t('dh_log_bastion'))} <span class="dh-hint-inline">${esc(t('dh_fd_short'))} ${e.fd}</span></li>`
-      : `<li><span class="dh-mono">#${e.n}</span> ${esc(bi(X.OUTCOME_RULES[e.outcome].title))}${e.kind === 'retreat-failed' ? ` <span class="dh-chip dh-chip--warn">${esc(t('dh_via_retreat'))}</span>` : ''} <span class="dh-hint-inline">${esc(t('dh_fd_short'))} ${e.fd}</span></li>`;
+      ? `<li><span class="dh-mono">#${e.n}</span> ${esc(t('dh_log_bastion'))} <span class="dh-hint-inline">${fdAbbr()} ${e.fd}</span></li>`
+      : `<li><span class="dh-mono">#${e.n}</span> ${esc(bi(X.OUTCOME_RULES[e.outcome].title))}${e.kind === 'retreat-failed' ? ` <span class="dh-chip dh-chip--warn">${esc(t('dh_via_retreat'))}</span>` : ''} <span class="dh-hint-inline">${fdAbbr()} ${e.fd}</span></li>`;
     const items = s.log.slice().reverse().map(item).join('');
     setRegion('history', `<details class="dh-hist"><summary>${esc(t('dh_history'))} (${s.log.length})</summary>${items ? `<ol class="dh-log">${items}</ol>` : `<p class="dh-hint">${esc(t('dh_history_empty'))}</p>`}</details>`);
     const d = region('history').querySelector('details');
@@ -968,6 +1030,20 @@ const DarkheartView = (function () {
   function revealInRail(sel) { const el = host && host.querySelector(sel); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
 
   function focusCancel() { const b = host && host.querySelector('[data-dh-act="confirm-no"]'); if (b) b.focus(); }
+  /** BUG-DHF-303: Cancel hands focus back to the very control that asked (the menu's New expedition / New campaign, or the
+   * Bastion card's New campaign), falling back to the Expedition… toggle. */
+  function focusAsker(kind, from) {
+    if (!host) return;
+    const scope = from === 'bastion' ? '.dh-bastion ' : '#dh-menu-panel ';
+    const b = host.querySelector(`${scope}[data-dh-act="${kind}-ask"]`) || host.querySelector('.dh-menu-btn');
+    if (b) b.focus();
+  }
+  function cancelConfirm() {
+    const kind = ui.confirm, from = ui.confirmFrom;
+    ui.confirm = null; ui.confirmFrom = null; ui.sceneSig = '';
+    renderStatus(); renderScene();
+    focusAsker(kind, from);
+  }
 
   function act(name, value, el) {
     const s = S();
@@ -991,13 +1067,14 @@ const DarkheartView = (function () {
       case 'party-toggle': ui.partyOpen = !ui.partyOpen; renderStatus(); if (ui.partyOpen) revealInRail('#dh-party'); return;
       case 'menu-toggle': ui.menuOpen = !ui.menuOpen; if (!ui.menuOpen) ui.confirm = null; ui.sceneSig = ''; renderStatus(); renderScene(); if (ui.menuOpen) revealInRail('#dh-menu-panel'); return;
       // QA-008: the prompt takes focus on the safer action (Cancel), and Cancel hands it back to the control that asked.
-      case 'expedition-ask': ui.confirm = 'expedition'; ui.menuOpen = true; renderStatus(); focusCancel(); return;
-      case 'campaign-ask': ui.confirm = 'campaign'; ui.sceneSig = ''; renderStatus(); renderScene(); focusCancel(); return;
-      case 'confirm-no': ui.confirm = null; ui.sceneSig = ''; renderStatus(); renderScene(); { const b = host.querySelector('[data-dh-act="expedition-ask"], [data-dh-act="campaign-ask"], .dh-menu-btn'); if (b) b.focus(); } return;
+      case 'expedition-ask': ui.confirm = 'expedition'; ui.confirmFrom = 'menu'; ui.menuOpen = true; renderStatus(); focusCancel(); return;
+      case 'campaign-ask': ui.confirm = 'campaign'; ui.confirmFrom = el && el.closest('.dh-bastion') ? 'bastion' : 'menu'; ui.sceneSig = ''; renderStatus(); renderScene(); focusCancel(); return;
+      case 'confirm-no': return cancelConfirm();
       case 'expedition-yes': ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }); return apply(X.startExpedition(s));
       case 'campaign-yes': ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }); return apply(X.newCampaign(s));
-      case 'retreat-open': ui.menuOpen = false; return apply(X.beginRetreat(s));
-      case 'retreat-cancel': return apply(X.cancelRetreat(s));
+      // BUG-DHF-507: the retreat panel opens above the (now disabled) button, so focus moves into it; Cancel brings it back.
+      case 'retreat-open': { ui.menuOpen = false; const ok = apply(X.beginRetreat(s)); if (ok) focusIn('#dh-roll [role="radio"][tabindex="0"]'); return ok; }
+      case 'retreat-cancel': { const ok = apply(X.cancelRetreat(s)); if (ok) focusIn('[data-dh-act="retreat-open"]'); return ok; }
       case 'retreat-danger': return apply(X.setRetreatDanger(s, value === 'yes'));
       case 'retreat-declare': case 'retreat-escape': {
         const res = X.completeRetreat(s, { gainFear: ui.gainFear });
@@ -1092,6 +1169,7 @@ const DarkheartView = (function () {
     return true;
   }
 
+  function focusIn(sel) { const b = host && host.querySelector(sel); if (b && !b.disabled) b.focus({ preventScroll: true }); }
   function focusRegion(id) { const el = region(id); if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } }
 
   /* ---------------- events ---------------- */
@@ -1102,6 +1180,7 @@ const DarkheartView = (function () {
     if (!deps || typeof deps.refresh !== 'function') return false;
     const adopted = deps.refresh();
     if (!adopted) return false;
+    ui.dieInput = {};
     renderAll();
     if (announceIt && adopted !== 'recovered') deps.toast(t('dh_synced_other_tab'), 'info');   // 'recovered': the storage warning was already shown
     return true;
@@ -1127,24 +1206,48 @@ const DarkheartView = (function () {
       }
     };
     onKey = e => {
+      // BUG-DHF-502: the inline reset prompt is an alertdialog, so Tab and Shift+Tab cycle between its two buttons.
+      const dlg = e.target.closest && e.target.closest('.dh-confirm');
+      if (e.key === 'Tab' && dlg) {
+        const btns = [...dlg.querySelectorAll('button:not(:disabled)')];
+        const i = btns.indexOf(e.target);
+        if (btns.length && i !== -1) { e.preventDefault(); btns[(i + (e.shiftKey ? btns.length - 1 : 1)) % btns.length].focus(); }
+        return;
+      }
+      // BUG-DHF-508: a segmented role="radio" control follows the radio-group pattern — arrows move AND select, wrapping.
+      const radio = e.target.closest && e.target.closest('[role="radio"]');
+      const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (radio && (dir || e.key === 'Home' || e.key === 'End')) {
+        const group = radio.closest('[role="radiogroup"]');
+        const radios = group ? [...group.querySelectorAll('[role="radio"]:not(:disabled)')] : [];
+        const i = radios.indexOf(radio);
+        if (i === -1) return;
+        e.preventDefault();
+        const next = radios[e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : (i + dir + radios.length) % radios.length];
+        next.focus();
+        if (next.getAttribute('aria-checked') !== 'true') next.click();
+        return;
+      }
       if (e.key !== 'Escape') return;
-      if (ui.menuOpen) { ui.menuOpen = false; ui.confirm = null; ui.sceneSig = ''; renderStatus(); renderScene(); const b = host.querySelector('.dh-menu-btn'); if (b) b.focus(); }
+      if (ui.confirm && !ui.menuOpen) { cancelConfirm(); return; }
+      if (ui.menuOpen) { ui.menuOpen = false; ui.confirm = null; ui.confirmFrom = null; ui.sceneSig = ''; renderStatus(); renderScene(); const b = host.querySelector('.dh-menu-btn'); if (b) b.focus(); }
     };
     onInput = e => {
       if (adoptStored(true)) return;
       const el = e.target;
       if (el.matches('[data-dh-die]')) {
         const k = el.dataset.dhDie;
-        const raw = el.value.trim();
-        let patch;
-        ui.badDie[k] = false;
-        if (raw === '') patch = { [k]: null };
-        else if (/^-?\d+$/.test(raw)) patch = { [k]: Number(raw) };
-        else { ui.badDie[k] = true; patch = { [k]: null }; }
-        const res = X.setDice(S(), patch);
-        if (res.ok) deps.set(res.state);
+        // A number field reports '' for text it cannot parse; badInput tells that apart from a cleared field.
+        const read = el.validity && el.validity.badInput ? { value: k === 'modifier' ? 0 : null, error: 'whole' } : X.readDieInput(k, el.value);
+        if (read.error) ui.dieInput[k] = { text: el.value, error: read.error }; else delete ui.dieInput[k];
+        if (read.error) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+        const res = X.setDice(S(), { [k]: read.value });
+        if (res.ok && JSON.stringify(res.state.dice) !== JSON.stringify(S().dice)) deps.set(res.state);
         syncComposition();
-        renderPreview(); renderScene(); renderNpc(); renderEncounter();
+        renderPreview();
+        const sig = ui.sceneSig;
+        renderScene();               // rebuilds (with its NPC and GM Guidance) only when the scene itself changed
+        if (ui.sceneSig !== sig) renderEncounter();
       } else if (el.matches('[data-dh-gainfear]')) { ui.gainFear = el.checked; renderPreview(); }
       else if (el.id === 'dh-rest-mfear') ui.manualFear = el.value;
       else if (el.id === 'dh-rest-mfd') ui.manualFd = el.value;
@@ -1180,11 +1283,15 @@ const DarkheartView = (function () {
   }
 
   function mount(el, dependencies) {
+    // BUG-DHF-309: a re-render of the page in place (the RU/EN switch re-renders the whole route) is not a new visit: open
+    // panels, typed rest dice, pending choices and the idle picture stay. Leaving the route unmounts, so a later visit starts fresh.
+    const remount = !!host && host === el && !!ui;
+    const keptUi = remount ? Object.assign(ui, { sceneSig: '' }) : null;
     unmount();
     host = el;
     deps = dependencies;
-    ui = freshUi();
-    idleArtId = null;
+    ui = keptUi || freshUi();
+    if (!remount) idleArtId = null;
     mountToken += 1;
     host.innerHTML = `
       <div class="dh-page">
@@ -1205,13 +1312,13 @@ const DarkheartView = (function () {
             </section>
             <section id="dh-campaign" class="dh-card dh-campaign" aria-label="${esc(t('dh_campaign_label'))}"></section>
           </aside>
-          <main class="dh-main">
+          <div class="dh-main">
             <section id="dh-scene" class="dh-card dh-scene" aria-live="polite" aria-label="${esc(t('dh_scene_label'))}"></section>
             <div class="dh-tools">
               <section id="dh-encounter" class="dh-card dh-enc-card" hidden></section>
             </div>
             <div id="dh-history"></div>
-          </main>
+          </div>
         </div>
       </div>`;
     bindEvents();

@@ -33,7 +33,7 @@ function normalizeLang(v) { return v === 'en' ? 'en' : 'ru'; }
  * CLAUDE.md. `lsStorage` is resolved once: null when localStorage cannot be
  * used at all, in which case every read below quietly returns its fallback. */
 const lsStorage = SafeStorage.getStorage();
-let darkheartRaw = SafeStorage.readRawFlag(lsStorage, LS_KEYS.darkheart);   // the stored text of dhcodex_darkheart this tab last wrote or read (QA-002)
+let darkheartRaw = null;   // the stored text of dhcodex_darkheart this tab last wrote or read (QA-002), set once state.darkheart is loaded
 
 /* The language is written through persist(), so what comes back out is JSON —
  * `"en"`, quote marks and all, which never equals `en`. Parsing it here keeps
@@ -177,6 +177,9 @@ const state = {
   catalogLastColumnCount: null,
   route: readCurrentRoute(),
 };
+// BUG-DHF-308: loading state.darkheart above may have repaired (or silently migrated) the stored text; what is stored NOW is this
+// tab's own, so the first press is not mistaken for another tab's save and dropped.
+darkheartRaw = SafeStorage.readRawFlag(lsStorage, LS_KEYS.darkheart);
 adoptRouteFilters(state.route);   // a link that arrives carrying catalogue filters (PD-068)
 
 /* An open environment card is a "/env/<id>" suffix on whichever route is
