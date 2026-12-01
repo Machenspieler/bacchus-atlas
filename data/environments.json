@@ -210,7 +210,7 @@
             "ru": "В этом городе живёт красота. Каждый квартал украшен на свой лад: статуи, расписные дома, топиарные сады. Проходя через город, отряд может увидеть одну из следующих сцен:\n- Статуя героя, которого почти никто не помнит\n- Здания, расписанные так, будто идёт праздник\n- Дети на уроке искусства прямо посреди площади"
           },
           "prompt": {
-            "en": "What other sites might catch the PCs' eyes? How might they relate to the current quest?",
+            "en": "What other sites might catch the PCs’ eyes? How might they relate to the current quest?",
             "ru": "Какие ещё достопримечательности могут привлечь внимание персонажей? Как они могут быть связаны с текущим заданием?"
           }
         },
@@ -839,7 +839,7 @@
         "en": [
           "Beasts (Glass Snake)",
           "Blighted Jungle creatures (Blighted Phantom Gorillapus, Giant Rat)",
-          "Dinosaurs (\"Thunder Lizards\")",
+          "Dinosaurs (“Thunder Lizards”)",
           "Koblins",
           "Lizardfolk",
           "Pirates",
@@ -1305,7 +1305,7 @@
             "ru": "Ожившие лозы, ощетинившиеся шипами, хлещут из подлеска, чтобы опутать персонажей. Цель должна совершить Бросок Реакции на Проворность или стать Обездвиженной и Уязвимой, пока не освободится, сняв оба состояния успешным броском Искусности или Силы, либо нанеся лозам 10 урона. Когда цель совершает бросок, чтобы освободиться, она получает 1d8+2 физического урона и теряет Надежду."
           },
           "prompt": {
-            "en": "What does the vines' smell remind you of?",
+            "en": "What does the vines’ smell remind you of?",
             "ru": "О чём напоминает вам запах этих лоз?"
           }
         },
@@ -1335,7 +1335,7 @@
             "ru": "Когда Великий Элементаль Хаоса и Порчи побеждён, начните Возрастающий Динамический Отсчёт Последствий (4). Когда он срабатывает, Великий Элементаль Хаоса и Порчи возвращается с полностью снятыми Ранами на Очень Близкой дистанции от одного из персонажей, но без союзников. Это вновь прерывает Ритуал. Каждый раз, когда срабатывает Возрождение, счётчик начинается на единицу выше — то есть 5, 6, 7 и так далее."
           },
           "prompt": {
-            "en": "Who does the Elemental appear next to? What image does the Elemental force into the PCs' minds?",
+            "en": "Who does the Elemental appear next to? What image does the Elemental force into the PCs’ minds?",
             "ru": "Рядом с кем появляется Элементаль? Какой образ Элементаль вселяет в разум персонажей?"
           }
         }
@@ -1564,7 +1564,7 @@
         "en": [
           "Beasts (Giant Ants, Glass Snake)",
           "Blighted Jungle creatures (Gorillapus, Giant Rat)",
-          "Dinosaurs (\"Thunder Lizards\")",
+          "Dinosaurs (“Thunder Lizards”)",
           "Koblins",
           "Lizardfolk",
           "Pirates",
@@ -3029,11 +3029,11 @@
             "ru": "Крошка-Танцовщица и Друг"
           },
           "description": {
-            "en": "Spend a Fear to have the party encounter a Lamia and a Vampire Negotiator while just out of sight, a group of Dread Ghouls and a Dread Ghast wait in the wings, using Battle Points to make a challenging encounter. The vampires attempt to convince the party to cooperate and to work as a strike team to take out the vampires' enemies.",
+            "en": "Spend a Fear to have the party encounter a Lamia and a Vampire Negotiator while just out of sight, a group of Dread Ghouls and a Dread Ghast wait in the wings, using Battle Points to make a challenging encounter. The vampires attempt to convince the party to cooperate and to work as a strike team to take out the vampires’ enemies.",
             "ru": "Потратьте Страх, чтобы группа встретила Ламию и Вампира-Переговорщика, пока чуть поодаль, вне поля зрения, ждут группа Ужасных Гулей и Ужасное Умертвие, используя боевые очки для создания сложного столкновения. Вампиры пытаются убедить группу сотрудничать и стать ударным отрядом для устранения врагов вампиров."
           },
           "prompt": {
-            "en": "What lets you know the offer is real? And is tilted in the vampires' favor?",
+            "en": "What lets you know the offer is real? And is tilted in the vampires’ favor?",
             "ru": "Что подсказывает вам, что предложение искреннее? И что оно склоняется в пользу вампиров?"
           }
         },
@@ -3199,7 +3199,7 @@
             "ru": "Прошлое"
           },
           "description": {
-            "en": "The character has been their old self for some time now, but friends and colleagues remember how strange they acted during \"the episode.\"",
+            "en": "The character has been their old self for some time now, but friends and colleagues remember how strange they acted during “the episode.”",
             "ru": "Персонаж уже некоторое время снова стал собой, но друзья и коллеги помнят, как странно он вёл себя во время «того случая»."
           },
           "prompt": {
@@ -3259,7 +3259,7 @@
             "ru": "Вы Это Слышали?"
           },
           "description": {
-            "en": "Add noises and smells that presage distant threats. The flapping of wings for Dire Bats, the barely heard whistling of Flying Polyps, the cries of \"Tikalee Lee\" from Shuggoths, falling stones landing in distant shafts, and so on. You may spend a Fear to reveal the remains or writings of another explorer who died in these dark halls. Call for a Presence Reaction Roll for the party. Any who fail mark a Stress.",
+            "en": "Add noises and smells that presage distant threats. The flapping of wings for Dire Bats, the barely heard whistling of Flying Polyps, the cries of “Tikalee Lee” from Shuggoths, falling stones landing in distant shafts, and so on. You may spend a Fear to reveal the remains or writings of another explorer who died in these dark halls. Call for a Presence Reaction Roll for the party. Any who fail mark a Stress.",
             "ru": "Добавьте звуки и запахи, предвещающие далёкие угрозы. Хлопанье крыльев Ужасных Летучих Мышей, едва различимый свист Летающих Полипов, крики «Тикали-ли» Шогготов, падающие камни, летящие в дальние шахты, и тому подобное. Вы можете потратить Страх, чтобы раскрыть останки или записи другого исследователя, погибшего в этих тёмных залах. Потребуйте Бросок Реакции на Влияние для группы. Все, кто проваливает его, отмечают Стресс."
           },
           "prompt": {
@@ -5031,7 +5031,7 @@
             "ru": "Последовательность Погони"
           },
           "description": {
-            "en": "Set the pursuers' countdown to 8 and the escapee’s countdown to a value between 5 and 7 depending on their lead. Normal chase rules apply: the escapee flees if their countdown triggers first, and they are caught if the pursuer’s countdown triggers first. Advance the two countdowns when a PC makes an action roll:\n- **Critical Success:** PC countdown ticks down 3.\n- **Success with Hope:** PC countdown ticks down 2.\n- **Success with Fear:** Both countdowns tick down 1.\n- **Failure with Hope:** Adversary countdown ticks down 2.\n- **Failure with Fear:** Adversary countdown ticks down 3.",
+            "en": "Set the pursuers’ countdown to 8 and the escapee’s countdown to a value between 5 and 7 depending on their lead. Normal chase rules apply: the escapee flees if their countdown triggers first, and they are caught if the pursuer’s countdown triggers first. Advance the two countdowns when a PC makes an action roll:\n- **Critical Success:** PC countdown ticks down 3.\n- **Success with Hope:** PC countdown ticks down 2.\n- **Success with Fear:** Both countdowns tick down 1.\n- **Failure with Hope:** Adversary countdown ticks down 2.\n- **Failure with Fear:** Adversary countdown ticks down 3.",
             "ru": "Установите отсчёт преследователей на 8, а отсчёт беглеца — на значение от 5 до 7 в зависимости от его отрыва. Действуют обычные правила погони: беглец скрывается, если его отсчёт срабатывает первым, и пойман, если первым срабатывает отсчёт преследователя. Продвигайте оба отсчёта, когда персонаж совершает бросок действия:\n- **Критический Успех:** отсчёт персонажа уменьшается на 3.\n- **Успех с Надеждой:** отсчёт персонажа уменьшается на 2.\n- **Успех со Страхом:** оба отсчёта уменьшаются на 1.\n- **Неудача с Надеждой:** отсчёт противника уменьшается на 2.\n- **Неудача со Страхом:** отсчёт противника уменьшается на 3."
           },
           "prompt": {
@@ -5076,7 +5076,7 @@
             "ru": "Патруль Стражи"
           },
           "description": {
-            "en": "When the PCs are the escapees, spend a Fear to have a group of Archer Guards on another rooftop use their \"Hobbling Shot\" action (+1 attack bonus, dealing 1d12+3 physical damage and the target’s Agility Rolls have disadvantage until they clear HP). Make one shared attack roll against all PCs.",
+            "en": "When the PCs are the escapees, spend a Fear to have a group of Archer Guards on another rooftop use their “Hobbling Shot” action (+1 attack bonus, dealing 1d12+3 physical damage and the target’s Agility Rolls have disadvantage until they clear HP). Make one shared attack roll against all PCs.",
             "ru": "Когда персонажи убегают, потратьте Страх, чтобы группа Стражников-Лучников на другой крыше применила действие «Обездвиживающий выстрел» (бонус +1 к атаке, нанося 1d12+3 физического урона; после этого броски Проворности цели совершаются с помехой, пока она не снимет Рану). Совершите один общий бросок атаки против всех персонажей."
           },
           "prompt": {
@@ -5145,7 +5145,7 @@
             "ru": "Последовательность Погони"
           },
           "description": {
-            "en": "Set the pursuers' countdown to 8 and the escapee’s countdown to a value between 5 and 7 depending on their lead. Normal chase rules apply: the escapee flees if their countdown triggers first, and they are caught if the pursuer’s countdown triggers first. Advance the two countdowns when a PC makes an action roll:\n- **Critical Success:** PC countdown ticks down 3.\n- **Success with Hope:** PC countdown ticks down 2.\n- **Success with Fear:** Both countdowns tick down 1.\n- **Failure with Hope:** Adversary countdown ticks down 2.\n- **Failure with Fear:** Adversary countdown ticks down 3.",
+            "en": "Set the pursuers’ countdown to 8 and the escapee’s countdown to a value between 5 and 7 depending on their lead. Normal chase rules apply: the escapee flees if their countdown triggers first, and they are caught if the pursuer’s countdown triggers first. Advance the two countdowns when a PC makes an action roll:\n- **Critical Success:** PC countdown ticks down 3.\n- **Success with Hope:** PC countdown ticks down 2.\n- **Success with Fear:** Both countdowns tick down 1.\n- **Failure with Hope:** Adversary countdown ticks down 2.\n- **Failure with Fear:** Adversary countdown ticks down 3.",
             "ru": "Установите отсчёт преследователей на 8, а отсчёт беглеца — на значение от 5 до 7 в зависимости от его отрыва. Действуют обычные правила погони: беглец скрывается, если его отсчёт срабатывает первым, и пойман, если первым срабатывает отсчёт преследователя. Продвигайте оба отсчёта, когда персонаж совершает бросок действия:\n- **Критический Успех:** отсчёт персонажа уменьшается на 3.\n- **Успех с Надеждой:** отсчёт персонажа уменьшается на 2.\n- **Успех со Страхом:** оба отсчёта уменьшаются на 1.\n- **Неудача с Надеждой:** отсчёт противника уменьшается на 2.\n- **Неудача со Страхом:** отсчёт противника уменьшается на 3."
           },
           "prompt": {
@@ -5205,7 +5205,7 @@
             "ru": "Шеренга Стражи"
           },
           "description": {
-            "en": "When the PCs are the escapees, spend a Fear to summon 4 Bladed Guards who block the path ahead. A PC must succeed on an Agility Roll (16) to lead the group through the Guards' shield wall. On a roll with Fear, two guards make their standard attack against the PC (+1 attack bonus, 1d6+1 physical damage). Combine the damage.",
+            "en": "When the PCs are the escapees, spend a Fear to summon 4 Bladed Guards who block the path ahead. A PC must succeed on an Agility Roll (16) to lead the group through the Guards’ shield wall. On a roll with Fear, two guards make their standard attack against the PC (+1 attack bonus, 1d6+1 physical damage). Combine the damage.",
             "ru": "Когда персонажи убегают, потратьте Страх, чтобы призвать 4 Стражников-Мечников, перекрывающих путь впереди. Персонаж должен преуспеть в броске Проворности (16), чтобы провести группу сквозь стену щитов стражи. При результате со Страхом двое стражников совершают стандартную атаку по персонажу (бонус +1 к атаке, 1d6+1 физического урона). Сложите урон."
           },
           "prompt": {
@@ -5340,7 +5340,7 @@
             "ru": "Ледяной Покров"
           },
           "description": {
-            "en": "When crossing an ice sheet, a Frost Giant spots the PCs, and uses their \"Freeze/Thaw\" action to crack the ice. All PCs must succeed on an Agility Reaction Roll or fall into the icy water, taking 3d10+5 direct magic damage.",
+            "en": "When crossing an ice sheet, a Frost Giant spots the PCs, and uses their “Freeze/Thaw” action to crack the ice. All PCs must succeed on an Agility Reaction Roll or fall into the icy water, taking 3d10+5 direct magic damage.",
             "ru": "При пересечении ледяного покрова Морозный Великан замечает персонажей и использует действие «Заморозить/Растопить», чтобы расколоть лёд. Все персонажи должны преуспеть в Броске Реакции на Проворность, иначе падают в ледяную воду, получая 3d10+5 прямого магического урона."
           },
           "prompt": {
@@ -5808,7 +5808,7 @@
             "ru": "Эхо Экоко"
           },
           "description": {
-            "en": "The PCs hear a bat-like screech echo through the tunnels. If they are not stealthy as they progress, summon an Ekoko. Otherwise, spend a Fear for the Ekoko to use its \"Screech\" action and detect the PCs.",
+            "en": "The PCs hear a bat-like screech echo through the tunnels. If they are not stealthy as they progress, summon an Ekoko. Otherwise, spend a Fear for the Ekoko to use its “Screech” action and detect the PCs.",
             "ru": "Персонажи слышат по туннелям летучемышиный визг эха. Если они продвигаются не скрытно, призовите Экоко. В противном случае потратьте Страх, чтобы Экоко применил действие «Визг» и обнаружил персонажей."
           },
           "prompt": {
@@ -5892,7 +5892,7 @@
             "ru": "Выживание в Диких Землях"
           },
           "description": {
-            "en": "PCs can navigate through the jungle by completing a progress countdown. Failed rolls extend the journey time, potentially diminishing supplies. During downtime, PCs can make an action roll to forage for food and water. On a success with Fear, roll a d6. On a 1, the food or water is tainted and all PCs that consume it contract Spirit Fever (see the \"Tropical Diseases\" action).",
+            "en": "PCs can navigate through the jungle by completing a progress countdown. Failed rolls extend the journey time, potentially diminishing supplies. During downtime, PCs can make an action roll to forage for food and water. On a success with Fear, roll a d6. On a 1, the food or water is tainted and all PCs that consume it contract Spirit Fever (see the “Tropical Diseases” action).",
             "ru": "Персонажи могут пройти через джунгли, завершив отсчёт прогресса. Провальные броски продлевают время пути, потенциально сокращая запасы. Во время отдыха персонажи могут совершить бросок действия, чтобы добыть еду и воду. При успехе со Страхом бросьте d6. При результате 1 еда или вода заражены, и все персонажи, употребившие их, заражаются Духовной Лихорадкой (см. действие «Тропические Болезни»)."
           },
           "prompt": {
@@ -6171,7 +6171,7 @@
             "ru": "Аномалии"
           },
           "description": {
-            "en": "Countdown (1d4). When the PCs enter the Valley of Death but are not dead, activate the countdown. When it triggers, summon three Death Wraiths drawn to the PCs' unnatural journey across the Veil.",
+            "en": "Countdown (1d4). When the PCs enter the Valley of Death but are not dead, activate the countdown. When it triggers, summon three Death Wraiths drawn to the PCs’ unnatural journey across the Veil.",
             "ru": "Отсчёт (1d4). Когда персонажи входят в Долину Смерти, не будучи мертвы, активируйте отсчёт. Когда он срабатывает, призовите трёх Смертных Призраков, привлечённых неестественным путешествием персонажей через Завесу."
           },
           "prompt": {
@@ -6529,7 +6529,7 @@
             "ru": "Когда персонажи впервые входят в логово, призовите Селахи-Мегалодона и Стаю Селахи, которые взбираются на борт корабля. Они пытаются захватить корабль, чтобы спастись от морского чудовища."
           },
           "prompt": {
-            "en": "What happened during the raiders' previous run-in with the sea monster?",
+            "en": "What happened during the raiders’ previous run-in with the sea monster?",
             "ru": "Что произошло во время предыдущей встречи налётчиков с морским чудовищем?"
           }
         },
@@ -6724,7 +6724,7 @@
       "potential_adversaries": {
         "en": [
           "Darkweave Spiders (Darkweave Crawler, Darkweave Spinner, Darkweave Swarmlings)",
-          "Miner Ghosts (Poltergeist, Will-o'-the-Wisps)",
+          "Miner Ghosts (Poltergeist, Will-o’-the-Wisps)",
           "Darkweave Queen"
         ],
         "ru": [
@@ -6756,7 +6756,7 @@
             "ru": "Лабиринт"
           },
           "description": {
-            "en": "The party must complete a Progress Countdown (4) to find their way through the mines. Each time a PC rolls with Hope while finding their way through, they discover one of the curiosities below:\n- An unmined vein of precious metals or gemstones\n- Various mining tools, including a broken (but mendable) mine cart made of adamantine\n- Psychic echoes of the miners' tragic end\n- The desiccated corpses of miners who lost their way in the tunnels\n- Tattered remnants of darkweave spider silk",
+            "en": "The party must complete a Progress Countdown (4) to find their way through the mines. Each time a PC rolls with Hope while finding their way through, they discover one of the curiosities below:\n- An unmined vein of precious metals or gemstones\n- Various mining tools, including a broken (but mendable) mine cart made of adamantine\n- Psychic echoes of the miners’ tragic end\n- The desiccated corpses of miners who lost their way in the tunnels\n- Tattered remnants of darkweave spider silk",
             "ru": "Чтобы найти дорогу через шахту, отряд должен завершить Отсчёт Прогресса (4). Каждый раз, когда персонаж выбрасывает результат с Надеждой, продвигаясь через шахту, он обнаруживает одну из диковинок ниже:\n- Неразработанная жила драгоценных металлов или самоцветов\n- Различные горняцкие инструменты, включая сломанную (но поддающуюся починке) вагонетку из адамантина\n- Психические отголоски трагической гибели шахтёров\n- Иссохшие тела шахтёров, заблудившихся в туннелях\n- Истрёпанные остатки паутинного шёлка"
           },
           "prompt": {
@@ -7322,7 +7322,7 @@
             "ru": "Все противники получают свойство «Неутомимый (2)»: их можно активировать до двух раз за ход Мастера. Тратьте Страх как обычно, чтобы их активировать."
           },
           "prompt": {
-            "en": "Where does these foes' newfound power come from? Is there any way to cut them off from it?",
+            "en": "Where does these foes’ newfound power come from? Is there any way to cut them off from it?",
             "ru": "Откуда взялась эта новообретённая сила врагов? Есть ли способ отрезать их от неё?"
           }
         },
@@ -7541,7 +7541,7 @@
             "ru": "Когда число побеждённых пиратов сравняется с числом персонажей в сцене, бросьте d6. При результате 5 или 6 пираты меняют тактику, захватывая местных жителей в плен и отступая на корабль, чтобы позже потребовать за них выкуп. Активируйте Отсчёт Последствий (4). Он уменьшается, когда персонаж совершает бросок действия. Когда он срабатывает, пираты уплывают вместе со своими жертвами."
           },
           "prompt": {
-            "en": "Who do the pirates deem the best captives, and why? What do they want in exchange for the captives' return?",
+            "en": "Who do the pirates deem the best captives, and why? What do they want in exchange for the captives’ return?",
             "ru": "Кого пираты считают лучшими пленниками и почему? Что они хотят получить в обмен на возвращение пленников?"
           }
         }
@@ -8367,7 +8367,7 @@
           "Chicken-Foot Hut",
           "Enchanted Defenses (Grotesque, Ravenous Mockery, Scarecrow)",
           "Valdenhax",
-          "The Witch’s Victims (Jack-o'-Lanterns, Redcap Biters)"
+          "The Witch’s Victims (Jack-o’-Lanterns, Redcap Biters)"
         ],
         "ru": [
           "Избушка на Курьих Ножках",
@@ -8410,7 +8410,7 @@
         {
           "type": "passive",
           "name": {
-            "en": "Witches' Brew",
+            "en": "Witches’ Brew",
             "ru": "Ведьмино Варево"
           },
           "description": {
@@ -8747,7 +8747,7 @@
             "ru": "Психическая Тасовка"
           },
           "description": {
-            "en": "When the PCs take a long rest, you can spend a Fear to swap their psyches. Collect all the players' character sheets, then shuffle and randomly redistribute them. Each character sheet comes with that PC’s Domain cards and player aids. A PC can regain their psyche with a successful Knowledge Roll, at which point they trade sheets with the player who has their original character sheet.",
+            "en": "When the PCs take a long rest, you can spend a Fear to swap their psyches. Collect all the players’ character sheets, then shuffle and randomly redistribute them. Each character sheet comes with that PC’s Domain cards and player aids. A PC can regain their psyche with a successful Knowledge Roll, at which point they trade sheets with the player who has their original character sheet.",
             "ru": "Когда персонажи совершают долгий отдых, вы можете потратить Страх, чтобы поменять местами их разумы. Соберите листы персонажей всех игроков, затем перетасуйте их и случайным образом раздайте заново. К каждому листу персонажа прилагаются карты Домена и игровые пособия этого персонажа. Персонаж может вернуть себе свою психику успешным броском Знания, после чего он меняется листами с игроком, у которого находится его исходный лист персонажа."
           },
           "prompt": {
@@ -9337,11 +9337,13 @@
       "potential_adversaries": {
         "en": [
           "Power Players (Arch-Necromancer, Demon Lord Berzug, Fire Titan Warlord, High Seraph, Monarch, Oracle of Doom, Vampire Lord)",
-          "Travelers and Residents (Any)"
+          "Travelers and Residents (Any)",
+          "Temporal Enforcer"
         ],
         "ru": [
           "Властные Игроки (Архинекромант, Демон-Владыка Берзуг, Военачальник Огненных Титанов, Высший Серафим, Монарх, Оракул Погибели, Владыка Вампиров)",
-          "Путешественники и Жители (Любые)"
+          "Путешественники и Жители (Любые)",
+          "Страж Времени"
         ]
       },
       "features": [
@@ -9352,7 +9354,7 @@
             "ru": "Невозможное на Каждом Шагу"
           },
           "description": {
-            "en": "Convergence is a nexus of gods, monsters, aliens, and all manner of dimension-hoppers. Because mortal life is generally beneath these beings' concern, PCs have disadvantage on action rolls to influence them unless they have leverage against them or know what the NPC cares about.",
+            "en": "Convergence is a nexus of gods, monsters, aliens, and all manner of dimension-hoppers. Because mortal life is generally beneath these beings’ concern, PCs have disadvantage on action rolls to influence them unless they have leverage against them or know what the NPC cares about.",
             "ru": "Конвергенция — это узел богов, чудовищ, инопланетян и всевозможных странников между измерениями. Поскольку смертная жизнь, как правило, ниже заботы этих существ, персонажи совершают броски действия, чтобы повлиять на них, с помехой, если только у них нет рычага влияния на них или они не знают, что заботит этого неигрового персонажа."
           },
           "prompt": {
@@ -9398,7 +9400,7 @@
           },
           "description": {
             "en": "Countdown (6). Because anything is possible in Convergence, the city maintains a labyrinthine bureaucracy that issues and enforces ordinances regarding all exchanges and interactions between the realms. When the party arrives in Convergence, activate the countdown. It ticks down when a PC does something that upsets the city’s delicate political equilibrium. When it triggers, the PCs become Wanted until they clear their names with the authorities. When a Wanted PC rolls with Fear, you can summon 1d4 Temporal Enforcers who appear within Very Close range, immediately take the spotlight, and try to apprehend the party.",
-            "ru": "Отсчёт (6). Поскольку в Конвергенции возможно всё, город поддерживает запутанную бюрократию, которая издаёт и обеспечивает соблюдение указов, регулирующих все обмены и взаимодействия между мирами. Когда отряд прибывает в Конвергенцию, активируйте отсчёт. Он уменьшается, когда персонаж делает что-то, нарушающее хрупкое политическое равновесие города. Когда он срабатывает, персонажи становятся Разыскиваемыми, пока не очистят своё имя перед властями. Когда Разыскиваемый персонаж выбрасывает результат со Страхом, вы можете призвать 1d4 Временных Стражей, которые появляются в пределах Очень Близкой дистанции, немедленно получают Активацию и пытаются схватить отряд."
+            "ru": "Отсчёт (6). Поскольку в Конвергенции возможно всё, город поддерживает запутанную бюрократию, которая издаёт и обеспечивает соблюдение указов, регулирующих все обмены и взаимодействия между мирами. Когда отряд прибывает в Конвергенцию, активируйте отсчёт. Он уменьшается, когда персонаж делает что-то, нарушающее хрупкое политическое равновесие города. Когда он срабатывает, персонажи становятся Разыскиваемыми, пока не очистят своё имя перед властями. Когда Разыскиваемый персонаж выбрасывает результат со Страхом, вы можете призвать 1d4 Стражей Времени, которые появляются в пределах Очень Близкой дистанции, немедленно получают Активацию и пытаются схватить отряд."
           },
           "prompt": {
             "en": "What has the party done (or what do they plan to do) that draws the attention and ire of the city officials? How can they fix the problem they caused?",
@@ -9571,7 +9573,7 @@
             "ru": "Море Мрака"
           },
           "description": {
-            "en": "This realm is a boundless silver ocean blanketed in a gray gloom with no visible stars or horizon. The subtle current pulls inexorably at the PCs' legs, but it’s too gentle to disturb the flat, mirrored surface of the water. Action rolls to navigate this realm have disadvantage.",
+            "en": "This realm is a boundless silver ocean blanketed in a gray gloom with no visible stars or horizon. The subtle current pulls inexorably at the PCs’ legs, but it’s too gentle to disturb the flat, mirrored surface of the water. Action rolls to navigate this realm have disadvantage.",
             "ru": "Это царство — безбрежный серебристый океан, укутанный серым сумраком без видимых звёзд или горизонта. Слабое течение неумолимо тянет персонажей за ноги, но оно слишком мягкое, чтобы потревожить плоскую, зеркальную поверхность воды. Броски действия для навигации по этому царству совершаются с помехой."
           },
           "prompt": {
@@ -10605,7 +10607,7 @@
             "ru": "Когда персонаж совершает бросок на Силу или Проворность, вы можете потратить Страх, чтобы дать ему помеху на этот бросок из-за вмешательства антигравитационного эффекта кристаллов."
           },
           "prompt": {
-            "en": "What nauseating effects do you feel from the fluctuating gravity? How do you anchor yourself to ameliorate the crystals' effects?",
+            "en": "What nauseating effects do you feel from the fluctuating gravity? How do you anchor yourself to ameliorate the crystals’ effects?",
             "ru": "Какие тошнотворные ощущения вы испытываете от колеблющейся гравитации? Как вы закрепляетесь, чтобы ослабить воздействие кристаллов?"
           }
         },
@@ -11458,7 +11460,7 @@
             "ru": "Из туманов вокруг корабля появляются 1d4+2 Сирены, пытающиеся заманить персонажей в воду. Тратьте Страх как обычно, чтобы дать им Активацию."
           },
           "prompt": {
-            "en": "How does the Sirens' alluring song sound to each PC? What do the Sirens want from the ship?",
+            "en": "How does the Sirens’ alluring song sound to each PC? What do the Sirens want from the ship?",
             "ru": "Как звучит для каждого персонажа завлекающая песнь Сирен? Что Сирены хотят получить от корабля?"
           }
         },
@@ -12807,7 +12809,7 @@
             "ru": "Пыльная буря"
           },
           "description": {
-            "en": "Spend a Fear to summon 1d4 Sparking Dust Devils at Close range of a chosen PC. Immediately spotlight one of these adversaries, and you can spend an additional Fear to automatically succeed on that adversary’s standard attack. Any PC affected by the Sparking Dust Devils' “Scourge” feature gains a Charge token.",
+            "en": "Spend a Fear to summon 1d4 Sparking Dust Devils at Close range of a chosen PC. Immediately spotlight one of these adversaries, and you can spend an additional Fear to automatically succeed on that adversary’s standard attack. Any PC affected by the Sparking Dust Devils’ “Scourge” feature gains a Charge token.",
             "ru": "Потратьте Страх, чтобы призвать 1d4 Искрящихся Пылевых Вихря на Средней дистанции от выбранного персонажа. Немедленно дайте Активацию одному из этих противников, и вы можете потратить дополнительный Страх, чтобы автоматически преуспеть в стандартной атаке этого противника. Любой персонаж, подвергшийся особенности Искрящихся Пылевых Вихрей «Бич», получает жетон Заряда."
           },
           "prompt": {
@@ -12885,7 +12887,7 @@
             "ru": "Персонажи могут расспросить призраков магов, учёных и изобретателей об исцелении части этой земли. Если у персонажа есть знания или предметы из Разрушенной Башни Мага, он может использовать их, чтобы получить преимущество на бросок Кости Надежды.\n- **Критический успех:** персонаж получает ясную информацию, которую может использовать, и получает дополнительную Надежду.\n- **Успех с Надеждой:** персонаж получает ясную информацию.\n- **Успех со Страхом:** персонаж получает смутную информацию. Он может отметить Стресс и совершить Бросок на Знание, чтобы попытаться её расшифровать.\n- **Любая неудача:** персонаж получает ложную информацию, которая только помешает ему. Если персонаж терпит неудачу со Страхом, он автоматически проваливает Бросок Реакции в особенности «Шёпот тайных знаний»."
           },
           "prompt": {
-            "en": "What was the goal of the spirits' work while living? What regrets keep them and their companions here? How can they undo the damage done to this world?",
+            "en": "What was the goal of the spirits’ work while living? What regrets keep them and their companions here? How can they undo the damage done to this world?",
             "ru": "Какова была цель работы духов при жизни? Какие сожаления удерживают их и их товарищей здесь? Как они могут исправить причинённый этому миру вред?"
           }
         },
@@ -14151,7 +14153,7 @@
             "ru": "Паразитический шёпот"
           },
           "description": {
-            "en": "When the PCs take a long rest you can spend 2 Fear to infect them with Mind Parasites. Collect all the players' character sheets, and temporarily amend the answer to up to two Connections. Additionally change one domain card for another from a different domain. When the PC uses the changed domain card, they can make an Instinct Reaction Roll. On a success, they recognise their memories have been altered, the parasite dies and the character returns to their original design.",
+            "en": "When the PCs take a long rest you can spend 2 Fear to infect them with Mind Parasites. Collect all the players’ character sheets, and temporarily amend the answer to up to two Connections. Additionally change one domain card for another from a different domain. When the PC uses the changed domain card, they can make an Instinct Reaction Roll. On a success, they recognise their memories have been altered, the parasite dies and the character returns to their original design.",
             "ru": "Когда персонажи берут Продолжительный отдых, вы можете потратить 2 Страха, чтобы заразить их Паразитами Разума. Соберите листы персонажей всех игроков и временно измените ответ на до двух Связей. Кроме того, замените одну карту домена другой картой из другого домена. Когда персонаж использует изменённую карту домена, он может сделать Бросок Реакции на Инстинкт. При успехе он понимает, что его воспоминания были изменены, паразит погибает, и персонаж возвращается к исходному облику."
           },
           "prompt": {
@@ -14597,12 +14599,14 @@
         "en": [
           "Dire Bat",
           "Vampire",
-          "Vault Guardians (Gaoler, Sentinel, Turret)"
+          "Vault Guardians (Gaoler, Sentinel, Turret)",
+          "Failed Experiment"
         ],
         "ru": [
           "Ужасная летучая мышь",
           "Вампир",
-          "Стражи Хранилища (Тюремщик, Дозорный, Турель)"
+          "Стражи Хранилища (Тюремщик, Дозорный, Турель)",
+          "Провальный Эксперимент"
         ]
       },
       "features": [
@@ -15278,7 +15282,7 @@
             "ru": "Газ в коридоре опасно горюч. Каждый раз, когда персонаж создаёт искру или огонь, он должен преуспеть в Броске Реакции на Искусность, иначе воспламенит газ в округе. Все персонажи и существа на Средней дистанции от источника получают 2d10+2 физического урона. Вы также можете потратить Страх, чтобы переместить персонажей на Дальнюю дистанцию друг от друга."
           },
           "prompt": {
-            "en": "What signs of the gases' volatility are visible? What inquisitive creatures are drawn by the noise?",
+            "en": "What signs of the gases’ volatility are visible? What inquisitive creatures are drawn by the noise?",
             "ru": "Какие признаки летучести газа заметны? Какие любопытные существа привлечены шумом?"
           }
         }
@@ -15350,7 +15354,7 @@
             "ru": "Роща сумеречных растений"
           },
           "description": {
-            "en": "A PC can make a Knowledge or Instinct Roll to identify plants worth harvesting. On a success with Hope, they find three of the below plants. On a success with Fear, they find two. On a failure, they can mark a Stress to find one.\n- Umbra Lily\n- Phantom Ferns\n- Gloomblossom Anemone\n- Thieves' Eelgrass",
+            "en": "A PC can make a Knowledge or Instinct Roll to identify plants worth harvesting. On a success with Hope, they find three of the below plants. On a success with Fear, they find two. On a failure, they can mark a Stress to find one.\n- Umbra Lily\n- Phantom Ferns\n- Gloomblossom Anemone\n- Thieves’ Eelgrass",
             "ru": "Персонаж может совершить Бросок на Знание или Инстинкт, чтобы определить растения, пригодные для сбора. При Успехе с Надеждой он находит три из перечисленных ниже растений. При Успехе со Страхом — два. При Неудаче он может отметить Стресс, чтобы найти одно.\n- Тенелилия\n- Призрачные Папоротники\n- Анемона Мрачноцвет\n- Воровской Взморник"
           },
           "prompt": {
@@ -15384,7 +15388,7 @@
             "ru": "Когда персонаж терпит Неудачу в Броске на Инстинкт, вы можете потратить Страх, чтобы призвать Теневого Удильщика, который появляется на Дальней дистанции от персонажа и немедленно получает Активацию."
           },
           "prompt": {
-            "en": "What form does the Shadowangler’s lure take? What figure from the PCs' past does it evoke?",
+            "en": "What form does the Shadowangler’s lure take? What figure from the PCs’ past does it evoke?",
             "ru": "Какую форму принимает приманка Теневого Удильщика? Какую фигуру из прошлого персонажа она вызывает в памяти?"
           }
         }
@@ -15543,7 +15547,7 @@
             "ru": "Гнетущая тьма"
           },
           "description": {
-            "en": "The consuming darkness saps creatures' spirit. Reduce the PCs' Hope Die to a d10 while in this environment.",
+            "en": "The consuming darkness saps creatures’ spirit. Reduce the PCs’ Hope Die to a d10 while in this environment.",
             "ru": "Всепоглощающая тьма истощает дух существ. Пока персонажи находятся в этом окружении, их Кость Надежды уменьшается до d10."
           },
           "prompt": {
@@ -16084,7 +16088,7 @@
             "ru": "Когда игрок терпит неудачу в броске, вы можете потратить Страх, чтобы призвать Ведьму Терзаний и 2d4 Стай Адских Псов."
           },
           "prompt": {
-            "en": "What smells or sounds alert you to the hounds' arrival? Why is the witch determined to destroy you?",
+            "en": "What smells or sounds alert you to the hounds’ arrival? Why is the witch determined to destroy you?",
             "ru": "Какие запахи или звуки предупреждают вас о прибытии гончих? Почему ведьма так решительно настроена уничтожить вас?"
           }
         }
@@ -18647,7 +18651,7 @@
             "ru": "Теневой Колодец"
           },
           "description": {
-            "en": "PCs who enter within Close range of the Well can make a Knowledge Roll to try to determine a way to close it.\n• On a Success. They know light is the key. The party must create a number of light sources equal to three times the number of PCs simultaneously within Close range of the Well. A torch counts as one. A magical light source from an item or class feature counts as two. A light source from a domain ability counts as two per level of the card.\n• On a Failure. They know they need light, but how much of it is uncertain. The PC can mark a Stress to repeat the roll with Advantage. If they fail a second time, they must mark another Stress and cannot attempt again.",
+            "en": "PCs who enter within Close range of the Well can make a Knowledge Roll to try to determine a way to close it.\n• **On a Success:** They know light is the key. The party must create a number of light sources equal to three times the number of PCs simultaneously within Close range of the Well. A torch counts as one. A magical light source from an item or class feature counts as two. A light source from a domain ability counts as two per level of the card.\n• **On a Failure:** They know they need light, but how much of it is uncertain. The PC can mark a Stress to repeat the roll with Advantage. If they fail a second time, they must mark another Stress and cannot attempt again.",
             "ru": "Персонажи, вошедшие в пределы Средней дистанции от Колодца, могут совершить бросок Знания, чтобы попытаться определить способ его закрыть.\n• **При успехе:** они узнают, что ключ — это свет. Группа должна создать число источников света, равное утроенному числу персонажей, одновременно находящихся в пределах Средней дистанции от Колодца. Факел считается за один. Магический источник света от предмета или свойства класса считается за два. Источник света от способности карты домена считается за два за каждый уровень карты.\n• **При неудаче:** они узнают, что нужен свет, но неясно, сколько именно. Персонаж может отметить Стресс, чтобы повторить бросок с Преимуществом. Если он проваливает его во второй раз, он должен отметить ещё один Стресс и не может повторить попытку снова."
           },
           "prompt": {
@@ -19460,10 +19464,6 @@
           "description": {
             "en": "Countdown (Loop 5). When the environment first takes the spotlight, activate the countdown. It ticks down each time a PC fails a roll. When it triggers, all PCs in the scene must succeed on an Instinct Reaction Roll or mark a Stress as images of their past failures haunt them.",
             "ru": "Отсчёт (Цикл 5). Когда окружение впервые получает Активацию, активируйте отсчёт. Он уменьшается каждый раз, когда персонаж проваливает бросок. Когда он срабатывает, все персонажи на сцене должны совершить успешный Бросок Реакции на Инстинкт или отметить Стресс, поскольку их преследуют образы прошлых неудач."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -19475,10 +19475,6 @@
           "description": {
             "en": "The Hakturi Mother reveals themself to the party, you gain 2 Fear and all Hakturi in the scene gain a friend token. The spotlight shifts to the Hakturi Mother who immediately uses their “Hypnotic Pollen” action without requiring a Fear to be spent on the feature.",
             "ru": "Мать Хактури раскрывает себя группе, вы получаете 2 Страха, и все Хактури на сцене получают жетон друга. Активация переходит к Матери Хактури, которая немедленно использует своё действие «Гипнотическая Пыльца», не тратя на это свойство Страх."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -19536,10 +19532,6 @@
           "description": {
             "en": "Wrecks of ships taken down by the Naga litter the sea floor. PCs can make an Instinct or Knowledge Roll to discover more about a wreckage.\n• **Critical Success:** Gain information from Success with Hope and an appropriate treasure.\n• **Success with Hope:** The name and origin of the ship, and what kind of ship it was, types of cargo it might have carried, perhaps even signs pointing the party toward their goal.\n• **Success with Fear:** They find the name of the ship and what cargo it held, but all the items of worth are gone. When the “Patrols” reaction triggers, a creature of your choice has a Tier 2 weapon in their possession.\n• **Failure with Hope:** Mark a Stress but lean on a character’s goals (perhaps by pointing the way toward their goal).\n• **Failure with Fear:** Activate “Boiling Fury” action below.",
             "ru": "Обломки кораблей, потопленных Нагами, усеивают морское дно. Персонажи могут совершить бросок Инстинкта или Знания, чтобы узнать больше об обломках.\n• **Критический успех:** получите информацию как при Успехе с Надеждой и подходящее сокровище.\n• **Успех с Надеждой:** имя и происхождение корабля, каким он был, какой груз мог перевозить, возможно, даже знаки, указывающие группе путь к их цели.\n• **Успех со Страхом:** они находят имя корабля и то, какой груз он вёз, но все ценные вещи пропали. Когда срабатывает реакция «Патрули», выбранное вами существо имеет при себе оружие 2 ранга.\n• **Неудача с Надеждой:** отметьте Стресс, но обопритесь на цели персонажа (например, указав путь к его цели).\n• **Неудача со Страхом:** активируйте действие «Кипящая Ярость» ниже."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -20870,10 +20862,6 @@
           "description": {
             "en": "If threatened or startled, the death butterflies launch from the firs and attack as a swarm.",
             "ru": "Если их потревожить или напугать, бабочки смерти взлетают с пихт и атакуют роем."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -20944,10 +20932,6 @@
           "description": {
             "en": "A translucent green wall bars entrance to the Tower grounds, guarded by illusory (harmless) floating eyes. The only way through is by sacrificing an eye golem’s largest eye or each character marks 2 Stress.",
             "ru": "Полупрозрачная зелёная стена преграждает вход на территорию Башни, охраняемая иллюзорными (безобидными) парящими глазами. Единственный способ пройти — пожертвовать самым большим глазом голема-глаза, либо каждый персонаж отмечает 2 Стресса."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -20959,10 +20943,6 @@
           "description": {
             "en": "The stairs between levels are made from translucent blue smoke given solid shape. On a failure or success with Fear, the Moonlit King can use the Orb of Rule to dispel or restore these stairs using a swift action.",
             "ru": "Лестницы между уровнями сделаны из полупрозрачного синего дыма, обретшего твёрдую форму. При неудаче или успехе со Страхом Лунный Король может использовать Сферу Власти, чтобы быстрым действием развеять или восстановить эти лестницы."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -20989,10 +20969,6 @@
           "description": {
             "en": "The audience chamber is crisscrossed with scattered moonbeams where lunar devils lurk.",
             "ru": "Тронный зал пересечён рассеянными лунными лучами, где таятся лунные бесы."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22194,7 +22170,7 @@
       },
       "impulses": {
         "en": [
-          "Stifle the heroes' efforts",
+          "Stifle the heroes’ efforts",
           "keep everyone on sidewalks",
           "trade gold for illicit goods"
         ],
@@ -22228,10 +22204,6 @@
           "description": {
             "en": "Rolls to follow a target through the city streets are made with disadvantage.",
             "ru": "Броски, чтобы проследить за целью по городским улицам, совершаются с помехой."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22243,10 +22215,6 @@
           "description": {
             "en": "Spend a Fear to make each PC make an Instinct Reaction Roll. On a failure they add +2 to their Fear dice until they roll with Hope or leave this environment.",
             "ru": "Потратьте Страх, чтобы каждый персонаж совершил Бросок Реакции на Инстинкт. При неудаче он добавляет +2 к своей кости Страха, пока не выбросит результат с Надеждой или не покинет это окружение."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22258,10 +22226,6 @@
           "description": {
             "en": "Once per scene, gain a Fear to make a dubious peddler approach the party with a coat full of Mysterious Vials. PCs can purchase a Mysterious Vial consumable for 1 handful gold. A PC can drink the Mysterious Vial to roll a d6. On a result of 1 they mark a Stress. On a result of 2–5 they clear 1 HP and 1 Stress. On a result of 6, they gain advantage on attack rolls until the end of the scene.",
             "ru": "Раз за сцену получите Страх, чтобы к группе подошёл сомнительный торговец с плащом, полным Загадочных Флаконов. Персонажи могут купить расходник Загадочный Флакон за 1 горсть золота. Персонаж может выпить Загадочный Флакон, бросив d6. При результате 1 он отмечает Стресс. При результате 2–5 он снимает 1 Рану и 1 Стресс. При результате 6 он получает преимущество на броски атаки до конца сцены."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22273,10 +22237,6 @@
           "description": {
             "en": "Spend a Fear during a police raid, gang violence or other event that affects citizens to create a riot. Have the PCs make an Agility Reaction Roll as a crowd charges towards them. On a success they mark a Stress. On a failure they mark a HP as they are injured by the stampede.",
             "ru": "Потратьте Страх во время полицейского рейда, бандитской разборки или другого события, затрагивающего горожан, чтобы вызвать беспорядки. Пусть персонажи совершат Бросок Реакции на Проворность, пока толпа несётся на них. При успехе они отмечают Стресс. При неудаче они отмечают Рану, получив травму от давки."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22330,10 +22290,6 @@
           "description": {
             "en": "If the PCs take a rest in the lounge or rooms of the speakeasy, they add +1 to the results of any downtime moves.",
             "ru": "Если персонажи отдыхают в зале или комнатах спикизи, они добавляют +1 к результатам любых Ходов Отдыха."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22345,10 +22301,6 @@
           "description": {
             "en": "PCs investigating a crime have -1 on Instinct and Presence Rolls to find clues until they roll with Hope. On a success, they find information about one of the current clientele. On a failure, they learn a piece of information about one of the current clientele but lose a handful of gold.",
             "ru": "Персонажи, расследующие преступление, получают -1 к броскам Инстинкта и Влияния для поиска улик, пока не выбросят результат с Надеждой. При успехе они находят сведения об одном из нынешних посетителей. При неудаче они узнают сведения об одном из нынешних посетителей, но теряют горсть золота."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22360,10 +22312,6 @@
           "description": {
             "en": "Spend a Fear to initiate a drinking contest. Each PC that enters must make a Presence Roll to keep drinking and not throw up. Whoever rolls highest wins, and gains advantage on Presence Rolls until the end of the scene. PCs not taking part can bet gold on who the winner will be, and double the gold they bet if they’re correct.",
             "ru": "Потратьте Страх, чтобы устроить питейное состязание. Каждый вступивший персонаж должен совершить бросок Влияния, чтобы продолжать пить и не стошнить. Побеждает тот, кто выбросил наибольший результат, и получает преимущество на броски Влияния до конца сцены. Персонажи, не участвующие в состязании, могут поставить золото на победителя и удвоить ставку, если угадают верно."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22421,10 +22369,6 @@
           "description": {
             "en": "Start a Lost Countdown (6) that ticks down every time a PC succeeds on a roll to navigate the woods. When the countdown triggers, the PCs escape the woods. While the countdown is active, the PCs must mark a Stress to spend Hope.",
             "ru": "Начните Отсчёт Заблудившихся (6), который уменьшается каждый раз, когда персонаж преуспевает в броске на навигацию по лесу. Когда отсчёт срабатывает, персонажи выбираются из леса. Пока отсчёт активен, персонажи должны отметить Стресс, чтобы потратить Надежду."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22436,10 +22380,6 @@
           "description": {
             "en": "If a PC attempts to communicate with an animal to ask for directions, spend a Fear to make the animal give them bad directions and tick the Lost Countdown die up by 2.",
             "ru": "Если персонаж пытается пообщаться с животным, чтобы спросить дорогу, потратьте Страх, чтобы животное дало неверные указания, и увеличьте кость Отсчёта Заблудившихся на 2."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22495,10 +22435,6 @@
           "description": {
             "en": "If a PC fails a Strength or Agility Roll with Fear, a floor or wall collapses and they take 2d6+1 physical damage. All creatures have advantage on rolls to break down doors or walls.",
             "ru": "Если персонаж проваливает бросок Силы или Проворности со Страхом, пол или стена обрушивается, и он получает 2d6+1 физического урона. Все существа получают преимущество на броски, чтобы выбить двери или стены."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22510,10 +22446,6 @@
           "description": {
             "en": "Spend a Fear to cause the building to creak or shudder. Each PC must make an Instinct Reaction Roll. On a failure they mark a Stress and lose a Hope.",
             "ru": "Потратьте Страх, чтобы здание заскрипело или содрогнулось. Каждый персонаж должен совершить Бросок Реакции на Инстинкт, при неудаче отмечает Стресс и теряет Надежду."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22577,10 +22509,6 @@
           "description": {
             "en": "PCs pay a handful of gold to fight adversaries. When PCs roll with Hope, they take a Favor token. When PCs roll with Fear, place a Favor token on this stat block. Adversaries have a bonus to damage thresholds equal to the number of Favor tokens on this stat block. If victorious, the PCs gain handfuls of gold equal to their entrance fee times the amount of Favor tokens they have.",
             "ru": "Персонажи платят горсть золота, чтобы сразиться с противниками. Когда персонажи выбрасывают результат с Надеждой, они забирают жетон Расположения. Когда персонажи выбрасывают результат со Страхом, поместите жетон Расположения на этот статблок. Противники получают бонус к порогам урона, равный числу жетонов Расположения на этом статблоке. В случае победы персонажи получают золото в горстях, равное их вступительному взносу, умноженному на число имеющихся у них жетонов Расположения."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22592,10 +22520,6 @@
           "description": {
             "en": "Spend a Fear to turn the crowd against the PCs. Every PC fighting in the pit makes a Presence Roll to get the crowd back on their side. If any PCs fail, they lose a Favor token.",
             "ru": "Потратьте Страх, чтобы настроить толпу против персонажей. Каждый персонаж, сражающийся в яме, совершает бросок Влияния, чтобы вернуть толпу на свою сторону. Если кто-то из персонажей проваливает бросок, они теряют жетон Расположения."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22649,10 +22573,6 @@
           "description": {
             "en": "Spend a Fear to make each PC mark 2 Stress as they encounter a horrifying gravesite that makes their skin crawl. Spend an additional Fear to add a mysterious supernatural presence to the gravesite, forcing all PCs to lose a Hope.",
             "ru": "Потратьте Страх, чтобы каждый персонаж отметил 2 Стресса, наткнувшись на жуткое место захоронения, от которого мурашки бегут по коже. Потратьте дополнительный Страх, чтобы добавить к месту захоронения таинственное сверхъестественное присутствие, заставив всех персонажей потерять Надежду."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22664,10 +22584,6 @@
           "description": {
             "en": "Spend a Fear if a PC touches the bones that line the walls to make the wall collapse. The PC must make an Agility Reaction Roll as the wall falls on them. On a failure they mark 1 Hit Point and 1 Stress, and are Restrained until they or another PC succeed on a Strength or Finesse Roll to dig them out.",
             "ru": "Потратьте Страх, если персонаж касается костей, выстилающих стены, чтобы стена обрушилась. Персонаж должен совершить Бросок Реакции на Проворность, пока на него падает стена. При неудаче он отмечает 1 Рану и 1 Стресс и становится Обездвиженным, пока он или другой персонаж не преуспеет в броске Силы или Искусности, чтобы его откопать."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22727,10 +22643,6 @@
           "description": {
             "en": "Once per scene, a PC can make a Knowledge Roll to find a vein to mine and roll 1d6. Place that number of tokens on this stat block. After a vein is located, a PC can make a Strength or Finesse Roll to mine it. On a success, remove a token, and they gain a Radiating Ore worth two handfuls of gold. PCs mark a Stress for each Radiating Ore they carry, which cannot be cleared until they remove the Radiating Ore from their inventory.",
             "ru": "Раз за сцену персонаж может совершить бросок Знания, чтобы найти жилу для разработки, и бросить 1d6. Поместите на этот статблок столько жетонов. После того как жила найдена, персонаж может совершить бросок Силы или Искусности, чтобы её разработать. При успехе уберите жетон, и персонаж получает Излучающую Руду стоимостью в две горсти золота. Персонажи отмечают Стресс за каждую Излучающую Руду, которую несут; он не снимается, пока они не избавятся от Излучающей Руды в своём инвентаре."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22742,10 +22654,6 @@
           "description": {
             "en": "The Security Countdown (6) ticks down whenever a PC rolls to mine an ore vein; on a failure the die ticks down 2. When the countdown triggers, security forces descend on the heroes and demand they give up any ore mined.",
             "ru": "Отсчёт Охраны (6) уменьшается каждый раз, когда персонаж совершает бросок, чтобы разработать жилу руды; при неудаче кость уменьшается на 2. Когда отсчёт срабатывает, силы охраны спускаются на героев и требуют отдать всю добытую руду."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22757,10 +22665,6 @@
           "description": {
             "en": "Spend a Fear to make all PCs with a Spellcast trait make a Reaction Roll using that trait. On a failure, they roll a d4 and trigger one of these effects depending on their result:\n- **1.** They take 3d6+3 magic damage.\n- **2.** They cannot use any spells until they leave this environment.\n- **3.** A Minor Chaos Elemental appears and attacks.\n- **4.** They become a conduit, and every creature within Close range takes 3d6+3 magic damage.",
             "ru": "Потратьте Страх, чтобы все персонажи с чертой Заклинателя совершили Бросок Реакции этой чертой. При неудаче они бросают d4 и запускают один из следующих эффектов в зависимости от результата:\n- **1.** Они получают 3d6+3 магического урона.\n- **2.** Они не могут использовать никакие заклинания, пока не покинут это окружение.\n- **3.** Появляется Малый Элементаль Хаоса и атакует.\n- **4.** Они становятся проводником, и каждое существо в пределах Средней дистанции получает 3d6+3 магического урона."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22772,10 +22676,6 @@
           "description": {
             "en": "When a PC fails a roll to mine a vein, spend a Fear to make them mark a HP.",
             "ru": "Когда персонаж проваливает бросок, чтобы разработать жилу, потратьте Страх, чтобы он отметил Рану."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22787,10 +22687,6 @@
           "description": {
             "en": "If a PC holding at least one Radiating Ore takes Major or Severe damage, spend 2 Fear to remove all Radiating Ore from their inventory as they detonate. Each PC affected in this way marks a HP for each Radiating Ore lost, as does any creature within Very Close range of them.",
             "ru": "Если персонаж, держащий хотя бы одну Излучающую Руду, получает Ощутимый или Тяжёлый урон, потратьте 2 Страха, чтобы убрать всю Излучающую Руду из его инвентаря, пока она детонирует. Каждый затронутый таким образом персонаж отмечает Рану за каждую потерянную Излучающую Руду, как и любое существо в пределах Очень Близкой дистанции от него."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22846,10 +22742,6 @@
           "description": {
             "en": "There are four flasks of different liquids on the counter. If a PC decides to drink one they describe the look and taste of the liquid and roll a d4. The following results occur:\n- **1.** Their highest and lowest ability score swap until they rest.\n- **2.** They gain a +2 bonus to their highest ability score until they rest.\n- **3.** They are Petrified. They become immune to physical damage, mark 1 Stress, and are Restrained until the end of the scene.\n- **4.** They are Vulnerable, with advantage on attack rolls until they rest.",
             "ru": "На столе стоят четыре колбы с разными жидкостями. Если персонаж решает выпить одну из них, он описывает вид и вкус жидкости и бросает d4. Происходит следующее:\n- **1.** Его наивысшая и наинизшая характеристики меняются местами до следующего отдыха.\n- **2.** Он получает бонус +2 к своей наивысшей характеристике до следующего отдыха.\n- **3.** Он становится Окаменевшим. Он получает иммунитет к физическому урону, отмечает 1 Стресс и становится Обездвиженным до конца сцены.\n- **4.** Он становится Уязвимым, с преимуществом на броски атаки до следующего отдыха."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22861,10 +22753,6 @@
           "description": {
             "en": "A PC can attempt to repair the power source by making a Knowledge Roll. On a success, place a token on this stat block as one of six lights power up. If there are at least three tokens on this stat block the power switch lights up and PCs can power up the construct. If there are six tokens on this stat block the construct automatically powers up.",
             "ru": "Персонаж может попытаться починить источник питания, совершив бросок Знания. При успехе поместите жетон на этот статблок, когда загорается один из шести огней. Если на этом статблоке есть хотя бы три жетона, включатель питания загорается, и персонажи могут запитать конструкт. Если на этом статблоке шесть жетонов, конструкт запитывается автоматически."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22876,10 +22764,6 @@
           "description": {
             "en": "Spend a Fear to make each PC make an Agility Reaction Roll. On a failure they take 3d8+6 magic damage.",
             "ru": "Потратьте Страх, чтобы каждый персонаж совершил Бросок Реакции на Проворность. При неудаче он получает 3d8+6 магического урона."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22891,10 +22775,6 @@
           "description": {
             "en": "When the construct powers up, spend all tokens on this stat block and gain an equal number of Fear. The construct awakens and answers a number of questions about its creator or the lab equal to the number of tokens spent. Then, the power source fails and the construct goes haywire.",
             "ru": "Когда конструкт запитывается, потратьте все жетоны на этом статблоке и получите равное им число Страха. Конструкт пробуждается и отвечает на число вопросов о своём создателе или лаборатории, равное числу потраченных жетонов. Затем источник питания выходит из строя, и конструкт выходит из-под контроля."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22906,10 +22786,6 @@
           "description": {
             "en": "When the power source fails, start a Self Destruct Countdown (6) that ticks down every time a PC rolls with Fear as they attempt to escape the lab. Each PC must make an action roll to escape the environment. On a failure they may make another attempt at +1 Difficulty. When the countdown triggers, the lab detonates, and any PCs still inside take 4d10+4 damage.",
             "ru": "Когда источник питания выходит из строя, начните Отсчёт Самоуничтожения (6), который уменьшается каждый раз, когда персонаж выбрасывает результат со Страхом, пытаясь сбежать из лаборатории. Каждый персонаж должен совершить бросок действия, чтобы покинуть окружение. При неудаче он может совершить ещё одну попытку с +1 к Сложности. Когда отсчёт срабатывает, лаборатория взрывается, и все персонажи, оставшиеся внутри, получают 4d10+4 урона."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -22969,10 +22845,6 @@
           "description": {
             "en": "PCs hoping to traverse the roads or skies will need a vehicle. There are many available, which fall into three categories: Speed, Storage, Sturdy. The vehicle takes 1 HP damage if any of its passengers takes Major or Severe damage, or if a PC fails with Fear. If the vehicle marks its last HP, it crashes and each passenger takes Severe damage.\n- Speed. 7 HP. You can bypass Hazardous Journey without paying the Hope cost twice per session.\n- Storage. 9 HP. You can store a large object, but the cost to bypass Hazardous Journey is 2 Hope each.\n- Sturdy. 11 HP. Sturdy vehicles only take damage if their passengers take Severe damage or fail with Fear.",
             "ru": "Персонажам, надеющимся передвигаться по дорогам или небу, понадобится транспорт. Их много в наличии, они делятся на три категории: Скорость, Вместимость, Прочность. Транспорт получает 1 Рану, если кто-то из пассажиров получает Ощутимый или Тяжёлый урон, либо если персонаж проваливает бросок со Страхом. Если транспорт отмечает свою последнюю Рану, он разбивается, и каждый пассажир получает Тяжёлый урон.\n- Скорость. 7 Ран. Вы можете дважды за сессию миновать Опасное Путешествие, не платя стоимость Надеждой.\n- Вместимость. 9 Ран. Вы можете хранить крупный предмет, но стоимость минования Опасного Путешествия составляет 2 Надежды каждый раз.\n- Прочность. 11 Ран. Прочный транспорт получает урон, только если пассажиры получают Тяжёлый урон или проваливают бросок со Страхом."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22984,10 +22856,6 @@
           "description": {
             "en": "Start a Trip Countdown (4) that ticks down every time the PCs succeed on a roll to overcome the Hazardous Journey. If the destination is far away, make the countdown (6). When the countdown triggers, the PCs have reached their destination.",
             "ru": "Начните Отсчёт Поездки (4), который уменьшается каждый раз, когда персонажи преуспевают в броске, чтобы преодолеть Опасное Путешествие. Если пункт назначения далеко, сделайте отсчёт (6). Когда отсчёт срабатывает, персонажи достигают пункта назначения."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -22999,10 +22867,6 @@
           "description": {
             "en": "Roll a d4 to choose an option below. Ask the PCs how they’d like to overcome the issue and make a group action roll. PCs may spend 1 Hope each to bypass the group action roll.\n- **1.** Upcoming Traffic. On a failure, tick the countdown up 1 as the PCs get caught in a traffic jam.\n- **2.** Factory Smog. On a failure, each PC marks a Stress as they breathe in toxic gasses. Mark a Vehicle HP.\n- **3.** Wild Ride. On a failure, each PC takes 3d6+4 physical damage as they swerve to dodge something, throwing them into obstacles. If over half the PCs fail the group action roll, tick the countdown up 1.\n- **4.** Grinding Sound. On a failure, mark 2 Vehicle HP as something goes wrong with the vehicle. If more than half the PCs fail the group action roll, tick the countdown up 1 as they pull over to investigate.",
             "ru": "Бросьте d4, чтобы выбрать один из вариантов ниже. Спросите персонажей, как они хотели бы преодолеть эту проблему, и совершите групповой бросок действия. Персонажи могут потратить по 1 Надежде каждый, чтобы миновать групповой бросок действия.\n- **1.** Затор Впереди. При неудаче увеличьте отсчёт на 1, поскольку персонажи попадают в пробку.\n- **2.** Заводской Смог. При неудаче каждый персонаж отмечает Стресс, вдыхая токсичные газы. Отметьте Рану Транспорта.\n- **3.** Дикая Езда. При неудаче каждый персонаж получает 3d6+4 физического урона, уворачиваясь от чего-то и врезаясь в препятствия. Если больше половины персонажей проваливают групповой бросок действия, увеличьте отсчёт на 1.\n- **4.** Скрежещущий Звук. При неудаче отметьте 2 Раны Транспорта, поскольку с ним что-то не так. Если больше половины персонажей проваливают групповой бросок действия, увеличьте отсчёт на 1, поскольку они останавливаются, чтобы проверить."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -23014,10 +22878,6 @@
           "description": {
             "en": "If the PCs bypass Hazardous Journey, spend a Fear to have the cops pull them over. Each passenger loses a bag of gold and marks a HP. PCs can choose instead to tick up the countdown by 2 to lose cops in the city.",
             "ru": "Если персонажи минуют Опасное Путешествие, потратьте Страх, чтобы полиция их остановила. Каждый пассажир теряет мешочек золота и отмечает Рану. Персонажи могут вместо этого увеличить отсчёт на 2, чтобы оторваться от полиции в городе."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -23077,10 +22937,6 @@
           "description": {
             "en": "Moving through this space is mentally taxing. Creatures cannot clear Stress while inside this environment.",
             "ru": "Передвижение через это пространство изматывает разум. Существа не могут снимать Стресс, пока находятся внутри этого окружения."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -23092,10 +22948,6 @@
           "description": {
             "en": "When a PC opens an interdimensional door, roll a d8 to choose an option below and narrate what they find inside. A PC must succeed on three action rolls to escape a room.\n- **1.** PCs leave this scene and enter a Pitched Battle environment in a medieval fantasy world.\n- **2.** Each time a PC fails a roll to escape this realm of agony, they mark 1 HP.\n- **3.** PCs leave this scene and enter a Chaos Realm environment in a bizarre astral plane.\n- **4.** The door leads to a nonmagical room in the Interdimensional Building.\n- **5.** PCs leave this scene and enter a Necromancer’s Ossuary environment elsewhere in the city.\n- **6.** Each time a PC rolls with Fear to escape this nightmarish shadow plane, take an extra Fear.\n- **7.** PCs can make action rolls to harvest strange fruit from this garden of plenty. On a success, they clear 3 HP. On a failure, they mark 1 HP.\n- **8.** PCs find themselves trapped in a wicker prison, about to be burned alive by a cult (any Cult members) along with d4 other prisoners.",
             "ru": "Когда персонаж открывает межпространственную дверь, бросьте d8, чтобы выбрать один из вариантов ниже, и опишите, что он находит внутри. Персонаж должен преуспеть в трёх бросках действия, чтобы выбраться из комнаты.\n- **1.** Персонажи покидают эту сцену и попадают в окружение «Решающая Битва» в средневековом фэнтезийном мире.\n- **2.** Каждый раз, когда персонаж проваливает бросок, чтобы сбежать из этого царства мучений, он отмечает 1 Рану.\n- **3.** Персонажи покидают эту сцену и попадают в окружение «Царство Хаоса» в причудливом астральном плане.\n- **4.** Дверь ведёт в немагическую комнату в Межпространственном Здании.\n- **5.** Персонажи покидают эту сцену и попадают в окружение «Склеп Некроманта» где-то ещё в городе.\n- **6.** Каждый раз, когда персонаж выбрасывает результат со Страхом, пытаясь сбежать из этого кошмарного теневого плана, вы получаете дополнительный Страх.\n- **7.** Персонажи могут совершать броски действия, чтобы собрать странные плоды в этом саду изобилия. При успехе они снимают 3 Раны. При неудаче они отмечают 1 Рану.\n- **8.** Персонажи оказываются в плетёной тюрьме, готовые быть сожжёнными заживо культом (любые члены культа) вместе с d4 другими пленниками."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -23107,10 +22959,6 @@
           "description": {
             "en": "If a PC enters a room, begin a Lost Forever Countdown (4) that ticks down every time a PC rolls with Fear in that environment. When the countdown triggers, the door closes and the PC is stuck between dimensions until they can be rescued or find a way out themselves.",
             "ru": "Если персонаж входит в комнату, начните Отсчёт Потерянных Навсегда (4), который уменьшается каждый раз, когда персонаж выбрасывает результат со Страхом в этом окружении. Когда отсчёт срабатывает, дверь закрывается, и персонаж застревает между измерениями, пока его не спасут или он сам не найдёт выход."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -23646,7 +23494,7 @@
           },
           "description": {
             "en": "Determining how well the trip through the Stream Fold goes requires a Progress Countdown (6). It ticks down according to the following criteria when the PCs make an Action Roll to program the drive and/or reach a launch point:\n- **Critical Success:** Tick up 1, and the countdown cannot tick down for the rest of the scene\n- **Success with Hope:** No advancement\n- **Success with Fear:** Tick down 1\n- **Failure with Hope:** Tick down 2\n- **Failure with Fear:** Tick down 3\n\nWhen the ship enters the Stream Fold:\n- If the countdown is 6, the trip goes exceedingly well. It takes half as long as expected, and each PC chooses to take a free short rest downtime move or work on a long-term project.\n- If the countdown is 5 or lower, roll a d6; if the result is equal to or less than the current countdown, the PCs choose one: the trip takes half as long as expected; one PC takes a free short rest downtime move; one PC works on a long-term project; if the result exceeds the current countdown, the GM chooses one: the trip takes twice as long as expected; 1d3 weapons or systems on the ship glitch and are non-operational until fixed; gain 1d4 + Tier Fear.",
-            "ru": "Определение того, насколько удачно пройдёт путешествие сквозь Складку Потока, требует Отсчёта Прогресса (6). Он уменьшается по следующим критериям, когда персонажи совершают бросок действия, чтобы запрограммировать двигатель и/или достичь точки старта:\n- **Критический успех:** Увеличить на 1, и до конца сцены отсчёт не может уменьшаться\n- **Успех с Надеждой:** Без изменений\n- **Успех со Страхом:** Уменьшить на 1\n- **Неудача с Надеждой:** Уменьшить на 2\n- **Неудача со Страхом:** Уменьшить на 3\n\nКогда корабль входит в Складку Потока:\n- Если отсчёт равен 6, путешествие проходит исключительно хорошо. Оно занимает вдвое меньше ожидаемого времени, и каждый персонаж выбирает бесплатный ход короткого отдыха или работу над долгосрочным проектом.\n- Если отсчёт 5 или ниже, бросьте d6.\n- Если результат равен текущему значению отсчёта или меньше, персонажи выбирают один вариант: путешествие занимает вдвое меньше ожидаемого времени; один персонаж получает бесплатный ход короткого отдыха; один персонаж работает над долгосрочным проектом.\n- Если результат превышает текущее значение отсчёта, Мастер выбирает один вариант: путешествие занимает вдвое больше ожидаемого времени; 1d3 оружия или систем корабля выходят из строя и не работают, пока их не починят; получите 1d4 + Ранг Страха."
+            "ru": "Определение того, насколько удачно пройдёт путешествие сквозь Складку Потока, требует Отсчёта Прогресса (6). Он уменьшается по следующим критериям, когда персонажи совершают бросок действия, чтобы запрограммировать двигатель и/или достичь точки старта:\n- **Критический успех:** Увеличить на 1, и до конца сцены отсчёт не может уменьшаться\n- **Успех с Надеждой:** Без изменений\n- **Успех со Страхом:** Уменьшить на 1\n- **Неудача с Надеждой:** Уменьшить на 2\n- **Неудача со Страхом:** Уменьшить на 3\n\nКогда корабль входит в Складку Потока:\n- Если отсчёт равен 6, путешествие проходит исключительно хорошо. Оно занимает вдвое меньше ожидаемого времени, и каждый персонаж выбирает бесплатный ход короткого отдыха или работу над долгосрочным проектом.\n- Если отсчёт 5 или ниже, бросьте d6; если результат равен текущему значению отсчёта или меньше, персонажи выбирают один вариант: путешествие занимает вдвое меньше ожидаемого времени; один персонаж получает бесплатный ход короткого отдыха; один персонаж работает над долгосрочным проектом; если результат превышает текущее значение отсчёта, Мастер выбирает один вариант: путешествие занимает вдвое больше ожидаемого времени; 1d3 оружия или систем корабля выходят из строя и не работают, пока их не починят; получите 1d4 + Ранг Страха."
           },
           "prompt": {
             "en": "What is unique about the Stream Fold the PCs are attempting to enter?",
@@ -25785,10 +25633,6 @@
           "description": {
             "en": "Start two countdowns: Distance (3) and Time (3). If Distance reaches zero, the party reaches Luna in time. If Time reaches zero first, Luna dies before the party gets there.\n\nPCs can make action rolls to get to the destination:\n- **Success:** Distance ticks down by 1 (or 2 on a crit!)\n- **Failure:** Time ticks down by 1",
             "ru": "Начните два отсчёта: Расстояние (3) и Время (3). Если Расстояние достигает нуля, группа успевает добраться до Луны вовремя. Если Время достигает нуля раньше, Луна умирает, не дождавшись группы.\n\nПерсонажи могут совершать броски действия, чтобы добраться до места назначения:\n- **Успех:** Расстояние уменьшается на 1 (или на 2 при критическом успехе!)\n- **Неудача:** Время уменьшается на 1"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -25800,10 +25644,6 @@
           "description": {
             "en": "The forest features several obstacles that players might be able to overcome with an action roll:\n- A pool of mud\n- Giant 20-foot tall roots\n- A patch of slippery moss\n- Overgrown ferns\n- A swarm of mouse-flies\n- Giant spider-cat web",
             "ru": "В лесу есть несколько препятствий, которые персонажи могут попытаться преодолеть с помощью броска действия:\n- Лужа грязи\n- Гигантские двадцатифутовые корни\n- Участок скользкого мха\n- Разросшийся папоротник\n- Рой мышей-мух\n- Паутина гигантского паука-кота"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -25815,10 +25655,6 @@
           "description": {
             "en": "Spend a Fear to give the next action roll made by the PCs disadvantage, because of one of the following complications:\n- Magically-animated vines grab a PC’s leg\n- A tree shouts in pain when a PC jumps on it, surprising the PC\n- A cloud of glitterspore from giant mushrooms rises from the forest ground, blinding the party",
             "ru": "Потратьте Страх, чтобы дать следующему броску действия персонажей помеху из-за одного из следующих осложнений:\n- Магически оживлённые лозы хватают персонажа за ногу\n- Дерево вскрикивает от боли, когда персонаж запрыгивает на него, пугая его\n- Облако блеск-спор от гигантских грибов поднимается с лесной почвы, ослепляя группу"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -25866,10 +25702,6 @@
           "description": {
             "en": "Start a Traversal Countdown (4). This countdown cannot reach zero while at least one PC is Drowning. If it reaches zero, the party successfully crosses the river.\n\nPCs can make action rolls to cross the river:\n- **Success:** Traversal ticks down by 1.\n- **Failure:** take the Drown action",
             "ru": "Начните Отсчёт Переправы (4). Этот отсчёт не может достичь нуля, пока хотя бы один персонаж Тонет. Если он достигает нуля, группа успешно пересекает реку.\n\nПерсонажи могут совершать броски действия, чтобы пересечь реку:\n- **Успех:** Отсчёт Переправы уменьшается на 1.\n- **Неудача:** совершите действие «Тонуть»"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -25881,10 +25713,6 @@
           "description": {
             "en": "**Details.** The river features several elements that might help players traverse part of the river with a successful action roll, on top of the ones they named:\n- Broken rope bridge\n- Shallow part\n- A small island\n- Hanging vines\n\n**Sunken Treasures.** A Drowning PC can make a Strength Roll to try to retrieve one item that has sunk at the bottom of the river. The following items can be found at the bottom by default:\n- Lakestrider Boots (you can walk on water like it was soft ground)\n- Glamour Stone (activate it to memorize the appearance of someone you can see; spend a Hope to magically recreate this guise on yourself as an illusion)\n- Suspended Rod (when activated, it is suspended in place; until deactivated, it can’t move and doesn’t abide by the rules of gravity)",
             "ru": "**Особенности.** У реки есть несколько элементов, которые могут помочь персонажам пересечь часть реки при успешном броске действия, в дополнение к тем, что они сами придумают:\n- Сломанный верёвочный мост\n- Мелководье\n- Маленький остров\n- Свисающие лианы\n\n**Затонувшие сокровища.** Тонущий персонаж может совершить бросок на Силу, чтобы попытаться достать один предмет, затонувший на дне реки. По умолчанию на дне можно найти следующие предметы:\n- Ботинки Хождения по Воде (вы можете ходить по воде, как по мягкой земле)\n- Камень Облика (активируйте его, чтобы запомнить внешность кого-то, кого вы видите; потратьте Надежду, чтобы магическим образом воссоздать этот облик на себе в виде иллюзии)\n- Подвешенный Жезл (когда он активирован, то зависает на месте; до деактивации он не двигается и не подчиняется законам гравитации)"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -25896,10 +25724,6 @@
           "description": {
             "en": "One PC must make an Agility Reaction Roll, or start temporarily Drowning.\n\nWhenever a PC makes an action roll, all Drowning PCs mark 1 Stress.",
             "ru": "Один персонаж должен совершить Бросок Реакции на Проворность, иначе временно становится Тонущим.\n\nВсякий раз, когда персонаж совершает бросок действия, все Тонущие персонажи отмечают 1 Стресс."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -25911,10 +25735,6 @@
           "description": {
             "en": "Spend a Fear to have a Drowning PC hit a rock underwater. Roll 1d4:\n- **1.** The PC must mark 1 Stress\n- **2.** The PC takes 2d6+3 physical damage\n- **3.** The PC must vault one domain card of their choice (reroll if they have none left)\n- **4.** An item the PC is carrying sinks to the bottom of the river (reroll if they have none left)",
             "ru": "Потратьте Страх, чтобы Тонущий персонаж ударился о подводный камень. Бросьте 1d4:\n- **1.** Персонаж должен отметить 1 Стресс\n- **2.** Персонаж получает 2d6+3 физического урона\n- **3.** Персонаж должен поместить в хранилище одну карту домена по своему выбору (перебросьте, если у него их не осталось)\n- **4.** Предмет, который несёт персонаж, тонет на дне реки (перебросьте, если у него не осталось предметов)"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -25964,10 +25784,6 @@
           "description": {
             "en": "Start a Ritual Countdown (8). If it reaches zero, the ritual is successful.\n\nWhenever the players defeat an enemy, the Ritual ticks down by 1.\n\nWhenever the Whitefire Arcanist is hit (difficulty 11), the Ritual ticks up by 1 (do not track hit points for her, any damage she takes is purely narrative).",
             "ru": "Начните Отсчёт Ритуала (8). Если он достигает нуля, ритуал завершается успешно.\n\nВсякий раз, когда игроки побеждают врага, Ритуал уменьшается на 1.\n\nВсякий раз, когда Белопламенная Чародейка получает попадание (сложность 11), Ритуал увеличивается на 1 (не отслеживайте её Раны — любой урон, который она получает, чисто повествовательный)."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -25979,10 +25795,6 @@
           "description": {
             "en": "Spend a Fear to summon two additional Ancient Skeletons from the ground within Very Close range of a PC.",
             "ru": "Потратьте Страх, чтобы призвать двух дополнительных Древних Скелетов из земли на Очень Близкой дистанции от персонажа."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26317,7 +26129,7 @@
         "ru": "Дорожная Крепость"
       },
       "lore": {
-        "en": "The main convoy and headquarters of the Roadwarden, Ramrodicus, and his Motor-Cult. Various oversized rigs connected by Mechanus Chains tow a massive metal tower where he sits in his life-sustaining \"Driver’s Seat.\" Only members of the cult come and go freely here – although sometimes a hitcher might catch his eye and be permitted an audience with the One True God-King of the Road. Anyone caught trespassing in this district is captured and sent to Dr. Killjoy’s lab for experimentation and \"processing.\"",
+        "en": "The main convoy and headquarters of the Roadwarden, Ramrodicus, and his Motor-Cult. Various oversized rigs connected by Mechanus Chains tow a massive metal tower where he sits in his life-sustaining “Driver’s Seat.” Only members of the cult come and go freely here – although sometimes a hitcher might catch his eye and be permitted an audience with the One True God-King of the Road. Anyone caught trespassing in this district is captured and sent to Dr. Killjoy’s lab for experimentation and “processing.”",
         "ru": "Главный конвой и штаб-квартира Дорожного Владыки Рамродикуса и его Мотор-Культа. Огромные риги, соединённые Механус-Цепями, тащат массивную металлическую башню, где он сидит в своём жизнеобеспечивающем «Водительском Кресле». Свободно приходить и уходить здесь могут только члены культа — хотя иногда странник может привлечь его взгляд и получить аудиенцию у Единственного Истинного Бога-Короля Дороги. Любой, кто попался на вторжении в этот район, схвачен и отправлен в лабораторию Доктора Килджоя для экспериментов и «обработки»."
       },
       "impulses": {
@@ -26335,7 +26147,7 @@
       "potential_adversaries": {
         "en": [
           "Highwaymen",
-          "Ramrodicus' Offspring"
+          "Ramrodicus’ Offspring"
         ],
         "ru": [
           "Дорожные Разбойники",
@@ -26350,12 +26162,8 @@
             "ru": "Тайный Схрон"
           },
           "description": {
-            "en": "A warehouse filled with a private stock of Deadrigs under lock and key. Guarded by a gang of Highwaymen who consist entirely of Ramrodicus' meathead offspring (1 per player); they use the same stats as the Highwaymen with the following changes:\n- They add their Speed Die to all rolls, even when not piloting their rigs, as they wield an array of strange gadgets made by Killjoy at the request of their prodigious dad.\n- They each start with a different-sized Speed Die to represent their variety in ability, shape, size, and luck.\n\nIf the guards are defeated or evaded, the players can break into the private garage. Each player can describe something strange about a vehicle they find — and steal it.\n\nThese rigs come equipped with 2 Boosts and 2 Cans of Ichor.\n\n**Note:** before attempting this, you may want to warn the players that stealing these vehicles makes them enemies of the state and that the fallout would result in a chase.",
+            "en": "A warehouse filled with a private stock of Deadrigs under lock and key. Guarded by a gang of Highwaymen who consist entirely of Ramrodicus’ meathead offspring (1 per player); they use the same stats as the Highwaymen with the following changes:\n- They add their Speed Die to all rolls, even when not piloting their rigs, as they wield an array of strange gadgets made by Killjoy at the request of their prodigious dad.\n- They each start with a different-sized Speed Die to represent their variety in ability, shape, size, and luck.\n\nIf the guards are defeated or evaded, the players can break into the private garage. Each player can describe something strange about a vehicle they find — and steal it.\n\nThese rigs come equipped with 2 Boosts and 2 Cans of Ichor.\n\n**Note:** before attempting this, you may want to warn the players that stealing these vehicles makes them enemies of the state and that the fallout would result in a chase.",
             "ru": "Склад, забитый частным запасом Мертворигов под замком. Охраняется бандой Дорожных Разбойников, полностью состоящей из тупоголовых отпрысков Рамродикуса (по одному на каждого игрока); они используют те же характеристики, что и Дорожные Разбойники, со следующими изменениями:\n- Они добавляют свою Кость Скорости ко всем броскам, даже когда не пилотируют свои риги, поскольку владеют набором странных гаджетов, сделанных Килджоем по заказу их выдающегося папаши.\n- Каждый из них начинает с Костью Скорости разного размера, отражающей их разнообразие в способностях, форме, размере и удаче.\n\nЕсли стражи побеждены или их удалось избежать, персонажи могут вломиться в частный гараж. Каждый игрок может описать что-то странное в найденном транспортном средстве — и украсть его.\n\nЭти риги оснащены 2 Ускорителями и 2 Канистрами Ихора.\n\n**Примечание:** прежде чем пытаться сделать это, вы можете предупредить игроков, что кража этих транспортных средств делает их врагами государства, и что последствия обернутся погоней."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26365,12 +26173,8 @@
             "ru": "Аудиенция у Дорожного Владыки"
           },
           "description": {
-            "en": "When the players finally meet the (self-proclaimed) God-King, they are shocked. He’s a sickly, dying old man. His driver’s seat isn’t a throne — it’s a torturous life-support chamber, his flesh welded to a machine that drains the Umbra-taint from his necrosis-ridden body and replaces it with the blood of hapless, missing hitchers.\n\nHe feebly greets you. He is so tired. He rambles about his victories and the evidence for him being the first in a new age of a single god — him. **He coughs up blood as he speaks.**\n\nAt the end of his speech, he offers the players a choice: join or die. Now that they have seen who he is, he must know he can trust them to uphold the \"dogma.\"\n\n**Players can choose to answer truthfully or attempt to lie by making a successful Presence roll.**",
+            "en": "When the players finally meet the (self-proclaimed) God-King, they are shocked. He’s a sickly, dying old man. His driver’s seat isn’t a throne — it’s a torturous life-support chamber, his flesh welded to a machine that drains the Umbra-taint from his necrosis-ridden body and replaces it with the blood of hapless, missing hitchers.\n\nHe feebly greets you. He is so tired. He rambles about his victories and the evidence for him being the first in a new age of a single god — him. **He coughs up blood as he speaks.**\n\nAt the end of his speech, he offers the players a choice: join or die. Now that they have seen who he is, he must know he can trust them to uphold the “dogma.”\n\n**Players can choose to answer truthfully or attempt to lie by making a successful Presence roll.**",
             "ru": "Когда персонажи наконец встречают (самопровозглашённого) Бога-Короля, они потрясены. Он — болезненный, умирающий старик. Его водительское кресло — не трон, а мучительная камера жизнеобеспечения, его плоть вплавлена в машину, которая вытягивает Скверну Умбры из его поражённого некрозом тела и заменяет её кровью незадачливых пропавших странников.\n\nОн слабо приветствует вас. Он так устал. Он бормочет о своих победах и доказательствах того, что он первый в новую эпоху единого бога — самого себя. **Он кашляет кровью, пока говорит.**\n\nВ конце своей речи он предлагает персонажам выбор: присоединиться или умереть. Теперь, когда они увидели, кто он такой, он должен быть уверен, что может доверить им соблюдение «догмы».\n\n**Персонажи могут выбрать ответить честно или попытаться солгать, совершив успешный бросок на Влияние.**"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26389,7 +26193,7 @@
         "ru": "Сад"
       },
       "lore": {
-        "en": "A series of floating platforms – built from the wreckage of crashed airships, their sails stretched into a massive canopy. The garden is a market and farming district all at once. On any given day, upwards of a hundred traders and laborers – \"hitchers,\" as the cult refers to them – huddle there, hiding from the Umbra. The bazaar stays calm. The Highwaymen enforce a zero-tolerance policy; any trouble, and ALL parties answer for it – usually with death. Which, for most, is still better than Killjoy’s workshop.",
+        "en": "A series of floating platforms – built from the wreckage of crashed airships, their sails stretched into a massive canopy. The garden is a market and farming district all at once. On any given day, upwards of a hundred traders and laborers – “hitchers,” as the cult refers to them – huddle there, hiding from the Umbra. The bazaar stays calm. The Highwaymen enforce a zero-tolerance policy; any trouble, and ALL parties answer for it – usually with death. Which, for most, is still better than Killjoy’s workshop.",
         "ru": "Череда плавучих платформ, построенных из обломков разбившихся воздушных кораблей, чьи паруса натянуты в огромный полог. Сад — это одновременно рынок и сельскохозяйственный район. В любой день здесь укрывается от Умбры до сотни торговцев и работников — «странников», как их называет культ. Базар остаётся спокойным: Дорожные Разбойники проводят политику нулевой терпимости — при любых неприятностях отвечают ВСЕ стороны, обычно смертью. Впрочем, для большинства это всё же лучше, чем мастерская Килджоя."
       },
       "impulses": {
@@ -26422,10 +26226,6 @@
           "description": {
             "en": "The city draws in many different types, both while traveling and parked. As such, it has one of the most interesting and diverse groups of merchants and traders in the Sallowlands.\n- Most weapons and armor in core rules are available for 1 Bag of Gold.\n- Roll on the Loot and Consumables tables in the core rulebook at the cost of 1 Bag of Gold per d12 rolled. (e.g. 4 Bags + 4d12)\n- Once per tier, for the price of 3 Chests of Gold, you can search the market for a specific magic weapon (with a tier level equal to your current tier or less).",
             "ru": "Город привлекает самых разных путников, как во время движения, так и на стоянке. Поэтому здесь одна из самых интересных и разнообразных групп торговцев во всех Блёклых Землях.\n- Большинство оружия и брони из основных правил доступны за 1 Мешок Золота.\n- Бросайте по таблицам Добычи и Расходников из основной книги правил за 1 Мешок Золота за каждый брошенный d12. (например, 4 Мешка + 4d12)\n- Раз за ранг, за цену в 3 Сундука Золота, вы можете найти на рынке конкретное магическое оружие (с рангом не выше вашего текущего)."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26435,12 +26235,8 @@
             "ru": "Подённая Работа"
           },
           "description": {
-            "en": "A local farmer offers to hire the players for some labor on her \"island farm\" — a small plot of land in a wheeled cart tethered via Mechanus Chain to a network of other trailer farms. Her rig is in the shop, so she needs strong backs to carry supplies on foot, hopping from cart to cart — and no one else has been dumb enough to take her up on the offer.\n\nPlayers can attempt this semi-perilous task manually by making Strength or Agility rolls. Start a countdown (3), ticking it down with each successful roll:\n- When you fail, describe your misstep and how you avoided becoming roadkill, and take 2 Stress.\n- When you succeed, describe your feats of ability and strength as you show off and mark a Stress (no Stress on a critical success).\n\nFor your reward, you receive the following:\n- **A Sore Back** — Next time you clear Stress, clear half as many instead.\n- **A Day’s Pay** — Everyone receives 2 Handfuls of Gold & a pat on the back.\n- **A Warm Meal** — and a cold drink.\n- **A Piece of Junk** — Each player rolls on the Equipment table. All gear has the Broken condition.\n\n**Note:** Day Labor can be used as a framework. Reskin with different odd jobs and NPCs as you flesh out your version of Nowhere.",
+            "en": "A local farmer offers to hire the players for some labor on her “island farm” — a small plot of land in a wheeled cart tethered via Mechanus Chain to a network of other trailer farms. Her rig is in the shop, so she needs strong backs to carry supplies on foot, hopping from cart to cart — and no one else has been dumb enough to take her up on the offer.\n\nPlayers can attempt this semi-perilous task manually by making Strength or Agility rolls. Start a countdown (3), ticking it down with each successful roll:\n- When you fail, describe your misstep and how you avoided becoming roadkill, and take 2 Stress.\n- When you succeed, describe your feats of ability and strength as you show off and mark a Stress (no Stress on a critical success).\n\nFor your reward, you receive the following:\n- **A Sore Back** — Next time you clear Stress, clear half as many instead.\n- **A Day’s Pay** — Everyone receives 2 Handfuls of Gold & a pat on the back.\n- **A Warm Meal** — and a cold drink.\n- **A Piece of Junk** — Each player rolls on the Equipment table. All gear has the Broken condition.\n\n**Note:** Day Labor can be used as a framework. Reskin with different odd jobs and NPCs as you flesh out your version of Nowhere.",
             "ru": "Местная фермерша предлагает нанять персонажей на работу на своей «островной ферме» — небольшом участке земли в колёсной повозке, привязанной Механус-Цепью к сети других повозок-ферм. Её риг в ремонте, так что ей нужны крепкие спины, чтобы носить припасы пешком, перепрыгивая с повозки на повозку — а больше никто не был настолько глуп, чтобы согласиться на её предложение.\n\nПерсонажи могут попытаться выполнить эту полуопасную задачу вручную, совершая броски на Силу или Проворность. Начните отсчёт (3), уменьшая его с каждым успешным броском:\n- Когда вы проваливаете бросок, опишите свой промах и то, как вы избежали превращения в придорожное месиво, и получите 2 Стресса.\n- Когда вы преуспеваете, опишите свои проявления ловкости и силы, красуясь, и отметьте Стресс (без Стресса при критическом успехе).\n\nЗа вашу награду вы получаете следующее:\n- **Больная спина** — В следующий раз, когда вы снимаете Стресс, снимите вдвое меньше.\n- **Дневная плата** — Каждый получает 2 Горсти Золота и похлопывание по спине.\n- **Тёплая еда** — и холодный напиток.\n- **Кусок хлама** — Каждый игрок бросает по таблице Снаряжения. Всё снаряжение получает состояние Сломано.\n\n**Примечание:** «Подённую Работу» можно использовать как шаблон. Переосмыслите её с другими случайными работами и неигровыми персонажами, развивая свою версию Нигде."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26492,10 +26288,6 @@
           "description": {
             "en": "Deadrig racing is the easiest way to gain clout and notoriety in Nowhere. While the city is parked (and the Wurm hibernates), players can enter the races if they meet the requirements:\n- Have a working Deadrig\n- Pay the registration fee — either a Bag of Gold or a Can of Ichor\n- Have a member of the Rival Racers vouch for your group",
             "ru": "Гонки на Мертворигах — самый простой способ заслужить славу и известность в Нигде. Пока город на стоянке (и Червь спит), персонажи могут поучаствовать в гонках, если они соответствуют требованиям:\n- Иметь исправный Мертвориг\n- Оплатить регистрационный взнос — либо Мешок Золота, либо Канистру Ихора\n- Заручиться поручительством одного из Соперничающих Гонщиков за вашу группу"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26507,10 +26299,6 @@
           "description": {
             "en": "A section of the workshop is devoted to salvaging scrap. A PC can mark a Stress as they pull apart the twisted metal and warped flesh to find functional parts of a Deadrig:\n- **A Set of Wheels** — Describe a strange sensory effect they produce.\n- **A Chassis** — Describe its unique shape and material.\n- **An Engine** — What internal organ is fused with it.\n\nOnce all the parts have been collected and you have acquired a set of Mechanus Chains, construct the vehicle by either paying a Road Priest 2 Bags of Gold or starting a downtime project (6) to build it yourself.",
             "ru": "Часть мастерской отведена под разборку металлолома. Персонаж может отметить Стресс, разбирая искорёженный металл и искажённую плоть в поисках рабочих частей Мертворига:\n- **Комплект колёс** — Опишите странный сенсорный эффект, который они производят.\n- **Шасси** — Опишите его уникальную форму и материал.\n- **Двигатель** — Какой внутренний орган сплавлен с ним.\n\nКогда все части собраны и вы приобрели набор Механус-Цепей, соберите транспортное средство, либо заплатив Дорожному Жрецу 2 Мешка Золота, либо начав Проект во время Отдыха (6), чтобы построить его самостоятельно."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26522,10 +26310,6 @@
           "description": {
             "en": "At the center of the mega-rig sits the Pit — a device that fuses meat and metal into just about anything you can imagine. Dr. Killjoy uses it to fabricate the machines that keep Nowhere running. The process requires 10 times the raw materials of the intended object and a Knowledge action roll (22) to produce an infernal item (such as Mechanus Chains). Use of the machine is strictly prohibited without Dr. Killjoy’s explicit permission — violators are punished. Players may attempt to sneak in after lights out with a Finesse action roll (12) to use the machine undetected.",
             "ru": "В центре мега-рига находится Яма — устройство, которое сплавляет плоть и металл в почти что угодно, что вы можете представить. Доктор Килджой использует её, чтобы изготавливать машины, которые держат Нигде на ходу. Процесс требует в 10 раз больше сырья, чем предполагаемый объект, и успешного броска на Знание (22), чтобы произвести адский предмет (например, Механус-Цепи). Использование машины строго запрещено без явного разрешения Доктора Килджоя — нарушители наказываются. Персонажи могут попытаться прокрасться внутрь после отбоя, совершив бросок на Искусность (12), чтобы использовать машину незамеченными."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26535,12 +26319,8 @@
             "ru": "Радость Убийства"
           },
           "description": {
-            "en": "While exploring the Garage, spend a Fear to have the PCs stumble upon one of Dr. Killjoy’s private workshops and witness him operating a strange machine with humanoid subjects and Umbra-tainted specimens. He appears to be transfusing blood between them in some experiment. As they listen, they hear him mutter: \"This might solve both our fuel and overpopulation problem, but I need healthy test subjects.\"\n\nPlayers must succeed on a Finesse Reaction Roll to avoid detection. On a failure, Dr. Killjoy addresses them and his Foe Countdown decreases by the number of failures.",
+            "en": "While exploring the Garage, spend a Fear to have the PCs stumble upon one of Dr. Killjoy’s private workshops and witness him operating a strange machine with humanoid subjects and Umbra-tainted specimens. He appears to be transfusing blood between them in some experiment. As they listen, they hear him mutter: “This might solve both our fuel and overpopulation problem, but I need healthy test subjects.”\n\nPlayers must succeed on a Finesse Reaction Roll to avoid detection. On a failure, Dr. Killjoy addresses them and his Foe Countdown decreases by the number of failures.",
             "ru": "Исследуя Гараж, потратьте Страх, чтобы персонажи наткнулись на одну из личных мастерских Доктора Килджоя и стали свидетелями того, как он оперирует странной машиной с гуманоидными подопытными и заражёнными Умброй образцами. Похоже, он переливает кровь между ними в каком-то эксперименте. Пока они слушают, они слышат, как он бормочет: «Это может решить и нашу проблему с топливом, и проблему перенаселения, но мне нужны здоровые подопытные».\n\nПерсонажи должны преуспеть в Броске Реакции на Искусность, чтобы избежать обнаружения. При неудаче Доктор Килджой обращается к ним, и его Отсчёт Противника уменьшается на число неудач."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26591,10 +26371,6 @@
           "description": {
             "en": "Rivals are tracked abstractly using their Speed Dice as tokens on the racetrack. Each race typically has a Rival of each die size (d4, d6, d8, d10, d12), but they can be any combination of die sizes depending on the circumstances of the fiction.",
             "ru": "Соперники отслеживаются абстрактно с помощью их Костей Скорости, выступающих в роли фишек на Трассе. Обычно в каждой гонке участвует по одному Сопернику каждого размера кости (d4, d6, d8, d10, d12), но это может быть любое сочетание размеров костей в зависимости от обстоятельств истории."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26606,10 +26382,6 @@
           "description": {
             "en": "When the players successfully attack a Rival (or use an ability that would deal damage or otherwise impede the target), roll the lowest Speed Die among the Rivals. On a 1–2, the player describes how they crash and burn. On a 3+, their Speed Die decreases by 1 size step.",
             "ru": "Когда персонажи успешно атакуют Соперника (или используют способность, наносящую урон или иначе мешающую цели), бросьте наименьшую Кость Скорости среди Соперников. При результате 1–2 игрок описывает, как он разбивается и сгорает. При результате 3+ его Кость Скорости уменьшается на один шаг размера."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26621,10 +26393,6 @@
           "description": {
             "en": "The Rival uses their rig’s special gimmick to antagonize the players. Spend 1 Fear and choose one:\n- Force a player to make a Reaction roll (12) as the rival steals something from the PC. On a failure, they lose a Hope. Ask the PC: What memento did they take? What made it special?\n- They target the PC’s rig, hitting vital mechanisms. Until the end of the race, gain a Fear when their Speed Die rolls a 1–2. Ask the PC: What damage was caused? How did you compensate?\n- They create a hazard, making the track more dangerous. You must mark a Stress each time you make a checkpoint roll. Spend 3 Hope to neutralize the obstacle. Ask the PC: How were you impeded? How did you overcome it?",
             "ru": "Соперник использует особую фишку своего рига, чтобы досадить персонажам. Потратьте 1 Страх и выберите один вариант:\n- Заставьте игрока совершить Бросок Реакции (12), пока соперник крадёт что-то у персонажа. При неудаче он теряет Надежду. Спросите игрока: Какую памятную вещь у него забрали? Чем она была особенна?\n- Соперник целится в риг персонажа, поражая жизненно важные механизмы. До конца гонки получайте Страх, когда его Кость Скорости выпадает 1–2. Спросите игрока: Какой урон был нанесён? Как вы это компенсировали?\n- Соперник создаёт опасность, делая трассу более опасной. Вы должны отмечать Стресс каждый раз, когда совершаете Бросок на Контрольной Точке. Потратьте 3 Надежды, чтобы обезвредить препятствие. Спросите игрока: Как вас задержали? Как вы это преодолели?"
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26636,10 +26404,6 @@
           "description": {
             "en": "After a player makes an attack against a Rival, you may spend 1 Fear to make a retaliatory attack. Roll 1d20 + its Speed Die. On a successful hit, they deal Minor damage.",
             "ru": "После того как игрок совершает атаку против Соперника, вы можете потратить 1 Страх, чтобы совершить ответную атаку. Бросьте 1d20 + его Кость Скорости. При успешном попадании он наносит Незначительный урон."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26687,10 +26451,6 @@
           "description": {
             "en": "When a player becomes trapped inside the Wurm, start a Progress Countdown (10) as they struggle to find an escape. Each time they make an action roll, they must mark a Stress. If a PC falls to 0 HP while inside the Wurm, they cannot choose Avoid Death when they select a Death Move.",
             "ru": "Когда персонаж оказывается в ловушке внутри Червя, начните Отсчёт Прогресса (10), пока он пытается найти выход. Каждый раз, когда он совершает бросок действия, он должен отметить Стресс. Если персонаж падает до 0 Ран, находясь внутри Червя, он не может выбрать «Избежать Смерти» при выборе Предсмертного хода."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26702,10 +26462,6 @@
           "description": {
             "en": "Spend X Fear as one of the Wurm’s meals seemingly springs back to life and attacks the nearest living thing in sight. X is equal to the creature’s tier. These horrors have the features they had in life, use the Digestive Tract’s difficulty, but only 3 HP and 1 Stress.",
             "ru": "Потратьте X Страха, когда одна из добыч Червя словно оживает и атакует ближайшее живое существо в поле зрения. X равен Рангу существа. Эти ужасы сохраняют особенности, которые имели при жизни, используют Сложность окружения «Пищеварительный Тракт», но имеют только 3 Раны и 1 Стресс."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26769,10 +26525,6 @@
           "description": {
             "en": "The Quest Board always has these two open quests:\n- **Search and Rescue** — Countdown (1d6): Search the forest for clues to find the lost Wallwatchers. Each time you find a Resource, the party can opt for it to be a Clue (rather than a more tangible boon) and reduce the Countdown by 1. At 0, you find 1d4 Wallwatchers in dire straits.\n- **Dagger in the Heart** — Countdown (20): You must hunt for the forest’s Dark Heart and cleave it out. Each time you successfully travel from one Hex to the next, reduce the Countdown by 1. At 0, you locate it.\n\nYou can track multiple quests while in the forest, but once you retreat or return to Bastion, any incomplete quests are lost, and any progress made searching for the Dark Heart is undone. Its Countdown resets to 20.",
             "ru": "Доска Заданий всегда содержит эти два открытых задания:\n- **Поиск и спасение** — Отсчёт (1d6): Обыщите лес в поисках следов пропавших Стражей Стены. Каждый раз, когда вы находите Ресурс, отряд может решить, что это Улика (вместо более осязаемого блага), и уменьшить Отсчёт на 1. При 0 вы находите 1d4 Стражей Стены в бедственном положении.\n- **Кинжал в сердце** — Отсчёт (20): Вам предстоит выследить Тёмное Сердце леса и вырвать его. Каждый раз, когда вы успешно перемещаетесь из одного Гекса в другой, уменьшайте Отсчёт на 1. При 0 вы находите его.\n\nВ лесу вы можете отслеживать сразу несколько заданий, но стоит отступить или вернуться в Бастион — все незавершённые задания теряются, а весь прогресс в поисках Тёмного Сердца обнуляется. Его Отсчёт возвращается к 20."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26784,10 +26536,6 @@
           "description": {
             "en": "A weathered but kind individual who reluctantly holds his station out of a sense of deep responsibility. Beloved by locals and travelers alike, he opens Bastion to all who arrive—offering free room, board, and safety, so long as you are willing to pitch in.\n- **Passive Quest:** Each time you bring a lost Wallwatcher back to Bastion, he rewards the party with a unique item to aid them in their quest. Each time 5 Watchers are rescued, the tier of the loot increases by 1.",
             "ru": "Потрёпанный, но добрый человек, который несёт свою службу неохотно, но по чувству глубокого долга. Любимый и местными жителями, и странниками, он открывает Бастион для всех прибывших — предлагая бесплатный кров, стол и защиту, если вы готовы приложить руку к общему делу.\n- **Пассивное задание:** Каждый раз, когда вы возвращаете в Бастион пропавшего Стража Стены, он награждает отряд уникальным предметом, который поможет им в дальнейшем пути. Каждый раз, когда спасено 5 Стражей, ранг награды повышается на 1."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26799,10 +26547,6 @@
           "description": {
             "en": "A slender, snake-like individual who speaks a prophecy of the Wallfall, an event that will see the Dark Forest’s corruption spread to every corner of the kingdom. Sent by the King as an official liaison to relieve the Wallwarden and the Watchers from their station.\nThe Warden rejects this, claiming it is a self-fulfilling prophecy. The contempt the Doomsinger has for the Warden is palpable.\n- **Passive Quest:** If you bring back evidence of the death of a Watcher or an Omen of the Forest, he will give each party member a unique gift as a reward. Once you have returned with such proof 5 times, the Wallwarden will leave his post—to find the Dark Heart himself and stop this once and for all… and most likely die in the process.",
             "ru": "Худощавый, похожий на змею человек, вещающий пророчество о Падении Стены — событии, после которого порча Тёмного Леса расползётся по всем уголкам королевства. Послан Королём как официальный представитель, чтобы освободить Хранителя Стены и Стражей от их службы.\nХранитель отвергает это, утверждая, что это самосбывающееся пророчество. Презрение, которое Певец Рока питает к Хранителю, невозможно не заметить.\n- **Пассивное задание:** Если вы принесёте доказательство гибели Стража или Знамение Леса, он вручит каждому члену отряда уникальный дар в награду. Как только вы вернётесь с таким доказательством 5 раз, Хранитель Стены покинет свой пост — чтобы найти Тёмное Сердце самому и покончить с этим раз и навсегда… и, скорее всего, погибнуть при этом."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         },
         {
@@ -26814,10 +26558,6 @@
           "description": {
             "en": "Other Rotating Services.\nEach time you arrive at Bastion, roll 1d4. Then have the players choose a number of traveling merchants currently at the keep equal to the result.\n- **Alchemist** — Bag of Coin: Gain 1 Minor Health Potion or Minor Stamina Potion. Chest: Roll on the Consumable Table twice and choose between the two results.\n- **Beastmaster** — Bag of Coin: Gain the service of a scouting falcon (advantage on Wayfinder rolls). Chest: Gain the service of a dire wolf. The GM controls the beast, but you may mark 1 Stress to have it follow a command: Stay, Search, Attack, Defend.\n- **Smithy** — Bag of Coin: Reinforce armor. Gain 2 temporary additional armor points. Chest: Reinforce a weapon. A weapon of your choice gains 2 tokens. When you hit on an attack, you may spend a token to increase the damage severity by one step.\n- **Ale Master** — Bag of Coin: Gain a Potion of Stability. Chest: Gain a barrel of Stonemead. When consumed by the party during a Rest, increase Evasion by 1 until the next Rest.",
             "ru": "Прочие сменные услуги.\nКаждый раз, когда вы прибываете в Бастион, бросьте 1d4. Затем пусть игроки выберут число странствующих торговцев, находящихся в крепости в этот момент, равное результату.\n- **Алхимик** — Мешочек монет: Получите Малое Зелье Лечения или Малое Зелье Выносливости. Сундук: Дважды бросьте по Таблице расходников и выберите один из двух результатов.\n- **Укротитель зверей** — Мешочек монет: Получите услугу разведывательного сокола (преимущество на броски Следопыта). Сундук: Получите услугу лютого волка. Волком управляет Мастер, но вы можете отметить 1 Стресс, чтобы он выполнил команду: Оставаться, Искать, Атаковать, Защищать.\n- **Кузнец** — Мешочек монет: Укрепите доспех. Получите 2 временных дополнительных очка брони. Сундук: Укрепите оружие. Выбранное оружие получает 2 жетона. Когда вы попадаете атакой, можете потратить жетон, чтобы повысить степень тяжести урона на одну ступень.\n- **Пивовар** — Мешочек монет: Получите Зелье Стойкости. Сундук: Получите бочонок Каменномёда. При употреблении отрядом во время Отдыха Уклонение повышается на 1 до следующего Отдыха."
-          },
-          "prompt": {
-            "en": "",
-            "ru": ""
           }
         }
       ],
@@ -26917,7 +26657,7 @@
             "ru": "Потратьте Страх, чтобы стая из 1d4+2 голодных стрикс-волков проникла в логово в отчаянных поисках еды."
           },
           "prompt": {
-            "en": "Do the PCs avoid the animals? Do they try to use them as a distraction or backup? Do the PCs have food on them that would draw the animals' attention?",
+            "en": "Do the PCs avoid the animals? Do they try to use them as a distraction or backup? Do the PCs have food on them that would draw the animals’ attention?",
             "ru": "Избегают ли персонажи зверей? Пытаются ли использовать их как отвлечение или подмогу? Есть ли у персонажей еда, которая привлечёт внимание животных?"
           }
         },
@@ -27032,7 +26772,7 @@
             "ru": "Сборщики пошлины"
           },
           "description": {
-            "en": "Spend a Fear to introduce a number of Jagged Knife Lackeys equal to the size of the party plus two Jagged Knife Bandits and a Jagged Knife Lieutenant seeking a \"toll\" of two handfuls of gold per character for passing through their \"protected territory.\"",
+            "en": "Spend a Fear to introduce a number of Jagged Knife Lackeys equal to the size of the party plus two Jagged Knife Bandits and a Jagged Knife Lieutenant seeking a “toll” of two handfuls of gold per character for passing through their “protected territory.”",
             "ru": "Потратьте Страх, чтобы ввести в сцену число Шестёрок из «Зазубренного Ножа», равное размеру отряда, плюс двух Бандитов из «Зазубренного Ножа» и одного Лейтенанта из «Зазубренного Ножа», требующих «пошлину» в две горсти золота с каждого персонажа за проход через их «охраняемую территорию»."
           },
           "prompt": {
@@ -27109,7 +26849,7 @@
             "ru": "В центре деревни стоит огромная шестиэтажная таверна, построенная вокруг ствола древнего дерева. Именно здесь по вечерам собирается большая часть деревни. Тут персонажи могут узнать слухи, познакомиться с жителями и отдохнуть. Когда они уходят, в обуви, которую они оставляют на бельевой верёвке, обнаруживаются маленькие безделушки — они отражают то, как жители видят персонажей, или дают небольшое предвестие грядущих испытаний."
           },
           "prompt": {
-            "en": "What’s the talk of the tavern? What clues do the trinkets left in the PCs' shoes/boots provide?",
+            "en": "What’s the talk of the tavern? What clues do the trinkets left in the PCs’ shoes/boots provide?",
             "ru": "О чём судачат в таверне? Какие подсказки дают безделушки, оставленные в обуви персонажей?"
           }
         },
@@ -27191,7 +26931,7 @@
             "ru": "Особые предложения дня"
           },
           "description": {
-            "en": "The Tavern holds the last morsels of the World Before. These strange wares can temporarily alter mortals who consume them, for better or worse. Each time the party visits the bar, they may open a Party Tab, and each character may choose one item from the list below:\n- **The Crypt Sleeper:** This icy liquid, when consumed, causes a mist to appear within Close range. All undead who enter this mist temporarily fall asleep until freed. This effect lasts until the drinker takes a Downtime Move.\n- **The Rusty Blade:** This primordial stew, when consumed, causes all non-magical blades that strike the drinker to become Rusty (2). While Rusty, each subsequent attack with that blade causes the countdown to decrease. At 0, the blade is useless until repaired.\n- **The Lucky Bastard:** This golden liquid, when consumed, grants the drinker an additional Hope Feature: Spend 3 Hope to turn a failed roll into a success. However, the next roll made by the party is made with Disadvantage. You retain this feature until the GM says, \"Drinks on Me.\"\n- **The Triple Threat:** This trio of appetizers can be shared among up to three characters. When consumed, those players grant each other a +1 bonus to Action Rolls and Evasion while in Very Close range of one another. This boon lasts until any of the consumers takes a Downtime Move.",
+            "en": "The Tavern holds the last morsels of the World Before. These strange wares can temporarily alter mortals who consume them, for better or worse. Each time the party visits the bar, they may open a Party Tab, and each character may choose one item from the list below:\n- **The Crypt Sleeper:** This icy liquid, when consumed, causes a mist to appear within Close range. All undead who enter this mist temporarily fall asleep until freed. This effect lasts until the drinker takes a Downtime Move.\n- **The Rusty Blade:** This primordial stew, when consumed, causes all non-magical blades that strike the drinker to become Rusty (2). While Rusty, each subsequent attack with that blade causes the countdown to decrease. At 0, the blade is useless until repaired.\n- **The Lucky Bastard:** This golden liquid, when consumed, grants the drinker an additional Hope Feature: Spend 3 Hope to turn a failed roll into a success. However, the next roll made by the party is made with Disadvantage. You retain this feature until the GM says, “Drinks on Me.”\n- **The Triple Threat:** This trio of appetizers can be shared among up to three characters. When consumed, those players grant each other a +1 bonus to Action Rolls and Evasion while in Very Close range of one another. This boon lasts until any of the consumers takes a Downtime Move.",
             "ru": "Таверна хранит последние крохи Старого Мира. Эти странные яства способны временно изменять смертных, которые их отведают, — как в лучшую, так и в худшую сторону. Каждый раз, когда отряд посещает бар, участники могут открыть Общий счёт, и каждый персонаж может выбрать один пункт из списка ниже:\n- **Спящий в склепе:** Этот ледяной напиток при употреблении вызывает туман на Средней дистанции. Вся нежить, вошедшая в этот туман, временно «засыпает», пока её не освободят. Эффект длится, пока пьющий не совершит Ход Отдыха.\n- **Ржавый клинок:** Это первобытное рагу при употреблении делает так, что немагическое оружие, поразившее пьющего, становится Ржавым (2). Пока клинок Ржавый, каждая последующая атака им уменьшает отсчёт. При 0 клинок бесполезен, пока его не отремонтируют.\n- **Везучий ублюдок:** Этот золотистый напиток при употреблении даёт пьющему дополнительную способность Надежды: потратьте 3 Надежды, чтобы превратить провальный бросок в успешный. Однако следующий бросок отряда совершается с помехой. Способность сохраняется, пока Мастер не скажет: «Всем налито за мой счёт».\n- **Тройная угроза:** Это трио закусок можно разделить между тремя персонажами. Употребив их, эти игроки дают друг другу бонус +1 к броскам действия и Уклонению, пока находятся на Очень Близкой дистанции друг от друга. Этот эффект длится, пока кто-то из них не совершит Ход Отдыха."
           },
           "prompt": {
@@ -27206,7 +26946,7 @@
             "ru": "Всем налито за мой счёт"
           },
           "description": {
-            "en": "The GM may end all active effects from Daily Specials by saying \"Drinks on Me\" and spending a number of Fear equal to the number of active effects.\n**Doing so clears any debt the players currently have on their Tab with Barbara.**",
+            "en": "The GM may end all active effects from Daily Specials by saying “Drinks on Me” and spending a number of Fear equal to the number of active effects.\n**Doing so clears any debt the players currently have on their Tab with Barbara.**",
             "ru": "Мастер может завершить все активные эффекты Особых предложений дня, сказав «Всем налито за мой счёт» и потратив количество Страха, равное числу активных эффектов.\n**Это также списывает весь долг игроков по Общему счёту перед Барбарой.**"
           },
           "prompt": {
@@ -28107,7 +27847,7 @@
             "ru": "Нагруженный переход"
           },
           "description": {
-            "en": "Bringing anything but oneself across these stones uses a Progress Countdown (12). It dips down according to the following criteria when the PCs make an action roll to bring it across (greasing axles, calming animals, dragging with ropes, etc.):\n**Critical Success:** Tick down 3.\n**Success with Hope:** Tick down 2.\n**Success with Fear:** Tick down 1.\n**Failure with Hope:** No advancement.\n**Failure with Fear:** Tick up 1.\nWhen the countdown triggers, the party has brought whatever they were bringing with them (cart, heavy pack, animal, etc.) across to the far side of the map.",
+            "en": "Bringing anything but oneself across these stones uses a Progress Countdown (12). It dips down according to the following criteria when the PCs make an action roll to bring it across (greasing axles, calming animals, dragging with ropes, etc.):\n- **Critical Success:** Tick down 3.\n- **Success with Hope:** Tick down 2.\n- **Success with Fear:** Tick down 1.\n- **Failure with Hope:** No advancement.\n- **Failure with Fear:** Tick up 1.\nWhen the countdown triggers, the party has brought whatever they were bringing with them (cart, heavy pack, animal, etc.) across to the far side of the map.",
             "ru": "Перенос через эти камни чего-либо, кроме самих персонажей, отслеживается Отсчётом Прогресса (12). Он уменьшается по следующим правилам, когда персонажи совершают Бросок Действия, чтобы перенести груз (смазывая оси, успокаивая животных, перетаскивая с помощью верёвок и т. д.):\n- **Критический успех:** -3\n- **Успех с Надеждой:** -2\n- **Успех со Страхом:** -1\n- **Неудача с Надеждой:** без изменений\n- **Неудача со Страхом:** +1\nКогда Отсчёт срабатывает, отряд переносит то, что он вёз (повозку, тяжёлый рюкзак, животное и т. д.), на дальнюю сторону."
           },
           "prompt": {
@@ -30001,11 +29741,11 @@
             "ru": "Сегодня в «Подземельщике»"
           },
           "description": {
-            "en": "Roll 1d4 or choose the tavern’s current state:\n- **1 — Packed:** The room is crammed with patrons who only want to celebrate the end of a shift. The noise makes private conversations easy to conceal.\n- **2 — Deep in Their Cups:** The tavern is moderately busy, and nearly every patron is heavily intoxicated. PCs have advantage on action rolls made to deceive, distract, or slip past them. If violence begins, the patrons' attack rolls have disadvantage.\n- **3 — Eerily Empty:** Only a lone bartender is present. They insist the tavern opens in a few minutes and the regulars always arrive on time. Start a Countdown (3); when it triggers, activate **Unexpected Patrons** without spending Fear.\n- **4 — Brawl in Progress:** A sprawling fight fills the room. The patrons barely notice the party until a PC interferes or rolls with Fear.",
+            "en": "Roll 1d4 or choose the tavern’s current state:\n- **1 — Packed:** The room is crammed with patrons who only want to celebrate the end of a shift. The noise makes private conversations easy to conceal.\n- **2 — Deep in Their Cups:** The tavern is moderately busy, and nearly every patron is heavily intoxicated. PCs have advantage on action rolls made to deceive, distract, or slip past them. If violence begins, the patrons’ attack rolls have disadvantage.\n- **3 — Eerily Empty:** Only a lone bartender is present. They insist the tavern opens in a few minutes and the regulars always arrive on time. Start a Countdown (3); when it triggers, activate **Unexpected Patrons** without spending Fear.\n- **4 — Brawl in Progress:** A sprawling fight fills the room. The patrons barely notice the party until a PC interferes or rolls with Fear.",
             "ru": "Бросьте 1d4 или выберите текущее состояние таверны:\n- **1 — Битком:** Зал переполнен посетителями, которые хотят лишь отпраздновать конец смены. В этом гомоне легко скрыть частный разговор.\n- **2 — Уже навеселе:** В таверне умеренно людно, и почти все посетители сильно пьяны. Персонажи получают преимущество на броски действия, чтобы обмануть, отвлечь или незаметно проскользнуть мимо них. Если начинается драка, броски атак посетителей совершаются с помехой.\n- **3 — Зловеще пусто:** Внутри только одинокий бармен. Он уверяет, что таверна откроется через несколько минут, а завсегдатаи всегда приходят вовремя. Запустите Отсчёт (3); когда он сработает, активируйте **Неожиданных посетителей**, не тратя Страх.\n- **4 — Драка в разгаре:** Весь зал охвачен массовой потасовкой. Посетители почти не замечают отряд, пока персонаж не вмешается или не совершит бросок со Страхом."
           },
           "prompt": {
-            "en": "What ended the patrons' last shift? Who is buying the next round, and what do they want in return?",
+            "en": "What ended the patrons’ last shift? Who is buying the next round, and what do they want in return?",
             "ru": "Чем закончилась последняя смена посетителей? Кто оплачивает следующую выпивку и чего хочет взамен?"
           }
         },
@@ -30061,7 +29801,7 @@
             "ru": "Неожиданные посетители"
           },
           "description": {
-            "en": "Spend a Fear, or activate this feature when the regulars' Countdown triggers, then roll 1d6 or choose an encounter. These visitors begin neutral unless the fiction suggests otherwise; if violence erupts, represent them with tier-appropriate adversaries rather than treating every listed individual as a combatant.\n- **1:** A cluster of goblin guards complain that the east wing desperately needs more troops.\n- **2:** A crew of orc pirates on shore leave were told this was the realm’s most exciting place for a date. They were badly misinformed.\n- **3:** Acrobatic bandits wearing separate pieces of a dragon costume rehearse how to assemble into a convincing dragon.\n- **4:** A group of hobgoblin soldiers realizes that two of the tables they chose are Ravenous Mockeries.\n- **5:** A devious war wizard uses minor illusions to cheat in a drinking contest against a surly crew of bugboars.\n- **6:** Three hags read fortunes for the other patrons in exchange for vital organs.",
+            "en": "Spend a Fear, or activate this feature when the regulars’ Countdown triggers, then roll 1d6 or choose an encounter. These visitors begin neutral unless the fiction suggests otherwise; if violence erupts, represent them with tier-appropriate adversaries rather than treating every listed individual as a combatant.\n- **1:** A cluster of goblin guards complain that the east wing desperately needs more troops.\n- **2:** A crew of orc pirates on shore leave were told this was the realm’s most exciting place for a date. They were badly misinformed.\n- **3:** Acrobatic bandits wearing separate pieces of a dragon costume rehearse how to assemble into a convincing dragon.\n- **4:** A group of hobgoblin soldiers realizes that two of the tables they chose are Ravenous Mockeries.\n- **5:** A devious war wizard uses minor illusions to cheat in a drinking contest against a surly crew of bugboars.\n- **6:** Three hags read fortunes for the other patrons in exchange for vital organs.",
             "ru": "Потратьте Страх или активируйте это свойство, когда сработает Отсчёт прибытия завсегдатаев, затем бросьте 1d6 или выберите встречу. Эти посетители изначально нейтральны, если повествование не указывает обратного; если вспыхивает насилие, используйте противников подходящего Ранга, а не считайте каждого перечисленного участника отдельным бойцом.\n- **1:** Группа гоблинов-стражников жалуется, что восточному крылу отчаянно не хватает подкреплений.\n- **2:** Компания орков-пиратов в увольнении услышала, будто это самое модное место королевства для свиданий. Их жестоко дезинформировали.\n- **3:** Акробаты-бандиты в отдельных частях костюма дракона репетируют, как сложиться в убедительного дракона.\n- **4:** Группа хобгоблинов-солдат понимает, что два выбранных ими стола на самом деле являются Ненасытными Насмешками.\n- **5:** Коварный боевой волшебник использует малые иллюзии, чтобы жульничать на состязании по выпивке против угрюмой компании багборов.\n- **6:** Три карги гадают остальным посетителям в обмен на жизненно важные органы."
           },
           "prompt": {
@@ -32275,7 +32015,8 @@
           "Spectral Captain",
           "Spectral Guardian",
           "Young Thorn Dragon",
-          "Mortal Hunter"
+          "Mortal Hunter",
+          "Failed Experiment"
         ],
         "ru": [
           "Череп Хаоса",
@@ -32283,7 +32024,8 @@
           "Призрачный Командующий",
           "Призрачный Страж",
           "Молодой Терновый Дракон",
-          "Охотник на Живых"
+          "Охотник на Живых",
+          "Провальный Эксперимент"
         ]
       },
       "features": [
@@ -34355,7 +34097,7 @@
             "ru": "Табу"
           },
           "description": {
-            "en": "Weapons are forbidden during the Brawl. If anyone draws a weapon, the tavern goers will shout \"Blade!\" and the Brawl Countdown ends immediately. PCs who violate this Taboo become banned from the tavern forever.",
+            "en": "Weapons are forbidden during the Brawl. If anyone draws a weapon, the tavern goers will shout “Blade!” and the Brawl Countdown ends immediately. PCs who violate this Taboo become banned from the tavern forever.",
             "ru": "Во время Драки оружие под запретом. Если кто-то обнажает оружие, посетители кричат: «Клинок!» — и Отсчёт Драки немедленно завершается. Персонажи, нарушившие это Табу, навсегда изгоняются из таверны."
           },
           "prompt": {
@@ -34457,7 +34199,7 @@
             "ru": "Неверное впечатление"
           },
           "body": {
-            "en": "The Brawl is progressing jauntily until, \"BLADE!\" The fight stops. A traveling Weaponmaster has drawn their sword, taking the Brawl as a threat to their life. The room is tense as they hold another patron against their blade.",
+            "en": "The Brawl is progressing jauntily until, “BLADE!” The fight stops. A traveling Weaponmaster has drawn their sword, taking the Brawl as a threat to their life. The room is tense as they hold another patron against their blade.",
             "ru": "Драка идёт весело, пока не раздаётся: «КЛИНОК!» Драка прекращается. Странствующий Мастер Оружия обнажил меч, приняв Драку за угрозу своей жизни. В зале напряжение: он держит другого посетителя на острие клинка."
           },
           "prompt": {
@@ -41099,10 +40841,12 @@
       },
       "potential_adversaries": {
         "en": [
-          "Stonebreak Soldier"
+          "Stonebreak Soldier",
+          "Head Guard"
         ],
         "ru": [
-          "Солдат Стоунбрейка"
+          "Солдат Стоунбрейка",
+          "Капитан Стражи"
         ]
       },
       "features": [

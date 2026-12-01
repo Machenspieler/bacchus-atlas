@@ -8,8 +8,9 @@
    These inspect source files (index.html, js/app.js) as plain text — no
    jsdom, no browser — plus the production artifact produced by the real
    scripts/build.js and scripts/check-unlisted-build.js (never
-   reimplemented here). Nothing under version control is modified; dist/
-   is gitignored build output and is rebuilt the same way CI rebuilds it.
+   reimplemented here). Nothing in the working tree is modified: the
+   artifact is built into a temporary directory (build.js --out) and
+   removed afterwards, so a locally stamped dist/ is left alone.
    ============================================================ */
 'use strict';
 
@@ -17,6 +18,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
@@ -117,8 +119,10 @@ test('#main is marked aria-busy in source HTML', () => {
 });
 
 test('a bilingual no-script fallback exists and contains no catalog data', () => {
-  const noscriptStart = INDEX_HTML.indexOf('<noscript>');
-  const noscriptEnd = INDEX_HTML.indexOf('</noscript>');
+  // The body's fallback (the <head> also has a <noscript> copy of the font stylesheet).
+  const bodyStart = INDEX_HTML.indexOf('<body');
+  const noscriptStart = INDEX_HTML.indexOf('<noscript>', bodyStart);
+  const noscriptEnd = INDEX_HTML.indexOf('</noscript>', bodyStart);
   assert.ok(noscriptStart !== -1 && noscriptEnd !== -1);
   const region = INDEX_HTML.slice(noscriptStart, noscriptEnd);
   assert.match(region, /JavaScript/);
@@ -185,14 +189,20 @@ test('i18n and application-data requests are started without an i18n-first water
 /* ---------------- production artifact ---------------- */
 
 test('the production build contains the same generic loading shell and passes the unlisted checks', () => {
-  execFileSync('node', ['scripts/build.js'], { cwd: ROOT, stdio: 'pipe' });
-  const distHtml = fs.readFileSync(path.join(ROOT, 'dist', 'index.html'), 'utf8');
-  assert.equal(countOccurrences(distHtml, 'data-initial-loading="toolbar"'), 1);
-  assert.equal(countOccurrences(distHtml, 'data-initial-loading="grid"'), 1);
-  assert.equal(countOccurrences(distHtml, 'class="sk sk-card"'), 6);
+  // Built into a temp dir, never the working tree's dist/ (which may hold a stamped artefact).
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-build-'));
+  try {
+    execFileSync('node', ['scripts/build.js', '--out', out], { cwd: ROOT, stdio: 'pipe' });
+    const distHtml = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.equal(countOccurrences(distHtml, 'data-initial-loading="toolbar"'), 1);
+    assert.equal(countOccurrences(distHtml, 'data-initial-loading="grid"'), 1);
+    assert.equal(countOccurrences(distHtml, 'class="sk sk-card"'), 6);
 
-  // Delegates to the real checker rather than reimplementing its rules here.
-  execFileSync('node', ['scripts/check-unlisted-build.js'], { cwd: ROOT, stdio: 'pipe' });
+    // Delegates to the real checker rather than reimplementing its rules here.
+    execFileSync('node', ['scripts/check-unlisted-build.js', '--dist', out], { cwd: ROOT, stdio: 'pipe' });
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
 });
 
 test('a #/journey (or legacy #/journey2) URL gets its own static skeleton, chosen pre-paint by an inline script', () => {
@@ -201,4 +211,25 @@ test('a #/journey (or legacy #/journey2) URL gets its own static skeleton, chose
   const css = fs.readFileSync(path.join(ROOT, 'css', 'journey2.css'), 'utf8');
   assert.match(css, /html\[data-boot-route="journey2"\] #grid-wrap > \.sk-card \{ display: none; \}/);
   assert.match(css, /\.sk-j2 \{ display: none; \}/);
+});
+
+/* BUG-SEC-568: a slow or black-holed Google Fonts host must not block rendering or app start. */
+test('the Google Fonts stylesheet is a non-render-blocking preload with a <noscript> fallback', () => {
+  const head = INDEX_HTML.slice(0, INDEX_HTML.indexOf('</head>'));
+  const fontLinks = head.match(/<link\b[^>]*fonts\.googleapis\.com\/css2[^>]*>/g) || [];
+  assert.equal(fontLinks.length, 2, 'one preload + one <noscript> copy');
+  const preload = fontLinks.find(l => /rel="preload"/.test(l));
+  assert.ok(preload, 'preload link');
+  assert.match(preload, /as="style"/);
+  assert.match(preload, /onload="this\.onload=null;this\.rel='stylesheet'"/);
+  assert.match(preload, /display=swap/);
+  const noscript = head.match(/<noscript>\s*(<link\b[^>]*>)\s*<\/noscript>/);
+  assert.ok(noscript && /rel="stylesheet"/.test(noscript[1]) && /fonts\.googleapis\.com/.test(noscript[1]));
+  assert.equal(noscript[1].match(/href="([^"]+)"/)[1], preload.match(/href="([^"]+)"/)[1], 'same URL');
+  // No render-blocking third-party stylesheet outside <noscript>.
+  const outside = head.replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+  assert.doesNotMatch(outside, /<link\b[^>]*rel="stylesheet"[^>]*href="https?:/);
+  // The fallback stacks stay behind every web font.
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8');
+  for (const v of ['--font-display', '--font-body', '--font-mono', '--font-map']) assert.match(css, new RegExp(v + ":\\s*'[^']+',\\s*[^;]+;"), v);
 });

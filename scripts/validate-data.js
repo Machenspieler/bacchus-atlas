@@ -297,7 +297,29 @@ function validateEnvFeature(f, jsonPath, reporter, idLabel, facts) {
   else validateBilingualString(f.name, `${jsonPath}.name`, reporter, { requireEn: true });
   if (f.description === undefined) reporter.error(`${jsonPath}.description`, 'Feature is missing a description.', idLabel);
   else validateBilingualString(f.description, `${jsonPath}.description`, reporter, { requireEn: true });
-  if (f.prompt !== undefined) validateBilingualString(f.prompt, `${jsonPath}.prompt`, reporter, { requireEn: false });
+  if (f.prompt !== undefined) {
+    validateBilingualString(f.prompt, `${jsonPath}.prompt`, reporter, { requireEn: false });
+    // An optional field is absent, never a placeholder (docs/data-contracts/environments.md).
+    if (isPlainObject(f.prompt) && !isNonEmptyString(f.prompt.en) && !isNonEmptyString(f.prompt.ru)) {
+      reporter.error(`${jsonPath}.prompt`, `Environment "${idLabel}" feature has an empty prompt; omit the prompt instead.`, idLabel);
+    }
+  }
+}
+
+/* House style (.claude/rules/data.md): English environment text uses curly apostrophes and quotes
+ * (’ “ ”), never straight ones. Every *.en string (or string list) except the raw import text. */
+function warnStraightQuotes(node, jsonPath, reporter, idLabel) {
+  if (!isPlainObject(node) && !Array.isArray(node)) return;
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'rawText' || k === 'ru') continue;
+    const p = Array.isArray(node) ? `${jsonPath}[${k}]` : `${jsonPath}.${k}`;
+    if (k === 'en' && !Array.isArray(node)) {
+      const values = typeof v === 'string' ? [[p, v]] : Array.isArray(v) ? v.map((x, i) => [`${p}[${i}]`, x]) : [];
+      for (const [vp, text] of values) {
+        if (typeof text === 'string' && /['"]/.test(text)) reporter.warning(vp, `Environment "${idLabel}" English text has a straight quote or apostrophe; use ’ “ ” (house style).`, idLabel);
+      }
+    } else if (v && typeof v === 'object') warnStraightQuotes(v, p, reporter, idLabel);
+  }
 }
 
 function validateFeaturedAdversaryEntry(fa, jsonPath, reporter, idLabel, facts) {
@@ -423,6 +445,8 @@ function validateEnvironments(data, file, diagnostics) {
     } else {
       env.features.forEach((f, fi) => validateEnvFeature(f, `${p}.features[${fi}]`, reporter, idLabel, facts));
     }
+
+    warnStraightQuotes(env, p, reporter, idLabel);
 
     if (env.rawText !== undefined) validateBilingualString(env.rawText, `${p}.rawText`, reporter, { requireEn: false });
     if (env.lore !== undefined) validateBilingualString(env.lore, `${p}.lore`, reporter, { requireEn: false });

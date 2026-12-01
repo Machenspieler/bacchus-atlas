@@ -15,7 +15,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { isExcluded, normalizeRelPath } = require('./build.js');
+const { isExcluded, isPublished, normalizeRelPath } = require('./build.js');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -25,6 +25,39 @@ const RUNTIME = [
   'data/journey2/map-template.json', 'data/journey2/map-anchors.json', 'data/journey2/symbols.json',
   'img/journey2/valloren-world.webp', 'img/journey2/valloren-world-light.webp', 'img/journey2/void-nebula.webp', 'img/journey2/legend-shadowblight.webp',
 ];
+
+/* The full set of Journey runtime files dist/ must hold, derived from the source tree rather than a hand
+ * list: every published file under img/journey2/ and data/journey2/, every js/journey2-*.js, css/journey2.css,
+ * plus every complete literal img/journey2/... or data/journey2/... path named in index.html, js/, css/ or
+ * data/journey2/*.json (so a referenced file missing from the sources fails too). RUNTIME stays as a floor. */
+const JOURNEY_DIRS = ['img/journey2', 'data/journey2'];
+const REF_RE = /\b(?:img|data)\/journey2\/[A-Za-z0-9_\/.-]+\.(?:png|webp|avif|jpe?g|svg|json)\b/g;
+function walkFiles(dir, base) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walkFiles(p, base));
+    else out.push(normalizeRelPath(path.relative(base, p)));
+  }
+  return out;
+}
+function referencedJourneyPaths(text) {
+  return [...new Set(String(text).match(REF_RE) || [])];
+}
+function requiredJourneyRuntimeFiles(root) {
+  const req = new Set(RUNTIME);
+  for (const d of JOURNEY_DIRS) for (const f of walkFiles(path.join(root, d), root)) if (isPublished(f)) req.add(f);
+  const sources = ['index.html'];
+  for (const d of ['js', 'css']) for (const f of walkFiles(path.join(root, d), root)) if (/\.(js|css)$/.test(f)) sources.push(f);
+  for (const f of walkFiles(path.join(root, 'data/journey2'), root)) if (/\.json$/.test(f)) sources.push(f);
+  for (const f of sources) {
+    if (/^js\/journey2-[^/]+\.js$/.test(f) || f === 'css/journey2.css') req.add(f);
+    const full = path.join(root, f);
+    if (fs.existsSync(full)) for (const ref of referencedJourneyPaths(fs.readFileSync(full, 'utf8'))) req.add(ref);
+  }
+  return [...req].sort();
+}
 
 /* Known Journey 2 source / reference / mockup files, matched by basename wherever they appear in dist/
  * (a second copy route could drop them outside docs/journey2-*). Provenance: the Task 01 handoff package. */
@@ -53,14 +86,18 @@ function listFiles(dir) {
   return all;
 }
 
-function run(dist, argv) {
+function run(dist, argv, root = ROOT) {
   let failed = false;
   const results = [];
   const fail = m => { console.error('FAIL: ' + m); results.push({ ok: false, msg: m }); failed = true; };
   const pass = m => { console.log('PASS: ' + m); results.push({ ok: true, msg: m }); };
 
   if (!fs.existsSync(dist)) { console.error('dist/ does not exist — run scripts/build.js first.'); return 1; }
-  for (const f of RUNTIME) fs.existsSync(path.join(dist, f)) ? pass('dist/' + f + ' present') : fail('dist/' + f + ' is a Journey 2 runtime resource but is missing');
+  const required = requiredJourneyRuntimeFiles(root);
+  const missing = required.filter(f => !fs.existsSync(path.join(dist, f)));
+  missing.length
+    ? missing.forEach(f => fail('dist/' + f + ' is a Journey 2 runtime resource but is missing'))
+    : pass('all ' + required.length + ' Journey 2 runtime files present (img/journey2/, data/journey2/, js/journey2-*, css/journey2.css and every literal reference)');
 
   const all = listFiles(dist);
   const leaked = findForbiddenJourneyFiles(all);
@@ -76,4 +113,4 @@ function run(dist, argv) {
 
 if (require.main === module) process.exit(run(DIST, process.argv));
 
-module.exports = { findForbiddenJourneyFiles, listFiles, run, RUNTIME, KNOWN_SOURCE_BASENAMES };
+module.exports = { findForbiddenJourneyFiles, listFiles, run, requiredJourneyRuntimeFiles, referencedJourneyPaths, RUNTIME, KNOWN_SOURCE_BASENAMES };

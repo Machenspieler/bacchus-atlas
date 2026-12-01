@@ -29,9 +29,13 @@ dist/
 # Dev-only tooling (package.json's devDependencies, currently just `sharp`
 # for scripts/generate-adversary-art.js) — never loaded by the runtime site
 # itself, reinstalled locally with `npm install` as needed.
-node_modules/
+node_modules
 
 
+
+# Finder metadata — lists local folder names; never project content, never
+# published (scripts/build.js also skips it at any depth).
+.DS_Store
 
 # One-off script output (e.g. scripts/import-prep-adversaries.js audit report).
 tmp/
