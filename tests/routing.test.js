@@ -585,3 +585,30 @@ test('PD-068: the catalogue query is parsed and built only in RouteUtils', () =>
   assert.match(app, /RouteUtils\.buildCatalogQuery/);
   assert.doesNotMatch(app, /new URLSearchParams\(\s*(location\.hash|state\.route)/);
 });
+
+/* ---------------- truncated links keep their page (BUG-NAV-301) ---------------- */
+
+test('an empty /env/ suffix or a trailing slash keeps the base route and is repaired to it', () => {
+  const cases = [
+    ['#/darkheart/env/', 'darkheart', '#/darkheart'],
+    ['#/prep/env/', 'prep', '#/prep'],
+    ['#/journey/env/', 'journey', '#/journey'],
+    ['#/lists/env/', 'lists', '#/lists'],
+    ['#/darkheart/', 'darkheart', '#/darkheart'],
+    ['#/lists/', 'lists', '#/lists'],
+  ];
+  for (const [hash, name, canonical] of cases) {
+    const parsed = RouteUtils.parseRouteHash(hash);
+    assert.equal(parsed.route.name, name, hash);
+    assert.equal(parsed.route.env, null, hash);
+    assert.equal(parsed.canonicalHash, canonical, hash);
+  }
+  const list = RouteUtils.parseRouteHash('#/lists/qa-x/');
+  assert.deepEqual([list.route.name, list.route.id, list.canonicalHash], ['list', 'qa-x', '#/lists/qa-x']);
+  const card = RouteUtils.parseRouteHash('#/prep/env/bandit-hideout/');
+  assert.deepEqual([card.route.name, card.route.env], ['prep', 'bandit-hideout']);
+  // Untouched: the bare catalogue, a catalogue query, the player map.
+  assert.equal(RouteUtils.parseRouteHash('#/').canonicalHash, null);
+  assert.equal(RouteUtils.parseRouteHash('#/?q=a/').route.query, 'q=a/');
+  assert.equal(RouteUtils.parseRouteHash('#/map/').route.name, 'playermap');
+});
