@@ -446,7 +446,8 @@
    *   size     { w, h }              the inspector's own measured size
    *   anchor   { x, y, r } | null    the clicked hex (centre + half width); null when opened from a card or when the hex is off screen
    *   blocked  [{ x, y, w, h, soft? }] rectangles the inspector must not cover (sidebar or rail, diagnostics drawer); a `soft` one (the
-   *                                 selected-tile bar) is avoided only while a clean spot beside the hex exists
+   *                                 selected-tile bar) is avoided only while a clean spot beside the hex exists; a `slide` one (the Shadowblight
+   *                                 bubble under the hex) also lets a side panel slide up or down to clear it while its caret still reaches the hex
    *   margin, gap, narrow            edge margin (default 12), gap to the hex (default 14), phone/narrow layout flag
    *   prefer                         optional side ('right' | 'left' | 'below' | 'above') to try first (hysteresis); ignored when it does not fit cleanly
    * Returns { x, y, side, caret } — `side` is where the panel sits relative to the hex ('right' | 'left' | 'above' | 'below'),
@@ -484,6 +485,18 @@
     ];
     // `prefer`: the side the panel already sits on — tried first, so a hex drifting toward an edge doesn't flip the panel to the other side while the old one still fits
     if (o.prefer) { const i = cands.findIndex(c => c.side === o.prefer); if (i > 0) cands.unshift(cands.splice(i, 1)[0]); }
+    // after the centred spots: a side panel pushed sideways past each `slide` rectangle (still centred on the hex), then slid just above / below it
+    // while the hex stays within the caret's reach
+    const slid = [];
+    for (const c of cands) if (c.side === 'right' || c.side === 'left') for (const b of all) if (b.slide) {
+      const x = c.side === 'right' ? Math.max(c.x, b.x + b.w + gap) : Math.min(c.x, b.x - gap - w);
+      slid.push({ side: c.side, x: x, y: c.y, fits: c.side === 'right' ? x + w <= view.w - margin : x >= margin });
+    }
+    for (const c of cands) if (c.side === 'right' || c.side === 'left') for (const b of all) if (b.slide) for (const y0 of [b.y - gap - h, b.y + b.h + gap]) {
+      const y = clampY(y0);
+      if (a.y >= y + 18 && a.y <= y + h - 18) slid.push({ side: c.side, x: c.x, y: y, fits: c.fits });
+    }
+    cands.push.apply(cands, slid);
     const caretFor = (side, x, y) => {
       const horiz = side === 'right' || side === 'left';
       const off = horiz ? a.y - y : a.x - x, len = horiz ? h : w;

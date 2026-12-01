@@ -289,7 +289,10 @@ test('view: every screen ruin is the canvas FX; the still black-and-white drawin
   assert.match(body, /previewMode && key === ruinShownKey\) return/, 'Player Preview does not rebuild the canvases while the visible set is unchanged');
   const fx = strip(fn('ruinFxMarkup', 'ruinMarkup'));
   assert.match(fx, /scale\(' \+ RUIN_SCALE \+ '\)">' \+ Fx\.markup\(s\.id\)/);
-  assert.match(fx, /getContext\) return ruinMarkup\(s, false\)/);
+  assert.match(fx, /!canDraw2d\(\)\) return ruinMarkup\(s, false\)/);
+  // BUG-JRN-230: "canvas is missing" includes a canvas that hands back no 2D context (privacy hardening, context exhaustion): the still drawing then
+  const probe = strip(fn('canDraw2d', 'ruinFxMarkup'));
+  assert.match(probe, /cv\.getContext && cv\.getContext\('2d'\)/, 'the probe asks for a real 2D context, not only for the method');
   const m = strip(fn('ruinMarkup', 'renderTiles'));
   assert.match(m, /print \? RUIN_SCALE_PRINT : RUIN_SCALE/);
   assert.match(m, /class="j2-ruin is-print"/);

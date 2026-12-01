@@ -98,7 +98,12 @@ test('the view resolves the preference once and pushes it to all three effects',
   assert.match(toggle, /motionPref = staticFx \? 'animated' : 'static'/, 'a click always stores an explicit choice');
   assert.match(toggle, /MP\.save\(motionStorage, motionPref\)/);
   assert.doesNotMatch(toggle, /saveUiPrefs|store\.|pushHistory|runCommand/, 'a device preference: no map write, no history');
-  assert.match(view, /listen\(reduce, 'change', \(\) => \{ if \(motionPref === null\) applyMotion\(\); \}\)/, 'a system change only matters while the user has made no choice');
+  // BUG-JRN-260: a live system change (no stored choice) reaches the effects AND the Display switch, whether or not the shadow FX exist
+  const watch = view.slice(view.indexOf('function watchSystemMotion()'), view.indexOf('/** Hands the FX the cells'));
+  assert.match(watch, /listen\(reduce, 'change', \(\) => \{ if \(inst\.disposed \|\| motionPref !== null\) return; applyMotion\(\); updateFogUi\(\); \}\)/, 'a system change only matters while the user has made no choice');
+  assert.ok(view.includes('applyMotion();\n      watchSystemMotion();'), 'watched from mount, not from inside the shadow FX setup');
+  const sb = view.slice(view.indexOf('function createShadowFx()'), view.indexOf('function watchSystemMotion()'));
+  assert.doesNotMatch(sb, /prefers-reduced-motion/, 'the watcher no longer depends on the shadow FX being available');
   assert.match(view, /else if \(b\.hasAttribute\('data-j2-static-fx'\)\) toggleStaticFx\(\);/);
 });
 
@@ -136,4 +141,16 @@ test('the Echo CSS stops its animation under data-motion="static" and has no sep
   const css = read('css/journey2.css');
   assert.match(css, /\.j2\[data-motion="static"\] \.j2-overlay \.j2-echo-halo/);
   assert.match(css, /\.j2\[data-motion="static"\] \.j2-overlay \.j2-echo-orb \{ animation: none; \}/);
+});
+
+test('BUG-JRN-261: an explicit "animated" choice re-enables the Echo loops against the site-wide reduced-motion rule', () => {
+  const css = read('css/journey2.css');
+  const at = css.indexOf('.j2[data-motion="animated"] .j2-overlay .j2-echo-halo');
+  assert.ok(at > 0, 'an override for the animated choice exists');
+  const before = css.lastIndexOf('@media', at);
+  assert.ok(css.slice(before, at).startsWith('@media (prefers-reduced-motion: reduce)'), 'scoped to the system reduce setting only');
+  const rule = css.slice(at, css.indexOf('}', at));
+  for (const sel of ['.j2-echo-halo', '.j2-echo-wave', '.j2-echo-orb']) assert.ok(rule.includes('.j2[data-motion="animated"] .j2-overlay ' + sel), sel);
+  assert.match(rule, /animation-duration: 3\.6s !important; animation-iteration-count: infinite !important;/, 'beats the !important 0.01ms / 1 pass of css/styles.css');
+  assert.match(css, /\.j2-echo-halo \{ animation: j2-echo-halo 3\.6s/, 'the same 3.6s loop as the authored animation');
 });
