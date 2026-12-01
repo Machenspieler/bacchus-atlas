@@ -926,3 +926,18 @@ test('peekStoredJson returns the fallback for a removed key and refuses garbage 
   assert.deepEqual(SafeStorage.peekStoredJson(new FakeStorage().throwFrom('getItem'), 'dhcodex_lists', {}), { ok: false });
   assert.deepEqual(SafeStorage.peekStoredJson(null, 'dhcodex_lists', {}), { ok: false });
 });
+
+test('duplicate stored list ids: the later list keeps its name and gets its own deterministic id (BUG-LST-107)', () => {
+  const raw = [{ id: 'dup', name: 'One' }, { id: 'dup', name: 'Two' }, { id: 'dup-2', name: 'Three' }, { id: 'dup', name: 'Four' }];
+  const a = SafeStorage.validators.lists(raw);
+  const b = SafeStorage.validators.lists(JSON.parse(JSON.stringify(raw)));
+  assert.equal(a.ok, true);
+  assert.equal(a.changed, true);
+  assert.deepEqual(a.value.map(l => l.name), ['One', 'Two', 'Three', 'Four']);
+  const ids = a.value.map(l => l.id);
+  assert.equal(new Set(ids).size, 4, 'every id is unique');
+  assert.equal(ids[0], 'dup', 'the first list keeps the original id');
+  assert.equal(ids[2], 'dup-2', 'an existing id is never taken over');
+  assert.deepEqual(b.value.map(l => l.id), ids, 'every tab derives the same ids');
+  assert.equal(SafeStorage.validators.lists([{ id: 'x', name: 'X' }]).changed, false);
+});

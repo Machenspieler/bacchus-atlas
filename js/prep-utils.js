@@ -151,6 +151,27 @@
     });
   }
 
+  /* ---------------- another tab's write (PD-114 item 1) ----------------
+   * The pure half of adopting the stored Prep before this tab writes again —
+   * on another tab's `storage` event AND right before every write of this tab
+   * (an event can still be queued when the user acts, QA BUG-PRP-103). The
+   * stored store wins for everything (sessions, selections, titles): this tab
+   * keeps only its own active session (when that session still exists there)
+   * and, while `notesDirty`, the notes typed into it but not yet written.
+   * Returns { store, notesKept } and never mutates either argument. */
+  function adoptStoredPrep(localStore, storedStore, options) {
+    var notesDirty = !!(options && options.notesDirty);
+    var local = getActivePrep(localStore);
+    var next = storedStore;
+    if (local && storedStore && Array.isArray(storedStore.sessions)
+      && storedStore.sessions.some(function (s) { return s && s.id === local.id; })) {
+      next = setActivePrep(next, local.id);
+      if (notesDirty) next = setPrepNotes(next, local.id, local.notes, local.updatedAt);
+      return { store: next, notesKept: notesDirty };
+    }
+    return { store: next, notesKept: false };
+  }
+
   /* ---------------- prep title ---------------- */
 
   /** Resolves a raw title edit to what should actually be stored: trims
@@ -160,8 +181,15 @@
    * ListUtils.resolveListRename()'s trim-and-decide role for list renames,
    * but a Prep title has no "invalid" case of its own to reject: any
    * non-empty trimmed value is accepted as-is, duplicates included. */
+  // Bidi controls in a title would reverse how it and the text after it are
+  // drawn (BUG-SEC-564) — same set as ListUtils.stripBidiControls().
+  var BIDI_CONTROLS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+  function stripBidiControls(value) {
+    return typeof value === 'string' ? value.replace(BIDI_CONTROLS, '') : '';
+  }
+
   function resolvePrepTitle(rawValue, fallback) {
-    var trimmed = String(rawValue == null ? '' : rawValue).trim();
+    var trimmed = stripBidiControls(String(rawValue == null ? '' : rawValue)).trim();
     return trimmed || fallback;
   }
 
@@ -177,7 +205,7 @@
    * so a prep whose stored title is still '' (showing the placeholder)
    * compares equal to that placeholder rather than persisting it. */
   function resolvePrepRename(currentTitle, rawValue, maxLength) {
-    var trimmed = String(rawValue == null ? '' : rawValue).trim();
+    var trimmed = stripBidiControls(String(rawValue == null ? '' : rawValue)).trim();
     if (!trimmed) return { status: 'invalid', value: currentTitle };
     if (typeof maxLength === 'number' && trimmed.length > maxLength) trimmed = trimmed.slice(0, maxLength).trim();
     if (trimmed === currentTitle) return { status: 'unchanged', value: currentTitle };
@@ -757,8 +785,10 @@
     addPrep: addPrep,
     setActivePrep: setActivePrep,
     removePrep: removePrep,
+    adoptStoredPrep: adoptStoredPrep,
     resolvePrepTitle: resolvePrepTitle,
     resolvePrepRename: resolvePrepRename,
+    stripBidiControls: stripBidiControls,
     normalizeIdList: normalizeIdList,
     toggleId: toggleId,
     removeId: removeId,

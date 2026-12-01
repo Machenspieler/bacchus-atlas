@@ -263,3 +263,28 @@ test('without other names, or with a fresh name, a rename still changes', () => 
   assert.equal(ListUtils.resolveListRename('Swamp', 'Bog', ['Forest']).status, 'changed');
   assert.equal(ListUtils.resolveListRename('Swamp', 'Swamp', ['Swamp']).status, 'unchanged');
 });
+
+/* ---------------- code points and bidi controls (BUG-LST-106, BUG-SEC-564) ---------------- */
+
+test('clampNameInput cuts by code point, so an emoji in the 80th place fits', () => {
+  const eighty = 'x'.repeat(79) + '\u{1F600}';
+  assert.equal(eighty.length, 81, 'UTF-16 units');
+  assert.equal(ListUtils.clampNameInput(eighty), eighty);
+  assert.equal(normalizeName(eighty), eighty);
+  assert.equal(Array.from(ListUtils.clampNameInput('y'.repeat(85))).length, 80);
+  assert.equal(ListUtils.clampNameInput('  a  '), '  a  ', 'never trims while typing');
+  assert.ok(ListUtils.INPUT_MAX_LENGTH >= ListUtils.MAX_NAME_LENGTH * 2);
+});
+
+test('the name inputs carry the UTF-16 backstop, not the code-point limit, as maxlength', () => {
+  const backstop = APP_JS.match(/maxlength="\$\{ListUtils\.INPUT_MAX_LENGTH\}"/g) || [];
+  assert.equal(backstop.length, 3);
+  assert.doesNotMatch(APP_JS, /maxlength="\$\{ListUtils\.MAX_NAME_LENGTH\}"/);
+});
+
+test('bidi control characters are removed from a list name', () => {
+  assert.equal(normalizeName('\u202Eevil\u200B'), 'evil\u200B');
+  assert.equal(ListUtils.stripBidiControls('a\u2066b\u2069\u200Fc\u061C'), 'abc');
+  assert.equal(normalizeName('\u202E \u202C'), '');
+  assert.equal(resolveListRename('Coast', '\u202ECoast').status, 'unchanged');
+});

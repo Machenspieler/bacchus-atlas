@@ -428,7 +428,11 @@ prepared query through every `envMatchesFilters()` call; that function only
 looks up the precomputed record and calls `SearchIndex.matches()` — it must
 never rebuild text haystacks or traverse `env.features` itself. See
 `buildEnvironmentSearchRecord()` in `js/search-index.js` for exactly which
-fields are alias-eligible vs. literal-only vs. excluded.
+fields are alias-eligible vs. literal-only vs. excluded. Both the indexed text
+and the query pass through the same `foldText()`: Unicode NFC (a decomposed ё
+or й is the typed letter), lower case, ё→е, and apostrophes / quotation marks
+folded to `'` / `"` (’ ‘ ʼ → ', “ ” « » → "), so straight and curled
+punctuation match each other in either direction.
 
 ## Prep's compact "All Environments" toolbar
 

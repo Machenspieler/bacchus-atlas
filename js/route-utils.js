@@ -71,6 +71,17 @@
     let malformed = false;
     let legacy = false;
 
+    // A truncated link — an empty `/env/` suffix or a trailing slash
+    // (#/darkheart/env/, #/prep/, #/lists/<id>/) — keeps the page underneath
+    // and is repaired to it (BUG-NAV-301). Never on the player map, whose
+    // payload is the rest of the fragment, or inside a catalogue query.
+    const plainPath = !PLAYER_MAP_PATTERN.test(working) && working.indexOf('?') === -1;
+    if (plainPath && working.length > 2 && /\/$/.test(working)) {
+      const trimmed = working.replace(/\/env\/$/, '').replace(/\/+$/, '');
+      working = trimmed.length > 1 ? trimmed : '#/';
+      legacy = true;
+    }
+
     const envMatch = working.match(ENV_SUFFIX_PATTERN);
     if (envMatch) {
       const decoded = safeDecodeRouteSegment(envMatch[1]);

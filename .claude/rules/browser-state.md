@@ -94,7 +94,9 @@ paths:
   result from `resolveListRename()` updates `list.name` and calls
   `persist()`; an invalid rename restores the previously committed name and
   shows an inline per-card error instead.
-- **A list name is at most `ListUtils.MAX_NAME_LENGTH` (80) code points.** `normalizeName()` cuts to it (so create, rename and the Add-to-list modal all agree) and the three name inputs carry the same `maxlength`; an older, longer stored name is left as saved and is cut only if it is edited.
+- **A list name is at most `ListUtils.MAX_NAME_LENGTH` (80) code points.** `normalizeName()` cuts to it (so create, rename and the Add-to-list modal all agree) and strips bidi control characters (`stripBidiControls()`); the three name inputs are cut to 80 code points while typing (`clampNameInput()`, one document `input` listener) and carry `maxlength="${ListUtils.INPUT_MAX_LENGTH}"` (2 × 80 UTF-16 units, a backstop only — a code-point `maxlength` would refuse an emoji in the last place); an older, longer stored name is left as saved and is cut only if it is edited.
+- **User-written names are isolated wherever the app's own text surrounds them**: `isolateUserText()` (FSI … PDI) in toasts and dialog titles, `<bdi>` / `unicode-bidi: isolate` in markup. Prep titles get the same stripping through `PrepUtils.resolvePrepTitle()` / `resolvePrepRename()`.
+- **Stored list ids are unique.** `SafeStorage.validators.lists` gives a later duplicate id a derived one (`<id>-2`, …; deterministic, so every tab agrees); its memberships stay with the first list.
 - **List IDs and routes never change on rename** — a rename is a name-field
   update only, never a re-keying of the list.
 - **List names are unique** (PD-114): create and rename refuse a name another
@@ -109,6 +111,16 @@ paths:
   re-read those keys with `loadStoredJson()` after startup (it backs up and
   repairs — the other tab owns that), and never repaint a page under a focused
   text field (the repaint waits for `focusout`).
+- **Every write re-reads first** (the event can still be queued): `updatePrep()`
+  and the Prep lifecycle functions call `syncPrepBeforeWrite()`, the Lists writers
+  `syncListsBeforeWrite()`; both adopt a stored value only when it differs from
+  the text this tab last read or wrote (`lastStoredText`, so this tab's own failed
+  write is never discarded) and merge through the pure
+  `PrepUtils.adoptStoredPrep()`. A Prep mutator decides against the adopted state
+  and returns `null` to refuse (the environment cap); a list toggle refuses a list
+  that no longer exists. Two writes issued in the very same instant from two tabs
+  can still race (localStorage has no compare-and-swap) — the same documented
+  limit as PD-053.
 
 ## Journey map storage (internal name "Journey 2")
 

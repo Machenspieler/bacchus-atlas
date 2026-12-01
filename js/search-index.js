@@ -51,8 +51,16 @@
 
   // Russian text is written both with and without ё ("утёс" / "утес"): fold it
   // to е on both sides of every match — index and query alike (QA LQA-02).
+  // NFC first, so a decomposed ё (е + U+0308) or й (и + U+0306) pasted from
+  // another source is the same letter as the typed one (BUG-CAT-106).
+  // Apostrophes and quotation marks are folded too: the data is being curled
+  // to house style (Witches’ Brew, «…») while a keyboard types ' and ", so the
+  // straight and the typographic forms match each other in either direction.
+  const APOSTROPHES = /[\u2018\u2019\u201A\u201B\u02BC\u2032\u0060\u00B4]/g;   // ‘ ’ ‚ ‛ ʼ ′ ` ´ -> '
+  const QUOTES = /[\u201C\u201D\u201E\u201F\u00AB\u00BB\u2033]/g;              // “ ” „ ‟ « » ″ -> "
   function foldText(str) {
-    return String(str == null ? '' : str).toLowerCase().replace(/ё/g, 'е');
+    return String(str == null ? '' : str).normalize('NFC').toLowerCase().replace(/ё/g, 'е')
+      .replace(APOSTROPHES, "'").replace(QUOTES, '"');
   }
 
   function wordStartRegex(term) {

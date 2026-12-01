@@ -699,7 +699,9 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
 .icon-btn--overlay { background: rgba(20,17,15,0.72); color: var(--parchment-dim); }
 .icon-btn--overlay:hover:not(:disabled) { border-color: var(--line-strong); }
 /* Visual box stays compact; the pointer target reaches 44px (24 → -10px). */
-.icon-btn--reach::after { content: ""; position: absolute; inset: calc((var(--ib-size) - 44px) / 2); }
+/* The inset is measured from the padding box, inside the 1px border, so the
+ * border comes off first — otherwise the target is 42px, not 44 (BUG-A11Y-471). */
+.icon-btn--reach::after { content: ""; position: absolute; inset: calc((var(--ib-size) - 2px - 44px) / 2); }
 
 .search-clear-btn {
   position: absolute; right: var(--s-2); top: 50%; transform: translateY(-50%);
@@ -2276,9 +2278,10 @@ html[data-boot-route="lists"] #grid-wrap > .sk-card { display: none; }
     grid-column: 1; justify-self: start; margin: 0 0 0 calc(var(--side-l) - var(--s-3));
     top: calc(env(safe-area-inset-top, 0px) + 8px);
   }
-  /* Clears the floating pill (98px + its 12px inset), which is fixed to the same corner. */
+  /* Clears the floating pill (98px + its 12px inset), which is fixed to the same corner, by more than
+   * the 10px the × reaches past its own box, so its whole 44px target stays the ×'s (BUG-A11Y-471). */
   #detail-modal .modal-close {
-    grid-column: 2; justify-self: end; margin: 0 calc(var(--s-3) + 98px + var(--s-2)) 0 0;
+    grid-column: 2; justify-self: end; margin: 0 calc(var(--s-3) + 98px + var(--s-3)) 0 0;
     top: calc(env(safe-area-inset-top, 0px) + 16px);
   }
   #detail-modal #detail-title {
@@ -2545,6 +2548,10 @@ body[data-route="prep"] {
 .prep-menu-check { flex: none; display: inline-flex; width: var(--icon-md); height: var(--icon-md); color: var(--hope); }
 .prep-menu-check svg { width: var(--icon-md); height: var(--icon-md); }
 .prep-menu-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* User-written names (a session title, a list name) are isolated from the text
+ * around them, so a stray right-to-left character can never reorder it
+ * (BUG-SEC-564; bidi controls are also stripped on input and display). */
+.prep-title-text, .prep-menu-label, .sp-session-name, .list-context-title, .list-rename { unicode-bidi: isolate; }
 /* Delete uses the Fear tokens the rest of the app reserves for destructive
    actions; the divider above it is what separates it from the safe ones. */
 .prep-menu-item.is-danger { color: var(--fear-soft); }
@@ -3205,7 +3212,7 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
 @container prep-central (max-width: 560px) {
   .prep-central-title .prep-central-icon { display: none; }
   .bp-summary { padding-inline: var(--pc-dense); }
-  .bp-step { width: 22px; }
+  .bp-step { width: 24px; }   /* never under the 24px minimum target (WCAG 2.5.8, BUG-PRP-501) */
   .bp-pc-input { width: 2em; }
 }
 /* 1200px, the narrowest three-column width: the button collapses to its icon
@@ -3692,7 +3699,9 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
    in js/app.js) never shifts the rest of the toolbar; icon + label swap for
    icon + bare number during the ~1.2s reveal, same button, same footprint. */
 .dice-roll-btn {
-  width: 66px; padding: 0 var(--s-1); gap: var(--inline-control-gap); flex: none;
+  /* min-width, not width: the label may still grow under user text spacing
+     (WCAG 1.4.12) instead of being clipped (BUG-PRP-502). */
+  min-width: 66px; padding: 0 var(--s-1); gap: var(--inline-control-gap); flex: none;
   font-family: var(--font-mono); font-variant-numeric: tabular-nums;
 }
 /* One illustrated d12 (img/ui/d12-roll.png, trimmed of transparent padding)
