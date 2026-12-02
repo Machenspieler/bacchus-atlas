@@ -3349,7 +3349,7 @@
           "Kraken",
           "Mother Hydra",
           "Pirates",
-          "Sharks"
+          "Shark"
         ],
         "ru": [
           "Глубоководные",
@@ -5379,14 +5379,14 @@
       },
       "potential_adversaries": {
         "en": [
-          "Bladed Guards",
+          "Bladed Guard",
           "Huge Golden Ooze",
           "Vault Guardians (Gaoler, Sentinel, Turret)",
           "Watcher",
           "Zaxian"
         ],
         "ru": [
-          "Стражники-Мечники",
+          "Стражник-Мечник",
           "Огромная Золотая Слизь",
           "Стражи Хранилища (Тюремщик, Дозорный, Турель)",
           "Наблюдатель",
@@ -18528,7 +18528,7 @@
           "Guards",
           "Jagged Knife Bandit",
           "Masked Thief",
-          "Merchants",
+          "Merchant",
           "Shoppers",
           "Weejits"
         ],
@@ -19513,7 +19513,7 @@
       "potential_adversaries": {
         "en": [
           "Naga (Eel Master, Finscourge, Reefwatcher, Sea Witch, Shoalstalker, Titan, Young Leviathan)",
-          "Sirens",
+          "Siren",
           "Undersea creatures (Shark, Electric Eel, Kraken)"
         ],
         "ru": [
@@ -19896,7 +19896,7 @@
           "Huge Green Ooze",
           "Hydra",
           "Oozing Husk",
-          "Verdant Defenders (Dryad, Oak Treants, Treant Saplings)",
+          "Verdant Defenders (Dryad, Oak Treant, Treant Sapling)",
           "Vine Behemoth",
           "Vine Serpent"
         ],
@@ -20046,7 +20046,7 @@
           "Huge Green Ooze",
           "Hydra",
           "Oozing Husk",
-          "Verdant Defenders (Oak Treants, Treant Sapling)",
+          "Verdant Defenders (Oak Treant, Treant Sapling)",
           "Vine Behemoth",
           "Vine Serpent"
         ],
@@ -20285,7 +20285,7 @@
       "potential_adversaries": {
         "en": [
           "Hive of Evil (Abbadon Wasp, Captured Thrall, Cilrathi Queensguard, Scythicant Sentinel, Wasp Queen, Waspwyrm)",
-          "Dire Bats",
+          "Dire Bat",
           "Greater Earth Elemental"
         ],
         "ru": [
@@ -26813,13 +26813,13 @@
       "potential_adversaries": {
         "en": [
           "Merchant",
-          "Bladed Guards",
-          "Strixwolves"
+          "Bladed Guard",
+          "Strixwolf Mother"
         ],
         "ru": [
           "Торговец",
-          "Стражники-Мечники",
-          "Стрикс-волки"
+          "Стражник-Мечник",
+          "Мать стрикс-волков"
         ]
       },
       "features": [
@@ -28440,7 +28440,7 @@
       },
       "potential_adversaries": {
         "en": [
-          "Oozes (Green Oozes, Red Oozes)",
+          "Oozes (Green Ooze, Red Ooze)",
           "Skeletons (Skeleton Archer, Skeleton Dredge, Skeleton Knight, Skeleton Warrior)"
         ],
         "ru": [
@@ -33011,7 +33011,7 @@
       },
       "potential_adversaries": {
         "en": [
-          "Elemental Sparks",
+          "Elemental Spark",
           "Master Elementalist",
           "Major Air Elemental",
           "Minor Chaos Elemental",
@@ -44840,7 +44840,7 @@
           "Godzilla",
           "King Kong",
           "Kaijus",
-          "Krakens",
+          "Kraken",
           "Giant Robots",
           "Dragons",
           "Giants",
@@ -46056,7 +46056,7 @@
           "Berserkers",
           "Black Hats",
           "Corrupt Sheriff",
-          "Elemental Sparks"
+          "Elemental Spark"
         ],
         "ru": [
           "Убийцы",
@@ -46459,7 +46459,7 @@
       },
       "potential_adversaries": {
         "en": [
-          "Severed Shadows",
+          "Severed Shadow",
           "Cephiliths"
         ],
         "ru": [
