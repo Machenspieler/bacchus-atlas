@@ -76,7 +76,7 @@ test('existing special aliases keep their exact behaviour', () => {
     ['Fallen Shock Troop', 'Fallen Sorcerer', 'Fallen Warlord: Realm-Breaker']);
   assert.deepEqual(names("Sundry Ne'er-Do-Wells (Jagged Knife Bandit, Lackey)"),
     ['Jagged Knife Bandit', 'Jagged Knife Lackey']);
-  assert.deepEqual(names('Vampires (all, including Lamia)'), ['Lamia']);
+  assert.deepEqual(names('Vampires (all, including Lamia)'), ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord', 'Lamia']);
   assert.deepEqual(names('Vault Guardian Turret'), ['Vault Guardian Turret']);
   assert.deepEqual(names('any Cult member'), ['Cult Adept', 'Cult Fang', 'Cult Initiate']);
 });
@@ -360,4 +360,13 @@ test('summoned adversaries are listed where the feature names them', () => {
     ['thunderstorm', 'Failed Experiment'], ['to-leave-or-not-to-leave', 'Head Guard']]) {
     assert.ok(PAU.envAdversaryNames(envs.find(e => e.id === id)).includes(name), `${id}: ${name}`);
   }
+});
+
+test('Spectral Ghosts (bare or "(all)") is the catalogue ghost roster', () => {
+  const roster = ['Spectral Archer', 'Spectral Captain', 'Spectral Guardian', 'Ghastly Legion', 'Stonewraith',
+    'Whisper Wraith', 'Phantom', 'Banshee', 'Dullahan', 'Hallowed Archer', 'Guahalan Spirit Beast', 'Poltergeist'];
+  assert.deepEqual(names('Spectral Ghosts'), roster);
+  assert.deepEqual(names('Spectral Ghosts (all)'), roster);
+  const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
+  roster.forEach(name => assert.ok(catalogue.has(name), name));
 });

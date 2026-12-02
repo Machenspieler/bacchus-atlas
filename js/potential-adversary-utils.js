@@ -262,6 +262,10 @@
     /* The catalogue's four Tier 3 vampires (FreshCutGrass groups them as "Vampires"). */
     Vampires: ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord'],
     Wyverns: ['Wyvern'],
+    /* Hope & Fear's ghosts, as FreshCutGrass groups them; Covetous Miners and Forest Wraith
+     * are not in data/prep.json, so they are left out (unsupported names never link). */
+    'Spectral Ghosts': ['Spectral Archer', 'Spectral Captain', 'Spectral Guardian', 'Ghastly Legion', 'Stonewraith',
+      'Whisper Wraith', 'Phantom', 'Banshee', 'Dullahan', 'Hallowed Archer', 'Guahalan Spirit Beast', 'Poltergeist'],
     'Dire Bats': ['Dire Bat'],
     'Dire Wolves': ['Dire Wolf'],
     /* Plural/short references used by the core and Hope & Fear environments;
@@ -314,6 +318,8 @@
    * "Reawakened Relics (Constructs, Vault Guardians)", "Local Fauna
    * (Cryptimoths, Yufos)" — plus the bare "Skeleton"/"Zombie" inside
    * "Any Undead (Skeleton, Zombie, …)", which names the whole family. */
+  /** Groups whose "(any)" / "(all)" qualifier means every catalogue member of the family. */
+  const WHOLE_FAMILY_GROUP_LABELS = new Set(['Vampires', 'Spectral Ghosts']);
   const GROUP_MEMBER_FAMILY_ALIASES = new Set(['Constructs', 'Vault Guardians', 'Cryptimoths', 'Yufos', 'Whisper Wraiths', 'Temporal Enforcers', "Jack-o'-Lanterns", 'Vampires', 'Wyverns']);
   const GROUP_MEMBER_FAMILY_BY_LABEL = { 'Any Undead': new Set(['Skeleton', 'Zombie']) };
 
@@ -376,9 +382,9 @@
     } else if (BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(key) || GROUP_MEMBER_FAMILY_ALIASES.has(key)
       || GROUP_MEMBER_FAMILY_BY_LABEL[groupLabel]?.has(key)) {
       return ADVERSARY_FAMILY_MEMBERS[key];
-    } else if (/^any$/i.test(trimmed) && groupLabel === 'Vampires') {
-      // "Vampires (any)": pick any vampire, so the whole catalogue roster ("(all, including Lamia)" stays as written).
-      return ADVERSARY_FAMILY_MEMBERS.Vampires;
+    } else if (/^(?:any|all)$/i.test(trimmed) && WHOLE_FAMILY_GROUP_LABELS.has(groupLabel)) {
+      // "Vampires (any)", "Spectral Ghosts (all)": the qualifier asks for the whole catalogue roster.
+      return ADVERSARY_FAMILY_MEMBERS[groupLabel];
     } else if (/^(?:any|all)$/i.test(trimmed) && BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(groupLabel)) {
       // "Jagged Knife Bandits (all)": the qualifier asks for the whole gang. Only the Bandit
       // labels — other families' "(any)" is left to the card, as before.
