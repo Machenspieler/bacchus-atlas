@@ -124,6 +124,7 @@ test('bare Vampires is the four catalogue vampires; inside another group it expa
   const roster = ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord'];
   assert.deepEqual(names('Vampires'), roster);
   assert.deepEqual(names('Undead (Dread Ghast, Vampires)'), ['Dread Ghast', ...roster]);
+  assert.deepEqual(names('Vampires (any)'), roster);
   assert.deepEqual(names('Vampire'), ['Vampire']);
   assert.deepEqual(names('Vampires (Vampire, Head Vampire, Vampire Mage)'), ['Vampire', 'Head Vampire', 'Vampire Mage']);
 });

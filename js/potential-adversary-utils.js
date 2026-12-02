@@ -376,6 +376,9 @@
     } else if (BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(key) || GROUP_MEMBER_FAMILY_ALIASES.has(key)
       || GROUP_MEMBER_FAMILY_BY_LABEL[groupLabel]?.has(key)) {
       return ADVERSARY_FAMILY_MEMBERS[key];
+    } else if (/^any$/i.test(trimmed) && groupLabel === 'Vampires') {
+      // "Vampires (any)": pick any vampire, so the whole catalogue roster ("(all, including Lamia)" stays as written).
+      return ADVERSARY_FAMILY_MEMBERS.Vampires;
     } else if (/^(?:any|all)$/i.test(trimmed) && BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(groupLabel)) {
       // "Jagged Knife Bandits (all)": the qualifier asks for the whole gang. Only the Bandit
       // labels — other families' "(any)" is left to the card, as before.
