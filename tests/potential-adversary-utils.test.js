@@ -119,6 +119,20 @@ Object.entries(BARE_PLURALS).forEach(([plural, roster]) => {
 test('a bare singular Dryad stays the one Dryad', () => {
   assert.deepEqual(names('Dryad'), ['Dryad']);
 });
+
+test('bare Vampires is the four catalogue vampires; inside another group it expands too', () => {
+  const roster = ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord'];
+  assert.deepEqual(names('Vampires'), roster);
+  assert.deepEqual(names('Undead (Dread Ghast, Vampires)'), ['Dread Ghast', ...roster]);
+  assert.deepEqual(names('Vampire'), ['Vampire']);
+  assert.deepEqual(names('Vampires (Vampire, Head Vampire, Vampire Mage)'), ['Vampire', 'Head Vampire', 'Vampire Mage']);
+});
+
+test('Wyverns is the Wyvern, in a group too; a named variant is left alone', () => {
+  assert.deepEqual(names('Wyverns'), ['Wyvern']);
+  assert.deepEqual(names('Western Redbacks (Hatchlings, Wyverns)'), ['Hatchlings', 'Wyvern']);
+  assert.deepEqual(names('Young Wyvern'), ['Young Wyvern']);
+});
 test('every bare-family member is a real Prep catalogue adversary', () => {
   const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
   Object.values(BARE_FAMILIES).flat().forEach(name => assert.ok(catalogue.has(name), name));

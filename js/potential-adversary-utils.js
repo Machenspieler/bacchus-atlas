@@ -259,6 +259,9 @@
      * "Dryads" = the Young Dryad and the Dryad. Kept in code, not in the data, so the
      * environments' own text and their Darkheart pins stay as printed. */
     Dryads: ['Young Dryad', 'Dryad'],
+    /* The catalogue's four Tier 3 vampires (FreshCutGrass groups them as "Vampires"). */
+    Vampires: ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord'],
+    Wyverns: ['Wyvern'],
     'Dire Bats': ['Dire Bat'],
     'Dire Wolves': ['Dire Wolf'],
     /* Plural/short references used by the core and Hope & Fear environments;
@@ -311,7 +314,7 @@
    * "Reawakened Relics (Constructs, Vault Guardians)", "Local Fauna
    * (Cryptimoths, Yufos)" — plus the bare "Skeleton"/"Zombie" inside
    * "Any Undead (Skeleton, Zombie, …)", which names the whole family. */
-  const GROUP_MEMBER_FAMILY_ALIASES = new Set(['Constructs', 'Vault Guardians', 'Cryptimoths', 'Yufos', 'Whisper Wraiths', 'Temporal Enforcers', "Jack-o'-Lanterns"]);
+  const GROUP_MEMBER_FAMILY_ALIASES = new Set(['Constructs', 'Vault Guardians', 'Cryptimoths', 'Yufos', 'Whisper Wraiths', 'Temporal Enforcers', "Jack-o'-Lanterns", 'Vampires', 'Wyverns']);
   const GROUP_MEMBER_FAMILY_BY_LABEL = { 'Any Undead': new Set(['Skeleton', 'Zombie']) };
 
   /** The text named by an "any X" (or "any X member"/"any X being") phrase —
