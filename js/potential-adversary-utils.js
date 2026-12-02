@@ -255,6 +255,12 @@
      * (Fractus storms) means that adversary. */
     'Water Elemental': ['Greater Water Elemental'],
     'Water Elementals': ['Greater Water Elemental'],
+    /* Bare plural references whose members are catalogue adversaries (PD-008 style):
+     * "Dryads" = the Young Dryad and the Dryad. Kept in code, not in the data, so the
+     * environments' own text and their Darkheart pins stay as printed. */
+    Dryads: ['Young Dryad', 'Dryad'],
+    'Dire Bats': ['Dire Bat'],
+    'Dire Wolves': ['Dire Wolf'],
     /* Plural/short references used by the core and Hope & Fear environments;
      * each names exactly the catalogue adversaries behind it. */
     Constructs: ['Construct'],

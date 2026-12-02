@@ -101,6 +101,24 @@ Object.entries(BARE_FAMILIES).forEach(([plural, roster]) => {
   });
 });
 
+
+/* Bare plurals that name catalogue adversaries; the singular stays a specific adversary
+ * ("Dryad" is the Tier 3 leader, not the family). The environments' text is untouched. */
+const BARE_PLURALS = {
+  Dryads: ['Young Dryad', 'Dryad'],
+  'Dire Bats': ['Dire Bat'],
+  'Dire Wolves': ['Dire Wolf'],
+};
+Object.entries(BARE_PLURALS).forEach(([plural, roster]) => {
+  test(`bare ${plural} resolves to catalogue adversaries`, () => {
+    assert.deepEqual(names(plural), roster);
+    const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
+    roster.forEach(name => assert.ok(catalogue.has(name), name));
+  });
+});
+test('a bare singular Dryad stays the one Dryad', () => {
+  assert.deepEqual(names('Dryad'), ['Dryad']);
+});
 test('every bare-family member is a real Prep catalogue adversary', () => {
   const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
   Object.values(BARE_FAMILIES).flat().forEach(name => assert.ok(catalogue.has(name), name));
