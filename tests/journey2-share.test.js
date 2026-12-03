@@ -138,6 +138,84 @@ test('a route over the rebuilt document can only know revealed tiles (fogged ter
   for (const [cell] of full) if (!revealed.has(cell)) assert.ok(!seen.has(cell), 'a fogged tile has no rating');
 });
 
+/* ---------------- region numbers per connected revealed patch (BUG-PLM-202) ---------------- */
+
+/** One forest region of five hexes in a row; the middle hex stays hidden, so two revealed patches of ONE region do not touch. Plus a second region beside it. */
+function patches() {
+  let doc = M.emptyDocument(ctx, AT);
+  for (const b of [region('A', 'forest', 2), region('B', 'mountain', 3)]) doc = must(M.apply(doc, { type: 'createBatch', batch: b, at: AT }, ctx));
+  doc = must(M.apply(doc, { type: 'place', batchId: 'A', tiles: [0, 1, 2, 3, 4].map(i => ({ id: 'a' + i, cell: at(i, 0) })), at: AT }, ctx));
+  doc = must(M.apply(doc, { type: 'place', batchId: 'B', tiles: [{ id: 'b0', cell: at(0, 1) }], at: AT }, ctx));
+  doc = must(M.apply(doc, { type: 'setCellsRevealed', cellKeys: [at(0, 0), at(1, 0), at(3, 0), at(4, 0), at(0, 1)], revealed: true, at: AT }, ctx));
+  return doc;
+}
+
+test('link regions are per connected revealed patch: separated patches of one region get distinct numbers, one patch shares one (BUG-PLM-202)', async () => {
+  const doc = patches();
+  const snap = S.buildSnapshot(doc, ctx);
+  const no = new Map(snap.tiles.map(t => [t.cell, t.region]));
+  assert.equal(no.get(at(0, 0)), no.get(at(1, 0)), 'the hexes of one patch share a number');
+  assert.equal(no.get(at(3, 0)), no.get(at(4, 0)), 'the hexes of the other patch share a number');
+  assert.notEqual(no.get(at(0, 0)), no.get(at(3, 0)), 'two patches of one region that do not touch get different numbers');
+  assert.notEqual(no.get(at(0, 0)), no.get(at(0, 1)), 'a different region touching the patch keeps its own number');
+  assert.equal(snap.regions.length, 3);
+  assert.deepEqual(snap.regions.filter(r => r.symbol === 'forest'), [{ symbol: 'forest', dots: 2 }, { symbol: 'forest', dots: 2 }], 'each patch carries the region\'s symbol and dots');
+  // encode -> decode (and the full link text, still format 5) keeps the per-patch numbers
+  const back = S.decodeSnapshot(S.encodeSnapshot(snap, ctx), ctx);
+  assert.equal(back.ok, true); assert.deepEqual(back.snap, snap);
+  const text = await S.createLinkText(doc, ctx);
+  assert.match(text, /^5\./, 'the format stays version 5');
+  const opened = await S.openLinkText(text, ctx);
+  assert.equal(opened.ok, true);
+  const decoded = new Map(opened.snap.tiles.map(t => [t.cell, t.region]));
+  assert.equal(decoded.get(at(0, 0)), decoded.get(at(1, 0)));
+  assert.notEqual(decoded.get(at(0, 0)), decoded.get(at(3, 0)));
+  assert.equal(new Set(opened.doc.tiles.filter(t => [at(0, 0), at(3, 0)].includes(t.cell)).map(t => t.batchId)).size, 2, 'the rebuilt document holds the patches as two regions');
+  // the player page behaves as before: the same projection, the same one-icon-per-patch anchors (PD-062), the same outline and the same terrain for routes
+  const original = P.buildPlayerProjection(doc, ctx), rebuilt = P.buildPlayerProjection(opened.doc, ctx);
+  assert.deepEqual(norm(rebuilt), norm(original));
+  const icons = proj => Array.from(Geo.pickRegionIconCells(ctx.grid, proj.overlays.map(o => ({ cell: Geo.cellId(o.q, o.r), region: o.region })))).sort();
+  const byBatch = new Map(doc.tiles.map(t => [t.cell, t.batchId]));
+  const gmKeyed = Array.from(Geo.pickRegionIconCells(ctx.grid, original.overlays.map(o => ({ cell: Geo.cellId(o.q, o.r), region: byBatch.get(Geo.cellId(o.q, o.r)) })))).sort();
+  assert.deepEqual(icons(rebuilt), gmKeyed, 'the icons are where the old per-region numbering put them: one per connected patch');
+  assert.equal(icons(rebuilt).length, 3);
+  const seen = R.buildTerrainIndex(opened.doc);
+  assert.deepEqual(Array.from(seen.entries()).sort(), [[at(0, 0), 2], [at(0, 1), 3], [at(1, 0), 2], [at(3, 0), 2], [at(4, 0), 2]].sort(), 'the route planner sees the same revealed terrain');
+});
+
+test('the projection numbers per connected revealed patch: revealing the hex between two patches joins them into one number', () => {
+  const doc = patches();
+  const num = d => new Map(P.buildPlayerProjection(d, ctx).overlays.map(o => [Geo.cellId(o.q, o.r), o.region]));
+  let n = num(doc);
+  assert.notEqual(n.get(at(1, 0)), n.get(at(3, 0)));
+  assert.deepEqual(Array.from(new Set(n.values())).sort(), [0, 1, 2], 'numbers are 0..k-1');
+  const joined = must(M.apply(doc, { type: 'setCellsRevealed', cellKeys: [at(2, 0)], revealed: true, at: AT }, ctx));
+  n = num(joined);
+  assert.equal(n.get(at(0, 0)), n.get(at(4, 0)), 'one connected patch, one number');
+  assert.equal(new Set(n.values()).size, 2);
+});
+
+test('an older link that numbered by region (two separated patches sharing one number) still decodes and opens', async () => {
+  const doc = patches();
+  const snap = S.buildSnapshot(doc, ctx);
+  const legacy = Object.assign({}, snap, { regions: [], tiles: [] });
+  const map = new Map();
+  for (const t of snap.tiles) {   // the pre-fix encoder: one number per GM region, by first appearance in cell order
+    const key = doc.tiles.find(x => x.cell === t.cell).batchId;
+    if (!map.has(key)) { map.set(key, legacy.regions.length); legacy.regions.push(snap.regions[t.region]); }
+    legacy.tiles.push({ cell: t.cell, region: map.get(key), x: t.x });
+  }
+  assert.equal(legacy.regions.length, 2);
+  for (const version of [4, 5]) {
+    const text = version + '.' + S.bytesToBase64Url(zlib.deflateRawSync(Buffer.from(S.encodeSnapshot(legacy, ctx, version))));
+    const opened = await S.openLinkText(text, ctx);
+    assert.equal(opened.ok, true, 'version ' + version);
+    const o = P.buildPlayerProjection(opened.doc, ctx).overlays;
+    assert.equal(o.length, 5);
+    assert.equal(Geo.pickRegionIconCells(ctx.grid, o.map(x => ({ cell: Geo.cellId(x.q, x.r), region: x.region }))).size, 3, 'still one icon per connected patch');
+  }
+});
+
 /* ---------------- text form and size ---------------- */
 
 test('link text: "<version>.<base64url>", round-trips through openLinkText into a ready document', async () => {

@@ -259,6 +259,25 @@ test('planner: moveEndpoint drags A (while choosing B and in the result) and B (
   assert.ok(log.includes('move') && Object.isFrozen(p.state));
 });
 
+test('planner: A = B can never be chosen — picking or dragging onto the other pin is refused, so no one-cell route exists (BUG-JRN-206)', () => {
+  const log = []; let plans = 0;
+  const g = grid(4, fill(['0,0', '1,0', '2,0', '3,0'], 1));
+  const p = R.createRoutePlanner({ plan: (a, b) => { plans++; return R.planRoutes(Object.assign({ startCell: a, goalCell: b }, g)); }, onChange: (s, ev) => log.push(ev) });
+  p.start(); p.pick('1,0');
+  const before = p.state, events = log.length;
+  assert.equal(p.pick('1,0'), null, 'B on A\'s own hex is refused');
+  assert.equal(p.state, before, 'nothing changes: still choosing the destination');
+  assert.equal(p.state.status, 'select-end'); assert.equal(p.state.endCell, null); assert.equal(plans, 0); assert.equal(log.length, events, 'no event');
+  p.pick('3,0'); assert.equal(p.state.status, 'result'); assert.equal(plans, 1);
+  assert.equal(p.moveEndpoint('end', '1,0'), null, 'B cannot be dragged onto A');
+  assert.equal(p.moveEndpoint('start', '3,0'), null, 'A cannot be dragged onto B');
+  assert.deepEqual([p.state.startCell, p.state.endCell], ['1,0', '3,0']); assert.equal(plans, 1);
+  p.swap(); assert.notEqual(p.state.startCell, p.state.endCell);
+  for (const s of R.STRATEGIES) assert.ok(p.state.routes[s].status !== 'ok' || p.state.routes[s].cells.length > 1);
+  assert.equal(i18n.en.journey2_route_same, undefined, 'the retired "same hex" string is gone');
+  assert.doesNotMatch(view, /journey2_route_same|cells\.length === 1/, 'no same-hex branch in the details');
+});
+
 test('the route engine is pure: no DOM, storage, strings or player data', () => {
   const src = strip(read('js/journey2-route.js'));
   assert.doesNotMatch(src, /localStorage|sessionStorage|SafeStorage|document\.|window\.|innerHTML|revealedCells|playerVisibility|soulEchoes|environmentId|blighted|overtaken/);

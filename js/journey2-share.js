@@ -16,7 +16,8 @@
      view      the GM's camera (world centre + visible world width), so the player first sees the same part of the map at the same zoom (or null = fit); version 2+
      party     the shown party marker's hex, or null
      revealed  the revealed cell ids (hand-revealed ∪ the party's light)
-     regions   one { symbol, dots } per region that has a tile in a revealed cell, numbered by first appearance in cell order — an anonymous number, never an id
+     regions   one { symbol, dots } per CONNECTED REVEALED PATCH of a region (BUG-PLM-202: two revealed patches of one region that do not touch are two
+               entries), numbered by first appearance in cell order — an anonymous number, never an id, and never a hint that separated patches are one region
      tiles     one { cell, region, x } per generated tile in a revealed cell (x = a Shadowblight X stands on it)
      xs        X's on revealed hexes that hold no tile
      names     { anchorId, name } of sanctuaries whose name the GM revealed by hand
@@ -118,14 +119,15 @@
     const ix = indexesOf(ctx), proj = Projection.buildPlayerProjection(doc, ctx);
     const revealed = proj.revealedCells.filter(c => ix.index.has(c)).sort((a, b) => ix.index.get(a) - ix.index.get(b));
     const overlayAt = new Map(proj.overlays.map(o => [Geo.cellId(o.q, o.r), o]));
-    const batchOfCell = new Map(doc.tiles.map(t => [t.cell, t.batchId]));
+    // one link region per CONNECTED REVEALED PATCH (the projection's anonymous `region` number, BUG-PLM-202), never per GM region: two revealed patches of
+    // one region that do not touch get different numbers, so a decoded link never says which separated patches belong together. Renumbered here by first
+    // appearance in the link's cell order; the format (version 5) is unchanged — only which numbers are written.
     const regionNo = new Map(), regions = [], tiles = [];
     for (const cell of revealed) {
       const o = overlayAt.get(cell);
       if (!o) continue;
-      const batchId = batchOfCell.get(cell);
-      if (!regionNo.has(batchId)) { regionNo.set(batchId, regions.length); regions.push({ symbol: o.symbolId, dots: o.dots }); }
-      tiles.push({ cell: cell, region: regionNo.get(batchId), x: !!o.blightMark });
+      if (!regionNo.has(o.region)) { regionNo.set(o.region, regions.length); regions.push({ symbol: o.symbolId, dots: o.dots }); }
+      tiles.push({ cell: cell, region: regionNo.get(o.region), x: !!o.blightMark });
     }
     const lang = opts && (opts.lang === 'en' || opts.lang === 'ru') ? opts.lang : null;
     return {
@@ -259,7 +261,7 @@
 
   /**
    * Rebuilds a map document from a snapshot, in the same shape the editor's model uses, so the unchanged projection, perimeter and route code run on it.
-   * It holds ONLY the snapshot's content: one batch per region (biome / terrain / overtaken), the revealed tiles, the revealed cells, X's as added marks,
+   * It holds ONLY the snapshot's content: one batch per link region — a revealed patch (biome / terrain / overtaken), the revealed tiles, the revealed cells, X's as added marks,
    * the revealed sanctuary names and the collected Echoes. Nothing hidden exists in it, so nothing can be derived from it that the link did not carry.
    */
   function snapshotToDocument(snap, ctx) {

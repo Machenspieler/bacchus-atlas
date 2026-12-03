@@ -11,7 +11,9 @@
        `revealedCells` (hand-revealed ∪ the party's light, Model.getVisibleCellSet), so overlays, perimeter and X's of those cells reach players like any revealed cell;
        `party: { q, r } | null` is the marker itself. A hidden or unplaced marker contributes nothing.
      - `overlays`: one entry per generated tile that sits in a REVEALED cell, reduced to what is drawn
-       ({ q, r, symbolId, dots, blightMark, region, tint }); `region` is an anonymous number (first appearance in cell order) so a renderer can draw one icon per region (PD-062); `blightMark` is the Shadowblight X on that cell (PD-041: it may have moved there, or left). `tint` is the Biome Tint key (js/journey2-biome-tint.js) of the tile's Habitat; it exists only on
+       ({ q, r, symbolId, dots, blightMark, region, tint }); `region` is an anonymous number per CONNECTED REVEALED PATCH of a region (first appearance in cell
+       order, BUG-PLM-202): two revealed patches of one region that do not touch get different numbers, so nothing a player holds says they belong together.
+       A renderer draws one icon per patch with it (PD-062, which already splits a region into its connected pieces); `blightMark` is the Shadowblight X on that cell (PD-041: it may have moved there, or left). `tint` is the Biome Tint key (js/journey2-biome-tint.js) of the tile's Habitat; it exists only on
        overlays of revealed cells, so hidden cells leak no colour, and `buildPrintProjection` omits it for black-and-white print. A region spanning revealed and hidden cells contributes only its
        revealed tiles; revealing one cell never reveals its region.
      - `shadowMarks`: [{ q, r }] — an X on a REVEALED hex that has no tile (a moved X on open ground); an X on a tile rides on its overlay's `blightMark`.
@@ -79,6 +81,32 @@
   }
 
   /**
+   * The anonymous region number of every revealed tile cell: Map cellId -> number. A number names one CONNECTED REVEALED PATCH of a region — the revealed
+   * tiles of one region joined through shared hex edges — numbered 0, 1, ... by first appearance in cell order (BUG-PLM-202). Two revealed patches of one
+   * region that do not touch get different numbers (the share link carries these numbers, PD-052, so it never says which separated patches are one region);
+   * the hexes of one patch always share theirs. Never an id.
+   */
+  function revealedPatchNumbers(doc, revealed, byBatch) {
+    const batchAt = new Map();
+    for (const tile of doc.tiles) if (revealed.has(tile.cell) && byBatch.has(tile.batchId) && Geo.parseCellId(tile.cell)) batchAt.set(tile.cell, tile.batchId);
+    const out = new Map();
+    let next = 0;
+    for (const start of Array.from(batchAt.keys()).sort(Model.compareCellKeys)) {
+      if (out.has(start)) continue;
+      const no = next++, batch = batchAt.get(start), queue = [start];
+      out.set(start, no);
+      while (queue.length) {
+        const c = Geo.parseCellId(queue.pop());
+        for (const d of Geo.NEIGHBOR_DELTAS) {
+          const id = Geo.cellId(c.q + d.dq, c.r + d.dr);
+          if (!out.has(id) && batchAt.get(id) === batch) { out.set(id, no); queue.push(id); }
+        }
+      }
+    }
+    return out;
+  }
+
+  /**
    * Builds the player-facing projection of `doc`. Pure; the result is a plain JSON-safe object that shares nothing
    * mutable with the document.
    */
@@ -86,17 +114,15 @@
     const withTint = !(opts && opts.biomeTint === false);
     const revealed = ctx ? Model.getVisibleCellSet(doc, ctx) : Model.getRevealedCellSet(doc);   // hand-revealed cells plus the party's light (PD-045)
     const byBatch = new Map(doc.batches.map(b => [b.id, b]));
-    const overlays = [], onTile = new Set(), marks = Model.getShadowXSet(doc), regionNo = new Map();
-    // overlays are numbered in cell order by first appearance — the same anonymous region number the share link carries (PD-052), never an id
-    const ordered = doc.tiles.filter(tile => revealed.has(tile.cell)).sort((a, b) => Model.compareCellKeys(a.cell, b.cell));
-    for (const tile of ordered) if (!regionNo.has(tile.batchId)) regionNo.set(tile.batchId, regionNo.size);
+    const overlays = [], onTile = new Set(), marks = Model.getShadowXSet(doc);
+    const regionNo = revealedPatchNumbers(doc, revealed, byBatch);
     for (const tile of doc.tiles) {
       if (!revealed.has(tile.cell)) continue;                    // hidden cell: the overlay is not produced at all
       const b = byBatch.get(tile.batchId);
       const c = Geo.parseCellId(tile.cell);
       if (!b || !c) continue;
       onTile.add(tile.cell);
-      const o = { q: c.q, r: c.r, symbolId: Model.symbolIdOf(b), dots: b.habitat.overtaken ? 0 : b.terrain.value, blightMark: marks.has(tile.cell), region: regionNo.get(tile.batchId) };
+      const o = { q: c.q, r: c.r, symbolId: Model.symbolIdOf(b), dots: b.habitat.overtaken ? 0 : b.terrain.value, blightMark: marks.has(tile.cell), region: regionNo.get(tile.cell) };
       if (withTint) { const key = Tint.tintKeyOf(b.habitat); if (key) o.tint = key; }
       overlays.push(o);
     }

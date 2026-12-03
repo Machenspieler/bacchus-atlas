@@ -239,7 +239,7 @@ test('view: the tint layer is aria-hidden, no events, under the symbols, with no
   const order = view.match(/return \{ under: under \+ wash, rest: [^\n]+/)[0];
   assert.ok(order.indexOf('wash') < order.indexOf('outlines') && order.indexOf('outlines') < order.indexOf('body'), 'tint, outlines, then symbols');
   assert.ok(view.indexOf("class=\"j2-tile-halo\"") < view.indexOf('return { under: under + wash'), 'the glyph lift is built to sit below the tint');
-  assert.match(view, /function overlayMarkup\(entries\) \{ const o = overlayParts\(entries, false\); return o\.under \+ o\.rest; \}/, 'the print draws the same layer in the same order');
+  assert.match(view, /function overlayMarkup\(entries\) \{ const o = overlayParts\(entries, false, false\); return o\.under \+ o\.rest; \}/, 'the print draws the same layer in the same order');
   assert.doesNotMatch(view, /j2-tile-cover|overlapsBuiltInLabel/, 'printed labels show through the wash: nothing covers them');
   assert.doesNotMatch(view, /j2-biome-halo/, 'no second tinted box over the glyph lift: the wash is one even layer above it');
   const rule = css.match(/\.j2-biome-tint[^{]*\{[^}]*\}/)[0];

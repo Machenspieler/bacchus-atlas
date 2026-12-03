@@ -163,7 +163,28 @@ test('the model carries no tint, fog, colour, Environment, Soul Echo, region id 
   assert.ok(!/tint|fog|hatch|pattern|color|colour|fill|opacity|#[0-9a-f]{3,6}\b/i.test(json), 'no colour or fog vocabulary');
   assert.ok(!/environment|time-loop|echo|soul|encounter|rumor|trade|quirk|crisis|drive|politic|population|batch|revealedCells/i.test(json));
   assert.equal(model.printMode, 'bw');
-  for (const o of both(p => p.overlays)) assert.deepEqual(Object.keys(o).sort(), ['blightMark', 'dots', 'q', 'r', 'region', 'symbolId']);
+  for (const o of both(p => p.overlays)) assert.deepEqual(Object.keys(o).sort(), ['blightMark', 'dots', 'q', 'r', 'symbolId']);
+});
+
+test('the "Regions" display switch cannot change the print: one symbol and one hex outline per revealed hex, on or off (BUG-PRT-204, PD-062)', () => {
+  // the model: no region number to group by, and no option through which a screen preference could arrive
+  const on = PR.buildPrintModel(FX.doc, ctx, template, { regionIcons: true }), off = PR.buildPrintModel(FX.doc, ctx, template, { regionIcons: false });
+  assert.deepEqual(on, model); assert.deepEqual(off, model);
+  assert.equal(JSON.stringify(on), JSON.stringify(off), 'identical with Regions on and off');
+  assert.ok(both(p => p.overlays).every(o => !('region' in o)), 'no region number reaches the print');
+  // a region with several revealed hexes still prints one overlay (symbol + outline) on every one of them
+  const perRegion = new Map();
+  for (const t of FX.doc.tiles) if (FX.revealedTiles.includes(t.cell)) perRegion.set(t.batchId, (perRegion.get(t.batchId) || 0) + 1);
+  assert.ok(Array.from(perRegion.values()).some(k => k > 1), 'the fixture has a region with more than one revealed hex');
+  const printed = new Set(both(p => p.overlays.map(o => G.cellId(o.q, o.r))));
+  for (const c of FX.revealedTiles) assert.ok(printed.has(c), c + ' prints its own overlay');
+  // the drawing: the print pages call overlayMarkup, which never reads the screen switch (Regions off is hard-wired), and the print path names no Regions state
+  const view = strip(read('js/journey2-view.js'));
+  assert.match(view, /function overlayMarkup\(entries\) \{ const o = overlayParts\(entries, false, false\); return o\.under \+ o\.rest; \}/);
+  assert.match(view, /function overlayParts\(entries, screenFx, regions\) \{/);
+  assert.match(view, /if \(regions\) \{\s*const specAt/, 'the one-icon-per-region rule runs only when the caller asks for it');
+  const code = view.slice(view.indexOf('function printPageMarkup'), view.indexOf('function bindSurface'));
+  assert.doesNotMatch(code, /showRegions|regionIcons|region:/, 'the print path reads no Regions preference and passes no region number');
 });
 
 test('revealed Habitat and Terrain are included; a Shadowblight X prints exactly where the projection has one (PD-072)', () => {
