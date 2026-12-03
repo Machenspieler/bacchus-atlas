@@ -2294,19 +2294,20 @@
      * (GM: every placed tile; players / print: the projection's overlays).
      * `screenFx` (PD-072): the screen map while the Shadowblight FX draw — the living shadow and the tear ARE the marks there, so no
      * Shadowblight X (on a tile or on open ground) and nothing at all for a fully overtaken tile (no skull, no tint, no hex outline: its
-     * hexes are one tear). The print (and a browser without the FX) keeps every glyph. Returns { under, rest }: glyph lift + biome wash
-     * (drawn below the living shadow) and outlines + glyphs (above it).
+     * hexes are one tear). The print (and a browser without the FX) keeps every glyph. `regions`: the screen's "Regions" display switch (PD-062)
+     * — the caller passes it; the print never does (BUG-PRT-204: one symbol and one hex outline per revealed hex, whatever the screen shows).
+     * Returns { under, rest }: glyph lift + biome wash (drawn below the living shadow) and outlines + glyphs (above it).
      */
     let overlayUid = 0;                                       // unique ids for the per-render <clipPath>/<filter> definitions
-    function overlayMarkup(entries) { const o = overlayParts(entries, false); return o.under + o.rest; }
-    function overlayParts(entries, screenFx) {
+    function overlayMarkup(entries) { const o = overlayParts(entries, false, false); return o.under + o.rest; }
+    function overlayParts(entries, screenFx, regions) {
       if (screenFx) entries = entries.filter(e => e.floating || e.spec.symbolId !== OVERTAKEN_SYMBOL).map(e => (e.floating || !e.spec.blightMark ? e : Object.assign({}, e, { spec: Object.assign({}, e.spec, { blightMark: false }) })));
       let outlines = '', quiet = '', body = '', halos = '';
       const tints = new Map();                               // tint key -> merged hex paths; only entries the caller decided to tint
       // "Regions" (PD-062): one symbol per region (per connected piece of it that is drawn), on the hex nearest its middle with room for the glyph; the other
       // hexes keep their tint and Shadowblight X but carry no symbol and no hex outline — the thick region outline is the only line, as in the book
       let iconAt = null;
-      if (showRegions) {
+      if (regions) {
         const specAt = new Map(entries.filter(e => !e.floating).map(e => [Geo.cellId(e.q, e.r), e.spec]));
         iconAt = Geo.pickRegionIconCells(data.grid, entries.filter(e => !e.floating).map(e => ({ cell: Geo.cellId(e.q, e.r), region: e.region })),
           (q, r) => { const L = layoutFor(q, r, specAt.get(Geo.cellId(q, r))); return !!L && !L.lay.hidden; });
@@ -2342,7 +2343,7 @@
         ui.g.tiles.innerHTML = '';
         playerProjection = Projection.buildPlayerProjection(projectionDoc(), data.ctx, { biomeTint: showBiome });
         const pl = overlayParts(playerProjection.overlays.map(o => ({ q: o.q, r: o.r, spec: { symbolId: o.symbolId, dots: o.dots, blightMark: o.blightMark }, region: o.region, tint: o.tint }))
-          .concat(playerProjection.shadowMarks.map(m => ({ q: m.q, r: m.r, floating: true }))), !!sbfx);
+          .concat(playerProjection.shadowMarks.map(m => ({ q: m.q, r: m.r, floating: true }))), !!sbfx, showRegions);
         ui.g.tint.innerHTML = pl.under;
         ui.g.player.innerHTML = pl.rest;
         syncShadowFx();
@@ -2362,7 +2363,7 @@
       const xs = Model.getShadowXSet(doc), onTile = new Set(doc.tiles.map(tile => tile.cell));
       const entries = doc.tiles.map(tile => { const c = Geo.parseCellId(tile.cell); return { q: c.q, r: c.r, spec: Object.assign(specOfBatch(byBatch.get(tile.batchId)), { blightMark: xs.has(tile.cell) }), tint: tints.get(tile.cell) || null, region: tile.batchId }; });
       for (const id of xs) if (!onTile.has(id)) { const c = Geo.parseCellId(id); if (c) entries.push({ q: c.q, r: c.r, floating: true }); }   // an X that walked off its region (PD-041)
-      const gm = overlayParts(entries, !!sbfx);
+      const gm = overlayParts(entries, !!sbfx, showRegions);
       ui.g.tint.innerHTML = gm.under;
       ui.g.tiles.innerHTML = gm.rest;
       syncShadowFx();
@@ -3205,12 +3206,12 @@
     const ROUTE_PIN_HIT_PX = 18;                            // screen radius of a pin's grab area (the ring is 11-15 px; a little generous for a trackpad)
     const ROUTE_PIN_HIT_TOUCH_PX = 28;                      // a fingertip is wider: a 56 px grab area for a touch (PD-052)
 
-    /** 'start' | 'end' when the viewport-local point is on a placed pin, else null. B is only a pin in the result, and only when it is not on A's hex. */
+    /** 'start' | 'end' when the viewport-local point is on a placed pin, else null. B is only a pin in the result (never on A's hex: the planner refuses A = B). */
     function routePinAt(x, y, touch) {
       const st = routePlanner.state;
       if (!st || routeLocked() || !data || st.status === 'select-start') return null;
       const pins = [['start', st.startCell]];
-      if (st.status === 'result' && st.endCell !== st.startCell) pins.push(['end', st.endCell]);
+      if (st.status === 'result') pins.push(['end', st.endCell]);
       let best = null, bestD = touch ? ROUTE_PIN_HIT_TOUCH_PX : ROUTE_PIN_HIT_PX;
       for (const [which, cell] of pins) {
         const p = routeCenter(cell), s = Geo.worldToScreen(cam, p[0], p[1]), d = Math.hypot(x - s[0], y - s[1]);
@@ -3515,7 +3516,6 @@
       let nf2; try { nf2 = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 2 }); } catch (err) { nf2 = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 2 }); }
       const unknown = '<span class="j2-route-unk">' + esc(t('journey2_route_unknown')) + '</span>';
       let h = '';
-      if (route.cells.length === 1) h += '<p class="j2-route-note">' + esc(t('journey2_route_same')) + '</p>';
       h += '<dl class="j2-route-stats">' +
         '<div><dt>' + esc(t('journey2_route_hexes')) + '</dt><dd>' + n(s.hexes) + '</dd></div>' +
         '<div><dt>' + esc(t('journey2_route_days')) + '</dt><dd>' + (s.complete ? n(s.travelDays) : unknown) + '</dd></div>' +
@@ -3549,7 +3549,7 @@
         (dh > 0 && dd > 0 ? '<p class="j2-route-note">' + esc(fillN('journey2_route_compare_hint', { h: n(dh), d: n(dd) }, [dh, dd])) + '</p>' : '');
     }
 
-    /** The details of the selected route. Opened by clicking its bubble; shown on its own when there is nothing to draw (same hex, no route). */
+    /** The details of the selected route. Opened by clicking its bubble; shown on its own when there is nothing to draw (no route). A = B cannot be picked (BUG-JRN-206). */
     function renderRoutePanel() {
       const v = routeView();
       const nothing = !!v && !v.shown.some(s => v.st.routes[s].cells.length > 1);
@@ -4678,7 +4678,7 @@
         '<svg class="j2-pp-svg" xmlns="' + SVG_NS + '" style="left:' + pct(px, A4.widthMm) + ';top:' + pct(py, A4.heightMm) + ';width:' + pct(pw, A4.widthMm) + '" width="' + fmt(vw * mm, 2) + 'mm" height="' + fmt(vh * mm, 2) + 'mm" viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" aria-hidden="true" focusable="false">' +
         '<g transform="translate(' + page.translate[0] + ' ' + page.translate[1] + ')">' +
         '<image class="j2-pp-base" href="' + baseHref + '" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>' +
-        '<g class="j2-pp-gen" data-pp-overlays="' + page.overlays.length + '">' + overlayMarkup(page.overlays.map(o => ({ q: o.q, r: o.r, spec: { symbolId: o.symbolId, dots: o.dots, blightMark: o.blightMark }, region: o.region, tint: null })).concat(page.marks.map(m => ({ q: m.q, r: m.r, floating: true })))) + '</g>' +
+        '<g class="j2-pp-gen" data-pp-overlays="' + page.overlays.length + '">' + overlayMarkup(page.overlays.map(o => ({ q: o.q, r: o.r, spec: { symbolId: o.symbolId, dots: o.dots, blightMark: o.blightMark }, tint: null })).concat(page.marks.map(m => ({ q: m.q, r: m.r, floating: true })))) + '</g>' +
         '<g class="j2-pp-perimeter" data-pp-segments="' + page.segments.length + '">' + (d ? '<path class="j2-perimeter" d="' + d + '"/>' : '') + '</g>' +
         '<g class="j2-pp-ruins" data-pp-ruins="' + page.ruins.length + '">' + page.ruins.map(r => ruinMarkup(r, true)).join('') + '</g>' +
         '<g class="j2-pp-echoes" data-pp-echoes="' + page.spent.length + '">' + page.spent.map(e => '<g class="j2-echo is-collected is-print" data-echo="' + esc(e.id) + '"><g transform="translate(' + fmt(e.x, 1) + ' ' + fmt(e.top - ECHO_LIFT, 1) + ') scale(' + ECHO_SCALE_PRINT + ')">' + ECHO_SPENT + '</g></g>').join('') + '</g>' +

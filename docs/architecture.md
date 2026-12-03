@@ -1560,7 +1560,7 @@ A 4848x3185 world raster (about 62 MB decoded) is dropped by phone GPUs, which s
 `buildSnapshot(doc, ctx, { lang })` -> `encodeSnapshot` -> deflate-raw + base64url -> `"1.<payload>"` (`createLinkText`), and
 `openLinkText(text, ctx)` -> `unpackSnapshot` -> `decodeSnapshot` -> `snapshotToDocument` -> a **synthetic map document**. The snapshot is built from
 `Journey2Projection.buildPlayerProjection`, so Fog of War, the party's light, revealed names and the collected-Echo rule are applied once, there; the
-snapshot holds only revealed cells, one anonymous region number per revealed tile, X marks, revealed sanctuary names and collected Echoes on revealed hexes.
+snapshot holds only revealed cells, one anonymous region number per revealed tile — one per CONNECTED REVEALED PATCH of a region (the projection's `region`, BUG-PLM-202: separated patches of one region get different numbers, so a decoded link never says they belong together; only which numbers are written changed, not the format) — X marks, revealed sanctuary names and collected Echoes on revealed hexes.
 The synthetic document is fed to the unchanged projection / route code, so the player page draws what Player Preview draws and a route over it can
 only know revealed tiles. Formats 1–4 are frozen (3 = 2 plus the region-icons flag, PD-062; 4 = 3 plus the sepia / biome-colors flags in bits 5–6, PD-066; the player page reads them as its defaults and keeps a viewer's change for the session only) (the symbol table, field order and the "cell order = the grid's valid-cell order" rule); a layout change is a new
 version, and an unknown version is refused. Decoding is strict (bounds, counts, padding bits, trailing bytes, an inflate size cap) and never throws.

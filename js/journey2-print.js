@@ -3,7 +3,8 @@
    The PLAYER MAP PRINT model (PD-028, PD-073): a pure, DOM-free function from the one GM document to the content of exactly EIGHT A4
    portrait sheets — the original Old Valloren map cut into a 4 x 2 grid of butt-joined tiles, the way the campaign frame's own printable
    cuts it: each sheet carries a thin frame, the sheets are cut along it and joined edge to edge. It is the only thing the Print Preview and the physical print
-   draw from; it knows no camera, zoom, pan, sidebar, viewport, selection, language or UI preference.
+   draw from; it knows no camera, zoom, pan, sidebar, viewport, selection, language or UI preference — not "Biome colors", not "Regions" (PD-062: the
+   print draws one symbol and one hex outline per revealed hex either way, BUG-PRT-204), so its overlays carry no region number.
 
    Fog of War is a DATA FILTER here, not a drawing: the print has no fog layer, hatch, wash or grey at all. Generated New Valloren
    content exists in the model only for cells in `playerVisibility.revealedCells` (via `Journey2Projection.buildPrintProjection`); an
@@ -136,7 +137,8 @@
     const fat = r => [r[0] - SLACK, r[1] - SLACK, r[2] + 2 * SLACK, r[3] + 2 * SLACK];
     for (const o of proj.overlays) {
       const bb = fat(bboxOf(grid.cellCorners(o.q, o.r)));
-      const entry = { q: o.q, r: o.r, symbolId: o.symbolId, dots: o.dots, blightMark: o.blightMark, region: o.region };
+      // no region number (BUG-PRT-204): the print draws one symbol per revealed hex and never reads the screen's "Regions" switch (PD-062, PD-028)
+      const entry = { q: o.q, r: o.r, symbolId: o.symbolId, dots: o.dots, blightMark: o.blightMark };
       pages.forEach((p, i) => { if (rectsOverlap(bb, p.rect)) out[i].overlays.push(Object.assign({}, entry)); });
     }
     for (const m of proj.shadowMarks) {

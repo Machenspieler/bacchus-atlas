@@ -181,8 +181,8 @@ test('view: FX groups sit between the biome wash and the glyphs, pointer-transpa
 
 test('view: X and skull glyphs are hidden ONLY on the screen while the FX draw; the print draws every glyph through the same routine', () => {
   const view = strip(read('js/journey2-view.js'));
-  assert.match(view, /function overlayMarkup\(entries\) \{ const o = overlayParts\(entries, false\); return o\.under \+ o\.rest; \}/);
-  assert.equal((view.match(/overlayParts\([^;]*!!sbfx\)/g) || []).length, 2, 'GM and Player Preview pass the FX state');
+  assert.match(view, /function overlayMarkup\(entries\) \{ const o = overlayParts\(entries, false, false\); return o\.under \+ o\.rest; \}/);
+  assert.equal((view.match(/overlayParts\([^;]*!!sbfx, showRegions\)/g) || []).length, 2, 'GM and Player Preview pass the FX state');
   assert.match(view, /class="j2-pp-gen"[^\n]*overlayMarkup\(/, 'the print pages keep overlayMarkup (glyphs on)');
   assert.match(view, /if \(!fx\.available\) \{ fx\.destroy\(\); return; \}/, 'no FX: the glyphs stay');
   assert.match(view, /if \(sbfx\) \{ const \[vw, vh\] = viewSize\(\); sbfx\.setCamera\(cam, vw, vh\); \}/, 'pushed from the camera frame');
