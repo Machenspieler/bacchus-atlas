@@ -75,7 +75,7 @@ area, don't rely on the summary alone.
 
 Every environment's `biomes` array uses eleven fixed terrain ids, checked
 first in priority order, falling back to `settlement`/`universal` only when
-none fit. Never add a new biome id. Full table and tagging rules:
+none fit (`settlement` may also co-tag a built place on a terrain, PD-116). Never add a new biome id. Full table and tagging rules:
 [docs/data-contracts/environments.md](docs/data-contracts/environments.md).
 
 ### Automatic asset versioning

@@ -79,7 +79,10 @@ backfill proactively.
   `tiers: [2, 3, 4]`, `difficulty: 13` and `difficulty_by_tier: { "2": 13,
   "3": 16, "4": 19 }`. Every listed tier is the environment's own (dot in the
   detail card, no rescaling); the validator checks the keys match `tiers` and
-  `difficulty` equals the lowest tier's number.
+  `difficulty` equals the lowest tier's number. A multi-tier environment whose
+  source gives its Difficulty only as a table inside a feature may instead
+  carry the bilingual text `difficulty` pointing at that table and no
+  `difficulty_by_tier` (`pangeas-sundering`; owner decision 2026-12-01, PD-116).
 - **The tier formula `T`** (PD-093) — in the `description` of an environment that has
   `tiers`, a bare `T` is the tier the card is read at: `Td6+T`, `(T)`, `(T+2, T+1)`,
   `(T)x2`. It renders as the number (`3d6+3` is a dice button); `T3/4` markers
@@ -177,7 +180,11 @@ realms, space, dreams, abstract scenes, events that could happen anywhere).
 **Never add a new biome id** — anything that isn't one of the eleven
 belongs in `settlement` or `universal`. An environment may carry more than
 one biome, most to least characteristic; never guess a terrain from the
-name alone.
+name alone. `settlement` may also accompany terrain ids as a co-tag for a
+built, inhabited place that lies on that terrain (`port-city`
+`["settlement","aquatic"]`) — Journey deals sanctuary destinations from
+`settlement`-tagged environments (PD-081); `universal` never mixes with
+terrain (owner decision 2026-12-01, PD-116).
 
 Choosing the biome is the importer's call — don't ask the owner for it,
 just state the choice in the report (owner decision, 2026-10-27). Read the

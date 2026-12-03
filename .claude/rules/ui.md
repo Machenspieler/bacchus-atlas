@@ -19,7 +19,9 @@ before substantial UI work — this file assumes both.
 - **Colors carry meaning — don't reassign it.** Gold (`--hope*`) is the only
   affirmative/selected/primary-action color in the system. Teal
   (`--teal*`) is structural/informational/reference (biome chips, item and
-  adversary links, countdowns), never a second affirmative color. Fear-red is
+  adversary link pills, countdowns), never a second affirmative color.
+  Inline text links inside card text (adversary names, "Sources") stay gold
+  like every other text link (owner decision 2026-12-01, PD-116). Fear-red is
   destructive actions, errors and dangerous states only — never a taxonomy
   label or a "pending" marker. Gold fills come from the role tokens
   (`--hope-wash/-hover-bg/-selected-bg/-selected-hover-bg/-border*/-glow`,
