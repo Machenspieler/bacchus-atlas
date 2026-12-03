@@ -985,3 +985,141 @@ test('a typed out-of-range die or modifier is reported at input and never reache
 test('the Darkheart page renders inside the shell\'s one <main>, never a second one (BUG-DHF-501)', () => {
   assert.equal(/<main[\s>]/.test(read('js/darkheart-view.js')), false);
 });
+
+/* ---------------- BUG-DHF-305: Undo covers the campaign, not the composition ---------------- */
+
+const copyOf = v => JSON.parse(JSON.stringify(v));
+const comp = (outcome, sceneId, extra = {}) => Object.assign(X.emptyScene(), { outcome, sceneId, seed: 7 }, extra);
+const withScene = (s, scene) => X.setScene(s, scene).state;
+const lockedNpc = seed => ({ seed, locked: true, value: Npc.generateNpc({ outcome: 'creature-success-fear', seed }) });
+
+test('BUG-DHF-305 (a): Fear+, then a new NPC and locks; Undo brings the Fear back and keeps the NPC, its lock and the adversary locks', () => {
+  let s = roll(X.defaults(), 5, 11);
+  s = withScene(s, comp('creature-success-fear', 'scene-a', { npc: { seed: 1, locked: false, value: null } }));
+  s = X.confirmArrival(s).state;
+  assert.deepEqual([s.fd, s.fear, s.hexes], [16, 1, 1]);
+  s = X.adjustFear(s, 1).state;
+  assert.equal(s.fear, 2);
+  // the Master composes after the correction: a new scene, a new NPC locked, an adversary locked (none of it an undo point)
+  const composed = Object.assign(copyOf(s.scene), { sceneId: 'scene-b', npc: lockedNpc(2), encounter: { seed: 9, locked: [{ id: 'dire-wolf', quantity: 1 }], gmTheme: null } });
+  s = withScene(s, composed);
+  assert.equal(s.undo.length, 2, 'composition changes are never undo points (PD-099.1)');
+  assert.equal(X.undoKeepsComposition(s), true);
+  const u = X.undo(s);
+  assert.equal(u.ok, true);
+  assert.equal(u.composition, 'kept');
+  assert.deepEqual([u.state.fd, u.state.fear, u.state.hexes, u.state.phase, u.state.undo.length], [16, 1, 1, 'arrived', 1]);
+  assert.deepEqual(u.state.scene, composed, 'the scene, NPC, NPC lock and adversary locks are left exactly as they are');
+});
+
+test('BUG-DHF-305 (b): an undone arrival takes the composition made for it along; the previewed roll\'s composition comes back', () => {
+  let s = roll(X.defaults(), 3, 7);
+  const before = comp('creature-fail-fear', 'scene-a', { npc: lockedNpc(3), encounter: { seed: 4, locked: [{ id: 'dire-wolf', quantity: 1 }], gmTheme: 'wolves' } });
+  s = withScene(s, before);
+  s = X.confirmArrival(s).state;
+  assert.deepEqual(s.scene.dealt['creature-fail-fear'], ['scene-a'], 'the arrival spends its scene');
+  // regenerate the scene after arriving
+  s = withScene(s, Object.assign(copyOf(s.scene), { sceneId: 'scene-b', npc: { seed: 8, locked: false, value: null }, encounter: { seed: 5, locked: [], gmTheme: null } }));
+  assert.equal(X.undoKeepsComposition(s), false);
+  const u = X.undo(s);
+  assert.equal(u.composition, 'restored');
+  assert.deepEqual([u.state.phase, u.state.hexes, u.state.fd, u.state.arrival], ['roll', 0, 15, null], 'the arrival is undone');
+  assert.deepEqual(u.state.dice, { hope: 3, fear: 7, modifier: 0 }, 'its roll is back as a preview');
+  assert.deepEqual(u.state.scene, before, 'the composition shown before the arrival is back, its dealt history without the undone arrival');
+});
+
+test('BUG-DHF-305: a stack of corrections and an arrival — each Undo keeps or restores by what the undone action did', () => {
+  let s = roll(X.defaults(), 3, 7);
+  const c0 = comp('creature-fail-fear', 'scene-a');
+  s = X.confirmArrival(withScene(s, c0)).state;
+  const c1 = Object.assign(copyOf(s.scene), { sceneId: 'scene-b' });
+  s = X.adjustFd(withScene(s, c1), 2).state;           // FD 18
+  const c2 = Object.assign(copyOf(s.scene), { npc: lockedNpc(5) });
+  s = X.adjustQuest(withScene(s, c2), 'heart', -1).state;
+  const c3 = Object.assign(copyOf(s.scene), { encounter: { seed: 11, locked: [{ id: 'dire-wolf', quantity: 1 }], gmTheme: null } });
+  s = withScene(s, c3);
+  s = X.undo(s).state;                                   // the quest correction
+  assert.equal(s.quests.heart, 20); assert.deepEqual(s.scene, c3);
+  s = X.undo(s).state;                                   // the FD correction
+  assert.equal(s.fd, 16); assert.deepEqual(s.scene, c3);
+  s = X.undo(s).state;                                   // the arrival
+  assert.equal(s.phase, 'roll'); assert.deepEqual(s.scene, c0);
+});
+
+test('BUG-DHF-305: a rest, or a correction made while a roll is previewed, keeps the typed dice and the composition', () => {
+  // during a preview: Fear+, then the dice change and a new composition is shown; Undo keeps both
+  let s = roll(X.defaults(), 3, 7);
+  s = X.adjustFear(s, 1).state;
+  s = roll(s, 5, 11);
+  const shown = comp('creature-success-fear', 'scene-c', { npc: lockedNpc(6) });
+  s = withScene(s, shown);
+  const u = X.undo(s);
+  assert.equal(u.composition, 'kept');
+  assert.equal(u.state.fear, 0);
+  assert.deepEqual(u.state.dice, { hope: 5, fear: 11, modifier: 0 });
+  assert.deepEqual(u.state.scene, shown);
+  // a rest on the hex
+  let r = X.confirmArrival(roll(X.defaults(), 12, 6)).state;    // a campfire
+  r = X.rest(r, { kind: 'short', fearRoll: 2 }).state;
+  const after = Object.assign(copyOf(r.scene), { sceneId: 'scene-d', npc: lockedNpc(7) });
+  r = withScene(r, after);
+  const ur = X.undo(r).state;
+  assert.equal(ur.lastRest, null); assert.equal(ur.shortRests, 0); assert.equal(ur.fd, 16);
+  assert.deepEqual(ur.scene, after);
+});
+
+test('BUG-DHF-305: undoing Return to Bastion, a failed retreat, a new expedition or campaign restores the composition recorded with it', () => {
+  const s = X.confirmArrival(withScene(roll(X.defaults(), 3, 7), comp('creature-fail-fear', 'scene-a'))).state;
+  const atHex = withScene(s, Object.assign(copyOf(s.scene), { npc: lockedNpc(9) }));
+  const bastion = X.completeRetreat(X.setRetreatDanger(X.beginRetreat(atHex).state, false).state).state;
+  assert.deepEqual(X.undo(bastion).state.scene, atHex.scene);
+  const fresh = X.startExpedition(atHex).state;
+  const freshComposed = withScene(roll(fresh, 5, 11), comp('creature-success-fear', 'scene-z'));
+  const back = X.undo(freshComposed);
+  assert.equal(back.composition, 'restored');
+  assert.deepEqual([back.state.expedition, back.state.hexes], [1, 1]);
+  assert.deepEqual(back.state.scene, atHex.scene);
+  const camp = withScene(X.newCampaign(atHex).state, comp('creature-success-fear', 'scene-y'));
+  assert.deepEqual(X.undo(camp).state.scene, atHex.scene);
+  // a failed Group Roll enters a new hex: its undo is a move too
+  const failing = roll(X.setRetreatDanger(X.beginRetreat(atHex).state, true).state, 3, 7);
+  const lost = withScene(X.confirmRetreatFailure(failing).state, comp('creature-fail-fear', 'scene-q'));
+  const ul = X.undo(lost);
+  assert.equal(ul.composition, 'restored');
+  assert.equal(ul.state.phase, 'retreat');
+  assert.deepEqual(ul.state.scene, atHex.scene);
+});
+
+test('BUG-DHF-305: a save from an older version (pre-PD-111 undo entries) still loads and undoes by the same rule', () => {
+  let s = X.confirmArrival(withScene(roll(X.defaults(), 5, 11), comp('creature-success-fear', 'hunter-or-hunted-wolf-ground'))).state;
+  s = X.adjustFear(s, 1).state;
+  const locked = Object.assign(copyOf(s.scene), { npc: lockedNpc(12) });
+  s = withScene(s, locked);
+  const legacy = copyOf(s);
+  delete legacy.quests;
+  legacy.undo.forEach(e => { delete e.quests; });
+  const back = load(fakeStorage({ dhcodex_darkheart: JSON.stringify(legacy) }));
+  assert.equal(back.undo.length, 2);
+  const u = X.undo(back);
+  assert.equal(u.composition, 'kept');
+  assert.equal(u.state.fear, 1);
+  assert.deepEqual(u.state.scene, locked);
+  assert.equal(X.undo(u.state).composition, 'restored');
+});
+
+/* ---------------- BUG-DHF-504: a disabled control says why in visible text ---------------- */
+
+test('BUG-DHF-504: every disabled reason is visible text named by aria-describedby, never a title only; EN and RU exist', () => {
+  const view = read('js/darkheart-view.js');
+  for (const key of ['dh_retreat_unavailable', 'dh_regen_scene_one', 'dh_enc_regen_none']) {
+    assert.ok(!new RegExp('title="\\$\\{esc\\(t\\([^)]*' + key).test(view), key + ' is no longer a title');
+  }
+  const described = [...view.matchAll(/disabled aria-describedby="dh-why-([a-z-]+)"/g)].map(m => m[1]).sort();
+  assert.deepEqual(described, ['enc-regen', 'npc-regen', 'rest-short', 'retreat', 'scene-regen']);
+  for (const name of described) {
+    assert.ok(view.includes(`whyOff('${name}'`) || view.includes(`id="dh-why-${name}"`), name + ' has its visible reason');
+  }
+  for (const k of ['dh_why_retreat_nohex', 'dh_why_retreat_trapped', 'dh_why_retreat_open', 'dh_why_retreat_bastion', 'dh_why_npc_locked', 'dh_regen_scene_one', 'dh_enc_regen_none', 'dh_rest_limit_reached']) {
+    for (const lang of ['en', 'ru']) assert.ok(i18n[lang][k] && i18n[lang][k].trim(), `${lang}.${k}`);
+  }
+});
