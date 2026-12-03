@@ -56,15 +56,6 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
   filter: var(--dh-halo-filter);
 }
 .dh-hero-bar { position: relative; }
-/* BUG-DHF-514 (WCAG 1.4.3): a scrim band behind the title and counters, tied to the bar itself so it covers the text wherever it
- * wraps (desktop row, phone 2x2 grid). Not a plate: full-bleed like the art, no edge, feathered above the bar. 82% ink over the
- * brightest pixel keeps the 12px captions above 4.5:1 and the red / teal digits above 3:1 without counting the halo. */
-.dh-hero-bar::before {
-  content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
-  top: calc(-1 * var(--s-6)); bottom: calc(-1 * var(--s-4));
-  background: linear-gradient(to top, color-mix(in srgb, var(--ink) 82%, transparent) 0, color-mix(in srgb, var(--ink) 82%, transparent) calc(100% - var(--s-6)), transparent 100%);
-  pointer-events: none;
-}
 @media (max-width: 600px) {
   /* phone: the four counters are a 2x2 grid, the "?" sits at the title's right edge instead of alone on a row */
   .dh-hero-counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: var(--s-3) var(--s-2); }
@@ -503,8 +494,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 @media (max-width: 640px) {
   /* A phone is its own layout, not a shrunk desktop: the title, then the two counters side by side on the hero's plate (the hero
    * grows to hold both); the Expedition card is the page's last block (PD-110). */
-  .dh-hero { min-height: calc(var(--dh-hero-h) - var(--s-9) - var(--s-4)); padding-top: var(--s-6); padding-bottom: var(--s-3); }
-  .dh-hero-bar::before { bottom: calc(-1 * var(--s-3)); }   /* to the hero's own bottom edge, never onto the page below */   /* padding-top: the ribbons hang ~14px into the hero; the title must clear them */
+  .dh-hero { min-height: calc(var(--dh-hero-h) - var(--s-9) - var(--s-4)); padding-top: var(--s-6); padding-bottom: var(--s-3); }   /* padding-top: the ribbons hang ~14px into the hero; the title must clear them */
   .dh-hero-art { align-items: flex-start; }
   .dh-hero-label { display: none; }   /* the title and the four counters fill the phone's hero; the placeholder's label would show through them */
   .dh-hero-bar { gap: var(--s-2); }
