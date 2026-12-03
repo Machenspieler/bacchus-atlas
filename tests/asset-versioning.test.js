@@ -25,6 +25,7 @@ const {
   calculateContentHash,
   calculateUiVersion,
   calculateDataVersion,
+  calculateFileVersion,
   withVersionParam,
   versionHtml,
   versionProductionArtifact,
@@ -521,6 +522,145 @@ test('checkDist fails when dist/index.html does not exist', () => {
     const { ok, logs } = checkDist({ distRoot: path.join(root, 'dist'), sourceRoot: root });
     assert.equal(ok, false);
     assert.ok(logs.some(l => l.startsWith('FAIL')));
+  } finally {
+    cleanup(root);
+  }
+});
+
+/* ================= favicons and the header logo (BUG-BLD-555) ================= */
+
+const ICON_INDEX_HTML = BASE_INDEX_HTML.replace('</head>', `<link rel="icon" href="favicon.ico" sizes="any" data-cache-version="file">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" data-cache-version="file">
+<link rel="preload" as="image" href="img/brand-logo.png" data-cache-version="file" data-brand-logo>
+</head>`);
+
+function iconFixture(overrides = {}) {
+  return makeFixture({
+    'index.html': ICON_INDEX_HTML,
+    'favicon.ico': 'ICO-1',
+    'apple-touch-icon.png': 'PNG-touch-1',
+    'img/brand-logo.png': 'PNG-logo-1',
+    'js/app.js': "const logo = document.querySelector('link[data-brand-logo]');\n",
+    ...overrides,
+  });
+}
+
+test('versionHtml gives each file-marked icon and the logo its OWN content hash', () => {
+  const { root, dist } = iconFixture();
+  try {
+    const { uiVersion } = versionProductionArtifact(dist);
+    const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+    const ico = html.match(/href="favicon\.ico\?v=([a-f0-9]{16})"/);
+    const logo = html.match(/href="img\/brand-logo\.png\?v=([a-f0-9]{16})"/);
+    assert.ok(ico && logo, html);
+    assert.equal(ico[1], calculateFileVersion(dist, 'favicon.ico'));
+    assert.equal(logo[1], calculateFileVersion(dist, 'img/brand-logo.png'));
+    assert.notEqual(ico[1], logo[1]);
+    assert.notEqual(ico[1], uiVersion, 'an icon does not change with every CSS/JS change');
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('an icon version changes only when that icon changes', () => {
+  const a = iconFixture();
+  const b = iconFixture({ 'img/brand-logo.png': 'PNG-logo-2', 'css/styles.css': 'body { color: blue; }' });
+  try {
+    assert.equal(calculateFileVersion(a.dist, 'favicon.ico'), calculateFileVersion(b.dist, 'favicon.ico'));
+    assert.notEqual(calculateFileVersion(a.dist, 'img/brand-logo.png'), calculateFileVersion(b.dist, 'img/brand-logo.png'));
+  } finally {
+    cleanup(a.root);
+    cleanup(b.root);
+  }
+});
+
+test('a file-marked asset that does not exist fails the versioning step', () => {
+  const { root, dist } = iconFixture();
+  try {
+    fs.rmSync(path.join(dist, 'favicon.ico'));
+    assert.throws(() => versionProductionArtifact(dist), AssetVersioningError);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('the versioned icon fixture passes the checker', () => {
+  const { root, src, dist } = iconFixture();
+  try {
+    versionProductionArtifact(dist);
+    const { ok, logs } = checkDist({ distRoot: dist, sourceRoot: src });
+    assert.equal(ok, true, logs.filter(l => l.startsWith('FAIL')).join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('a stale icon or logo stamp fails the checker', () => {
+  const { root, src, dist } = iconFixture();
+  try {
+    versionProductionArtifact(dist);
+    fs.writeFileSync(path.join(dist, 'img', 'brand-logo.png'), 'PNG-logo-changed-after-stamping');
+    const { ok, logs } = checkDist({ distRoot: dist, sourceRoot: src });
+    assert.equal(ok, false);
+    assert.ok(logs.some(l => l.startsWith('FAIL') && l.includes('img/brand-logo.png') && l.includes('stale')), logs.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('a missing icon stamp (step not run, or the marker dropped) fails the checker', () => {
+  const unstamped = iconFixture();
+  try {
+    const html = fs.readFileSync(path.join(unstamped.dist, 'index.html'), 'utf8');
+    fs.writeFileSync(path.join(unstamped.dist, 'index.html'), html.replace(/data-cache-version="file"/g, ''));
+    versionProductionArtifact(unstamped.dist);
+    const { ok, logs } = checkDist({ distRoot: unstamped.dist, sourceRoot: unstamped.src });
+    assert.equal(ok, false);
+    assert.ok(logs.some(l => l.includes('favicon.ico is not marked data-cache-version="file"')), logs.join('\n'));
+  } finally {
+    cleanup(unstamped.root);
+  }
+});
+
+test('js/app.js reading link[data-brand-logo] requires that link in dist/index.html', () => {
+  const { root, src, dist } = iconFixture({ 'index.html': BASE_INDEX_HTML });
+  try {
+    versionProductionArtifact(dist);
+    const { ok, logs } = checkDist({ distRoot: dist, sourceRoot: src });
+    assert.equal(ok, false);
+    assert.ok(logs.some(l => l.includes('data-brand-logo')), logs.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('a hand-written ?v= on an unmarked favicon in source index.html fails the checker', () => {
+  const { root, src, dist } = iconFixture();
+  try {
+    versionProductionArtifact(dist);
+    fs.writeFileSync(path.join(src, 'index.html'),
+      ICON_INDEX_HTML.replace('<link rel="icon" href="favicon.ico" sizes="any" data-cache-version="file">', '<link rel="icon" href="favicon.ico?v=3" sizes="any">'));
+    const { ok, logs } = checkDist({ distRoot: dist, sourceRoot: src });
+    assert.equal(ok, false);
+    assert.ok(logs.some(l => l.includes('manually maintained version query') && l.includes('favicon.ico?v=3')), logs.join('\n'));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('a hand-written ?v= on a local asset in js/ or css/ fails the checker; query-building code does not', () => {
+  const { root, src, dist } = iconFixture();
+  try {
+    versionProductionArtifact(dist);
+    fs.writeFileSync(path.join(src, 'js', 'data-version.js'), "const q = `${p}?v=${version}`; params.filter(p => p.slice(0, 2) !== 'v=');\n");
+    let result = checkDist({ distRoot: dist, sourceRoot: src });
+    assert.equal(result.ok, true, result.logs.filter(l => l.startsWith('FAIL')).join('\n'));
+    fs.writeFileSync(path.join(src, 'js', 'header.js'), "img.src = 'img/brand-logo.png?v=2';\n");
+    fs.writeFileSync(path.join(src, 'css', 'extra.css'), '.x { background: url(../img/bg.webp?x=1&v=4); }\n');
+    result = checkDist({ distRoot: dist, sourceRoot: src });
+    assert.equal(result.ok, false);
+    const line = result.logs.find(l => l.includes('hand-written ?v='));
+    assert.ok(line && line.includes('js/header.js:1') && line.includes('css/extra.css:1'), result.logs.join('\n'));
   } finally {
     cleanup(root);
   }

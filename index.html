@@ -33,11 +33,17 @@
 <meta name="atlas-ui-version" content="">
 <meta name="atlas-data-version" content="">
 <title>Атлас Бахуса — окружения, путешествия и опасности</title>
-<link rel="icon" href="favicon.ico?v=3" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<!-- Icons and the header logo are versioned like every other asset: each
+     carries data-cache-version="file" and gets its OWN content hash in
+     dist/index.html only (scripts/version-assets.js), never a hand-written ?v=.
+     js/app.js reads the logo's (stamped) address off the data-brand-logo
+     preload, which also starts the download before the header is drawn. -->
+<link rel="icon" href="favicon.ico" sizes="any" data-cache-version="file">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" data-cache-version="file">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" data-cache-version="file">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png" data-cache-version="file">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" data-cache-version="file">
+<link rel="preload" as="image" href="img/brand-logo.png" data-cache-version="file" data-brand-logo>
 <!-- The font request lives here rather than as an @import inside styles.css:
      an @import cannot start until that file has been fetched and parsed, which
      puts a whole round trip in front of the first text paint. It is a preload

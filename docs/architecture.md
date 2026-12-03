@@ -126,9 +126,14 @@ The catalogue route also carries its filters (PD-068): `#/?tier=1&biome=forest`
 `buildCatalogQuery()`). `renderGrid()` calls `syncFiltersToUrl()`, which
 rewrites the address with `replaceState()` when `state.filters` changed;
 `adoptRouteFilters()` takes a query that arrives with the address (initial
-load, `hashchange`) into `state.filters`, and `sameBase()` compares the query
+load, `hashchange`) into `state.catalogFilters`, and `sameBase()` compares the query
 so a different filter address re-renders instead of being read as "only the
-card changed".
+card changed". A single list view (`#/lists/<id>`) has its own transient set,
+`state.listFilters`, emptied each time a list is entered (the `hashchange`
+handler) so it opens with every member, never written to the address
+(BUG-LST-105); `state.filters` is a getter/setter onto whichever set the
+current route shows, so the catalogue's filters neither apply to a list nor
+change behind it.
 
 ## Rendering boundaries
 
@@ -214,6 +219,17 @@ global to keep in sync with it.
   This runs on every load (idempotent: a store already at v2 with nothing to
   fix is returned unchanged) and repairs an `activeSessionId` that doesn't
   match any surviving prep by pointing it at the first one.
+- **Ids the catalogue no longer has** (BUG-PRP-569): once the catalogues have
+  loaded (startup, and again after a Prep catalogue retry),
+  `pruneStalePrepSelections()` drops every environment / adversary / item id of
+  every saved session that the loaded catalogue no longer has, through the pure
+  `PrepUtils.pruneMissingSelections()`, and writes the cleaned store back through
+  SafeStorage — silently (no toast, `updatedAt` untouched). Such an id is never
+  rendered, so it no longer fills a slot of the three-environment cap. The rest
+  keep their manual order (PD-012). A kind whose catalogue did not load (or came
+  back empty) is never pruned, so a failed load cannot wipe a selection. The
+  `SafeStorage.validators.prep` validator itself stays catalogue-free: it runs
+  before the data is fetched.
 - **Prep Bar** (`prepBarHtml()`/`bindPrepBar()`, first child of
   `.prep-wrap`): one compact bar replacing the old switcher row + title
   field. The active prep's name appears exactly once, as a title-styled
@@ -1041,8 +1057,8 @@ directly rather than driving it through the DOM:
 node --test tests/*.test.js         # unit tests for every pure module + validator
 node scripts/validate-data.js       # semantic validation of everything under data/
 node scripts/build.js               # copy-only: index.html, css/, js/, data/, img/, sound/, favicons, .nojekyll → dist/ (nothing else)
-node scripts/version-assets.js      # computes UI/data content hashes, writes them into dist/index.html
-node scripts/check-asset-versioning.js  # re-derives both hashes, fails on any mismatch
+node scripts/version-assets.js      # computes UI/data content hashes (plus one per favicon / the logo), writes them into dist/index.html
+node scripts/check-asset-versioning.js  # re-derives every hash, fails on any mismatch or a hand-written ?v=
 node scripts/check-unlisted-build.js    # fails if dist/ regresses the public-but-unlisted model
 node scripts/check-journey2-build.js    # fails if Journey development material is in dist/ or a Journey runtime file is missing
 ```

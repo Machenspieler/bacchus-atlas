@@ -242,6 +242,50 @@
     return ids.filter(function (x) { return x !== id; });
   }
 
+  /* ---------------- ids the catalogue no longer has (BUG-PRP-569) ----------------
+   * A saved session can still name an environment, adversary or item that a
+   * later catalogue dropped. Such an id is never rendered, so it must not
+   * count either — left in, it filled a slot of the three-environment cap with
+   * nothing the GM could see or remove. `known` is { environments, adversaries,
+   * items }, each an iterable of the ids the loaded catalogue has; a kind whose
+   * catalogue is missing or empty (not loaded, a failed load) is left exactly
+   * as stored, so a load failure can never wipe a selection. The remaining ids
+   * keep their order (PD-012 manual order). Every session is pruned, not only
+   * the active one; updatedAt is not touched (this is not the GM's edit).
+   * Returns { store, changed } and never mutates `store`. */
+  var PRUNE_FIELDS = [
+    ['environments', 'environmentIds'],
+    ['adversaries', 'adversaryIds'],
+    ['items', 'itemIds'],
+  ];
+
+  function pruneMissingSelections(store, known) {
+    if (!store || !Array.isArray(store.sessions)) return { store: store, changed: false };
+    var sets = PRUNE_FIELDS.map(function (pair) {
+      var ids = known && known[pair[0]];
+      var set = ids ? new Set(ids) : null;
+      return set && set.size ? set : null;
+    });
+    var changed = false;
+    var sessions = store.sessions.map(function (session) {
+      if (!session) return session;
+      var patch = null;
+      PRUNE_FIELDS.forEach(function (pair, i) {
+        var set = sets[i];
+        var ids = session[pair[1]];
+        if (!set || !Array.isArray(ids)) return;
+        var kept = ids.filter(function (id) { return set.has(id); });
+        if (kept.length === ids.length) return;
+        patch = patch || {};
+        patch[pair[1]] = kept;
+      });
+      if (!patch) return session;
+      changed = true;
+      return Object.assign({}, session, patch);
+    });
+    return changed ? { store: Object.assign({}, store, { sessions: sessions }), changed: true } : { store: store, changed: false };
+  }
+
   /* ---------------- environments ---------------- */
 
   /** Checkbox semantics: absent + room -> add; present -> remove; absent +
@@ -792,6 +836,7 @@
     normalizeIdList: normalizeIdList,
     toggleId: toggleId,
     removeId: removeId,
+    pruneMissingSelections: pruneMissingSelections,
     toggleEnvironment: toggleEnvironment,
     environmentActionState: environmentActionState,
     removeEnvironment: removeEnvironment,

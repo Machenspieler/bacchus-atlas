@@ -71,6 +71,14 @@ paths:
   `location.hash`), written with `replaceState()` from `syncFiltersToUrl()`,
   and adopted with `adoptRouteFilters()`. A group repeats its key — never a
   comma list (source names contain commas). Lists and Prep write nothing.
+- **A list view's filters are its own** (BUG-LST-105): `state.catalogFilters`
+  (the catalogue's, address state) and `state.listFilters` (transient, never in
+  the address) are separate sets; `state.filters` is a getter/setter onto
+  whichever the current route shows, so toolbar/grid code needs no branch. A
+  list view opens with an empty set (all its members) every time a list is
+  entered — from the catalogue, the overview or another list; opening and
+  closing a card on it keeps them. Code that means the catalogue's set
+  (`adoptRouteFilters()`, the brand's reset) names `catalogFilters`.
 - **A malformed route component falls back independently.** A bad `/env/<id>`
   suffix must not discard a valid base route underneath it, and a bad list
   ID must not discard a valid environment overlay on top of it.

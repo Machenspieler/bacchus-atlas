@@ -144,37 +144,60 @@ function replaceMetaContent(html, name, value) {
   return html.replace(tag, newTag);
 }
 
-function rewriteMarkedTag(tag, version, distRoot) {
-  const attrMatch = tag.match(/\s(href|src)="([^"]*)"/);
-  if (!attrMatch) {
-    throw new AssetVersioningError(`Element marked data-cache-version="ui" has no href/src: ${tag}`);
-  }
-  const [, attrName, rawValue] = attrMatch;
-  if (isExternalUrl(rawValue)) return tag; // never version an external URL
+/* The content hash of ONE local file, for an element marked
+   data-cache-version="file" (favicons, the header logo — BUG-BLD-555): it
+   changes only when that file's own bytes (or path) change, so an icon is
+   not refetched on every CSS/JS change. Same algorithm as the UI/data
+   versions, over a one-file set. */
+function calculateFileVersion(distRoot, relPath) {
+  const absPath = path.resolve(distRoot, relPath);
+  return calculateContentHash([{ relPath: relPath.split(path.sep).join('/'), absPath }]);
+}
 
+/* Resolves a marked element's local file inside dist/, or throws. */
+function resolveMarkedAsset(rawValue, distRoot, marker) {
   const filePath = rawValue.split(/[?#]/)[0];
   const absPath = path.resolve(distRoot, filePath);
   const distRootResolved = path.resolve(distRoot);
   if (absPath !== distRootResolved && !absPath.startsWith(distRootResolved + path.sep)) {
     throw new AssetVersioningError(`Marked asset path escapes dist/: ${rawValue}`);
   }
-  if (!fs.existsSync(absPath)) {
-    throw new AssetVersioningError(`Marked local asset does not exist: ${rawValue}`);
+  if (!fs.existsSync(absPath) || !fs.statSync(absPath).isFile()) {
+    throw new AssetVersioningError(`Marked local asset does not exist (data-cache-version="${marker}"): ${rawValue}`);
   }
+  return filePath;
+}
 
-  const newValue = withVersionParam(rawValue, version);
+/* `version` is a string (the UI version) or a function of the element's
+   local file path (data-cache-version="file"). */
+function rewriteMarkedTag(tag, version, distRoot, marker = 'ui') {
+  const attrMatch = tag.match(/\s(href|src)="([^"]*)"/);
+  if (!attrMatch) {
+    throw new AssetVersioningError(`Element marked data-cache-version="${marker}" has no href/src: ${tag}`);
+  }
+  const [, attrName, rawValue] = attrMatch;
+  if (isExternalUrl(rawValue)) return tag; // never version an external URL
+
+  const filePath = resolveMarkedAsset(rawValue, distRoot, marker);
+  const resolved = typeof version === 'function' ? version(filePath) : version;
+  const newValue = withVersionParam(rawValue, resolved);
   return tag.replace(`${attrName}="${rawValue}"`, `${attrName}="${newValue}"`);
 }
 
-/* Rewrites dist/index.html in memory: fills the two version meta tags and
+/* Rewrites dist/index.html in memory: fills the two version meta tags,
    appends `v=<uiVersion>` to every local <link>/<script> marked
-   data-cache-version="ui". Never touches an unmarked or external element. */
+   data-cache-version="ui", and `v=<that file's own hash>` to every local
+   <link> marked data-cache-version="file" (favicons, the header logo's
+   preload). Never touches an unmarked or external element. */
 function versionHtml(html, { uiVersion, dataVersion, distRoot }) {
   let result = replaceMetaContent(html, 'atlas-ui-version', uiVersion);
   result = replaceMetaContent(result, 'atlas-data-version', dataVersion);
   result = result.replace(/<(?:link|script)\b[^>]*>/gi, tag => {
-    if (!/data-cache-version="ui"/.test(tag)) return tag;
-    return rewriteMarkedTag(tag, uiVersion, distRoot);
+    if (/data-cache-version="ui"/.test(tag)) return rewriteMarkedTag(tag, uiVersion, distRoot, 'ui');
+    if (/data-cache-version="file"/.test(tag)) {
+      return rewriteMarkedTag(tag, filePath => calculateFileVersion(distRoot, filePath), distRoot, 'file');
+    }
+    return tag;
   });
   return result;
 }
@@ -207,6 +230,7 @@ module.exports = {
   calculateContentHash,
   calculateUiVersion,
   calculateDataVersion,
+  calculateFileVersion,
   isExternalUrl,
   withVersionParam,
   replaceMetaContent,

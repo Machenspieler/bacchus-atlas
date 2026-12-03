@@ -4,8 +4,9 @@
    Runs in CI after scripts/version-assets.js. Re-derives both content
    hashes from the final dist/ artifact and fails the build if anything
    about the cache-busting contract doesn't hold — a stale version, a
-   leftover manual `?v=`, a resurrected DATA_VERSION constant, or a marked
-   asset that didn't actually get versioned.
+   leftover manual `?v=` (in index.html, js/ or css/), a resurrected
+   DATA_VERSION constant, or a marked asset (a UI file, or a favicon / the
+   header logo with its own file hash) that didn't actually get versioned.
 
    This does not re-implement the hashing algorithm — it imports the same
    pure functions scripts/version-assets.js uses, from
@@ -26,6 +27,7 @@ const {
   VERSION_PATTERN,
   calculateUiVersion,
   calculateDataVersion,
+  calculateFileVersion,
   collectFiles,
 } = require('./lib/asset-versioning');
 
@@ -50,6 +52,31 @@ function metaContent(tag) {
 function markedTags(html) {
   return (html.match(/<(?:link|script)\b[^>]*>/gi) || [])
     .filter(tag => /data-cache-version="ui"/.test(tag));
+}
+
+/* Local elements that must carry their own file hash (BUG-BLD-555): every
+   <link rel="icon"> / <link rel="apple-touch-icon">, the header logo's
+   data-brand-logo preload, and anything else marked data-cache-version="file". */
+function fileVersionedTags(html) {
+  return (html.match(/<link\b[^>]*>/gi) || []).filter(tag =>
+    /data-cache-version="file"/.test(tag)
+    || /\srel="[^"]*\b(?:icon|apple-touch-icon)\b[^"]*"/i.test(tag)
+    || /\sdata-brand-logo\b/.test(tag));
+}
+
+/* A literal cache-busting query on a local asset path written into source
+   code ("img/logo.png?v=2", "x.css?a=1&v=3"). Matched after a file
+   extension, so query-building code (`v=${version}`) is not mistaken for one. */
+const HAND_VERSION_RE = /\.(?:png|ico|jpe?g|webp|avif|gif|svg|css|js|json|mp3|ogg|wav|woff2?|ttf)\?(?:[^"'`\s<>]*&)?v=/i;
+
+function walkSource(dir, extensions, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, entry.name);
+    if (entry.isDirectory()) { if (entry.name !== 'node_modules') walkSource(abs, extensions, out); continue; }
+    if (entry.isFile() && extensions.includes(path.extname(entry.name).toLowerCase())) out.push(abs);
+  }
+  return out;
 }
 
 function localAttrValue(tag) {
@@ -169,6 +196,41 @@ function checkDist({ distRoot, sourceRoot }) {
     }
   }
 
+  /* ---- favicons and the header logo: each local one marked
+     data-cache-version="file" and carrying exactly one v= equal to its own
+     file's current content hash (BUG-BLD-555) ---- */
+
+  for (const tag of fileVersionedTags(distHtml)) {
+    const value = localAttrValue(tag);
+    if (!value) { fail(`icon/logo link has no href: ${tag}`); continue; }
+    if (isExternal(value)) continue;
+    if (!/data-cache-version="file"/.test(tag)) {
+      fail(`${value} is not marked data-cache-version="file" — icons and the logo get a build-time version, never none or a hand-written one`);
+      continue;
+    }
+    const vMatches = value.match(/[?&]v=([^&#]*)/g) || [];
+    if (vMatches.length !== 1) {
+      fail(`${value} should contain exactly one v= parameter, found ${vMatches.length}`);
+      continue;
+    }
+    const filePath = value.split(/[?#]/)[0];
+    if (!fs.existsSync(path.join(distRoot, filePath))) {
+      fail(`${value} names a file that is not in dist/`);
+      continue;
+    }
+    const expected = calculateFileVersion(distRoot, filePath);
+    const vValue = value.match(/[?&]v=([^&#]*)/)[1];
+    if (vValue === expected) pass(`${value} carries its file's current version`);
+    else fail(`${value} carries stale/incorrect version "${vValue}" (expected "${expected}")`);
+  }
+
+  const sourceAppJs = readFile(path.join(sourceRoot, 'js', 'app.js')) || '';
+  if (sourceAppJs.includes('data-brand-logo')) {
+    const logoLinks = (distHtml.match(/<link\b[^>]*>/gi) || []).filter(tag => /\sdata-brand-logo\b/.test(tag));
+    if (logoLinks.length === 1) pass('dist/index.html has exactly one data-brand-logo link for js/app.js');
+    else fail(`js/app.js reads the logo from link[data-brand-logo], but dist/index.html has ${logoLinks.length} of them — expected exactly 1`);
+  }
+
   try {
     const uiFiles = [...collectFiles(distRoot, 'css', ['.css']), ...collectFiles(distRoot, 'js', ['.js'])];
     let missing = false;
@@ -231,8 +293,9 @@ function checkDist({ distRoot, sourceRoot }) {
       pass('source index.html version meta tags are empty');
     }
 
-    const sourceMarked = markedTags(sourceHtml);
-    const manualVersion = sourceMarked
+    // Every local href/src, marked or not (an unmarked favicon with ?v=3 was
+    // invisible to this check before, BUG-BLD-555).
+    const manualVersion = (sourceHtml.match(/<[a-z][^>]*>/gi) || [])
       .map(localAttrValue)
       .filter(Boolean)
       .filter(value => !isExternal(value) && /[?&]v=/.test(value));
@@ -241,6 +304,21 @@ function checkDist({ distRoot, sourceRoot }) {
     } else {
       pass('source index.html has no manual ?v= query on local assets');
     }
+  }
+
+  /* ---- no hand-written ?v= on a local asset path anywhere in js/ or css/ ---- */
+
+  const handVersioned = [];
+  for (const file of [...walkSource(path.join(sourceRoot, 'js'), ['.js']), ...walkSource(path.join(sourceRoot, 'css'), ['.css'])]) {
+    const lines = (readFile(file) || '').split('\n');
+    lines.forEach((line, i) => {
+      if (HAND_VERSION_RE.test(line)) handVersioned.push(`${path.relative(sourceRoot, file).split(path.sep).join('/')}:${i + 1}`);
+    });
+  }
+  if (handVersioned.length) {
+    fail(`hand-written ?v= cache-busting query on a local asset: ${handVersioned.join(', ')}`);
+  } else {
+    pass('js/ and css/ carry no hand-written ?v= on a local asset path');
   }
 
   /* ---- js/app.js has no DATA_VERSION-style constant ---- */

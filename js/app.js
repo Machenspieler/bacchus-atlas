@@ -57,6 +57,11 @@ function hasStoredLang() {
 const langWasStored = hasStoredLang();
 let linkLangOffered = false;
 
+/** A filter set with nothing narrowing it — the catalogue's and a list view's alike. */
+function emptyFilters() {
+  return { search: '', tiers: new Set(), types: new Set(), sources: new Set(), biomes: new Set(), regionOnly: false, stormOnly: false };
+}
+
 const state = {
   lang: storedLang(),
   i18n: null,
@@ -162,7 +167,19 @@ const state = {
     validate: SafeStorage.validators.darkheart,
   }),
   darkheartLoad: null,
-  filters: { search: '', tiers: new Set(), types: new Set(), sources: new Set(), biomes: new Set(), regionOnly: false, stormOnly: false },
+  /* Two filter sets (BUG-LST-105): the catalogue's, which is address state (PD-068),
+   * and a single list view's own, transient one — opened fresh, showing every member,
+   * each time a list is entered, and never written to the address. `state.filters`
+   * is whichever one the current route shows, so the toolbar and grid code read and
+   * write the right one without knowing which page they are on; code that means the
+   * catalogue's set specifically names `catalogFilters`. */
+  catalogFilters: emptyFilters(),
+  listFilters: emptyFilters(),
+  get filters() { return this.route && this.route.name === 'list' ? this.listFilters : this.catalogFilters; },
+  set filters(value) {
+    if (this.route && this.route.name === 'list') this.listFilters = value;
+    else this.catalogFilters = value;
+  },
   // Whether the phone-width filter disclosure is open. Purely presentational,
   // so it lives here rather than in localStorage and survives a re-render only.
   filtersOpen: false,
@@ -211,7 +228,7 @@ function sameBase(a, b) { return a.name === b.name && a.id === b.id && (a.query 
 function adoptRouteFilters(route) {
   if (route.name !== 'catalog' || !route.query) return;
   const q = RouteUtils.parseCatalogQuery(route.query);
-  state.filters = {
+  state.catalogFilters = {
     search: q.search,
     tiers: new Set(q.tiers),
     types: new Set(q.types.filter(v => TYPES.includes(v))),
@@ -275,10 +292,17 @@ function navigate(hash) {
 window.addEventListener('hashchange', () => {
   const next = readCurrentRoute();
   const onlyCardChanged = sameBase(next, state.route);
+  const prev = state.route;
   state.route = next;
   if (!next.env) cardEntryPushed = false;
   if (onlyCardChanged) { syncDetail(); document.title = routeTitle(); }
-  else { adoptRouteFilters(next); render(); }
+  else {
+    // A list view opens showing all its members (BUG-LST-105): its filters are
+    // its own and start empty every time a list is entered, from any page.
+    if (next.name === 'list' && (prev.name !== 'list' || prev.id !== next.id)) state.listFilters = emptyFilters();
+    adoptRouteFilters(next);
+    render();
+  }
 });
 
 /** The active language, then English (docs/architecture.md "Localization"),
@@ -691,6 +715,7 @@ async function init() {
   setAdversaryCatalog(adversaries);
   if (prepData) setPrepCatalog(prepData);
   else state.prepLoadFailed = true;
+  pruneStalePrepSelections();
   routeSharedPrepLink();
   render();
   finishInitialLoading();
@@ -1077,7 +1102,14 @@ function focusableIn(root) {
 
 /** What Tab may reach while `overlay` is on top. The floating language switch
  * sits outside every overlay but has to stay reachable, so it joins the ring —
- * at the end, matching its place as the last thing in the document. */
+ * at the end, matching its place as the last thing in the document.
+ * Because the environment and item cards deliberately keep the floating
+ * Soundboard and RU/EN switch in their Tab ring, those two cards are NON-modal
+ * dialogs: `aria-modal="false"`, so assistive technology is not told the rest
+ * of the page is inert while focus can still reach it (BUG-CAT-502). Escape,
+ * the close button and focus return are unchanged. Every other overlay (the
+ * confirmations, Add to list, Sources, adversary art) keeps its own content
+ * only and stays `aria-modal="true"`. */
 function trapItems(overlay) {
   const float = document.getElementById('lang-float');
   const sb = SoundboardUI.openPanelElement();
@@ -1580,6 +1612,15 @@ function ribbonHtml(r, current) {
         </button>`;
 }
 
+/* The header logo's address, content-hash versioned at build time like every
+ * other asset (BUG-BLD-555): index.html's data-brand-logo preload carries it,
+ * stamped in dist/index.html only; in an unbuilt source tree it is the bare
+ * path. Never a hand-written ?v=. */
+function brandLogoSrc() {
+  const link = document.querySelector('link[data-brand-logo]');
+  return (link && link.getAttribute('href')) || 'img/brand-logo.png';
+}
+
 function renderHeader() {
   const el = document.getElementById('header');
   /* Named routes, not "anything but the catalog" — with a third section that
@@ -1596,7 +1637,7 @@ function renderHeader() {
     <a class="skip-link" href="#grid-wrap">${t(current === 'catalog' && !playerPage ? 'skip_to_content' : 'skip_to_main')}</a>
     <div class="header-inner">
       <div class="brand">
-        <img class="brand-mark" src="img/brand-logo.png?v=2" alt="" aria-hidden="true">
+        <img class="brand-mark" src="${escapeAttr(brandLogoSrc())}" alt="" aria-hidden="true">
         <span class="brand-text">
           <h1><button type="button" id="brand-home" aria-label="${t('app_title')}"><span class="brand-title-text">${t('app_title')}</span></button></h1>
         </span>
@@ -1632,7 +1673,7 @@ function renderHeader() {
   // role="button" and tabindex but no key handler, and did nothing when focused.
   document.getElementById('brand-home').addEventListener('click', () => {
     // The brand is "home": the bare catalogue, with every filter cleared.
-    state.filters = { search: '', tiers: new Set(), types: new Set(), sources: new Set(), biomes: new Set(), regionOnly: false, stormOnly: false };
+    state.catalogFilters = emptyFilters();
     resetCatalogVisibility();
     navigate('');
   });
@@ -2204,7 +2245,7 @@ function bindGridDelegation(el) {
 }
 
 function clearAllFilters() {
-  state.filters = { search: '', tiers: new Set(), types: new Set(), sources: new Set(), biomes: new Set(), regionOnly: false, stormOnly: false };
+  state.filters = emptyFilters();
   resetCatalogVisibility();
   renderToolbar();
   renderGrid();
@@ -3536,6 +3577,29 @@ function prepItems() {
   return state.prepCatalog.itemIds
     .map(id => { const item = itemById(id); return item ? Object.assign({ id }, item) : null; })
     .filter(Boolean);
+}
+
+/** BUG-PRP-569: a saved session that still names an environment, adversary or
+ * item the loaded catalogue no longer has drops it, once the catalogues are in
+ * (startup, and again after a Prep catalogue retry). Such an id was never
+ * rendered, but it still filled a slot of the three-environment cap. The pure
+ * PrepUtils.pruneMissingSelections() decides (a kind whose catalogue did not
+ * load is left alone; the rest keep their manual order, PD-012); the cleaned
+ * store is written back through SafeStorage. No toast: there is nothing the
+ * GM could have seen go. A failed write keeps the cleaned store in memory, so
+ * the cap is still right for this tab. */
+function pruneStalePrepSelections() {
+  syncPrepBeforeWrite();
+  const known = {
+    environments: allEnvs().map(e => e.id),
+    adversaries: state.prepLoadFailed ? null : [...state.prepCatalog.adversaryById.keys()],
+    items: Object.keys(state.itemCatalog.items || {}),
+  };
+  const out = PrepUtils.pruneMissingSelections(state.prep, known);
+  if (!out.changed) return;
+  state.prep = out.store;
+  const result = SafeStorage.writeJson(lsStorage, LS_KEYS.prep, state.prep);
+  if (result.ok) noteStoredText(LS_KEYS.prep, state.prep);
 }
 
 function spName(entry) { return entry.name?.[state.lang] || entry.name?.en || entry.name?.ru || entry.id; }
@@ -6219,6 +6283,7 @@ function retryPrepCatalog() {
   if (btn) { btn.dataset.loading = 'true'; btn.disabled = true; }
   getJSON(versionedDataUrl('data/prep.json')).then(data => {
     setPrepCatalog(data);
+    pruneStalePrepSelections();
     if (state.route.name === 'prep') renderPrepPage();
     handleSharedPrepLink();
   }).catch(() => {
@@ -7236,7 +7301,7 @@ function openDetailOverlay(envId, carry = null) {
   overlay.dataset.overlayKind = 'detail';
   overlay.innerHTML = `
     <div class="modal" id="detail-modal" data-overlay-card
-         role="dialog" aria-modal="true" aria-labelledby="detail-title">
+         role="dialog" aria-modal="false" aria-labelledby="detail-title">
       <div class="modal-header">
         <div class="modal-title-row">
           <h2 id="detail-title">${escapeHtml(envName(env))}</h2>
@@ -7466,7 +7531,7 @@ function openItemDetail(itemId, { quiet = false } = {}) {
   overlay.className = quiet ? 'modal-overlay is-rebuild' : 'modal-overlay';
   overlay.dataset.overlayKind = 'item';
   overlay.innerHTML = `
-    <div class="modal loot-modal" data-overlay-card role="dialog" aria-modal="true" aria-labelledby="item-title">
+    <div class="modal loot-modal" data-overlay-card role="dialog" aria-modal="false" aria-labelledby="item-title">
       <div class="modal-header">
         <div class="modal-title-row">
           <h2 id="item-title">${escapeHtml(name)}</h2>
@@ -7729,10 +7794,35 @@ function findCountdownMatches(text) {
     const value = values ? values[0] : m[5] !== undefined
       ? parseInt(m[5], 10)
       : (m[1] === '' ? 1 : parseInt(m[1], 10)) * parseInt(m[2], 10) + (m[3] ? parseInt(m[3], 10) : 0);
-    const labelStart = segmentStart + kwMatch.index;
+    let labelStart = segmentStart + kwMatch.index;
+    /* English puts a Challenge / Chase pair's qualifier BEFORE the keyword
+     * ("Challenge Countdown (6, 5)"), Russian after it («Отсчёт Испытания (6, 5)»),
+     * so for a pair the qualifier is taken into the label too: both languages
+     * then reach countdownPairLabels() with the whole name (BUG-CAT-470). */
+    if (values && values.length === 2) {
+      const qualifier = /(?:Challenge|Chase)\s+$/i.exec(segment.slice(0, kwMatch.index));
+      if (qualifier) labelStart -= qualifier[0].length;
+    }
     matches.push({ start: labelStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(labelStart, parenEnd) });
   }
   return matches;
+}
+
+/** The buttons of a multi-size countdown, "Challenge Countdown (6, 5)":
+ * [{ text, aria }] per size. A Challenge or Chase pair is the PCs' Progress
+ * Countdown against the threat's Consequence Countdown, so each button names
+ * its own role, in both languages alike (docs/data-contracts/environments.md;
+ * BUG-CAT-470): "Progress Countdown (6)" / "Consequence Countdown (5)",
+ * «Отсчёт Прогресса (6)» / «Отсчёт Последствий (5)». Any other list keeps the
+ * keyword on the first button only, the full name as each one's accessible name. */
+function countdownPairLabels(label, values) {
+  const prefix = label.slice(0, label.indexOf('('));
+  const pair = /^(?:(?:Challenge|Chase) Countdown|Отсчёт (?:Испытания|Погони)|Отсчет (?:Испытания|Погони))\s*$/i.test(prefix) && values.length === 2;
+  if (pair) {
+    const roles = /[А-Яа-яЁё]/.test(prefix) ? ['Отсчёт Прогресса', 'Отсчёт Последствий'] : ['Progress Countdown', 'Consequence Countdown'];
+    return values.map((v, i) => ({ text: `${roles[i]} (${v})`, aria: `${roles[i]} (${v})` }));
+  }
+  return values.map((v, i) => ({ text: i === 0 ? `${prefix}(${v})` : `(${v})`, aria: `${prefix}(${v})` }));
 }
 
 /* A skill check's DC is the same number the card's own difficulty is tuned
@@ -8068,20 +8158,10 @@ function renderSpans(container, text, retier) {
       /* "Challenge Countdown (6, 5)": one button per size, back to back. The first
        * carries the keyword, the rest just their number, with the full name kept
        * as the accessible name. */
-      const prefix = match.label.slice(0, match.label.indexOf('('));
-      /* A Challenge Countdown pair is the PCs' Progress Countdown against the
-       * threat's Consequence Countdown, so each button names its own role. */
-      const challenge = /^(?:(?:Challenge|Chase) Countdown|Отсчёт (?:Испытания|Погони)|Отсчет (?:Испытания|Погони))\s*$/i.test(prefix) && match.values.length === 2;
-      const ru = /[А-Яа-яЁё]/.test(prefix);
-      const roleNames = ru ? ['Отсчёт Прогресса ', 'Отсчёт Последствий '] : ['Progress Countdown ', 'Consequence Countdown '];
-      match.values.forEach((v, i) => {
+      countdownPairLabels(match.label, match.values).forEach((b, i) => {
         if (i > 0) container.appendChild(document.createTextNode(' '));
-        if (challenge) {
-          container.appendChild(makeCountdownButton(v, `${roleNames[i]}(${v})`));
-          return;
-        }
-        const btn = makeCountdownButton(v, i === 0 ? `${prefix}(${v})` : `(${v})`);
-        if (i > 0) btn.setAttribute('aria-label', `${prefix}(${v})`);
+        const btn = makeCountdownButton(match.values[i], b.text);
+        if (b.aria !== b.text) btn.setAttribute('aria-label', b.aria);
         container.appendChild(btn);
       });
     } else {
