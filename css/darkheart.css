@@ -129,6 +129,11 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-campaign-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
 .dh-campaign-actions .btn { justify-content: center; min-width: 0; }
 .dh-campaign-actions .dh-bastion-btn { grid-column: 1 / -1; }
+/* BUG-DHF-504: why a control is disabled, as visible text the control names with aria-describedby (never a title only). */
+.dh-why-off { margin: 0; overflow-wrap: anywhere; }
+.dh-campaign-actions .dh-why-off { grid-column: 1 / -1; }
+.dh-actions .dh-why-off { flex: 1 1 100%; }
+.dh-why-off--scene { margin-top: calc(-1 * var(--s-2)); text-align: end; }
 .dh-menu-btn[aria-expanded="true"] { border-color: var(--hope-border); color: var(--hope-soft); background: var(--hope-selected-bg); }
 .dh-confirm { display: grid; gap: var(--s-2); padding: var(--s-2); border: 1px solid var(--fear); border-radius: var(--r-sm); background: var(--fear-tint); font-size: var(--fs-sm); }
 .dh-trapped { margin: 0; padding: var(--s-3); border: 1px solid var(--fear); border-radius: var(--r-sm); background: var(--fear-tint); color: var(--parchment); }
@@ -528,6 +533,7 @@ details[open] > summary::before { transform: rotate(90deg); }
   .dh-segs .dh-seg { flex: 1 1 0; }
   .dh-scene-actions { flex: 1 1 100%; }
   .dh-scene-actions .btn { flex: 1 1 0; justify-content: center; }
+  .dh-why-off--scene { text-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .dh-step-btn, .dh-seg, .dh-party-btn, .dh-chip-btn { transition: none; } }
 @media (forced-colors: active) { .dh-seg.is-on, .dh-icon-toggle.is-on, .dh-party-btn[aria-expanded="true"] { outline: 2px solid Highlight; } .dh-bp-bar > span { background: Highlight; } }

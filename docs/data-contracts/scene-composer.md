@@ -38,6 +38,13 @@ only on the first visit to the page.
   the phase (`roll` / `arrived`), the arrival, the scene composition (`outcome`, `sceneId`,
   `dealt`, the NPC with its lock, the encounter seed and locked `[{ id, quantity }]`), a
   40-entry log and a 20-entry undo stack. Contract in `docs/product-decisions.md` PD-099.
+- **Undo and the composition (BUG-DHF-305):** an undo entry is still the full state before a committed action, but
+  `undo()` brings back campaign state only. When the undone action left the party where it was (same phase,
+  expedition, hex count and arrival — a Fear / FD / quest correction or a rest), the current `scene` (scene, NPC,
+  NPC lock, encounter seed, adversary locks, GM theme, `dealt`) and the typed dice are kept as they are; when it moved
+  the party (an arrival, a failed retreat, Return to Bastion, a new expedition or campaign) the composition recorded
+  with the action comes back, because the outcome or hex it was made for is gone. `undoKeepsComposition(state)` says
+  which before the call; the result carries `composition: 'kept' | 'restored'`. Settings are kept either way (PD-107.3).
 - **Quantities in the Encounter Builder:** FreshCutGrass ignores `q` in a shared link, so
   the page exports one entry per adversary. `builder.entries[].quantity` stays in the result.
 

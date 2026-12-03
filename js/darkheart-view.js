@@ -153,6 +153,8 @@ const DarkheartView = (function () {
   /* ---------------- region renderers ---------------- */
 
   function region(id) { return host && host.querySelector('#dh-' + id); }
+  /** BUG-DHF-504: why a control is disabled, as visible short text the control names with aria-describedby="dh-why-<name>". */
+  function whyOff(name, key, cls) { return `<p class="dh-hint dh-why-off${cls ? ' ' + cls : ''}" id="dh-why-${name}">${esc(t(key))}</p>`; }
   function setRegion(id, html) { const el = region(id); if (el) patch(el, html); }
 
   /* PD-102 "Controls rebuilt by a render keep keyboard focus" (BUG-DHF-507): a region rebuilt while it holds focus puts focus
@@ -237,6 +239,8 @@ const DarkheartView = (function () {
     const fdDanger = s.fd >= 25;
     const inBastion = s.phase === 'bastion';
     const canRetreat = s.hexes > 0 && (s.phase === 'roll' || s.phase === 'arrived') && !trapped;
+    // BUG-DHF-504: a disabled control says why in visible text, linked by aria-describedby (a title is unreachable by touch and keyboard).
+    const retreatWhy = canRetreat ? null : trapped ? 'dh_why_retreat_trapped' : inBastion ? 'dh_why_retreat_bastion' : s.phase === 'retreat' ? 'dh_why_retreat_open' : 'dh_why_retreat_nohex';
     const fdNote = inBastion ? t('dh_fd_resets_note') : t('dh_fd_note');
     const q = s.quests || X.defaultQuests();
     // BUG-DHF-506: the group is named by its caption AND its value ("Forest Difficulty 20"), so entering it says both.
@@ -279,7 +283,8 @@ const DarkheartView = (function () {
       <div class="dh-campaign-actions">
         <button type="button" class="btn btn-ghost btn-sm" data-dh-act="undo"${s.undo.length ? '' : ' disabled'}>${I.undo}<span>${esc(t('dh_undo'))}</span></button>
         <button type="button" class="btn btn-ghost btn-sm dh-menu-btn" data-dh-act="menu-toggle" aria-expanded="${ui.menuOpen}" aria-controls="dh-menu-panel">${esc(t('dh_expedition_menu'))}</button>
-        <button type="button" class="btn btn-ghost btn-sm dh-bastion-btn" data-dh-act="retreat-open"${canRetreat ? '' : ' disabled'} title="${esc(t(canRetreat ? 'dh_retreat_tip' : 'dh_retreat_unavailable'))}">${esc(t('dh_return_bastion'))}</button>
+        <button type="button" class="btn btn-ghost btn-sm dh-bastion-btn" data-dh-act="retreat-open"${canRetreat ? ` title="${esc(t('dh_retreat_tip'))}"` : ' disabled aria-describedby="dh-why-retreat"'}>${esc(t('dh_return_bastion'))}</button>
+        ${retreatWhy ? whyOff('retreat', retreatWhy) : ''}
       </div>
       ${ui.menuOpen ? `<div id="dh-menu-panel" class="dh-menu-panel">
         <div class="dh-menu-col">
@@ -490,10 +495,10 @@ const DarkheartView = (function () {
           <label class="dh-check"><input type="checkbox" id="dh-rest-fear"${fearOn ? (ui.restFear ? ' checked' : '') : ' disabled'}> <span>${esc(fill('dh_rest_fear_label', { heroes: s.heroes }))}</span></label>
         </div>
         <div class="dh-rest-btns">
-          <button type="button" class="btn btn-ghost" data-dh-act="rest" data-dh-value="short"${limited ? ' disabled' : ''}>${esc(t('dh_rest_short'))}</button>
+          <button type="button" class="btn btn-ghost" data-dh-act="rest" data-dh-value="short"${limited ? ' disabled aria-describedby="dh-why-rest-short"' : ''}>${esc(t('dh_rest_short'))}</button>
           <button type="button" class="btn btn-ghost" data-dh-act="rest" data-dh-value="long">${esc(t('dh_rest_long'))}</button>
         </div>
-        ${limited ? `<p class="dh-hint" role="status">${esc(t('dh_rest_limit_reached'))}</p>` : (s.shortRests > 0 && s.settings.shortRestLimit ? `<p class="dh-hint">${esc(fill('dh_rest_limit_count', { n: s.shortRests }))}</p>` : '')}
+        ${limited ? `<p class="dh-hint" id="dh-why-rest-short" role="status">${esc(t('dh_rest_limit_reached'))}</p>` : (s.shortRests > 0 && s.settings.shortRestLimit ? `<p class="dh-hint">${esc(fill('dh_rest_limit_count', { n: s.shortRests }))}</p>` : '')}
         <details class="dh-manual"${ui.manualOpen ? ' open' : ''}><summary>${esc(t('dh_rest_more'))}</summary>
           <p class="dh-hint dh-hint--tight">${esc(t('dh_rest_whisper_hint'))}</p>
           <p class="dh-hint dh-hint--tight">${esc(t('dh_rest_manual'))}</p>
@@ -771,10 +776,11 @@ const DarkheartView = (function () {
           <h3 class="dh-scene-title">${esc(bi(entry.framing.title))}</h3>
         </div>
         <div class="dh-scene-actions">
-          <button type="button" class="btn btn-ghost btn-sm" data-dh-act="scene-regen"${pool > 1 ? '' : ' disabled'} title="${esc(t(pool > 1 ? 'dh_regen_scene_tip' : 'dh_regen_scene_one'))}">${I.refresh}<span>${esc(t('dh_regen_scene'))}</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" data-dh-act="scene-regen"${pool > 1 ? ` title="${esc(t('dh_regen_scene_tip'))}"` : ' disabled aria-describedby="dh-why-scene-regen"'}>${I.refresh}<span>${esc(t('dh_regen_scene'))}</span></button>
           <a class="btn btn-ghost btn-sm" href="${esc(deps.envHref(env.id))}">${esc(t('dh_open_env'))}</a>
         </div>
       </header>
+      ${pool > 1 ? '' : whyOff('scene-regen', 'dh_regen_scene_one', 'dh-why-off--scene')}
       <div class="dh-scene-meta">
         <p class="dh-scene-sub"><span class="dh-chip">${esc(matchLabel)}</span><span class="dh-scene-env">${esc(bi(env.name))}</span>${env.source ? `<span class="dh-source">${esc(env.source)}</span>` : ''}</p>
         ${fitTags.length ? `<p class="dh-fit"><span class="dh-field-label">${esc(t('dh_suit_because'))}</span> ${fitTags.map(tg => `<span class="dh-chip dh-chip--fit">${esc(bi(DarkheartSuitability.TAG_LABELS[tg]))}</span>`).join(' ')}</p>` : ''}
@@ -884,8 +890,9 @@ const DarkheartView = (function () {
         <div><dt class="dh-field-label">${esc(t('dh_npc_need'))}</dt><dd>${esc(bi(npc.need))}</dd></div>
       </dl>
       <div class="dh-actions">
-        <button type="button" class="btn btn-ghost btn-sm" data-dh-act="npc-regen"${locked ? ' disabled' : ''}>${I.refresh}<span>${esc(t('dh_npc_regen'))}</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" data-dh-act="npc-regen"${locked ? ' disabled aria-describedby="dh-why-npc-regen"' : ''}>${I.refresh}<span>${esc(t('dh_npc_regen'))}</span></button>
         <button type="button" class="btn btn-ghost btn-sm dh-lock${locked ? ' is-on' : ''}" data-dh-act="npc-lock" aria-pressed="${locked}">${locked ? I.lock : I.unlock}<span>${esc(t(locked ? 'dh_locked' : 'dh_lock'))}</span></button>
+        ${locked ? whyOff('npc-regen', 'dh_why_npc_locked') : ''}
       </div>`);
   }
 
@@ -985,8 +992,9 @@ const DarkheartView = (function () {
       ${warnings ? `<ul class="dh-warnings">${warnings}</ul>` : ''}
       ${whyLines ? `<details class="dh-why"><summary>${esc(t('dh_enc_why'))}</summary><ul>${whyLines}</ul></details>` : ''}
       <div class="dh-actions">
-        <button type="button" class="btn btn-ghost btn-sm" data-dh-act="enc-regen"${canRegen ? '' : ` disabled title="${esc(t('dh_enc_regen_none'))}"`}>${I.refresh}<span>${esc(t('dh_enc_regen'))}</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" data-dh-act="enc-regen"${canRegen ? '' : ' disabled aria-describedby="dh-why-enc-regen"'}>${I.refresh}<span>${esc(t('dh_enc_regen'))}</span></button>
         ${url ? `<a class="btn btn-ghost btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${I.external}<span>${esc(t('dh_fcg'))}</span></a>` : ''}
+        ${canRegen ? '' : whyOff('enc-regen', 'dh_enc_regen_none')}
       </div>
       ${url && supported.some(e => e.quantity > 1) ? `<p class="dh-hint">${esc(t('dh_fcg_qty_note'))}</p>` : ''}`;
     if (posture === 'recommended') patch(el, `${heading}${postureNote}${body}`);
@@ -1062,7 +1070,12 @@ const DarkheartView = (function () {
       case 'heart+': return apply(X.adjustQuest(s, 'heart', 1));
       case 'rescue-': return apply(X.adjustQuest(s, 'rescue', -1, { found: deps.rollDie(4) }));
       case 'rescue+': return apply(X.adjustQuest(s, 'rescue', 1));
-      case 'undo': ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }); return apply(X.undo(s));
+      case 'undo': {
+        // BUG-DHF-305: an Undo that keeps the composition (a counter correction or a rest) keeps its open panels and typed dice too.
+        const keepUi = X.undoKeepsComposition(s) ? { dieInput: ui.dieInput, penalty: ui.penalty, gainFear: ui.gainFear, npcOpen: ui.npcOpen, encOpen: ui.encOpen, cycled: ui.cycled } : {};
+        ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }, keepUi);
+        return apply(X.undo(s));
+      }
       case 'help-toggle': ui.helpOpen = !ui.helpOpen; return renderStatus();
       case 'party-toggle': ui.partyOpen = !ui.partyOpen; renderStatus(); if (ui.partyOpen) revealInRail('#dh-party'); return;
       case 'menu-toggle': ui.menuOpen = !ui.menuOpen; if (!ui.menuOpen) ui.confirm = null; ui.sceneSig = ''; renderStatus(); renderScene(); if (ui.menuOpen) revealInRail('#dh-menu-panel'); return;

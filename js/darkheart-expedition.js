@@ -23,7 +23,8 @@
    Rolling is a pure PREVIEW. Only confirmArrival() changes the campaign, and it
    cannot be applied twice: it consumes the dice, so a second call has nothing
    to confirm. Every committed change keeps the state before it, so undo() is
-   exact. Every function returns a new state; none mutates its argument.
+   exact for the campaign (the composition follows BUG-DHF-305, see undo()).
+   Every function returns a new state; none mutates its argument.
    ============================================================ */
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
@@ -557,16 +558,51 @@
     return result(fresh, true);
   }
 
-  /** Undoes the last committed action exactly (confirm, rest, retreat, a counter correction or a new expedition/campaign). */
+  /**
+   * BUG-DHF-305: what the current composition (`scene`: the dealt scene, its NPC and NPC lock, the encounter seed, adversary locks
+   * and theme) and the typed dice are FOR — where the party stands: the phase, the expedition, the hex count and the arrival.
+   * Only an arrival, a failed retreat (a new hex), Return to Bastion, a new expedition or a new campaign changes it; a counter
+   * correction (Fear, FD, a quest countdown) or a rest leaves it as it is.
+   */
+  function compositionContext(state) {
+    var a = state.arrival;
+    return JSON.stringify([state.phase, state.expedition || 1, state.hexes, a ? [a.n, a.outcome, !!a.viaRetreat] : null]);
+  }
+
+  /** Whether undo() would keep the current composition (true) or bring back the one recorded with the undone action (false). */
+  function undoKeepsComposition(state) {
+    var stack = state.undo || [];
+    return !!stack.length && compositionContext(stack[stack.length - 1]) === compositionContext(state);
+  }
+
+  /**
+   * Undoes the last committed action (confirm, rest, retreat, a counter correction or a new expedition/campaign). Campaign state
+   * comes back exactly: FD, GM Fear, the hex count and expedition, the trap, both quest countdowns, the rest tally and last rest,
+   * the phase, the arrival and the log.
+   *
+   * The composition is not campaign state (PD-099.1: regenerating a scene, an NPC or an encounter is never an undo point), so
+   * BUG-DHF-305 settles which one Undo leaves on the table:
+   *   - the undone action left the party where it was (same phase, expedition, hex and arrival: a Fear/FD/quest correction or a
+   *     rest) -> the CURRENT composition and typed dice stay exactly as they are, so a scene, NPC, lock or encounter chosen after
+   *     the correction survives it;
+   *   - the undone action moved the party (an arrival, a failed retreat into a new hex, Return to Bastion, a new expedition or
+   *     campaign) -> the outcome or hex that composition was made for is gone with it, so the composition recorded with the
+   *     action comes back (the one shown just before it, e.g. the previewed roll's scene, NPC and locks, and the scenes dealt so far).
+   * Settings stay as they are either way (QA-003 / PD-107.3).
+   */
   function undo(state) {
     var stack = state.undo || [];
     if (!stack.length) return result(state, false, 'nothing-to-undo');
+    var keep = undoKeepsComposition(state);
     var restored = clone(stack[stack.length - 1]);
     // QA-003: party, encounter difficulty, the environment-tier override and the house-rule switches are settings, not campaign events
     // (setParty/setEnvTier/setSettings), so undoing a campaign action never reverts them.
     ['tier', 'heroes', 'difficulty', 'envTier', 'settings'].forEach(function (k) { restored[k] = clone(state[k]); });
+    if (keep) ['scene', 'dice'].forEach(function (k) { restored[k] = clone(state[k]); });
     restored.undo = stack.slice(0, -1);
-    return result(restored, true);
+    var res = result(restored, true);
+    res.composition = keep ? 'kept' : 'restored';
+    return res;
   }
 
   /** The scene composition changes (a deal, a regeneration, a lock) are not campaign actions, so never undoable. */
@@ -589,6 +625,6 @@
     beginRetreat: beginRetreat, setRetreatDanger: setRetreatDanger, cancelRetreat: cancelRetreat,
     completeRetreat: completeRetreat, confirmRetreatFailure: confirmRetreatFailure,
     startExpedition: startExpedition, newCampaign: newCampaign,
-    undo: undo, setScene: setScene,
+    undo: undo, undoKeepsComposition: undoKeepsComposition, setScene: setScene,
   };
 });
