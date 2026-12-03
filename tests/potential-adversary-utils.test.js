@@ -76,7 +76,7 @@ test('existing special aliases keep their exact behaviour', () => {
     ['Fallen Shock Troop', 'Fallen Sorcerer', 'Fallen Warlord: Realm-Breaker']);
   assert.deepEqual(names("Sundry Ne'er-Do-Wells (Jagged Knife Bandit, Lackey)"),
     ['Jagged Knife Bandit', 'Jagged Knife Lackey']);
-  assert.deepEqual(names('Vampires (all, including Lamia)'), ['Lamia']);
+  assert.deepEqual(names('Vampires (all, including Lamia)'), ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord', 'Lamia']);
   assert.deepEqual(names('Vault Guardian Turret'), ['Vault Guardian Turret']);
   assert.deepEqual(names('any Cult member'), ['Cult Adept', 'Cult Fang', 'Cult Initiate']);
 });
@@ -101,6 +101,39 @@ Object.entries(BARE_FAMILIES).forEach(([plural, roster]) => {
   });
 });
 
+
+/* Bare plurals that name catalogue adversaries; the singular stays a specific adversary
+ * ("Dryad" is the Tier 3 leader, not the family). The environments' text is untouched. */
+const BARE_PLURALS = {
+  Dryads: ['Young Dryad', 'Dryad'],
+  'Dire Bats': ['Dire Bat'],
+  'Dire Wolves': ['Dire Wolf'],
+};
+Object.entries(BARE_PLURALS).forEach(([plural, roster]) => {
+  test(`bare ${plural} resolves to catalogue adversaries`, () => {
+    assert.deepEqual(names(plural), roster);
+    const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
+    roster.forEach(name => assert.ok(catalogue.has(name), name));
+  });
+});
+test('a bare singular Dryad stays the one Dryad', () => {
+  assert.deepEqual(names('Dryad'), ['Dryad']);
+});
+
+test('bare Vampires is the four catalogue vampires; inside another group it expands too', () => {
+  const roster = ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord'];
+  assert.deepEqual(names('Vampires'), roster);
+  assert.deepEqual(names('Undead (Dread Ghast, Vampires)'), ['Dread Ghast', ...roster]);
+  assert.deepEqual(names('Vampires (any)'), roster);
+  assert.deepEqual(names('Vampire'), ['Vampire']);
+  assert.deepEqual(names('Vampires (Vampire, Head Vampire, Vampire Mage)'), ['Vampire', 'Head Vampire', 'Vampire Mage']);
+});
+
+test('Wyverns is the Wyvern, in a group too; a named variant is left alone', () => {
+  assert.deepEqual(names('Wyverns'), ['Wyvern']);
+  assert.deepEqual(names('Western Redbacks (Hatchlings, Wyverns)'), ['Hatchlings', 'Wyvern']);
+  assert.deepEqual(names('Young Wyvern'), ['Young Wyvern']);
+});
 test('every bare-family member is a real Prep catalogue adversary', () => {
   const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
   Object.values(BARE_FAMILIES).flat().forEach(name => assert.ok(catalogue.has(name), name));
@@ -327,4 +360,13 @@ test('summoned adversaries are listed where the feature names them', () => {
     ['thunderstorm', 'Failed Experiment'], ['to-leave-or-not-to-leave', 'Head Guard']]) {
     assert.ok(PAU.envAdversaryNames(envs.find(e => e.id === id)).includes(name), `${id}: ${name}`);
   }
+});
+
+test('Spectral Ghosts (bare or "(all)") is the catalogue ghost roster', () => {
+  const roster = ['Spectral Archer', 'Spectral Captain', 'Spectral Guardian', 'Ghastly Legion', 'Stonewraith',
+    'Whisper Wraith', 'Phantom', 'Banshee', 'Dullahan', 'Hallowed Archer', 'Guahalan Spirit Beast', 'Poltergeist'];
+  assert.deepEqual(names('Spectral Ghosts'), roster);
+  assert.deepEqual(names('Spectral Ghosts (all)'), roster);
+  const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
+  roster.forEach(name => assert.ok(catalogue.has(name), name));
 });

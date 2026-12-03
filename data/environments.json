@@ -3349,7 +3349,7 @@
           "Kraken",
           "Mother Hydra",
           "Pirates",
-          "Sharks"
+          "Shark"
         ],
         "ru": [
           "Глубоководные",
@@ -5379,14 +5379,14 @@
       },
       "potential_adversaries": {
         "en": [
-          "Bladed Guards",
+          "Bladed Guard",
           "Huge Golden Ooze",
           "Vault Guardians (Gaoler, Sentinel, Turret)",
           "Watcher",
           "Zaxian"
         ],
         "ru": [
-          "Стражники-Мечники",
+          "Стражник-Мечник",
           "Огромная Золотая Слизь",
           "Стражи Хранилища (Тюремщик, Дозорный, Турель)",
           "Наблюдатель",
@@ -18528,7 +18528,7 @@
           "Guards",
           "Jagged Knife Bandit",
           "Masked Thief",
-          "Merchants",
+          "Merchant",
           "Shoppers",
           "Weejits"
         ],
@@ -19513,7 +19513,7 @@
       "potential_adversaries": {
         "en": [
           "Naga (Eel Master, Finscourge, Reefwatcher, Sea Witch, Shoalstalker, Titan, Young Leviathan)",
-          "Sirens",
+          "Siren",
           "Undersea creatures (Shark, Electric Eel, Kraken)"
         ],
         "ru": [
@@ -19896,7 +19896,7 @@
           "Huge Green Ooze",
           "Hydra",
           "Oozing Husk",
-          "Verdant Defenders (Dryad, Oak Treants, Treant Saplings)",
+          "Verdant Defenders (Dryad, Oak Treant, Treant Sapling)",
           "Vine Behemoth",
           "Vine Serpent"
         ],
@@ -20046,7 +20046,7 @@
           "Huge Green Ooze",
           "Hydra",
           "Oozing Husk",
-          "Verdant Defenders (Oak Treants, Treant Sapling)",
+          "Verdant Defenders (Oak Treant, Treant Sapling)",
           "Vine Behemoth",
           "Vine Serpent"
         ],
@@ -20285,7 +20285,7 @@
       "potential_adversaries": {
         "en": [
           "Hive of Evil (Abbadon Wasp, Captured Thrall, Cilrathi Queensguard, Scythicant Sentinel, Wasp Queen, Waspwyrm)",
-          "Dire Bats",
+          "Dire Bat",
           "Greater Earth Elemental"
         ],
         "ru": [
@@ -26813,14 +26813,14 @@
       "potential_adversaries": {
         "en": [
           "Merchant",
-          "Bladed Guards",
-          "Strixwolves",
+          "Bladed Guard",
+          "Strixwolf Mother",
           "Young Dryad"
         ],
         "ru": [
           "Торговец",
-          "Стражники-Мечники",
-          "Стрикс-волки",
+          "Стражник-Мечник",
+          "Мать стрикс-волков",
           "Юная Дриада"
         ]
       },
@@ -28442,7 +28442,7 @@
       },
       "potential_adversaries": {
         "en": [
-          "Oozes (Green Oozes, Red Oozes)",
+          "Oozes (Green Ooze, Red Ooze)",
           "Skeletons (Skeleton Archer, Skeleton Dredge, Skeleton Knight, Skeleton Warrior)"
         ],
         "ru": [
@@ -33013,7 +33013,7 @@
       },
       "potential_adversaries": {
         "en": [
-          "Elemental Sparks",
+          "Elemental Spark",
           "Master Elementalist",
           "Major Air Elemental",
           "Minor Chaos Elemental",
@@ -44842,7 +44842,7 @@
           "Godzilla",
           "King Kong",
           "Kaijus",
-          "Krakens",
+          "Kraken",
           "Giant Robots",
           "Dragons",
           "Giants",
@@ -46058,7 +46058,7 @@
           "Berserkers",
           "Black Hats",
           "Corrupt Sheriff",
-          "Elemental Sparks"
+          "Elemental Spark"
         ],
         "ru": [
           "Убийцы",
@@ -46461,7 +46461,7 @@
       },
       "potential_adversaries": {
         "en": [
-          "Severed Shadows",
+          "Severed Shadow",
           "Cephiliths"
         ],
         "ru": [
@@ -46627,6 +46627,93 @@
         "settlement"
       ],
       "source": "Harborfront"
+    },
+    {
+      "id": "lucent-river-rapids",
+      "tier": 2,
+      "type": "traversal",
+      "difficulty": 14,
+      "name": {
+        "en": "Lucent River Rapids",
+        "ru": "Пороги реки Люсент"
+      },
+      "lore": {
+        "en": "Try to survive the rapids as predators swarm the boat.",
+        "ru": "Попытайтесь пережить пороги, пока хищники облепляют лодку."
+      },
+      "impulses": {
+        "en": [
+          "Capsize",
+          "drown",
+          "smash on rocks",
+          "tangle in vines"
+        ],
+        "ru": [
+          "Опрокинуть",
+          "утопить",
+          "разбить о камни",
+          "запутать в лозах"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "River Run",
+            "ru": "Бег по реке"
+          },
+          "description": {
+            "en": "Navigating the rapids requires a River Run Countdown with a value of 9 if the party is on the pontoon boat or 7 if they’re in the skiff. It ticks down when the GM takes the spotlight. You can tick down this countdown without taking the spotlight to gain a Fear. When the countdown triggers, the party arrives safely through the rapids.",
+            "ru": "Для прохождения порогов нужен Отсчёт «Бег по реке» со значением 9, если отряд на понтонной лодке, или 7, если на ялике. Он уменьшается, когда Мастер получает Активацию. Вы можете уменьшить этот отсчёт, не получая Активацию, чтобы получить Страх. Когда отсчёт срабатывает, отряд благополучно проходит пороги."
+          },
+          "prompt": {
+            "en": "What does the party see along the shoreline? What strange formations do the rocks in this river have? How do the craymeleons react to the rapids?",
+            "ru": "Что отряд видит вдоль берега? Какие странные формы принимают скалы в этой реке? Как краймелеоны реагируют на пороги?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Boat Hull",
+            "ru": "Корпус лодки"
+          },
+          "description": {
+            "en": "The integrity of the party’s boat while navigating the rapids is represented by a Boat Hull Countdown, which starts with a value of 7 if the party is on the pontoon boat or 5 if they’re in the skiff. It ticks down when the boat takes damage. When it triggers, the boat breaks apart and each PC takes Severe damage (which can be reduced to Major damage by marking an Armor Slot).",
+            "ru": "Целостность лодки отряда при прохождении порогов отражается Отсчётом «Корпус лодки», который начинается со значения 7, если отряд на понтонной лодке, или 5, если на ялике. Он уменьшается, когда лодка получает урон. Когда он срабатывает, лодка разваливается, и каждый персонаж получает Тяжёлый урон (его можно снизить до Ощутимого, отметив Ячейку Брони)."
+          },
+          "prompt": {
+            "en": "What about the party’s boat is particularly suited or unsuited to these rapids? Is there any way to strengthen the boat’s integrity?",
+            "ru": "Чем лодка отряда особенно хороша или плоха для этих порогов? Есть ли способ укрепить её корпус?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Dangerous Waters",
+            "ru": "Опасные воды"
+          },
+          "description": {
+            "en": "Roll a d6 and introduce the corresponding obstacle. You can spend a Fear to choose an option instead of rolling.\n1. The boat takes damage as it gets tangled in some riverweed or runs aground. Until the boat is freed from this obstacle, don’t tick down the River Run Countdown.\n2. One of the PCs goes overboard and takes 2d8+4 physical damage from the rocks. Until that PC is back in the boat, they have disadvantage on action rolls and must mark a Stress whenever they roll with Fear.\n3. An Eeligator climbs aboard the boat. Immediately spotlight them.\n4. An item or consumable from a PC’s inventory falls overboard and begins sinking into the river. If you have previously rolled or chosen this obstacle, introduce option 5 instead.\n5. The boat careens toward a rock. If a PC doesn’t intervene, the boat crashes into the rock and the Boat Hull Countdown ticks down. A PC can pilot the boat to try and avoid the damage. That PC must succeed on an Agility Reaction Roll. On a failure, they mark a Stress and the Boat Hull Countdown ticks down twice.\n6. The Eeligators slam into the boat, trying to capsize it. Roll a d4. If the result is higher than the current value of the Boat Hull Countdown, the boat flips over and each PC must succeed on a Strength Reaction Roll or take 2d12 physical damage as the boat capsizes. If the result is lower than the current value of the Boat Hull Countdown, tick down the countdown.",
+            "ru": "Бросьте d6 и введите соответствующее препятствие. Вы можете потратить Страх, чтобы выбрать вариант вместо броска.\n1. Лодка получает урон, запутавшись в речных водорослях или сев на мель. Пока лодка не освобождена от этого препятствия, не уменьшайте Отсчёт «Бег по реке».\n2. Один из персонажей оказывается за бортом и получает 2d8+4 физического урона от камней. Пока этот персонаж не вернётся в лодку, у него помеха на броски действия, и он должен отмечать Стресс при каждом броске со Страхом.\n3. Илигатор забирается на лодку. Немедленно дайте ему Активацию.\n4. Предмет или расходник из инвентаря персонажа падает за борт и начинает тонуть в реке. Если вы уже выбрасывали или выбирали это препятствие, вместо него используйте вариант 5.\n5. Лодку несёт на камень. Если персонаж не вмешается, лодка врезается в камень, и Отсчёт «Корпус лодки» уменьшается. Персонаж может повести лодку, пытаясь избежать повреждений. Он должен преуспеть в Броске Реакции на Проворность. При провале он отмечает Стресс, и Отсчёт «Корпус лодки» уменьшается дважды.\n6. Илигаторы бьют в лодку, пытаясь её опрокинуть. Бросьте d4. Если результат выше текущего значения Отсчёта «Корпус лодки», лодка переворачивается, и каждый персонаж должен преуспеть в Броске Реакции на Силу, иначе получит 2d12 физического урона при опрокидывании. Если результат ниже текущего значения Отсчёта «Корпус лодки», уменьшите отсчёт."
+          },
+          "prompt": {
+            "en": "What other hazards might the party encounter? How do those obstacles highlight what the PCs are good at? What happens to the craymeleons?",
+            "ru": "С какими ещё опасностями может столкнуться отряд? Как эти препятствия подчёркивают то, в чём персонажи сильны? Что происходит с краймелеонами?"
+          }
+        }
+      ],
+      "biomes": [
+        "aquatic"
+      ],
+      "source": "Sablewood Location"
     }
   ]
 }

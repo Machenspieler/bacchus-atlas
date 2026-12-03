@@ -255,6 +255,19 @@
      * (Fractus storms) means that adversary. */
     'Water Elemental': ['Greater Water Elemental'],
     'Water Elementals': ['Greater Water Elemental'],
+    /* Bare plural references whose members are catalogue adversaries (PD-008 style):
+     * "Dryads" = the Young Dryad and the Dryad. Kept in code, not in the data, so the
+     * environments' own text and their Darkheart pins stay as printed. */
+    Dryads: ['Young Dryad', 'Dryad'],
+    /* The catalogue's four Tier 3 vampires (FreshCutGrass groups them as "Vampires"). */
+    Vampires: ['Head Vampire', 'Vampire', 'Vampire Bat Swarm', 'Vampire Lord'],
+    Wyverns: ['Wyvern'],
+    /* Hope & Fear's ghosts, as FreshCutGrass groups them; Covetous Miners and Forest Wraith
+     * are not in data/prep.json, so they are left out (unsupported names never link). */
+    'Spectral Ghosts': ['Spectral Archer', 'Spectral Captain', 'Spectral Guardian', 'Ghastly Legion', 'Stonewraith',
+      'Whisper Wraith', 'Phantom', 'Banshee', 'Dullahan', 'Hallowed Archer', 'Guahalan Spirit Beast', 'Poltergeist'],
+    'Dire Bats': ['Dire Bat'],
+    'Dire Wolves': ['Dire Wolf'],
     /* Plural/short references used by the core and Hope & Fear environments;
      * each names exactly the catalogue adversaries behind it. */
     Constructs: ['Construct'],
@@ -305,7 +318,9 @@
    * "Reawakened Relics (Constructs, Vault Guardians)", "Local Fauna
    * (Cryptimoths, Yufos)" — plus the bare "Skeleton"/"Zombie" inside
    * "Any Undead (Skeleton, Zombie, …)", which names the whole family. */
-  const GROUP_MEMBER_FAMILY_ALIASES = new Set(['Constructs', 'Vault Guardians', 'Cryptimoths', 'Yufos', 'Whisper Wraiths', 'Temporal Enforcers', "Jack-o'-Lanterns"]);
+  /** Groups whose "(any)" / "(all)" qualifier means every catalogue member of the family. */
+  const WHOLE_FAMILY_GROUP_LABELS = new Set(['Vampires', 'Spectral Ghosts']);
+  const GROUP_MEMBER_FAMILY_ALIASES = new Set(['Constructs', 'Vault Guardians', 'Cryptimoths', 'Yufos', 'Whisper Wraiths', 'Temporal Enforcers', "Jack-o'-Lanterns", 'Vampires', 'Wyverns']);
   const GROUP_MEMBER_FAMILY_BY_LABEL = { 'Any Undead': new Set(['Skeleton', 'Zombie']) };
 
   /** The text named by an "any X" (or "any X member"/"any X being") phrase —
@@ -367,6 +382,9 @@
     } else if (BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(key) || GROUP_MEMBER_FAMILY_ALIASES.has(key)
       || GROUP_MEMBER_FAMILY_BY_LABEL[groupLabel]?.has(key)) {
       return ADVERSARY_FAMILY_MEMBERS[key];
+    } else if (/^(?:any|all)$/i.test(trimmed) && WHOLE_FAMILY_GROUP_LABELS.has(groupLabel)) {
+      // "Vampires (any)", "Spectral Ghosts (all)": the qualifier asks for the whole catalogue roster.
+      return ADVERSARY_FAMILY_MEMBERS[groupLabel];
     } else if (/^(?:any|all)$/i.test(trimmed) && BANDIT_GROUP_MEMBER_FAMILY_ALIASES.has(groupLabel)) {
       // "Jagged Knife Bandits (all)": the qualifier asks for the whole gang. Only the Bandit
       // labels — other families' "(any)" is left to the card, as before.
