@@ -144,8 +144,11 @@ only after a die: `(Loop 4+1)` is not a countdown.
 A Challenge or Chase pair, `Challenge Countdown (6, 5)` / `Отсчёт Испытания (6, 5)` (also `Chase Countdown` / `Отсчёт Погони`), renders as
 two buttons named for their roles, not for the keyword: **Progress Countdown (6)**
 and **Consequence Countdown (5)** (RU «Отсчёт Прогресса (6)», «Отсчёт Последствий (5)»).
-The data text is unchanged; the naming is done in `renderSpans()`. Other
-multi-value lists keep the keyword on the first button only.
+Both languages alike, visible text and accessible name (BUG-CAT-470): the English
+qualifier stands in front of the keyword, so `findCountdownMatches()` takes it into a
+pair's label, and `countdownPairLabels()` names the buttons
+(`tests/countdown-parsing.test.js`). The data text is unchanged; the naming is done
+at render time. Other multi-value lists keep the keyword on the first button only.
 
 ## Biome tagging
 

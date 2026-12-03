@@ -22,6 +22,18 @@ paths:
   of a literal `?v=`; the two `<meta name="atlas-*-version">` tags ship
   empty in source. Both are filled in only inside `dist/index.html`, by
   `scripts/version-assets.js` — never in the source tree.
+- **Favicons and the header logo are versioned too, each by its own file**
+  (BUG-BLD-555). Their `<link>`s in `index.html` carry
+  `data-cache-version="file"`: `scripts/version-assets.js` stamps
+  `?v=<that file's content hash>` (`calculateFileVersion()`) in
+  `dist/index.html` only, so an icon is refetched only when it changes. The
+  logo's address comes from the `<link rel="preload" as="image"
+  data-brand-logo>` in `index.html` (`brandLogoSrc()` in `js/app.js`; the bare
+  path in an unbuilt tree). A new icon or other non-UI image linked from
+  `index.html` gets the same marker. `scripts/check-asset-versioning.js` fails on
+  an icon/logo link that is unmarked, unstamped or stale, on a missing
+  `data-brand-logo` link while `js/app.js` reads it, and on a hand-written
+  `?v=` on a local asset anywhere in source `index.html`, `js/` or `css/`.
 - **A new local CSS/JS file the browser must load** needs exactly one
   change: add it to `index.html` with `data-cache-version="ui"`. It's then
   automatically included in the UI content hash and versioned on every
