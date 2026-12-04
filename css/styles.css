@@ -4052,11 +4052,11 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   width: 100%; min-width: 0; height: 18px; margin: 0; padding: 0; background: transparent; cursor: pointer;
 }
 .sb-slider::-webkit-slider-runnable-track {
-  height: 6px; border-radius: 3px; border: 1px solid rgba(230,201,138,0.3);
-  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), #3a3128 var(--sb-fill));
+  height: 6px; border-radius: 3px; border: 1px solid #6e5f45; background-clip: padding-box;
+  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), #3a3128 var(--sb-fill)) padding-box;
 }
 .sb-slider::-moz-range-track {
-  height: 6px; border-radius: 3px; border: 1px solid rgba(230,201,138,0.3); background: #3a3128;
+  height: 6px; border-radius: 3px; border: 1px solid #6e5f45; background: #3a3128 padding-box;
 }
 .sb-slider::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--hope-soft); }
 .sb-slider::-webkit-slider-thumb {
