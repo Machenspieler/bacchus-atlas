@@ -1438,6 +1438,14 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   width: 4px; height: 4px; border-radius: 50%; background: var(--hope); opacity: 0.8;
 }
 .modal-close { align-self: flex-start; margin-left: var(--s-4); }
+/* The detail card's header never wraps on a desktop card: a long name (Russian «Финальное костяное
+ * противостояние») used to push the × onto a second line. The name gives up width instead and wraps
+ * inside its own box; tier pills and × keep their size. Phones lay the header out as a grid below. */
+@media (min-width: 641px) {
+  #detail-modal .modal-header { flex-wrap: nowrap; }
+  #detail-modal .modal-title-row { min-width: 0; }
+  #detail-modal .detail-tier-pills, #detail-modal .modal-close { flex: none; }
+}
 .modal-body { padding: var(--s-5) var(--s-6) var(--s-6); }
 /* ---------- detail card: flavor text ---------- */
 .env-lore {
