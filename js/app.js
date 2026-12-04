@@ -7304,7 +7304,7 @@ function openDetailOverlay(envId, carry = null) {
          role="dialog" aria-modal="false" aria-labelledby="detail-title">
       <div class="modal-header">
         <div class="modal-title-row">
-          <h2 id="detail-title">${escapeHtml(envName(env))}</h2>
+          <h2 id="detail-title" title="${escapeAttr(envName(env))}">${escapeHtml(envName(env))}</h2>
           <div class="env-actions">
             ${envPrepButtonHtml(env)}
             <button type="button" class="card-add-btn${isEnvInAnyList(env.id) ? ' is-listed' : ''}" id="detail-add-to-list" data-env-list-indicator="${env.id}" aria-label="${escapeAttr(listButtonLabel(env.id))}" data-tip="${escapeAttr(listButtonLabel(env.id))}" aria-haspopup="dialog">${ICON_BOOKMARK}</button>
