@@ -46747,11 +46747,15 @@
       "potential_adversaries": {
         "en": [
           "Chaos Skull",
-          "Skeletons (Hoard of Bones, Skull of Christmas Past, Knee-High Killer)"
+          "Hoard of Bones",
+          "Skull of Christmas Past",
+          "Knee-High Killer"
         ],
         "ru": [
           "Череп Хаоса",
-          "Скелеты (Груда Костей, Череп Прошлого Рождества, Убийца Ростом с Колено)"
+          "Груда Костей",
+          "Череп Прошлого Рождества",
+          "Убийца Ростом с Колено"
         ]
       },
       "features": [
@@ -46850,11 +46854,19 @@
       "potential_adversaries": {
         "en": [
           "Chaos Skull",
-          "Skeletons (Collector, Skello, Hoard of Bones, Skull of Christmas Past, Knee-High Killer)"
+          "Collector",
+          "Skello",
+          "Hoard of Bones",
+          "Skull of Christmas Past",
+          "Knee-High Killer"
         ],
         "ru": [
           "Череп Хаоса",
-          "Скелеты (Собиратель, Скелло, Груда Костей, Череп Прошлого Рождества, Убийца Ростом с Колено)"
+          "Собиратель",
+          "Скелло",
+          "Груда Костей",
+          "Череп Прошлого Рождества",
+          "Убийца Ростом с Колено"
         ]
       },
       "features": [
