@@ -46714,6 +46714,216 @@
         "aquatic"
       ],
       "source": "Sablewood Location"
+    },
+    {
+      "id": "sleigh-the-skeletons",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 15,
+      "name": {
+        "en": "Sleigh the Skeletons!",
+        "ru": "Сани против скелетов!"
+      },
+      "lore": {
+        "en": "A chase after skeletal thieves in an open sleigh drawn by a Reinfear.",
+        "ru": "Погоня за скелетами-похитителями в открытых санях, запряжённых Страхоленем."
+      },
+      "impulses": {
+        "en": [
+          "Cause accidents",
+          "create complications",
+          "increase the distance",
+          "punish the pursuers",
+          "violently escape"
+        ],
+        "ru": [
+          "Устраивать аварии",
+          "создавать осложнения",
+          "увеличивать отрыв",
+          "наказывать преследователей",
+          "яростно уходить от погони"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Chaos Skull",
+          "Skeletons (Hoard of Bones, Skull of Christmas Past, Knee-High Killer)"
+        ],
+        "ru": [
+          "Череп Хаоса",
+          "Скелеты (Груда Костей, Череп Прошлого Рождества, Убийца Ростом с Колено)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Broken Sleigh",
+            "ru": "Сломанные сани"
+          },
+          "description": {
+            "en": "Countdown (6). It ticks down every time a PC succeeds on an action roll to fix the broken second sleigh. When it triggers, the PCs can start a chase, activating the Dashing through the Snow feature.",
+            "ru": "Отсчёт (6). Он уменьшается каждый раз, когда персонаж преуспевает в броске действия, чтобы починить сломанные вторые сани. Когда он срабатывает, персонажи могут начать погоню, активировав свойство «Мчимся по снегу»."
+          },
+          "prompt": {
+            "en": "How do the PCs use their resources and knowledge to fix the sleigh quickly? How does the holiday magic help them?",
+            "ru": "Как персонажи используют свои ресурсы и знания, чтобы быстро починить сани? Как им помогает праздничная магия?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dashing through the Snow",
+            "ru": "Мчимся по снегу"
+          },
+          "description": {
+            "en": "To catch up with the skeletons, the PCs must complete a Progress Countdown (12) to catch up with the other sleigh before the skeletons escape with a Consequence Countdown (10).",
+            "ru": "Чтобы догнать скелетов, персонажи должны завершить Отсчёт Прогресса (12) и нагнать другие сани раньше, чем скелеты скроются, о чём говорит Отсчёт Последствий (10)."
+          },
+          "prompt": {
+            "en": "How do the PCs drive the sleigh together? What scares or excites the PCs in this chase? What do the PCs do to stop the escaping skeletons’ sleigh when they catch up with it?",
+            "ru": "Как персонажи управляют санями сообща? Что пугает или будоражит персонажей в этой погоне? Что делают персонажи, чтобы остановить сани убегающих скелетов, когда нагоняют их?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Got into a Drifted Bank",
+            "ru": "Угодили в сугроб"
+          },
+          "description": {
+            "en": "Spend a Fear to create an environmental complication. The party must succeed on a group action roll. On a failure, they take 2d6+3 physical or magic damage, and the Consequence Countdown ticks down 1.",
+            "ru": "Потратьте Страх, чтобы создать осложнение от окружения. Отряд должен преуспеть в групповом броске действия. При провале он получает 2d6+3 физического или магического урона, и Отсчёт Последствий уменьшается на 1."
+          },
+          "prompt": {
+            "en": "How does the weather and the environment affect their morale?",
+            "ru": "Как погода и окружение влияют на их боевой дух?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Misfortune Seemed His Lot",
+            "ru": "Злая судьба настигла его"
+          },
+          "description": {
+            "en": "When a PC rolls with Fear or fails, in addition to the Consequence Countdown ticking down, the skeletons use their magic to turn a present into a magic weapon. A PC of your choice must succeed on an Agility or Instinct Reaction Roll or take 2d8+6 magic damage. If they fail, you gain an additional Fear.",
+            "ru": "Когда персонаж совершает бросок со Страхом или проваливает его, помимо уменьшения Отсчёта Последствий скелеты используют магию, чтобы превратить подарок в магическое оружие. Выбранный вами персонаж должен преуспеть в Броске Реакции на Проворность или Инстинкт, иначе получит 2d8+6 магического урона. Если он провалит бросок, вы получаете дополнительный Страх."
+          },
+          "prompt": {
+            "en": "How does the present transform to become a weapon? What of its original form and function remains, but gets twisted?",
+            "ru": "Как подарок превращается в оружие? Что от его первоначальной формы и назначения сохраняется, но искажается?"
+          }
+        }
+      ],
+      "biomes": [
+        "frozen",
+        "forest"
+      ],
+      "source": "Slay Bells"
+    },
+    {
+      "id": "final-bonefrontation",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 15,
+      "name": {
+        "en": "Final Bonefrontation",
+        "ru": "Финальное костяное противостояние"
+      },
+      "lore": {
+        "en": "The skeletons are ready to fight to your deaths, but what if you could talk it out instead?",
+        "ru": "Скелеты готовы сражаться насмерть, но что, если вместо этого можно договориться?"
+      },
+      "impulses": {
+        "en": [
+          "Be understood",
+          "take what is due",
+          "prove that the PCs are unworthy"
+        ],
+        "ru": [
+          "Быть понятыми",
+          "взять то, что причитается",
+          "доказать, что персонажи недостойны"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Chaos Skull",
+          "Skeletons (Collector, Skello, Hoard of Bones, Skull of Christmas Past, Knee-High Killer)"
+        ],
+        "ru": [
+          "Череп Хаоса",
+          "Скелеты (Собиратель, Скелло, Груда Костей, Череп Прошлого Рождества, Убийца Ростом с Колено)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Horrifying",
+            "ru": "Ужасающие"
+          },
+          "description": {
+            "en": "The PCs must mark a Stress if they roll with Fear while interacting with the skeletons.",
+            "ru": "Персонажи должны отметить Стресс, если совершают бросок со Страхом, взаимодействуя со скелетами."
+          },
+          "prompt": {
+            "en": "What about those skeletal figures unnerves the PC most? What shows that the deities talking through the skeletons are incredibly ancient?",
+            "ru": "Что в этих скелетных фигурах тревожит персонажа больше всего? Что показывает, что божества, говорящие через скелетов, невероятно древни?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Did you listen?",
+            "ru": "Вы слушали?"
+          },
+          "description": {
+            "en": "The PCs must remember everything they have learned from the liminal clues, and try to utilize it to placate or scare away the skeletons. Activate a Bonefrontation Progress Countdown (6) and Consequence Countdown (6). If the party collected all the clues (or investigated their own, still resulting in 5 clues), their Hope Die is d20.\n- **Critical Success:** Tick down the Progress Countdown by 3 and keep the spotlight on the same PC.\n- **Success with Hope:** Tick down the Progress Countdown by 2 and pass the spotlight to another PC.\n- **Success with Fear:** Tick down the Progress and Consequence Countdowns by 1 and pass the spotlight to the skeletons.\n- **Failure with Hope:** Tick down the Consequence Countdown by 2 and pass the spotlight to the skeletons.\n- **Failure with Fear:** Tick down the Consequence Countdown by 3 and pass the spotlight to the skeletons. The PCs’ words or actions offended the skeletons, and the PCs must reduce their Hope Die from d20 to d12, from d12 to d8 and so on.\nIf the Progress Countdown triggers, the PCs win the Bonefrontation. If the Consequence Countdown triggers first, the PCs lose.",
+            "ru": "Персонажи должны вспомнить всё, что узнали из пограничных улик, и попытаться использовать это, чтобы умилостивить или отпугнуть скелетов. Активируйте Отсчёт Прогресса Противостояния (6) и Отсчёт Последствий (6). Если отряд собрал все улики (или расследовал самостоятельно, всё равно получив 5 улик), их Кость Надежды — d20.\n- **Критический успех:** уменьшите Отсчёт Прогресса на 3 и оставьте Активацию у того же персонажа.\n- **Успех с Надеждой:** уменьшите Отсчёт Прогресса на 2 и передайте Активацию другому персонажу.\n- **Успех со Страхом:** уменьшите Отсчёт Прогресса и Отсчёт Последствий на 1 и передайте Активацию скелетам.\n- **Провал с Надеждой:** уменьшите Отсчёт Последствий на 2 и передайте Активацию скелетам.\n- **Провал со Страхом:** уменьшите Отсчёт Последствий на 3 и передайте Активацию скелетам. Слова или действия персонажей оскорбили скелетов, и персонажи должны уменьшить свою Кость Надежды с d20 до d12, с d12 до d8 и так далее.\nЕсли Отсчёт Прогресса срабатывает, персонажи выигрывают Противостояние. Если первым срабатывает Отсчёт Последствий, персонажи проигрывают."
+          },
+          "prompt": {
+            "en": "What must the party do to appease the gods? What does the party’s loss or win entail?",
+            "ru": "Что должен сделать отряд, чтобы умилостивить богов? К чему приведёт проигрыш или победа отряда?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Danse Macabre",
+            "ru": "Пляска смерти"
+          },
+          "description": {
+            "en": "Spend a Fear to force the PCs to join the movement of the ritual. Each PC must make an action roll of their choosing to follow the lead or take it, disrupting the ritual. On a success, they can connect to the gods’ minds, understand them better, and gain Advantage on the next Bonefrontation roll. On a failure, they get lost in the ritual and must mark 2 Stress not to switch sides.",
+            "ru": "Потратьте Страх, чтобы заставить персонажей присоединиться к движению ритуала. Каждый персонаж должен совершить бросок действия по своему выбору, чтобы последовать за ведущим или взять инициативу на себя, нарушив ритуал. При успехе он может соединиться с разумом богов, лучше понять их и получить Преимущество на следующий бросок Противостояния. При провале он теряется в ритуале и должен отметить 2 Стресса, чтобы не перейти на другую сторону."
+          },
+          "prompt": {
+            "en": "How do the PCs find themselves becoming part of the ancient ritual of horror and winter? What do the movements look like? How can they disrupt the ritual?",
+            "ru": "Как персонажи оказываются вовлечены в древний ритуал ужаса и зимы? Как выглядят эти движения? Как они могут сорвать ритуал?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Memento",
+            "ru": "Напоминание"
+          },
+          "description": {
+            "en": "Once per scene, when a PC makes a Presence Roll against the Skeletons, you can make a skeleton look them right in the eyes. The PC must reroll their Hope Die and take the lower result.",
+            "ru": "Раз за сцену, когда персонаж совершает бросок Влияния против Скелетов, вы можете заставить скелета посмотреть ему прямо в глаза. Персонаж должен перебросить свою Кость Надежды и взять меньший результат."
+          },
+          "prompt": {
+            "en": "What horror do the PCs see in the skeleton’s eyes? Are they just spooked or are they forced to contemplate their own mortality?",
+            "ru": "Какой ужас персонажи видят в глазах скелета? Они просто напуганы или вынуждены задуматься о собственной смертности?"
+          }
+        }
+      ],
+      "biomes": [
+        "frozen",
+        "forest"
+      ],
+      "source": "Slay Bells"
     }
   ]
 }

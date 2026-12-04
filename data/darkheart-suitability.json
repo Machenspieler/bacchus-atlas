@@ -252,6 +252,12 @@
   },
   "aetherstone-grove": {
    "tags": ["wild", "hard", "uncanny"]
+  },
+  "sleigh-the-skeletons": {
+   "tags": ["hard", "crisis", "uncanny"]
+  },
+  "final-bonefrontation": {
+   "tags": ["haunted", "dark", "uncanny"]
   }
  },
  "exclusions": [
