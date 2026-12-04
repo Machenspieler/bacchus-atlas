@@ -4043,7 +4043,34 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   border-radius: 50%; background: var(--hope);
 }
 
-.sb-slider { accent-color: var(--hope); width: 100%; min-width: 0; height: 18px; margin: 0; cursor: pointer; }
+/* Slider: a pill track (gold up to the knob, dark brown beyond) and a round
+   cabochon knob with a gold rim and a small highlight (approved 2026-12-04
+   artwork, drawn in CSS so it stretches). --sb-fill is set by soundboard-ui.js. */
+.sb-slider {
+  --sb-fill: 0%;
+  -webkit-appearance: none; appearance: none;
+  width: 100%; min-width: 0; height: 18px; margin: 0; padding: 0; background: transparent; cursor: pointer;
+}
+.sb-slider::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px; border: 1px solid rgba(230,201,138,0.3);
+  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), #3a3128 var(--sb-fill));
+}
+.sb-slider::-moz-range-track {
+  height: 6px; border-radius: 3px; border: 1px solid rgba(230,201,138,0.3); background: #3a3128;
+}
+.sb-slider::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--hope-soft); }
+.sb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
+  border: 1.5px solid var(--hope-soft);
+  background: radial-gradient(circle at 30% 30%, rgba(240,207,140,0.95) 0 1.6px, transparent 2px), #6b4520;
+}
+.sb-slider::-moz-range-thumb {
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 1.5px solid var(--hope-soft);
+  background: radial-gradient(circle at 30% 30%, rgba(240,207,140,0.95) 0 1.6px, transparent 2px), #6b4520;
+}
+.sb-slider:focus-visible { outline: 2px solid var(--hope); outline-offset: 2px; border-radius: 4px; }
 .sb-sound-volume { display: none; }
 .sb-panel[data-settings="true"] .sb-sound-volume { display: block; }
 

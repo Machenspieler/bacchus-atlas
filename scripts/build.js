@@ -52,6 +52,7 @@ const EXCLUDE_PATHS = [
   /^img\/ribbon-fabric-source(\/|$)/, // 2 MB photographic master of the fabric ribbon; the site serves only the img/ui/ribbon-fabric/*.webp layers
   /^img\/cover-archetypes-source(\/|$)/, // ~3 MB PNG masters of the thematic archetype illustrations (sources of img/list-covers/ via scripts/generate-list-covers.js; never served as-is)
   /^img\/darkheart-art-source(\/|$)/, // ~12 MB PNG masters of the Darkheart outcome banners and ancestry portraits (sources of img/darkheart-art/ via scripts/generate-darkheart-art.js; never served as-is)
+  /^img\/soundboard-icons-source(\/|$)/, // approved AI-generated icon sheets the nine soundboard icons were traced from (js/soundboard-icons.js); never served
 ];
 /* Host-independent: both separator conventions are folded to '/' before matching, so a Windows-style
  * path gives the same answer on Linux (where path.sep is '/' and a backslash is an ordinary character). */

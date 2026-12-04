@@ -150,10 +150,12 @@ const SoundboardUI = (function () {
       const slider = panel.querySelector(`[data-sound-volume="${s.id}"]`);
       if (Number(slider.value) !== pct(st.volume)) slider.value = pct(st.volume);
       slider.setAttribute('aria-valuetext', `${pct(st.volume)}%`);
+      paintFill(slider);
     });
     const master = panel.querySelector('[data-master-volume]');
     if (Number(master.value) !== pct(snap.master)) master.value = pct(snap.master);
     master.setAttribute('aria-valuetext', `${pct(snap.master)}%`);
+    paintFill(master);
     panel.querySelector('[data-act="stop"]').setAttribute('aria-disabled', snap.anyActive ? 'false' : 'true');
   }
 
@@ -269,10 +271,17 @@ const SoundboardUI = (function () {
     engine.play(id);
   }
 
+  /** The slider's gold "filled" part is a CSS gradient that needs the value
+   * (WebKit has no ::-moz-range-progress equivalent), so it rides on --sb-fill. */
+  function paintFill(slider) {
+    slider.style.setProperty('--sb-fill', (Number(slider.value) / Number(slider.max || 100) * 100) + '%');
+  }
+
   // Sliders change the level only — they never start or restart a sound.
   function onPanelInput(e) {
     const el = e.target;
     if (!(el instanceof HTMLInputElement)) return;
+    paintFill(el);
     const value = Number(el.value) / 100;
     if (el.hasAttribute('data-master-volume')) engine.setMasterVolume(value);
     else if (el.dataset.soundVolume) engine.setSoundVolume(el.dataset.soundVolume, value);

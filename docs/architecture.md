@@ -995,13 +995,22 @@ pauses or ducks music. Product rules: [PD-011](product-decisions.md).
   built with `new URL(src, document.baseURI)`, so they resolve under the GitHub
   Pages project base path. They are not content-hashed (only css/js/data are).
 
+- **Icons and sliders:** the nine sound icons are traced from approved artwork
+  (sheets kept in `img/soundboard-icons-source/`, excluded from `dist/`): each is
+  a filled silhouette at 0.22 opacity under a solid line-work layer, both
+  `currentColor`, fill-rule `evenodd`, inside a 21px box on the 24px grid
+  (`traced()` in `js/soundboard-icons.js`). The panel controls stay hand-drawn
+  strokes. The volume sliders are CSS-drawn (pill track, gold up to the knob,
+  cabochon knob); `soundboard-ui.js` `paintFill()` mirrors the value into
+  `--sb-fill` because WebKit has no progress pseudo-element.
+
 ### Adding a bundled sound
 
 1. Put the file in `sound/`.
 2. Add one entry to `SOUNDS` in `js/soundboard-manifest.js`: `id` (stable —
    it is the storage key), `src` (relative, e.g. `sound/foo.wav`), `icon`,
    `nameKey`, `defaultVolume`.
-3. Add its drawing to `ICONS` in `js/soundboard-icons.js` under that `icon` key.
+3. Add its icon to `ICONS` in `js/soundboard-icons.js` under that `icon` key (match the traced set: silhouette + line-work, `currentColor`).
 4. Add the `nameKey` string to `data/i18n.json` in both `en` and `ru`.
 5. The panel grid is four columns wide and fills from the manifest order; a
    ninth sound starts a third row, and each further one fills it, with no other change. Run
