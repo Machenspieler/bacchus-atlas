@@ -4053,7 +4053,10 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
 }
 .sb-slider::-webkit-slider-runnable-track {
   height: 6px; border-radius: 3px; border: 1px solid #6e5f45; background-clip: padding-box;
-  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), #3a3128 var(--sb-fill)) padding-box;
+  /* no-repeat + a dark base colour: the panel sits at a fractional x, so the tiled
+     gradient left a sliver of its gold start at the right cap whenever fill > 0. */
+  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), #3a3128 var(--sb-fill)) no-repeat 0 0 / 100% 100% padding-box, #3a3128;
+  background-clip: padding-box;
 }
 .sb-slider::-moz-range-track {
   height: 6px; border-radius: 3px; border: 1px solid #6e5f45; background: #3a3128 padding-box;
