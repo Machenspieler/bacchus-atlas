@@ -46936,6 +46936,144 @@
         "forest"
       ],
       "source": "Slay Bells"
+    },
+    {
+      "id": "confounding-swamp",
+      "tier": 1,
+      "type": "traversal",
+      "difficulty": 11,
+      "name": {
+        "en": "Confounding Swamp",
+        "ru": "Запутывающее болото"
+      },
+      "lore": {
+        "en": "A murky, damp swamp studded with moss-slicked, sunken guidestones.",
+        "ru": "Мрачное сырое болото, усеянное скользкими от мха затонувшими путевыми камнями."
+      },
+      "impulses": {
+        "en": [
+          "Sink",
+          "confuse travelers",
+          "conceal"
+        ],
+        "ru": [
+          "Затягивать",
+          "запутывать путников",
+          "скрывать"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Darkweave Crawler",
+          "Darkweave Queen",
+          "Darkweave Swarmlings",
+          "Darkweave Spinner",
+          "Will-O’-The-Wisps"
+        ],
+        "ru": [
+          "Паутинный Ползун",
+          "Паутинная Королева",
+          "Паутинные Детёныши",
+          "Паутинный Ткач",
+          "Блуждающие Огоньки"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Sunken Guidestones",
+            "ru": "Затонувшие путевые камни"
+          },
+          "description": {
+            "en": "Navigating the swamp uses a Progress Countdown (10). Action Rolls to progress the Countdown have Advantage while underwater, as they are able to read runic guidestones:\n- **Critical Success:** Tick down 3\n- **Success with Hope:** Tick down 2\n- **Success with Fear:** Tick down 1\n- **Failure:** Nothing",
+            "ru": "Путь через болото отслеживается Отсчётом Прогресса (10). Броски действия для продвижения Отсчёта совершаются с Преимуществом под водой, так как персонажи могут прочесть руны на путевых камнях:\n- **Критический успех:** Уменьшить на 3\n- **Успех с Надеждой:** Уменьшить на 2\n- **Успех со Страхом:** Уменьшить на 1\n- **Провал:** Без изменений"
+          },
+          "prompt": {
+            "en": "How are they finding these guidestones?",
+            "ru": "Как они находят эти путевые камни?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Still Waters",
+            "ru": "Тихие воды"
+          },
+          "description": {
+            "en": "PCs underwater here make a Strength Reaction Roll or suffer 1d6+1 physical damage. Pushing water vehicles has Advantage, but they become stuck on any result with Fear.",
+            "ru": "Персонажи под водой здесь совершают Бросок Реакции на Силу, иначе получают 1d6+1 физического урона. Толкать водные транспортные средства можно с Преимуществом, но при любом результате со Страхом они застревают."
+          },
+          "prompt": {
+            "en": "What mix of poisons, animals, and magic assail those below?",
+            "ru": "Какая смесь ядов, животных и магии обрушивается на тех, кто внизу?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Tripwire Web",
+            "ru": "Паутина-растяжка"
+          },
+          "description": {
+            "en": "Spend a Fear to have a thin, translucent web snap across the foremost party member—they just rang the dinner bell. 2 Darkweave Spinners, 4 Darkweave Swarmlings, and 6 Darkweave Crawlers appear within Close range.",
+            "ru": "Потратьте Страх, чтобы тонкая прозрачная паутина хлестнула поперёк пути переднего члена отряда — они только что позвонили в обеденный колокол. 2 Паутинных Ткача, 4 Паутинных Детёныша и 6 Паутинных Ползунов появляются в пределах Средней дистанции."
+          },
+          "prompt": {
+            "en": "What do these arachnids fear? Can the party move fast enough to escape?",
+            "ru": "Чего боятся эти паукообразные? Сможет ли отряд двигаться достаточно быстро, чтобы спастись?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Lost Souls",
+            "ru": "Потерянные души"
+          },
+          "description": {
+            "en": "When the PC gets a navigation result with Fear, you may Spend a Fear to spawn 6 Will-O’-The-Wisps within Close range—spotlight immediately. Their very existence twists all perception of the swamp beyond. If not defeated, the Countdown ticks up 1d4.",
+            "ru": "Когда персонаж получает результат навигации со Страхом, вы можете Потратить Страх, чтобы породить 6 Блуждающих Огоньков в пределах Средней дистанции — сразу же сделайте их центром внимания. Само их существование искажает всё восприятие болота вокруг. Если их не победить, Отсчёт увеличивается на 1d4."
+          },
+          "prompt": {
+            "en": "What are these lost souls guiding the party away from, or towards?",
+            "ru": "От чего или к чему эти потерянные души уводят отряд?"
+          }
+        }
+      ],
+      "story_seeds": [
+        {
+          "title": {
+            "en": "Nurture and Nature",
+            "ru": "Природа и забота"
+          },
+          "body": {
+            "en": "A terrible venom courses through the veins of a PC’s beloved—curses strengthen it beyond magical remedy, and time runs short. The only way to prepare an antivenom is to extract the poison from the source—a Darkweave Queen. By all accounts, their only hope of finding one in time is to delve into the Grim Swamp.",
+            "ru": "Ужасный яд течёт по венам любимого человека одного из персонажей — проклятия усиливают его сверх возможностей магического лечения, а время на исходе. Единственный способ приготовить противоядие — добыть яд из его источника, Паутинной Королевы. По всем сведениям, их единственная надежда найти её вовремя — углубиться в Мрачное болото."
+          },
+          "prompt": {
+            "en": "Who will prepare the antivenom once they have it? Do they have special gear or a certain technique to extract the poison?",
+            "ru": "Кто приготовит противоядие, когда оно будет у них? Есть ли у них особое снаряжение или особый приём, чтобы извлечь яд?"
+          }
+        },
+        {
+          "title": {
+            "en": "Speak Their Name",
+            "ru": "Назови их имя"
+          },
+          "body": {
+            "en": "A local fisherman’s spouse died in the swamp and beckons to them; they beg the party to head into the swamp, call the name, and ask why their soul does not rest.",
+            "ru": "Местный рыбак слышит зов умершего на болоте супруга или супруги; он умоляет отряд отправиться на болото, позвать по имени и спросить, почему душа не знает покоя."
+          },
+          "prompt": {
+            "en": "How will they respond to a stranger’s call?",
+            "ru": "Как они ответят на зов незнакомца?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland"
+      ],
+      "source": "Resting Dagger"
     }
   ]
 }
