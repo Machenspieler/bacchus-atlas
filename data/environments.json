@@ -47032,7 +47032,7 @@
           },
           "description": {
             "en": "When the PC gets a navigation result with Fear, you may Spend a Fear to spawn 6 Will-O’-The-Wisps within Close range—spotlight immediately. Their very existence twists all perception of the swamp beyond. If not defeated, the Countdown ticks up 1d4.",
-            "ru": "Когда персонаж получает результат навигации со Страхом, вы можете Потратить Страх, чтобы породить 6 Блуждающих Огоньков в пределах Средней дистанции — сразу же сделайте их центром внимания. Само их существование искажает всё восприятие болота вокруг. Если их не победить, Отсчёт увеличивается на 1d4."
+            "ru": "Когда персонаж получает результат навигации со Страхом, вы можете Потратить Страх, чтобы породить 6 Блуждающих Огоньков в пределах Средней дистанции — они немедленно получают Активацию. Само их существование искажает всё восприятие болота вокруг. Если их не победить, Отсчёт увеличивается на 1d4."
           },
           "prompt": {
             "en": "What are these lost souls guiding the party away from, or towards?",

@@ -173,6 +173,7 @@ Environment text, settled by the 2026-10-27 proofreading pass:
   Облика»), not a fresh translation — see
   [.claude/rules/data.md](../.claude/rules/data.md) "Items follow the
   catalogue".
+- **Spotlight = «Активация»** (owner decision 2026-12-07; source <https://daggerheart.ru/rule/spotlight>): "put the spotlight on X" / "spotlight immediately" is «X немедленно получает Активацию», never «в центре внимания».
 - **Glider vs. "personal gliders":** the catalogue's Glider is the
   «Парашют» item; Fractus' "personal gliders" are a campaign-frame thing
   and stay un-translated-by-guess until the frame's text is at hand.
