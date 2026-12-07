@@ -8,6 +8,12 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const B = require('../scripts/build.js');
+// Creating symlinks needs a privilege on Windows (EPERM); those two tests are skipped there.
+const CAN_SYMLINK = (() => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-symprobe-'));
+  try { fs.symlinkSync(d, path.join(d, 'l'), 'dir'); return true; } catch (e) { return false; }
+  finally { fs.rmSync(d, { recursive: true, force: true }); }
+})();
 
 const ROOT = path.join(__dirname, '..');
 const tmp = p => fs.mkdtempSync(path.join(os.tmpdir(), p));
@@ -71,7 +77,7 @@ test('no runtime file references docs/, tests/ or a Markdown file outside a comm
   }
 });
 
-test('copyTree copies the runtime set only, skips .DS_Store everywhere, and skips a symlinked node_modules', () => {
+test('copyTree copies the runtime set only, skips .DS_Store everywhere, and skips a symlinked node_modules', { skip: !CAN_SYMLINK && 'symlinks not permitted' }, () => {
   const root = tmp('atlas-src-'); const out = tmp('atlas-out-'); const elsewhere = tmp('atlas-nm-');
   try {
     write(root, {
@@ -87,7 +93,7 @@ test('copyTree copies the runtime set only, skips .DS_Store everywhere, and skip
   } finally { for (const d of [root, out, elsewhere]) fs.rmSync(d, { recursive: true, force: true }); }
 });
 
-test('copyTree follows a symlinked runtime directory and names a dangling symlink', () => {
+test('copyTree follows a symlinked runtime directory and names a dangling symlink', { skip: !CAN_SYMLINK && 'symlinks not permitted' }, () => {
   const root = tmp('atlas-src-'); const out = tmp('atlas-out-'); const out2 = tmp('atlas-out2-'); const shared = tmp('atlas-shared-');
   try {
     write(root, { 'index.html': 'x', 'img/a.png': 'p' });

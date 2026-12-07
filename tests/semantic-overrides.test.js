@@ -19,7 +19,7 @@ const { isExcluded } = require('../scripts/build.js');
 const Gen = require('../scripts/generate-semantic-crops.js');
 
 const ROOT = path.join(__dirname, '..');
-const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const ENVS = JSON.parse(read('data/environments.json')).environments;
 const artBiome = e => (e.biomes || []).find(b => b !== 'universal') || null;
 const rec = id => ({ id, artBiome: artBiome(ENVS.find(e => e.id === id) || {}) });

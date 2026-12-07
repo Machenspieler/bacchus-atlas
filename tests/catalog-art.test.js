@@ -16,7 +16,7 @@ const { isExcluded } = require('../scripts/build.js');
 const Gen = require('../scripts/generate-catalog-art.js');
 
 const ROOT = path.join(__dirname, '..');
-const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const APP_JS = read('js/app.js');
 const ENVS = JSON.parse(read('data/environments.json')).environments;
 const resolve = id => Catalog.resolveCatalogArt({ id });
