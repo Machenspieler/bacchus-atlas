@@ -54,6 +54,16 @@
     return fallback || 'Encounter';
   }
 
+  /* FreshCutGrass reads the payload with atob() and no UTF-8 step, so a raw
+   * UTF-8 character reaches it as mojibake: a curly apostrophe (Will-O’-The-Wisps,
+   * Jack-O’-Lantern) never matched its own adversary and the encounter opened
+   * empty. Every non-ASCII character is therefore written as a JSON \uXXXX
+   * escape — the payload is pure ASCII, and FreshCutGrass's JSON.parse restores
+   * the exact character (verified live, 2026-12-07). */
+  function asciiJson(json) {
+    return json.replace(/[^\x00-\x7f]/g, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
+  }
+
   /** Builds a FreshCutGrass encounter URL at runtime from an encounter name
    * and a flat list of adversary names. Every adversary is exported at
    * quantity 1 (`q: 1`) — Prep and the environment detail page both
@@ -72,7 +82,7 @@
         i: [{ n: null }],
       })),
     };
-    const base64 = utf8ToBase64(JSON.stringify(payload));
+    const base64 = utf8ToBase64(asciiJson(JSON.stringify(payload)));
     return `https://freshcutgrass.app/encounter?data=${encodeURIComponent(base64)}`;
   }
 

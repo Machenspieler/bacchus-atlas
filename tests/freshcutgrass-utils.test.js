@@ -139,3 +139,12 @@ test('the Fathomless Baths surface keeps its supported names and drops Tourists'
   assert.ok(!exported.includes('Tourists'));
   assert.deepEqual(exported, names.filter(n => FreshCutGrassUtils.isFreshCutGrassSupported(n, supportIndex)));
 });
+
+test('a curly apostrophe in an adversary name travels as a JSON escape, so FreshCutGrass (Latin-1 payload) restores it', () => {
+  const url = FreshCutGrassUtils.buildFreshCutGrassEncounterUrl('Test', ['Will-O’-The-Wisps', 'Jack-O’-Lantern']);
+  const raw = Buffer.from(decodeURIComponent(new URL(url).searchParams.get('data')), 'base64').toString('latin1');
+  assert.ok(/^[\x00-\x7f]*$/.test(raw), 'the payload text is pure ASCII');
+  assert.ok(raw.includes('Will-O\\u2019-The-Wisps'));
+  assert.deepEqual(JSON.parse(raw).d.map(d => d.n), ['Will-O’-The-Wisps', 'Jack-O’-Lantern']);
+  assert.deepEqual(decodeEncounterUrl(url).d.map(d => d.n), ['Will-O’-The-Wisps', 'Jack-O’-Lantern']);
+});
