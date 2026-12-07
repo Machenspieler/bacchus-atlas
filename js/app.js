@@ -1550,6 +1550,11 @@ function detailViewState() {
   return {
     viewTier: activeTier ? Number(activeTier.dataset.viewTier) : null,
     scrollTop: overlay.scrollTop,
+    /* Expandable sections (adversary blocks, story seeds, traversal rules): the
+     * card is written with a fixed set of <details> in the same order in both
+     * languages, so the open ones ride across by position. Left out, they
+     * collapse, the card gets shorter and the scroll position is clamped. */
+    detailsOpen: [...overlay.querySelectorAll('details')].map(d => d.open),
     /* A tracker part-way through a scene is play state, not text: the same
      * countdowns stand in both languages, so their values — and any panel left
      * open on screen — ride across the rebuild rather than resetting under a
@@ -7456,6 +7461,13 @@ function openDetailOverlay(envId, carry = null) {
       btn.dataset.count = carriedCounts[i].count;
       if (carriedCounts[i].open) openCountdownOverlay(btn);
     });
+  }
+
+  // Before the scroll position is restored, so the card is as tall as it was.
+  const carriedOpen = carry?.detailsOpen || [];
+  const detailEls = [...overlay.querySelectorAll('details')];
+  if (carriedOpen.length === detailEls.length) {
+    detailEls.forEach((d, i) => { if (carriedOpen[i]) d.open = true; });
   }
 
   const teardown = registerOverlay(overlay, dismissDetail);
