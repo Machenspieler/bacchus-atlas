@@ -7467,7 +7467,9 @@ function openDetailOverlay(envId, carry = null) {
   const carriedOpen = carry?.detailsOpen || [];
   const detailEls = [...overlay.querySelectorAll('details')];
   if (carriedOpen.length === detailEls.length) {
-    detailEls.forEach((d, i) => { if (carriedOpen[i]) d.open = true; });
+    // Both ways: a block that opens by default (`expanded: true`) stays shut
+    // if the reader had closed it.
+    detailEls.forEach((d, i) => { d.open = !!carriedOpen[i]; });
   }
 
   const teardown = registerOverlay(overlay, dismissDetail);
