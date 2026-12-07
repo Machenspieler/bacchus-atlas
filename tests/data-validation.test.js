@@ -1132,3 +1132,21 @@ test('PD-108: the Darkheart neutral top-up needs at least six adversaries of eve
   assert.equal(errs.length, 1);
   assert.match(errs[0].message, /5 Tier 4 adversaries; at least 6/);
 });
+
+/* Roll outcomes are bullets: consecutive outcome sentences in one paragraph fail (.claude/rules/data.md). */
+test('roll outcomes written as run-on prose fail; bullets, a single outcome and other prose pass', () => {
+  const runWith = (en, ru) => validateRepositoryData(buildFixture({
+    environments: v => {
+      v.environments[0].features = [{ type: 'passive', name: bi('Gust', 'Порыв'), description: bi(en, ru) }];
+    },
+  }));
+  const outcomeErrors = r => errorsOf(r).filter(d => /roll outcomes/.test(d.message)).map(d => d.path);
+  const prose = runWith('Make an Agility Roll. On a success, take half. On a failure, take 2d6.', 'Бросок. При успехе половина. При провале 2d6.');
+  assert.deepEqual(outcomeErrors(prose).sort(), ['$.environments[0].features[0].description.en', '$.environments[0].features[0].description.ru']);
+  const hopeFear = runWith('Roll. With Hope, gain a clue. With Fear, lose one.', 'Бросок. С Надеждой — подсказка. Со Страхом — потеря.');
+  assert.equal(outcomeErrors(hopeFear).length, 2);
+  const bullets = runWith('Make an Agility Roll.\n- **On a success,** take half.\n- **On a failure,** take 2d6.', 'Бросок.\n- **При успехе** половина.\n- **При провале** 2d6.');
+  assert.deepEqual(outcomeErrors(bullets), []);
+  const single = runWith('Roll. On a success, gain Hope. Then the wind drops.', 'Бросок. При успехе Надежда. Ветер стихает.');
+  assert.deepEqual(outcomeErrors(single), []);
+});

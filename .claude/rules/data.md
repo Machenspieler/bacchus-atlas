@@ -93,6 +93,17 @@ for the environment schema in full before editing `data/environments.json`.
   the data; leave it and ask for the frame's text.
 - **Range wording in Russian text:** "на Средней дистанции" or "в пределах
   Средней дистанции", never "в Средней дистанции" (glossary).
+- **Roll outcomes are bullets, never run-on prose** (owner decision, 2026-12-07, after Bandit Hideout's
+  "Fight Your Way Through" read as one block). When a feature lists what happens per roll result — Success /
+  Failure, with Hope / with Fear, Critical Success, "On a success… On a failure…" — the intro stays a paragraph and
+  each outcome is its own `\n- **On a success,** …` line, in `en` and `ru` alike (RU: `\n- **При успехе** …`). Keep the
+  source's own words: bold the lead-in ("On a success with Fear,"), don't reword it — a changed English word in
+  a pinned Darkheart feature makes the scene stale (PD-097). A one-line outcome sentence on its own is ordinary
+  prose; the rule starts at two outcomes. An existing content list (plants, clues) that follows the outcomes is
+  separated from them by a blank line (`\n\n- …`), or the renderer merges the two lists. The `Label:` form
+  (`- **Success with Hope:** …`) is equally valid where the book prints a table of results. `scripts/validate-data.js`
+  fails on two or more consecutive outcome-led sentences in one paragraph (`hasUnformattedOutcomeRun`), in both
+  languages.
 - **Preserve source formatting the renderer supports**: Markdown-style
   bullets (`\n- **Label:** ...`), numbered lists, line breaks, bold/italic,
   and dice notation are never normalized away — see

@@ -285,6 +285,23 @@ function validateEnvDifficulty(value, jsonPath, reporter, idLabel) {
   reporter.error(jsonPath, `Environment "${idLabel}" has an invalid difficulty (${describeType(value)}); expected a number or a bilingual { en, ru } object.`, idLabel);
 }
 
+/* Roll outcomes are a list, not a paragraph (.claude/rules/data.md "Roll outcomes are bullets"): two or
+ * more consecutive sentences that each open with an outcome ("On a success…", "On a failure with Fear…",
+ * "With Hope…", RU "При успехе…") must be \n- bullet lines, never run-on prose. Bullet and numbered lines
+ * are skipped; a single outcome sentence is ordinary prose. */
+const OUTCOME_LEAD_EN = /^(?:On (?:an? )?(?:critical )?(?:success|failure)(?: with (?:Hope|Fear))?|On an? roll with (?:Hope|Fear)|On an? (?:successful|failed) roll|An? (?:critical )?(?:success|failure)(?: with (?:Hope|Fear))?|With (?:Hope|Fear)|(?:Critical )?(?:Success|Failure)(?: with (?:Hope|Fear))?:?)(?:,|\s|—)/i;
+const OUTCOME_LEAD_RU = /^(?:При (?:критическом )?(?:успехе|провале|неудаче)(?: (?:с|со) (?:Надеждой|Страхом))?|При броске (?:с|со) (?:Надеждой|Страхом)|При (?:успешном|неудачном) броске|В случае (?:критического )?(?:успеха|провала|неудачи)|(?:С|Со) (?:Надеждой|Страхом)|(?:Критический успех|Успех|Провал|Неудача)(?: (?:с|со) (?:Надеждой|Страхом))?:?)(?:,|\s|—)/i;
+function hasUnformattedOutcomeRun(text, lang) {
+  if (typeof text !== 'string') return false;
+  const re = lang === 'ru' ? OUTCOME_LEAD_RU : OUTCOME_LEAD_EN;
+  for (const line of text.split('\n')) {
+    if (/^\s*(-|•|\d+\.)\s/.test(line)) continue;
+    const flags = line.split(/(?<=[.!?][”’"')]?)\s+(?=[A-ZА-ЯЁ“«])/).map(x => re.test(x));
+    for (let i = 1; i < flags.length; i++) if (flags[i] && flags[i - 1]) return true;
+  }
+  return false;
+}
+
 function validateEnvFeature(f, jsonPath, reporter, idLabel, facts) {
   if (!isPlainObject(f)) { reporter.error(jsonPath, `Feature entry must be an object, got ${describeType(f)}.`, idLabel); return; }
   checkDangerousKeys(f, jsonPath, reporter);
@@ -296,7 +313,16 @@ function validateEnvFeature(f, jsonPath, reporter, idLabel, facts) {
   if (f.name === undefined) reporter.error(`${jsonPath}.name`, 'Feature is missing a name.', idLabel);
   else validateBilingualString(f.name, `${jsonPath}.name`, reporter, { requireEn: true });
   if (f.description === undefined) reporter.error(`${jsonPath}.description`, 'Feature is missing a description.', idLabel);
-  else validateBilingualString(f.description, `${jsonPath}.description`, reporter, { requireEn: true });
+  else {
+    validateBilingualString(f.description, `${jsonPath}.description`, reporter, { requireEn: true });
+    if (isPlainObject(f.description)) {
+      for (const lang of ['en', 'ru']) {
+        if (hasUnformattedOutcomeRun(f.description[lang], lang)) {
+          reporter.error(`${jsonPath}.description.${lang}`, `Environment "${idLabel}" feature lists roll outcomes as run-on prose; put each outcome on its own "- **On a success,** …" bullet line (a "\\n- " line in the data).`, idLabel);
+        }
+      }
+    }
+  }
   if (f.prompt !== undefined) {
     validateBilingualString(f.prompt, `${jsonPath}.prompt`, reporter, { requireEn: false });
     // An optional field is absent, never a placeholder (docs/data-contracts/environments.md).

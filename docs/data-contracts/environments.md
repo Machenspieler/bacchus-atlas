@@ -136,6 +136,10 @@ line). `description` supports the site's rich-text conventions — bullets as
 auto-detected Fear-cost/condition-name emphasis; `prompt` renders as plain
 text and does not support bullets.
 
+A feature that lists roll outcomes (Success / Failure, with Hope / with Fear, Critical Success) writes each outcome as
+its own `\n- **On a success,** …` line after an intro paragraph — never as run-on prose. `validate-data` enforces it
+(see `.claude/rules/data.md`, "Roll outcomes are bullets").
+
 A countdown is written `Countdown (6)`, or `Countdown (Loop 1d6)` /
 `Отсчёт (Цикл 1d6)` for a looping one. A `Loop XdY` (or `XdY+Z`) countdown is
 **not** a roll: it starts at, and resets to, the highest the dice can show —
