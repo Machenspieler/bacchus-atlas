@@ -30,7 +30,7 @@ js/prep-share-utils.js  — Prep share-link payload encode/decode (pure)
 js/prep-reorder-utils.js — Prep manual ordering: id moves/inserts, insertion-slot geometry, autoscroll curve (pure)
 js/prep-reorder-ui.js   — Prep drag-and-drop / Alt+Arrow controller (pointer events, insertion line, autoscroll)
 js/potential-adversary-utils.js — Potential Adversaries parser + Prep recommendation matching (shared by env detail + Prep)
-js/freshcutgrass-utils.js — FreshCutGrass encounter-URL encoder + supported-adversary gate (shared by env detail + Prep); loads after potential-adversary-utils.js, which it requires — the payload is pure ASCII (non-ASCII as JSON XXXX escapes) because FreshCutGrass decodes it as Latin-1; raw UTF-8 broke Will-O’-The-Wisps and Jack-O’-Lantern (2026-12-07)
+js/freshcutgrass-utils.js — FreshCutGrass encounter-URL encoder + supported-adversary gate (shared by env detail + Prep); loads after potential-adversary-utils.js, which it requires — the payload is pure ASCII (non-ASCII as JSON `\uXXXX` escapes) because FreshCutGrass decodes it as Latin-1; raw UTF-8 broke Will-O’-The-Wisps and Jack-O’-Lantern (2026-12-07)
 js/battle-points.js     — Battle Points arithmetic (pure)
 js/battle-points-ui.js  — Battle Points summary + popover in the Prep Adversaries header
 js/soundboard-manifest.js — the nine bundled sound effects + stored-level normalization (pure)
