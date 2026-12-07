@@ -26638,8 +26638,8 @@
             "ru": "Пробиться силой"
           },
           "description": {
-            "en": "If the party decides to fight their way through but you want to abstract the battle to save time, call for a Group Action, asking each member of the party how they contribute to the fight, with one PC making the main roll for the group. On a success with Fear, each PC must mark Stress and 1 HP or 1 armor slot. On a failure, each PC must mark 2 Stress and some combination of 2 HP and/or armor slots.",
-            "ru": "Если отряд решает пробиваться силой, но вы хотите ускорить бой, назначьте Групповой бросок, спросив каждого участника отряда, как он участвует в схватке, при этом один персонаж совершает основной бросок за группу. При успехе со Страхом каждый персонаж должен отметить Стресс и 1 Рану или 1 ячейку брони. При провале каждый персонаж должен отметить 2 Стресса и любое сочетание из 2 Ран и/или ячеек брони."
+            "en": "If the party decides to fight their way through but you want to abstract the battle to save time, call for a Group Action, asking each member of the party how they contribute to the fight, with one PC making the main roll for the group.\n- **On a success with Fear,** each PC must mark Stress and 1 HP or 1 armor slot.\n- **On a failure,** each PC must mark 2 Stress and some combination of 2 HP and/or armor slots.",
+            "ru": "Если отряд решает пробиваться силой, но вы хотите ускорить бой, назначьте Групповой бросок, спросив каждого участника отряда, как он участвует в схватке, при этом один персонаж совершает основной бросок за группу.\n- **При успехе со Страхом** каждый персонаж должен отметить Стресс и 1 Рану или 1 ячейку брони.\n- **При провале** каждый персонаж должен отметить 2 Стресса и любое сочетание из 2 Ран и/или ячеек брони."
           },
           "prompt": {
             "en": "What defenses do the bandits have to bring to bear? Does anyone notice the combat or is it over before other bandits take notice?",
