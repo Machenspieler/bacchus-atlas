@@ -257,6 +257,9 @@ elsewhere in the app.
   Prep's item strip explicitly respects `prefers-reduced-motion` and has no
   autoplay/idle-timer animation of any kind — nothing in that controller
   moves except a direct user action.
+  The one card ↔ detail morph (View Transitions, PD-117) names only the two
+  elements involved, for one transition; it is off under reduced motion and
+  "Static effects", and falls back to the plain open/close.
 
 ## Components
 

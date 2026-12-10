@@ -1405,6 +1405,17 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 .modal-overlay.is-closing .modal {
   animation: modal-out var(--t-base) var(--ease-out) both; pointer-events: none;
 }
+/* Card <-> detail morph (View Transitions, js/app.js syncDetailMorphed). The page
+ * itself swaps instantly (no whole-page cross-fade); only the one named pair
+ * (the clicked card and the open card) is animated, by the compositor. The
+ * overlay's own entrance/exit animations step aside while the browser morphs. */
+.is-morphing .modal-overlay,
+.is-morphing .modal-overlay .modal { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(env-card) {
+  animation-duration: var(--t-slow); animation-timing-function: var(--ease-enter);
+}
 @keyframes overlay-out { to { opacity: 0; } }
 @keyframes modal-out { to { transform: translateY(6px) scale(0.98); } }
 .modal-header {

@@ -1999,3 +1999,9 @@ Where: `js/app.js`, `js/prep-utils.js`, `js/list-utils.js`, `js/route-utils.js`,
 16. **Journey backups decode by BOM (BUG-JRN-566).** A backup in any BOM-marked encoding the browser decodes is accepted and validated whole, exactly like UTF-8.
 17. **No band under the Darkheart hero counters (BUG-DHF-514).** The counters sit straight on the picture as in PD-110 (owner decision after seeing the PD-115.3 band); PD-115.3's band is withdrawn and the contrast finding is accepted as a known limitation.
 18. **`the-village-of-hush` lists the Young Dryad its text summons (BUG-DAT-563)**, and its Darkheart scene is re-pinned to the new fingerprint by owner authorisation; the reviewer's choice to leave "Leave it to the Trees" out stands.
+
+## PD-117: Card ↔ detail morph (View Transitions)
+
+1. **The clicked catalogue card grows into the open card and shrinks back on close** (`syncDetailMorphed()` in `js/app.js`, rules at `.is-morphing` / `::view-transition-group(env-card)` in `css/styles.css`). Opening from a grid click (or the random card), closing with ×, Escape, the backdrop or the Back button.
+2. **Cost contract.** Only two elements ever carry a `view-transition-name`, and only for the length of one transition (never the grid); the page under it swaps instantly (no whole-page cross-fade); one-shot, `--t-slow`, compositor-only. No JS animation loop, no library.
+3. **Silent fallback to the plain open/close** when `document.startViewTransition` is missing, motion is reduced (system setting or the "Static effects" preference, PD-076), the source card is not on screen, or the change is not a plain open/close (language rebuild, neighbour from the region block, item card).

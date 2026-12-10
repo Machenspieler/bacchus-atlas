@@ -295,7 +295,7 @@ window.addEventListener('hashchange', () => {
   const prev = state.route;
   state.route = next;
   if (!next.env) cardEntryPushed = false;
-  if (onlyCardChanged) { syncDetail(); document.title = routeTitle(); }
+  if (onlyCardChanged) { syncDetailMorphed(prev.env); document.title = routeTitle(); }
   else {
     // A list view opens showing all its members (BUG-LST-105): its filters are
     // its own and start empty every time a list is entered, from any page.
@@ -1508,6 +1508,68 @@ function syncDetail() {
   syncLangFloat();
 }
 
+/* Card <-> detail morph (View Transitions). The card the reader clicked grows
+ * into the open card and shrinks back on close. Only two elements ever carry a
+ * view-transition-name, and only for the length of one transition: never the
+ * whole grid. Where the API is missing, motion is reduced (system setting or the
+ * "Static effects" device preference) or the card is not on screen, this is
+ * exactly syncDetail(). */
+let morphSourceCard = null;
+const MORPH_NAME = 'env-card';
+
+function morphAllowed() {
+  if (typeof document.startViewTransition !== 'function') return false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pref = (typeof MotionPref !== 'undefined' && lsStorage) ? MotionPref.load(lsStorage) : null;
+  return !(typeof MotionPref !== 'undefined' && MotionPref.isStatic(pref, reduced)) && !reduced;
+}
+
+function cardOnScreen(card) {
+  if (!card || !card.isConnected) return false;
+  const r = card.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+}
+
+function cardForEnv(envId) {
+  const link = document.querySelector(`[data-open-env="${CSS.escape(envId)}"]`);
+  return link ? link.closest('.card') : null;
+}
+
+/** prevEnv: the card that was open before this change (or null/undefined). */
+function syncDetailMorphed(prevEnv) {
+  const source = morphSourceCard;
+  morphSourceCard = null;
+  const nextEnv = state.route.env;
+  const opening = !prevEnv && !!nextEnv;
+  const closing = !!prevEnv && !nextEnv;
+  if (!(opening || closing) || !morphAllowed()) { syncDetail(); return; }
+
+  let from = null;
+  if (opening) {
+    from = cardOnScreen(source) ? source : cardForEnv(nextEnv);
+    if (!cardOnScreen(from)) { syncDetail(); return; }
+  } else {
+    from = document.getElementById('detail-modal');
+    if (!from) { syncDetail(); return; }
+  }
+  const root = document.documentElement;
+  from.style.viewTransitionName = MORPH_NAME;
+  root.classList.add('is-morphing');
+  let target = null;
+  const transition = document.startViewTransition(() => {
+    from.style.viewTransitionName = '';
+    syncDetail();
+    target = opening ? document.getElementById('detail-modal') : cardForEnv(prevEnv);
+    if (target && (opening || cardOnScreen(target))) target.style.viewTransitionName = MORPH_NAME;
+  });
+  const done = () => {
+    root.classList.remove('is-morphing');
+    if (target) target.style.viewTransitionName = '';
+    if (from) from.style.viewTransitionName = '';
+  };
+  transition.finished.then(done, done);
+}
+
 /** Opens the card the URL names and closes one it no longer does. The only
  * place a detail card is created or destroyed, so the two can never
  * disagree. */
@@ -2231,7 +2293,7 @@ function bindGridDelegation(el) {
   el._delegated = true;
   el.addEventListener('click', e => {
     const random = e.target.closest('[data-random-activate]');
-    if (random) { e.preventDefault(); handleRandomCardActivate(); return; }
+    if (random) { e.preventDefault(); morphSourceCard = random.closest('.card'); handleRandomCardActivate(); return; }
     const add = e.target.closest('[data-add-to-list]');
     if (add) { e.preventDefault(); openAddToListPopup(add.dataset.addToList); return; }
     const prepToggle = e.target.closest('[data-env-prep-toggle]');
@@ -2242,7 +2304,7 @@ function bindGridDelegation(el) {
       // middle-click fall through to the anchor's own href so the browser can
       // open the card in a new tab or window as normal.
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); showEnv(open.dataset.openEnv); return;
+      e.preventDefault(); morphSourceCard = open.closest('.card'); showEnv(open.dataset.openEnv); return;
     }
     const clear = e.target.closest('[data-clear-filters]');
     if (clear) clearAllFilters();
@@ -7083,9 +7145,10 @@ function showEnv(envId) {
  * address to the route behind it without adding to the history. */
 function dismissDetail() {
   if (cardEntryPushed) { cardEntryPushed = false; history.back(); return; }
+  const prevEnv = state.route.env;
   history.replaceState(null, '', baseHash() || location.pathname + location.search);
   state.route = readCurrentRoute();
-  syncDetail();
+  syncDetailMorphed(prevEnv);
   document.title = routeTitle();
 }
 

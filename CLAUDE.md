@@ -355,18 +355,21 @@ share this working tree — a dirty tree or a HEAD that moved is another
 session's in-flight work, not yours to commit around; say so and let the
 user sequence it instead).
 
-## Session effort
+## Session model and effort
 
 The user authorizes in advance, without a confirmation round, switching
-the session effort with `set_session_effort` based on the kind of request:
+the session model with `set_session_model` and the effort with
+`set_session_effort` based on the kind of request:
 
-- Discussion, brainstorming, analysis, "think about" questions → `high`.
-- Implementation tasks → `medium`.
-- A mixed request ("discuss and then implement") → `high`.
-- Unclear → do not guess; restore the user's original effort (the value on
-  the UI switch).
+- Discussion, brainstorming, analysis, "think about" questions → Opus
+  (`claude-opus-5-5`), `high`.
+- Implementation tasks → Sonnet (`claude-sonnet-5-5`), `medium`.
+- A mixed request ("discuss and then implement") → Opus `high` for the
+  discussion; switch to Sonnet `medium` once the implementation starts.
+- Unclear → do not guess; restore the user's original model and effort
+  (the values on the UI switches).
 
-Before the first change in a session, read the current effort (e.g. via
-`get_session`) and remember it as the original. Restore it whenever a
-request is unclear. A change likely takes effect from the next message,
+Before the first change in a session, read the current model and effort
+(e.g. via `get_session`) and remember them as the original. Restore them
+whenever a request is unclear. A change takes effect from the next request,
 not the current one. Mention a switch in one short line.
