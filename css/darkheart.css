@@ -224,6 +224,19 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-state-note { font-size: var(--fs-xs); color: var(--muted); line-height: var(--lh-xs); flex: 1 1 24ch; min-width: 0; }
 .dh-result-math { display: flex; align-items: baseline; gap: var(--s-1) var(--s-3); flex-wrap: wrap; font-size: var(--fs-lg); }
 .dh-result-math strong { color: var(--hope-soft); }
+/* The roll comes to rest (js landResult): the total lands like the dice pop's
+ * number, the badges pop in just after it, a critical flashes gold once. One-shot
+ * transform/opacity on freshly built nodes; the global reduced-motion rule
+ * squashes them. */
+.dh-result-math strong.is-landing { display: inline-block; animation: dice-land 380ms var(--ease-out) both; }
+.dh-result-badges.is-landing .dh-badge { animation: dh-badge-pop 260ms var(--ease-out) 140ms both; }
+@keyframes dh-badge-pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+.dh-result.is-critical { position: relative; }
+.dh-result.is-critical::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--hope), 0 0 18px 4px var(--hope-glow);
+  opacity: 0; animation: dice-max-flash 700ms var(--ease-out) 120ms both;
+}
 .dh-vs { color: var(--parchment-dim); font-size: var(--fs-sm); }
 .dh-vs abbr { text-decoration: none; }
 .dh-result-line { display: flex; align-items: center; gap: var(--s-1) var(--s-3); flex-wrap: wrap; }
