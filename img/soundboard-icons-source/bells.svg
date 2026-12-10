@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Source artwork for the soundboard "bells" icon (Church bells), 2026-12-10.
+       Two bells swinging apart under a belfry roof (no ringing arcs: between the bells they read as a smile). Layers on the 24px grid,
+       traced into js/soundboard-icons.js by scripts/trace-soundboard-icon.js
+       (white = ink, black erases; no nested groups). The bell is one shape,
+       placed twice with transform. -->
+  <g id="silhouette" fill="#fff" stroke="none">
+    <path d="M1.6 8.6L12 3.4L22.4 8.6Z"/>
+    <path transform="translate(7.2 10.1) rotate(11) scale(0.9)" d="M0 0C2.4 0 3.1 1.6 3.1 4C3.1 6.4 3.5 7.6 4.6 8.6L4.6 9.4L-4.6 9.4L-4.6 8.6C-3.5 7.6 -3.1 6.4 -3.1 4C-3.1 1.6 -2.4 0 0 0Z"/>
+    <path transform="translate(16.8 10.1) rotate(-11) scale(0.9)" d="M0 0C2.4 0 3.1 1.6 3.1 4C3.1 6.4 3.5 7.6 4.6 8.6L4.6 9.4L-4.6 9.4L-4.6 8.6C-3.5 7.6 -3.1 6.4 -3.1 4C-3.1 1.6 -2.4 0 0 0Z"/>
+  </g>
+  <g id="linework" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <!-- belfry roof with its beam -->
+    <path stroke-width="0.7" d="M1.6 8.6L12 3.4L22.4 8.6Z"/>
+    <path stroke-width="0.55" d="M5.2 7.4L18.8 7.4"/>
+    <!-- bells: outline, waist band, lip band, hanger loop (in bell units, so scaled strokes) -->
+    <path transform="translate(7.2 10.1) rotate(11) scale(0.9)" stroke-width="0.78" d="M0 0C2.4 0 3.1 1.6 3.1 4C3.1 6.4 3.5 7.6 4.6 8.6L4.6 9.4L-4.6 9.4L-4.6 8.6C-3.5 7.6 -3.1 6.4 -3.1 4C-3.1 1.6 -2.4 0 0 0Z"/>
+    <path transform="translate(7.2 10.1) rotate(11) scale(0.9)" stroke-width="0.62" d="M-3.05 4.3Q0 5.1 3.05 4.3M-4 8.1L4 8.1M-0.8 0L-0.8 -1.1Q0 -1.9 0.8 -1.1L0.8 0"/>
+    <path transform="translate(16.8 10.1) rotate(-11) scale(0.9)" stroke-width="0.78" d="M0 0C2.4 0 3.1 1.6 3.1 4C3.1 6.4 3.5 7.6 4.6 8.6L4.6 9.4L-4.6 9.4L-4.6 8.6C-3.5 7.6 -3.1 6.4 -3.1 4C-3.1 1.6 -2.4 0 0 0Z"/>
+    <path transform="translate(16.8 10.1) rotate(-11) scale(0.9)" stroke-width="0.62" d="M-3.05 4.3Q0 5.1 3.05 4.3M-4 8.1L4 8.1M-0.8 0L-0.8 -1.1Q0 -1.9 0.8 -1.1L0.8 0"/>
+  </g>
+  <g id="linework-solid" fill="#fff" stroke="none">
+    <!-- clappers, hanging centred below each lip -->
+    <circle transform="translate(7.2 10.1) rotate(11) scale(0.9)" cx="0" cy="10.5" r="1.05"/>
+    <circle transform="translate(16.8 10.1) rotate(-11) scale(0.9)" cx="0" cy="10.5" r="1.05"/>
+  </g>
+</svg>

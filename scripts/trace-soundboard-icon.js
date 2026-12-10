@@ -5,7 +5,8 @@
    (img/soundboard-icons-source/<name>.svg, on the 24px grid, with a
    `silhouette` layer and `linework` / `linework-solid` layers) into the
    two evenodd polygon paths that traced() in js/soundboard-icons.js takes,
-   and prints them as JSON. Paste the pair into ICONS; never edit the
+   and prints them as JSON. White is ink and black erases; layers must not
+   nest <g> elements (put transforms on the shapes). Paste the pair into ICONS; never edit the
    numbers by hand — change the source SVG and trace again.
 
      node scripts/trace-soundboard-icon.js img/soundboard-icons-source/owl.svg
@@ -29,7 +30,7 @@ function layers(svg, ids) {
   const head = svg.match(/<svg[^>]*>/)[0];
   const body = ids.map(id => {
     const m = svg.match(new RegExp('<g id="' + id + '"[\\s\\S]*?</g>'));
-    if (!m) throw new Error('missing layer ' + id);
+    if (!m) { if (id === 'linework-solid') return ''; throw new Error('missing layer ' + id); }
     return m[0];
   }).join('');
   return head.replace(/<svg/, '<svg width="' + SIZE + '" height="' + SIZE + '"') + body + '</svg>';
@@ -38,7 +39,9 @@ function layers(svg, ids) {
 async function mask(svgText) {
   const { data, info } = await sharp(Buffer.from(svgText)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const m = new Uint8Array(info.width * info.height);
-  for (let i = 0; i < m.length; i++) m[i] = data[i * 4 + 3] >= 128 ? 1 : 0;
+  // ink = opaque AND light: white draws, black painted over it erases (so a
+  // shape can be outlined by a wide white stroke under a narrower black one)
+  for (let i = 0; i < m.length; i++) m[i] = data[i * 4 + 3] >= 128 && data[i * 4] >= 128 ? 1 : 0;
   return { m, w: info.width, h: info.height };
 }
 

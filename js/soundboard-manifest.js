@@ -2,7 +2,7 @@
    Bacchus's Atlas — soundboard-manifest.js
    The one explicit list of bundled sound effects. The panel, the engine and
    the persisted preferences are all driven from SOUNDS, in this order — to add
-   a sound, add one entry here, one icon in js/soundboard-icons.js, and one
+   a sound, add one entry here (in its group, see below), one icon in js/soundboard-icons.js, and one
    `sb_sound_<id with underscores>` name in data/i18n.json (see
    docs/architecture.md "Global soundboard").
 
@@ -24,16 +24,24 @@
   'use strict';
 
   var SOUNDS = [
+    /* The panel grid is four columns wide, so each row of four is one group
+     * (PD-011): fire and blasts, creatures, surroundings and signals. A new
+     * sound goes in its own group, not at the end. */
+    /* Fire and blasts */
     { id: 'big-fire-burning', src: 'sound/big-fire-burning.wav', icon: 'torch', nameKey: 'sb_sound_big_fire_burning', defaultVolume: 1 },
-    { id: 'distant-thunder-explosion', src: 'sound/distant-thunder-explosion.wav', icon: 'thunder', nameKey: 'sb_sound_distant_thunder_explosion', defaultVolume: 1 },
+    { id: 'blazing-fire', src: 'sound/blazing-fire.mp3', icon: 'bonfire', nameKey: 'sb_sound_blazing_fire', defaultVolume: 1 },
     { id: 'epic-impact-afar-explosion', src: 'sound/epic-impact-afar-explosion.wav', icon: 'explosion', nameKey: 'sb_sound_epic_impact_afar_explosion', defaultVolume: 1 },
     { id: 'explosion-with-rocks-debris', src: 'sound/explosion-with-rocks-debris.wav', icon: 'explosionDebris', nameKey: 'sb_sound_explosion_with_rocks_debris', defaultVolume: 1 },
-    { id: 'footsteps-in-a-tunnel-loop', src: 'sound/footsteps-in-a-tunnel-loop.wav', icon: 'footsteps', nameKey: 'sb_sound_footsteps_in_a_tunnel_loop', defaultVolume: 1 },
-    { id: 'hawk-call-squawk', src: 'sound/hawk-call-squawk.wav', icon: 'hawk', nameKey: 'sb_sound_hawk_call_squawk', defaultVolume: 1 },
-    { id: 'knocking-on-a-thick-wooden-door', src: 'sound/knocking-on-a-thick-wooden-door.wav', icon: 'door', nameKey: 'sb_sound_knocking_on_a_thick_wooden_door', defaultVolume: 1 },
+    /* Creatures */
     { id: 'rock-golem-walking', src: 'sound/rock-golem-walking.mp3', icon: 'golem', nameKey: 'sb_sound_rock_golem_walking', defaultVolume: 1 },
+    { id: 'hawk-call-squawk', src: 'sound/hawk-call-squawk.wav', icon: 'hawk', nameKey: 'sb_sound_hawk_call_squawk', defaultVolume: 1 },
     { id: 'flock-of-crows', src: 'sound/flock-of-crows.ogg', icon: 'crows', nameKey: 'sb_sound_flock_of_crows', defaultVolume: 1 },
     { id: 'owl-hooting', src: 'sound/owl-hooting.mp3', icon: 'owl', nameKey: 'sb_sound_owl_hooting', defaultVolume: 1 },
+    /* Surroundings and signals */
+    { id: 'distant-thunder-explosion', src: 'sound/distant-thunder-explosion.wav', icon: 'thunder', nameKey: 'sb_sound_distant_thunder_explosion', defaultVolume: 1 },
+    { id: 'church-bells', src: 'sound/church-bells.mp3', icon: 'bells', nameKey: 'sb_sound_church_bells', defaultVolume: 1 },
+    { id: 'knocking-on-a-thick-wooden-door', src: 'sound/knocking-on-a-thick-wooden-door.wav', icon: 'door', nameKey: 'sb_sound_knocking_on_a_thick_wooden_door', defaultVolume: 1 },
+    { id: 'footsteps-in-a-tunnel-loop', src: 'sound/footsteps-in-a-tunnel-loop.wav', icon: 'footsteps', nameKey: 'sb_sound_footsteps_in_a_tunnel_loop', defaultVolume: 1 },
   ];
 
   var DEFAULT_MASTER_VOLUME = 0.35;

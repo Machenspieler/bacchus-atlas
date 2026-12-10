@@ -385,12 +385,16 @@ what it explicitly rules out, and — when identifiable — what it replaced.
 ## PD-011: The soundboard is a global, icon-only, one-shot effects panel
 
 - **Decision:** one soundboard, reachable from the header on every route,
-  with ten bundled effects. It plays *effects only*, over whatever music
+  with twelve bundled effects. It plays *effects only*, over whatever music
   the GM runs elsewhere — no music, uploads, playlists, looping, ordering,
   per-session sound sets, hotkeys or output-device handling.
 - **Icon-only:** a sound button shows an icon and nothing else — no caption,
   filename or tooltip, in the panel or in settings mode. Names exist only as
   localized `aria-label`s. Do not add visible names without a new decision.
+- **Sorted by meaning (2026-12-10):** the grid is four wide and each row is one
+  group — fire and blasts, creatures, surroundings and signals. The order is the
+  manifest order; a new sound joins its group rather than the end. No visible
+  headings or dividers: grouping is by position only, so icons stay caption-free.
 - **Every sound is a one-shot,** including `footsteps-in-a-tunnel-loop` and
   `big-fire-burning`: a filename never implies looping.
 - **One instance per sound:** replaying a sound restarts it; different sounds
