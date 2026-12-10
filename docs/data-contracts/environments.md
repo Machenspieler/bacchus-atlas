@@ -157,6 +157,14 @@ pair's label, and `countdownPairLabels()` names the buttons
 (`tests/countdown-parsing.test.js`). The data text is unchanged; the naming is done
 at render time. Other multi-value lists keep the keyword on the first button only.
 
+Several **named** countdowns started in one sentence — the keyword, a colon or comma,
+then `Name (N)` items joined by commas / and / и: `start two countdowns: Yes (2d3) and No (2d3)`,
+«три Динамических Отсчёта: Защитники (4), Население (4) и Инфраструктура (4)» — become one
+button per item, labelled and captioned by the item's own name (`Yes (2d3)`, «Защитники (4)»;
+«quoted» names lose the guillemets in the caption). The keyword stays prose. An item name is
+one to three capitalised words or a «quoted» one (`COUNTDOWN_LIST_RE` in `js/app.js`); a list
+that does not fit keeps the old one-button reading.
+
 A **named** countdown also names its floating tracker: the name is shown small under
 the number, so two trackers open at once ("Progress" and "Consequence") can be told
 apart. `countdownCaption()` derives it at render time from the text itself, never
@@ -165,7 +173,7 @@ stored: English names the countdown in front of the keyword (`a Progress Countdo
 "The" excluded), Russian behind it, often declined (`Отсчётом Прогресса (10)` →
 «Отсчёт Прогресса»; the first name word is capitalised). A pair's buttons take their
 roles. A bare `Countdown (6)` / `Отсчёт (6)`, or anything that is not plainly a name
-(`countdowns: Yes (2d3)`, `Отсчёт достигает 5`), gets no caption and its tracker looks
+(`Countdown die set to 3`, `Отсчёт достигает 5`), gets no caption and its tracker looks
 as before. Write a countdown's name next to the keyword, as above, and the tracker
 picks it up.
 

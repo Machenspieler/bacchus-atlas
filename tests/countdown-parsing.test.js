@@ -13,6 +13,7 @@ const findCountdownMatches = new Function([
   pick(/const COUNTDOWN_PAREN_RE = .*;/, 'COUNTDOWN_PAREN_RE'),
   pick(/const COUNTDOWN_ROLL_WORD_RE = .*;/, 'COUNTDOWN_ROLL_WORD_RE'),
   pick(/const COUNTDOWN_EN_NOT_NAME_RE = .*;/, 'COUNTDOWN_EN_NOT_NAME_RE'),
+  pick(/const COUNTDOWN_LIST_RE = .*;/, 'COUNTDOWN_LIST_RE'),
   pick(/function findCountdownMatches\(text\) \{[\s\S]*?\r?\n\}/, 'findCountdownMatches()'),
   pick(/function countdownCaption\(before, keyword, after\) \{[\s\S]*?\r?\n\}/, 'countdownCaption()'),
   pick(/function countdownPairLabels\(label, values\) \{[\s\S]*?\r?\n\}/, 'countdownPairLabels()'),
@@ -139,8 +140,30 @@ test('a bare or non-name countdown gets no caption, so its tracker looks as befo
     'Start a Countdown (6).', 'Countdown (Loop 1d6).', 'The Countdown (4).', 'Начните Отсчёт (6).',
     'When the Countdown reaches 5, the Party must make a Group Roll (4).',
     'Use a Countdown die set to 3 (Loop 3).',
-    'Start three Countdowns, Defenders (4), Populace (4), and Infrastructure (4).',
-    'Запустите два отсчёта: «Да» (2d3) и «Нет» (2d3).',
     'Используйте кубик Отсчёта d4, выставленную на 3 (Цикл 3).',
   ]) assert.ok(captionOf(s).every(c => c === ''), s);
+});
+
+const spans = text => findCountdownMatches(text).map(m => [text.slice(m.start, m.end), m.value, m.caption]);
+
+test('several named countdowns in one sentence are one button each, named by their item', () => {
+  assert.deepEqual(spans('When the PCs push their agenda, start two countdowns: Yes (2d3) and No (2d3). Then.'),
+    [['Yes (2d3)', 6, 'Yes'], ['No (2d3)', 6, 'No']]);
+  assert.deepEqual(spans('Когда персонажи продвигают свою повестку, начните два отсчёта: «Да» (2d3) и «Нет» (2d3).'),
+    [['«Да» (2d3)', 6, 'Да'], ['«Нет» (2d3)', 6, 'Нет']]);
+  assert.deepEqual(spans('When the scene begins start three Dynamic Countdowns, Defenders (4), Populace (4), and Infrastructure (4). Each tick.'),
+    [['Defenders (4)', 4, 'Defenders'], ['Populace (4)', 4, 'Populace'], ['Infrastructure (4)', 4, 'Infrastructure']]);
+  assert.deepEqual(spans('Когда сцена начинается, начните три Динамических Отсчёта: Защитники (4), Население (4) и Инфраструктура (4).'),
+    [['Защитники (4)', 4, 'Защитники'], ['Население (4)', 4, 'Население'], ['Инфраструктура (4)', 4, 'Инфраструктура']]);
+  assert.deepEqual(spans('Start two countdowns: Distance (3) and Time (3). If Distance reaches zero.'),
+    [['Distance (3)', 3, 'Distance'], ['Time (3)', 3, 'Time']]);
+  // the spans never overlap, so no item after the first is left as text or a dice roll
+  const ms = findCountdownMatches('Начните два отсчёта: Расстояние (3) и Время (3).');
+  assert.ok(ms[0].end <= ms[1].start);
+});
+
+test('a sentence that is not such a list keeps the old reading', () => {
+  assert.deepEqual(spans('Activate a Progress Countdown (6) and a Consequence Countdown (4).'),
+    [['Countdown (6)', 6, 'Progress Countdown'], ['Countdown (4)', 4, 'Consequence Countdown']]);
+  assert.deepEqual(spans('Use a Countdown die set to 3 (Loop 3).'), [['Countdown die set to 3 (Loop 3)', 3, '']]);
 });

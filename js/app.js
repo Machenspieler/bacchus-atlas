@@ -7852,6 +7852,13 @@ const COUNTDOWN_PAREN_RE = /\(\s*(?:(?:Loop|Цикл)\s+)?(?:(\d*)d(\d+)(?:\s*\+
  * reason it looks like one, so a roll word between the two disqualifies it. */
 const COUNTDOWN_ROLL_WORD_RE = /\b(?:roll|check|DC)\b|Брос\w*|Провер\w*|Сложност\w*/i;
 
+/* Several named countdowns started in one sentence: the keyword, a colon or a
+ * comma, then "Name (N)" items joined by commas / and / и — "start two countdowns:
+ * Yes (2d3) and No (2d3)", «три Динамических Отсчёта: Защитники (4), Население (4)
+ * и Инфраструктура (4)». Tested against the text from the keyword to an item's "(":
+ * group 1 is that item's name (one to three capitalised words, or «quoted»). */
+const COUNTDOWN_LIST_RE = /^[a-zа-яё]*\s*[:,]\s*(?:(?:«[^»()]{1,30}»|[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё’'-]*(?:\s+[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё’'-]*){0,2})\s*\([^()]*\)(?:\s*,\s*(?:(?:and|и|or|или)\s+)?|\s+(?:and|и|or|или)\s+))*(«[^»()]{1,30}»|[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё’'-]*(?:\s+[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё’'-]*){0,2})\s*$/;
+
 /** Finds "<...Countdown/Отсчёт...> (6)"-style spans in free text: scans for a
  * plain integer, optionally prefixed by a "Loop"/"Цикл" qualifier and/or dice
  * notation (e.g. "(6)", "(Loop 1d6)", "(Цикл d20)", "(Loop 1d6+1)"), then walks
@@ -7894,6 +7901,16 @@ function findCountdownMatches(text) {
       if (qualifier) labelStart -= qualifier[0].length;
     }
     const kwEnd = kwMatch.index + kwMatch[0].length;
+    /* One of several named countdowns in a list (COUNTDOWN_LIST_RE): each item is
+     * its own button, labelled and captioned by its own name, so the label never
+     * reaches back over an earlier item — which used to leave every item after the
+     * first as plain text, or a "(2d3)" one as a dice roll. */
+    const list = COUNTDOWN_LIST_RE.exec(segment.slice(kwEnd));
+    if (list) {
+      const itemStart = segmentStart + kwEnd + segment.slice(kwEnd).trimEnd().length - list[1].length;
+      matches.push({ start: itemStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(itemStart, parenEnd), caption: list[1].replace(/^«|»$/g, '') });
+      continue;
+    }
     const caption = countdownCaption(segment.slice(0, kwMatch.index), kwMatch[0], segment.slice(kwEnd));
     matches.push({ start: labelStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(labelStart, parenEnd), caption });
   }
