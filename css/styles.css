@@ -900,6 +900,48 @@ button.rank-icon:focus-visible { outline: var(--focus-ring); outline-offset: var
 .rank-icon.rank-icon-sm { --ri-size: 26px; font-size: var(--fs-micro); }
 .rank-icon.rank-icon-sm::after { inset: calc(var(--ri-pad) + 1.5px); }
 
+/* PD-123: a slow gold light draws a figure eight over the catalogue's tier buttons,
+ * and the pentagons — and only they — reflect it. One layer over the row, masked to
+ * the same pentagon the buttons are clipped to (`space` spreads n tiles with exactly
+ * the row's gap), blended with `screen`. The light is a dot inside two nested
+ * elements moving on transform only: .tg-x sweeps left-right, .tg-y up-down at twice
+ * the rate, a quarter-lap out of phase — that is the figure eight. */
+#f-tiers { position: relative; }
+.tier-glint {
+  --tg-size: 36px; --tg-gap: var(--s-2); --tg-period: 5s;
+  --tg-w: calc(var(--tg-n) * var(--tg-size) + (var(--tg-n) - 1) * var(--tg-gap));
+  --tg-ax: calc(var(--tg-w) / 2 - 10px);
+  --tg-ay: 9px;
+  --tg-ease: cubic-bezier(0.37, 0, 0.63, 1);   /* ease-in-out sine: a sweep that slows at the turns */
+  position: absolute; left: 0; top: 50%; z-index: 3;
+  width: var(--tg-w); height: var(--tg-size); margin-top: calc(var(--tg-size) / -2);
+  pointer-events: none; mix-blend-mode: screen;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,0 100,38 81,100 19,100 0,38'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,0 100,38 81,100 19,100 0,38'/%3E%3C/svg%3E");
+  -webkit-mask-size: var(--tg-size) var(--tg-size); mask-size: var(--tg-size) var(--tg-size);
+  -webkit-mask-repeat: space; mask-repeat: space;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+}
+.tg-x, .tg-y { position: absolute; inset: 0; will-change: transform; }
+.tg-x {
+  animation: tg-x var(--tg-period) var(--tg-ease) infinite alternate;
+  animation-delay: var(--tg-phase, 0ms);
+}
+.tg-y {
+  animation: tg-y calc(var(--tg-period) / 2) var(--tg-ease) infinite alternate;
+  animation-delay: calc(var(--tg-phase, 0ms) - var(--tg-period) / 4);
+}
+.tg-dot {
+  position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--hope-soft) 62%, transparent) 0%,
+    color-mix(in srgb, var(--hope) 30%, transparent) 38%,
+    transparent 70%);
+}
+@keyframes tg-x { from { transform: translateX(calc(var(--tg-ax) * -1)); } to { transform: translateX(var(--tg-ax)); } }
+@keyframes tg-y { from { transform: translateY(calc(var(--tg-ay) * -1)); } to { transform: translateY(var(--tg-ay)); } }
+@media (prefers-reduced-motion: reduce) { .tier-glint { display: none; } }
+
 /* The close and add-to-list buttons in the card header already spread their hit
  * area under the space around them, but the tier pills sit shoulder to
  * shoulder, so theirs stops dead at the neighbour — 38px on a phone. Growing
