@@ -37,6 +37,9 @@ const DarkheartView = (function () {
   /* `dieInput` holds a dice field's typed text only while it is not a valid entry ({ text, error }, BUG-DHF-306): storage never
    * sees it, the field and its error survive a re-render, a reload starts from the stored (valid or blank) value. */
   function freshUi() { return { confirm: null, confirmFrom: null, menuOpen: false, penalty: 'fd', gainFear: true, dieInput: {}, restWhisper: true, restFear: true, manualFear: '', manualFd: '', manualOpen: false, npcOpen: false, encOpen: false, partyOpen: false, helpOpen: false, restOpen: false, sceneSig: '', cycled: null, landedKey: null }; }
+  /* Whether the result panel has been painted once since the view mounted: a reload shows the standing result without
+   * replaying its arrival. Not part of ui, which the confirming actions rebuild. */
+  let previewPainted = false;
   const fill = (key, vars) => Object.keys(vars).reduce((txt, k) => txt.split('{' + k + '}').join(String(vars[k])), t(key));
 
   /* ---------------- icons (inline, currentColor) ---------------- */
@@ -400,10 +403,11 @@ const DarkheartView = (function () {
    * The preview is rebuilt on every keystroke and every choice, so this runs only when the roll itself (the three dice and
    * the Forest Difficulty it was made against) is not the one already shown — a radio, a language switch or a re-render
    * never replays it. The classes sit on freshly built nodes, so each plays exactly once. Presentation only. */
-  function landResult(el, p) {
-    const key = [p.hope, p.fear, p.modifier, p.difficulty].join('/');
+  function landResult(el, p, quiet, kind) {
+    const key = [kind || 'roll', p.hope, p.fear, p.modifier, p.difficulty, p.n].join('/');
     if (key === ui.landedKey) return;
     ui.landedKey = key;
+    if (quiet) return;   // the first paint of this panel (a reload, a language switch's fresh view): the result is already there, it does not arrive
     el.querySelector('.dh-result-math strong')?.classList.add('is-landing');
     el.querySelector('.dh-result-badges')?.classList.add('is-landing');
     if (p.rolledWith === 'critical') el.querySelector('.dh-result')?.classList.add('is-critical');
@@ -414,8 +418,11 @@ const DarkheartView = (function () {
     const el = region('preview');
     if (!el) return;
     const s = S();
+    const quiet = !previewPainted;
+    previewPainted = true;
     if (s.phase === 'arrived' && s.arrival) {
       patch(el, arrivedHtml(s));
+      landResult(el, s.arrival, quiet, 'arrived');
       const m = el.querySelector('.dh-manual');
       if (m) m.addEventListener('toggle', () => { ui.manualOpen = m.open; });
       const d = el.querySelector('#dh-rest-disc');
@@ -451,7 +458,7 @@ const DarkheartView = (function () {
       patch(el, `${head}<p class="dh-result-line"><span class="dh-result-badges">${rollBadge(p)}</span><strong>${esc(t('dh_retreat_escaped'))}</strong></p></div>
         ${gain ? `<div class="dh-changes"><label class="dh-check"><input type="checkbox" data-dh-gainfear${ui.gainFear ? ' checked' : ''}> ${esc(t('dh_gain_fear'))}</label>${sim.ok && sim.state.fear !== s.fear ? changesHtml('proposed', [`${esc(t('dh_gm_fear'))} ${s.fear} → <strong>${sim.state.fear}</strong>`]) : ''}</div>` : ''}
         <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="retreat-escape">${I.arrive}<span>${esc(t('dh_return_bastion'))}</span></button>${cancel}`);
-      landResult(el, p);
+      landResult(el, p, quiet);
       return;
     }
     const choices = { penalty: ui.penalty, gainFear: ui.gainFear };
@@ -483,7 +490,7 @@ const DarkheartView = (function () {
       ${fdLine}
       <button type="button" class="btn btn-primary dh-confirm-btn" data-dh-act="${retreat ? 'retreat-fail' : 'confirm'}"${s.trapped ? ' disabled' : ''}>${I.arrive}<span>${esc(t(retreat ? 'dh_retreat_enter_adjacent' : 'dh_confirm_arrival'))}</span></button>
       ${retreat ? `<p class="dh-hint">${esc(t('dh_retreat_failed_hint'))}</p>` : ''}${cancel}`);
-    landResult(el, p);
+    landResult(el, p, quiet);
   }
 
   function restHtml(s) {
@@ -1320,7 +1327,7 @@ const DarkheartView = (function () {
     host = el;
     deps = dependencies;
     ui = keptUi || freshUi();
-    if (!remount) idleArtId = null;
+    if (!remount) { idleArtId = null; previewPainted = false; }
     mountToken += 1;
     host.innerHTML = `
       <div class="dh-page">
