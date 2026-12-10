@@ -42,6 +42,8 @@ const DarkheartView = (function () {
   let previewPainted = false;
   /** The counter values last painted in the hero, to tell a change from a repaint. */
   const countersPainted = {};
+  /** The id of the scene last painted, to tell a newly dealt scene from a repaint of the same one. */
+  let lastScenePainted = null;
   const fill = (key, vars) => Object.keys(vars).reduce((txt, k) => txt.split('{' + k + '}').join(String(vars[k])), t(key));
 
   /* ---------------- icons (inline, currentColor) ---------------- */
@@ -276,6 +278,12 @@ const DarkheartView = (function () {
       const was = countersPainted[kind], now = painted[kind];
       if (typeof was === 'number' && typeof now === 'number' && was !== now) {
         region('counters')?.querySelector(`#dh-${kind}-val`)?.classList.add(now > was ? 'tick-up' : 'tick-down');
+        // Forest Difficulty crossing into danger (25) or the trap (30) is announced once, by a ring pulse around the counter
+        // (the text flag and the colour stay: this is only the moment of crossing, never a standing blink).
+        if (kind === 'fd' && now > was && now >= 25) {
+          const alarm = now >= X.FD_TRAPPED && was < X.FD_TRAPPED ? 'is-alarm-trapped' : was < 25 ? 'is-alarm' : '';
+          if (alarm) region('counters')?.querySelector('.dh-counter--fd')?.classList.add(alarm);
+        }
       }
       countersPainted[kind] = now;
     });
@@ -805,6 +813,16 @@ const DarkheartView = (function () {
       </section>` : '';
     const guidance = '<div id="dh-gm">' + guidanceHtml(scene, env, outcome, entry) + '</div>';
     const leftOut = !parts.whole && parts.leftOut.length ? `<p class="dh-hint"><strong>${esc(t('dh_left_out'))}:</strong> ${esc(parts.leftOut.map(n => { const f = (env.features || []).find(x => x.name && x.name.en === n); return f ? bi(f.name) : n; }).join(', '))}</p>` : '';
+    /* A different scene is dealt onto the table (a new roll, Regenerate): the scene area arrives with one short settle. The
+     * same scene repainting (a language switch, a Forest Difficulty change, a die typed) and the first paint stay still. */
+    const dealt = lastScenePainted !== null && lastScenePainted !== scene.id;
+    lastScenePainted = scene.id;
+    if (dealt) {
+      el.classList.remove('is-dealt');
+      void el.offsetWidth;
+      el.classList.add('is-dealt');
+      el.addEventListener('animationend', () => el.classList.remove('is-dealt'), { once: true });
+    }
     setRegion('scene', `
       <header class="dh-scene-head">
         <div class="dh-scene-headtext">
@@ -1340,7 +1358,7 @@ const DarkheartView = (function () {
     host = el;
     deps = dependencies;
     ui = keptUi || freshUi();
-    if (!remount) { idleArtId = null; previewPainted = false; Object.keys(countersPainted).forEach(k => delete countersPainted[k]); }
+    if (!remount) { idleArtId = null; previewPainted = false; lastScenePainted = null; Object.keys(countersPainted).forEach(k => delete countersPainted[k]); }
     mountToken += 1;
     host.innerHTML = `
       <div class="dh-page">

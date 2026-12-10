@@ -875,8 +875,32 @@ function showToast(message, kind = 'success', durationMs = 3200) {
   toast.innerHTML = `${kind === 'error' ? ICON_ALERT : kind === 'removed' ? ICON_MINUS : ICON_CHECK}<span></span>`;
   toast.querySelector('span').textContent = message;
   stack.appendChild(toast);
-  const timer = setTimeout(() => toast.remove(), durationMs);
+  const timer = setTimeout(() => removeToast(toast), durationMs);
   return { el: toast, timer };
+}
+
+/** A toast leaves the way it came: it fades, then the ones around it slide into the
+ * gap (FLIP: measured, removed, then animated from where they were). Plain removal
+ * when motion is off. */
+function removeToast(toast) {
+  if (!toast.isConnected) return;
+  const stack = toast.parentElement;
+  if (!motionAllowed() || typeof Element.prototype.animate !== 'function') { toast.remove(); return; }
+  toast.classList.add('is-leaving');
+  let gone = false;
+  const collapse = () => {
+    if (gone || !toast.isConnected) return;
+    gone = true;
+    const siblings = [...stack.children].filter(s => s !== toast);
+    const before = new Map(siblings.map(s => [s, s.getBoundingClientRect().top]));
+    toast.remove();
+    siblings.forEach(s => {
+      const delta = before.get(s) - s.getBoundingClientRect().top;
+      if (delta) s.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+    });
+  };
+  toast.addEventListener('animationend', collapse, { once: true });
+  setTimeout(collapse, 400);   // belt to the animationend braces
 }
 
 /* Longer than the default toast: this warning matters more than a routine
@@ -1539,10 +1563,22 @@ function morphAllowed() {
  * element, one Web Animation on transform/opacity, gone at the end; nothing when
  * motion is off or the ribbon is not on screen (the player page has none). */
 function flyToLists(fromEl) {
-  const ribbon = document.getElementById('btn-lists');
-  if (!fromEl || !ribbon || !motionAllowed() || typeof Element.prototype.animate !== 'function') return;
+  flyGlyph(fromEl, document.getElementById('btn-lists'), ICON_BOOKMARK, () => {
+    const target = document.getElementById('btn-lists');
+    if (!target) return;
+    target.classList.remove('receive');
+    void target.offsetWidth;
+    target.classList.add('receive');
+    target.addEventListener('animationend', () => target.classList.remove('receive'), { once: true });
+  });
+}
+
+/** One gold glyph flies from `fromEl` to `toEl`, then `onLand()` runs. The shared
+ * mechanism of the add-to-list and add-to-Prep flights (PD-120, PD-121). */
+function flyGlyph(fromEl, toEl, glyphSvg, onLand) {
+  if (!fromEl || !toEl || !motionAllowed() || typeof Element.prototype.animate !== 'function') return;
   const a = fromEl.getBoundingClientRect();
-  const b = ribbon.getBoundingClientRect();
+  const b = toEl.getBoundingClientRect();
   if (!a.width || !b.width) return;
   const size = 22;
   const x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 2 - size / 2;
@@ -1551,7 +1587,7 @@ function flyToLists(fromEl) {
   const chip = document.createElement('div');
   chip.className = 'list-flight';
   chip.setAttribute('aria-hidden', 'true');
-  chip.innerHTML = ICON_BOOKMARK;
+  chip.innerHTML = glyphSvg;
   chip.style.cssText = `left:${x0}px;top:${y0}px;width:${size}px;height:${size}px`;
   document.body.appendChild(chip);
   const flight = chip.animate([
@@ -1559,22 +1595,83 @@ function flyToLists(fromEl) {
     { transform: `translate(${dx * 0.35}px, ${dy * 0.35 - 36}px) scale(1.25)`, opacity: 1, offset: 0.4 },
     { transform: `translate(${dx}px, ${dy}px) scale(0.55)`, opacity: 0.85, offset: 1 },
   ], { duration: 560, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' });
-  const land = () => {
-    chip.remove();
-    const target = document.getElementById('btn-lists');
-    if (!target) return;
-    target.classList.remove('receive');
-    void target.offsetWidth;
-    target.classList.add('receive');
-    target.addEventListener('animationend', () => target.classList.remove('receive'), { once: true });
-  };
+  const land = () => { chip.remove(); if (onLand) onLand(); };
   flight.finished.then(land, () => chip.remove());
+}
+
+/** A card has just joined the Session Prep: its new tile in the central list
+ * flashes once, and a glyph flies to it from the control that added it. The tile
+ * is found after the list was rebuilt; nothing when it is not on screen. */
+function celebratePrepAdd(kind, id, fromEl) {
+  const abbr = { environments: 'env', adversaries: 'adv', items: 'item' }[kind];
+  const tile = abbr && document.querySelector(`#prep-central-${abbr}-list .prep-sel[data-sel-id="${CSS.escape(id)}"]`);
+  if (!tile) return;
+  const flash = () => {
+    tile.classList.remove('is-new');
+    void tile.offsetWidth;
+    tile.classList.add('is-new');
+    tile.addEventListener('animationend', () => tile.classList.remove('is-new'), { once: true });
+  };
+  if (fromEl && motionAllowed()) flyGlyph(fromEl, tile, ICON_CHECKLIST, flash);
+  else flash();
 }
 
 function cardOnScreen(card) {
   if (!card || !card.isConnected) return false;
   const r = card.getBoundingClientRect();
   return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+}
+
+/** Reading a card at another tier changes its numbers (damage dice, check DCs).
+ * Only the words that are new and carry a digit come in out of the haze: a short
+ * blue-tinted blur that sharpens, one after another (the "text arriving" look of
+ * streamed chat replies: per-word spans, opacity + blur keyframes). One-shot CSS
+ * on a handful of inline spans; the stylesheet's reduced-motion rule squashes it.
+ * Presentation only: the text, the dice and the countdowns are untouched. */
+function fadeInChangedNumbers(root, beforeText) {
+  const known = new Set(beforeText.split(/\s+/));
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) texts.push(n);
+  let index = 0;
+  texts.forEach(node => {
+    const parts = node.nodeValue.split(/(\s+)/);
+    if (!parts.some(p => p && /\d/.test(p) && !known.has(p))) return;
+    const frag = document.createDocumentFragment();
+    parts.forEach(p => {
+      if (p && /\d/.test(p) && !known.has(p)) {
+        const span = document.createElement('span');
+        span.className = 'tier-in';
+        span.style.animationDelay = Math.min(index++, 8) * 45 + 'ms';
+        span.textContent = p;
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(p));
+      }
+    });
+    node.replaceWith(frag);
+  });
+}
+
+/** Runs `mutate()` (a DOM change that opens or closes something) as one named
+ * morph between `fromEl` and whatever `pickTarget()` returns afterwards, or plainly
+ * when motion is off or `fromEl` is not on screen. Same contract as the card morph:
+ * the name sits on two elements for one transition only. */
+function morphThrough(fromEl, mutate, pickTarget) {
+  if (!fromEl || !morphAllowed() || !cardOnScreen(fromEl)) { mutate(); return; }
+  fromEl.style.viewTransitionName = MORPH_NAME;
+  let target = null;
+  const transition = document.startViewTransition(() => {
+    fromEl.style.viewTransitionName = '';
+    mutate();
+    target = pickTarget();
+    if (target && cardOnScreen(target)) target.style.viewTransitionName = MORPH_NAME;
+  });
+  const done = () => {
+    if (target) target.style.viewTransitionName = '';
+    fromEl.style.viewTransitionName = '';
+  };
+  transition.finished.then(done, done);
 }
 
 function cardForEnv(envId) {
@@ -2288,6 +2385,8 @@ function initCatalogGridObserver() {
   else window.addEventListener('resize', onResize);
 }
 
+let lastResultCount = null;
+
 function renderGrid() {
   const el = document.getElementById('grid-wrap');
   const total = currentEnvs().length;
@@ -2296,7 +2395,14 @@ function renderGrid() {
   syncFiltersToUrl();
 
   const countBar = document.getElementById('result-count');
-  countBar.innerHTML = `${t('count_showing').replace('{n}', list.length).replace('{total}', total)}` +
+  /* The number that says how many match turns over when a filter changes it (up for
+   * more, down for fewer), like the counters elsewhere; still on a first paint and
+   * when the page itself changed (another route, another list). */
+  const countKey = state.route.name + ':' + (state.route.id || '');
+  const countDir = lastResultCount && lastResultCount.key === countKey && lastResultCount.n !== list.length
+    ? (list.length > lastResultCount.n ? 'tick-up' : 'tick-down') : '';
+  lastResultCount = { key: countKey, n: list.length };
+  countBar.innerHTML = `${t('count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}` +
     (hasActiveFilters() && list.length ? `<button id="clear-filters-btn">${t('clear_filters')}</button>` : '');
   const clearBtn = document.getElementById('clear-filters-btn');
   if (clearBtn) clearBtn.addEventListener('click', clearAllFilters);
@@ -4477,10 +4583,17 @@ function bindAdvToolbarControls() {
  * (same primitive openItemDetail() above uses) rather than duplicating that
  * lifecycle; styled as its own small card rather than reusing
  * .loot-modal's share/craft/copy chrome, none of which applies here. */
-function openAdversaryArtOverlay(advId) {
+async function openAdversaryArtOverlay(advId, fromEl = null) {
   const adv = state.prepCatalog.adversaryById.get(advId);
   if (!adv || !adv.art) return;
   const name = spName(adv);
+  /* The picture grows out of its thumbnail (PD-121), so it must have a size when
+   * the morph begins: decoded first, but never waited for longer than a blink. */
+  if (fromEl && morphAllowed()) {
+    const pre = new Image();
+    pre.src = adv.art.full;
+    await Promise.race([pre.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
+  }
 
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay adv-art-overlay';
@@ -4497,7 +4610,11 @@ function openAdversaryArtOverlay(advId) {
                 data-tip="${escapeAttr(t('copy_image'))}" aria-label="${escapeAttr(t('copy_image'))}">${ITEM_IMAGE_ICON}</button>
       </p>
     </div>`;
-  document.body.appendChild(overlay);
+  let teardown = () => {};
+  morphThrough(fromEl, () => {
+    document.body.appendChild(overlay);
+    teardown = registerOverlay(overlay, close);
+  }, () => overlay.querySelector('.adv-art-media'));
 
   const media = overlay.querySelector('.adv-art-media');
   // A picture that failed to load takes its copy button with it: there is
@@ -4507,8 +4624,16 @@ function openAdversaryArtOverlay(advId) {
     overlay.querySelector('.adv-art-copy')?.remove();
   });
 
-  const teardown = registerOverlay(overlay, close);
-  function close() { overlay.remove(); teardown(); }
+  /* Closing folds the picture back into the thumbnail it came from, when that is
+   * still on screen (a re-render of the page may have replaced it: look it up again). */
+  let closed = false;
+  function close() {
+    if (closed) return;
+    closed = true;
+    const thumb = fromEl && fromEl.isConnected ? fromEl
+      : document.querySelector(`[data-sp-open-adv-art="${CSS.escape(advId)}"]`);
+    morphThrough(overlay.querySelector('.adv-art-media'), () => { overlay.remove(); teardown(); }, () => thumb);
+  }
 
   overlay.querySelector('.adv-art-close').addEventListener('click', close);
   overlay.querySelector('.adv-art-copy').addEventListener('click', () => copyItemImage(adv.art.full, name));
@@ -6449,6 +6574,7 @@ function bindPrepDelegation(el) {
       const env = allEnvs().find(e => e.id === envId);
       if (env) updatePrepToggleLabel('data-sp-toggle-env', envId, envCb.checked, envName(env));
       syncEnvPrepControls();
+      if (wanted) celebratePrepAdd('environments', envId, envCb);
       return;
     }
     const advCb = e.target.closest('[data-sp-toggle-adv]');
@@ -6462,6 +6588,7 @@ function bindPrepDelegation(el) {
       refreshCentralAdversaries();
       const adv = state.prepCatalog.adversaryById.get(advId);
       if (adv) updatePrepToggleLabel('data-sp-toggle-adv', advId, advCb.checked, spName(adv));
+      if (wanted) celebratePrepAdd('adversaries', advId, advCb);
       return;
     }
     const itemCb = e.target.closest('[data-sp-toggle-item]');
@@ -6477,6 +6604,7 @@ function bindPrepDelegation(el) {
       if (card) card.classList.toggle('is-selected', itemCb.checked);
       const item = itemById(itemId);
       if (item) updatePrepToggleLabel('data-sp-toggle-item', itemId, itemCb.checked, itemField(item, 'name'));
+      if (wanted) celebratePrepAdd('items', itemId, itemCb);
     }
   });
 
@@ -6523,7 +6651,7 @@ function bindPrepDelegation(el) {
     }
 
     const openAdvArt = e.target.closest('[data-sp-open-adv-art]');
-    if (openAdvArt) { openAdversaryArtOverlay(openAdvArt.dataset.spOpenAdvArt); return; }
+    if (openAdvArt) { openAdversaryArtOverlay(openAdvArt.dataset.spOpenAdvArt, openAdvArt); return; }
 
     const openEnv = e.target.closest('[data-sp-open-env]');
     if (openEnv) { navigate(envHash(openEnv.dataset.spOpenEnv, state.route)); return; }
@@ -7532,8 +7660,11 @@ function openDetailOverlay(envId, carry = null) {
       const text = formula ? EnvTierUtils.substituteTier(raw, viewTier) : raw;
       if (node._renderedTier === viewTier) return;
       if (node._renderedTier !== undefined && !formula && !hasDamageRoll(text) && !hasCheckDC(text)) return;
+      const rereading = node._renderedTier !== undefined;
+      const before = rereading ? node.textContent : '';
       node._renderedTier = viewTier;
       renderFeatureBody(node, text, formula ? null : retier);
+      if (rereading) fadeInChangedNumbers(node, before);
     });
     pruneCountdownOverlays();
   }
@@ -7548,7 +7679,14 @@ function openDetailOverlay(envId, carry = null) {
     // annotated: there is no original to set it against.
     if (difficultyValueEl) {
       const annotate = overridden && difficultyScales(env);
-      difficultyValueEl.textContent = String(retierDifficulty(env, viewTier));
+      const nextDifficulty = String(retierDifficulty(env, viewTier));
+      const difficultyChanged = difficultyValueEl.textContent !== '' && difficultyValueEl.textContent !== nextDifficulty;
+      difficultyValueEl.textContent = nextDifficulty;
+      if (difficultyChanged) {
+        difficultyValueEl.classList.remove('tier-in');
+        void difficultyValueEl.offsetWidth;
+        difficultyValueEl.classList.add('tier-in');
+      }
       if (annotate) {
         const from = EnvTierUtils.nearestNativeTier(env, viewTier);
         difficultyValueEl.dataset.tip =

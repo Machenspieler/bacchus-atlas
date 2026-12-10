@@ -2025,3 +2025,16 @@ Where: `js/app.js`, `js/prep-utils.js`, `js/list-utils.js`, `js/route-utils.js`,
 2. **Web Animations and View Transitions ask `motionAllowed()` first** (off under the system's reduced motion and the "Static effects" preference, PD-076); the stylesheet's own animations are squashed by the global reduced-motion rule instead.
 3. **The Darkheart hero counters turn over** (Forest Difficulty, GM Fear, the two quest countdowns): `tick-up` / `tick-down`, the countdown tracker's keyframes, only when the number differs from the one last painted — never on a first paint, a reload or an unrelated re-render.
 4. **Considered and not done:** a sticky filter bar shadow (already exists, `data-stuck`), a drawn-on logo (the logo is a PNG), a skeleton-to-catalogue fade (the loading shell is deliberately static).
+
+## PD-121: Second motion pass — art morph, tier numbers, counts, toasts, Prep, scenes, sections
+
+All one-shot, user-triggered, compositor-friendly (`transform`/`opacity`, one short `filter: blur` on a handful of inline spans, one short height transition), gated by `motionAllowed()` where they use Web Animations / View Transitions, squashed by the stylesheet's reduced-motion rule otherwise. None changes data, rules or storage.
+
+1. **Adversary artwork grows out of its thumbnail** (`morphThrough()` + `openAdversaryArtOverlay(advId, fromEl)`), and folds back into it on close. Same View Transitions contract as the card morph (PD-117): the name sits on two elements for one transition; the picture is decoded first (never waited for longer than 300 ms).
+2. **Reading a card at another tier** brings the changed numbers (damage dice, check DCs, the Difficulty) in out of a short blue-teal haze: per-word spans, opacity + blur keyframes, staggered 45 ms, cap 8 (`fadeInChangedNumbers()`, `.tier-in`) — the "text arriving" look of streamed chat replies. Only new words that contain a digit; never the first paint of a card.
+3. **The "Showing N of M" number turns over** when a filter changes it (`.count-n`); still on a first paint and when the page itself changed.
+4. **Toasts leave** by fading, then the others slide into the gap (`removeToast()`, FLIP).
+5. **A card added to the Session Prep** (checkbox in the environment / adversary / item pickers) flies a glyph to its new tile in the central list, which flashes gold once (`celebratePrepAdd()`; `flyGlyph()` is shared with the add-to-list flight).
+6. **A newly dealt Darkheart scene** (a different `scene.id`) settles onto the table (`#dh-scene.is-dealt`); a repaint of the same scene, a language switch or the first paint stay still.
+7. **Forest Difficulty crossing 25 (danger) or 30 (trapped)** pulses a ring around its counter once (twice at the trap) — the moment of crossing only; the flag text and colour remain the standing state.
+8. **Adversary blocks and story seeds open and close smoothly** where the browser supports `interpolate-size` and `::details-content` (`@supports`); scoped to those two classes, never every `<details>`. It is the one height animation (180 ms, one subtree); elsewhere the sections snap as before.

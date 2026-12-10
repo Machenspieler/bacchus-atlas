@@ -506,6 +506,14 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
 @keyframes ribbon-receive {
   0% { transform: rotate(0); } 30% { transform: rotate(3deg); } 60% { transform: rotate(-1.6deg); } 85% { transform: rotate(0.6deg); } 100% { transform: rotate(0); }
 }
+/* A card that has just joined the Session Prep (js celebratePrepAdd): one gold flash
+ * around its new tile. A pre-painted ring whose opacity alone is animated. */
+.prep-sel.is-new { position: relative; }
+.prep-sel.is-new::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--hope), 0 0 16px 3px var(--hope-glow);
+  opacity: 0; animation: dice-max-flash 800ms var(--ease-out) both;
+}
 /* The flying bookmark: a gold glyph over everything, never interactive. */
 .list-flight {
   position: fixed; z-index: 400; pointer-events: none; color: var(--hope-soft);
@@ -1270,6 +1278,27 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
 .toast span { white-space: pre-line; min-width: 0; overflow-wrap: anywhere; }
 .toast.is-error svg { color: var(--fear-soft); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Leaving (js removeToast): fades and drifts a little, then its neighbours close the gap. */
+.toast.is-leaving { animation: toast-out var(--t-base) var(--ease-out) both; pointer-events: none; }
+@keyframes toast-out { to { opacity: 0; transform: translateY(6px); } }
+/* Expandable sections of a card (adversary stat blocks, story seeds, traversal rules) open and
+ * close smoothly where the browser can animate to `auto` (interpolate-size) and exposes the
+ * content part (::details-content); elsewhere they snap open exactly as before. The one place
+ * a height is animated: short (--t-base), one subtree, only on a click. Scoped to those two
+ * classes on purpose, never every <details>. A card rebuilt in place (language switch) sets
+ * `open` before its first style pass, so it never replays. */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  .adversary-block, .story-seeds { interpolate-size: allow-keywords; }
+  .adversary-block::details-content, .story-seeds::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size var(--t-base) var(--ease-out), content-visibility var(--t-base) allow-discrete;
+  }
+  .adversary-block[open]::details-content, .story-seeds[open]::details-content { block-size: auto; }
+}
+/* The number in "Showing N of M" turns over when a filter changes it (js renderGrid). */
+.count-n { display: inline-block; }
+.count-n.tick-up   { animation: count-tick-up 220ms var(--ease-out) both; }
+.count-n.tick-down { animation: count-tick-down 220ms var(--ease-out) both; }
 /* Toasts stack out of the same corner the back-to-top button claims, and they
  * outrank it, so while the button is up they start above it instead of landing
  * on it. Scoped to the wide layout: below 640px the stack moves to the top of
@@ -1415,6 +1444,15 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 .modal-overlay.is-closing { animation: overlay-out var(--t-base) var(--ease-out) both; }
 .modal-overlay.is-closing .modal {
   animation: modal-out var(--t-base) var(--ease-out) both; pointer-events: none;
+}
+/* A number that changed because the card is read at another tier comes in out of a
+ * blue haze (js fadeInChangedNumbers): opacity + a short blur, tinted with the
+ * teal "reference" colour for the first beat. Inline span, one-shot. */
+.tier-in { display: inline-block; animation: tier-in 520ms var(--ease-out) both; }
+@keyframes tier-in {
+  0%   { opacity: 0; filter: blur(6px); color: var(--teal-soft); }
+  60%  { opacity: 1; filter: blur(1px); color: var(--teal-soft); }
+  100% { opacity: 1; filter: blur(0); }
 }
 /* Card <-> detail morph (View Transitions, js/app.js syncDetailMorphed). The page
  * itself swaps instantly (no whole-page cross-fade); only the one named pair

@@ -84,6 +84,20 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
  * global count-tick-up / -down. A flex child, so it transforms. One-shot; the global reduced-motion rule squashes it. */
 .dh-counter-num.tick-up   { animation: count-tick-up 220ms var(--ease-out) both; }
 .dh-counter-num.tick-down { animation: count-tick-down 220ms var(--ease-out) both; }
+/* Forest Difficulty crossing into danger (25) or the trap (30), once (js renderStatus): a ring pulse around the counter, a
+ * pre-painted layer whose opacity alone is animated; the trap pulses twice. The flag text and the colour are the standing
+ * state, this is only the moment. The global reduced-motion rule squashes it. */
+.dh-counter--fd.is-alarm, .dh-counter--fd.is-alarm-trapped { position: relative; }
+.dh-counter--fd.is-alarm::after, .dh-counter--fd.is-alarm-trapped::after {
+  content: ""; position: absolute; inset: -4px -6px; border-radius: var(--r-md); pointer-events: none;
+  box-shadow: 0 0 0 2px var(--fear), 0 0 16px 3px var(--fear-tint); opacity: 0;
+  animation: dh-alarm 650ms var(--ease-out) both;
+}
+.dh-counter--fd.is-alarm-trapped::after { animation-iteration-count: 2; }
+@keyframes dh-alarm { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+/* A newly dealt scene settles onto the table (js renderScene): a short rise with a hair of tilt. */
+#dh-scene.is-dealt { animation: dh-deal 360ms var(--ease-out) both; }
+@keyframes dh-deal { from { opacity: 0; transform: translateY(14px) rotate(-0.6deg); } to { opacity: 1; transform: none; } }
 .dh-counter--fd .dh-counter-num { color: var(--hope-soft); }
 .dh-counter--fd.is-danger .dh-counter-num, .dh-counter--fd.is-trapped .dh-counter-num { color: var(--fear-soft); }
 /* BUG-DHF-513 (WCAG 1.4.1): danger is also a sign and a word beside the caption, not only the digits' colour. */
