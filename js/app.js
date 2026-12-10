@@ -1554,19 +1554,6 @@ function motionAllowed() {
   return !(typeof MotionPref !== 'undefined' && MotionPref.isStatic(pref, reduced)) && !reduced;
 }
 
-/** The catalogue's tier buttons catch a slow gold light that draws a figure eight
- * over the row (PD-123). One masked layer, two nested transform animations (x runs
- * at half the rate of y), so it costs one small compositor layer. The phase comes
- * from the clock because the toolbar is rebuilt on every tier click and the light
- * must carry on from where it was, not restart. Absent under reduced motion /
- * "Static effects" (`motionAllowed()`). */
-const TIER_GLINT_LAP_MS = 10000;   // one full figure eight; keep in step with --tg-period (5s) in styles.css
-function tierGlintHtml(count) {
-  if (!count || !motionAllowed()) return '';
-  const phase = -Math.round(performance.now() % TIER_GLINT_LAP_MS);
-  return `<span class="tier-glint" aria-hidden="true" style="--tg-n:${count};--tg-phase:${phase}ms"><span class="tg-x"><span class="tg-y"><span class="tg-dot"></span></span></span></span>`;
-}
-
 function morphAllowed() {
   return typeof document.startViewTransition === 'function' && motionAllowed();
 }
@@ -2052,7 +2039,6 @@ function renderToolbar() {
         <div class="field">
           <div class="rank-pills field-control" id="f-tiers" role="group" aria-label="${t('filter_tier')}">
             ${usedTiers.map(tier => `<button type="button" class="rank-icon ${state.filters.tiers.has(tier) ? 'active' : ''}" data-tier="${tier}" aria-pressed="${state.filters.tiers.has(tier)}" aria-label="${t('tier_label')} ${tier}"><span>${tier}</span></button>`).join('')}
-            ${tierGlintHtml(usedTiers.length)}
           </div>
         </div>` : ''}
         ${types.length || showRegionPill || showStormPill ? `

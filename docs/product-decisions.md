@@ -2050,14 +2050,3 @@ Amends PD-117 (which wrote it for the catalogue only). The control the reader pr
 1. **Environment cards** from the catalogue and a list (`catalog`, `list`), the Session Prep (picker row or selected tile, `prep`) and the Darkheart scene's "Open environment" link (`darkheart`). On close the card folds into the environment's own tile when it is on screen (a catalogue card, or its selected tile on the Prep), else into the control it came from.
 2. **Item cards** opened from the Prep (icon, row, selected tile) or from an item button inside a card's text: the same morph, for the reader's own dismissal (×, backdrop, Escape); the craft chain and a restack stay plain.
 3. **Not on the Journey map** (`journey`, and the player map): its WebGL canvases make a full-page snapshot the one place the cost is not negligible; a card opened there opens as before. Revisit only with a measurement.
-
-## PD-123: A slow gold light over the catalogue's tier buttons (prototype)
-
-The first **standing** decorative animation on the site — every earlier one (PD-117, PD-120–122) is one-shot and answers an action — so it is recorded as an exception, not a new pattern. Owner request 2026-12-10; a prototype, to be kept or removed after living with it.
-
-1. **What it is.** A soft gold light draws a figure eight over the tier row of the catalogue toolbar (`#f-tiers`); the four pentagons, and only they, catch it (`mix-blend-mode: screen` through a mask of the same pentagon the buttons are clipped to). 10 s a lap. `tierGlintHtml()` in `js/app.js`, `.tier-glint` in `css/styles.css`.
-2. **Cost.** One absolutely-positioned layer; the light is moved by two nested `transform` animations (x at half the rate of y, a quarter lap apart — that is the figure eight), so nothing is repainted per frame and no button's `filter` is touched. It never runs where the row is `display: none` (the collapsed phone filters).
-3. **It never restarts.** The toolbar is rebuilt on every tier click, so the phase is taken from the clock (`performance.now() % 10 s` as a negative `animation-delay`); the light carries on where it was (checked: ≤ 80 ms drift).
-4. **Off** under the system's reduced motion (the markup is not written at all) and under the "Static effects" device preference, PD-076 (`motionAllowed()`); no still frame is drawn instead.
-5. **Scope.** The catalogue toolbar's tier buttons only. Not the card's tier pills, the Prep's tier filters, or the badges on cards — those are `rank-icon-sm` and either carry the "viewing at tier" meaning or sit in lists of hundreds.
-6. **Gold keeps its meaning.** The light is faint and sweeps the whole row, selected or not, so it is read as a sheen of the metal, not as selection (`aria-pressed` and the solid gold face still carry that).
