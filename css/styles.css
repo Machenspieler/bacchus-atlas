@@ -1874,20 +1874,34 @@ ol.feature-bullets { list-style: decimal; }
   position: fixed; z-index: 220;
   right: calc(var(--s-5) + env(safe-area-inset-right));
   bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
-  display: flex; flex-direction: column-reverse; align-items: flex-end; gap: var(--s-3);
+  /* stretch: trackers of different widths (a named one is wider) share the
+   * widest one's width, so the stack keeps one straight left edge. */
+  display: flex; flex-direction: column-reverse; align-items: stretch; gap: var(--s-3);
 }
 .countdown-overlay {
   position: relative;
   background: var(--ink-card); border: 1px solid var(--teal);
   border-radius: var(--r-lg); padding: var(--s-4) var(--s-4) var(--s-3); box-shadow: var(--e-3);
-  text-align: center; min-width: 128px; animation: pop-in var(--t-base) var(--ease-enter);
+  text-align: center; min-width: 128px; max-width: 168px; animation: pop-in var(--t-base) var(--ease-enter);
 }
 .countdown-overlay-close { position: absolute; top: var(--s-1); right: var(--s-1); }
 .countdown-overlay-value {
   font-family: var(--font-mono); font-size: var(--fs-2xl); font-weight: 700; color: var(--teal-soft);
   line-height: var(--lh-2xl); margin-top: var(--s-1);
 }
+/* A named countdown's name under the number ("Отсчёт Прогресса"): the dice pop's
+ * notation recipe (mono micro, muted, badge tracking), secondary to the teal
+ * number. The tracker grows to at most 168px, so "Отсчёт Последствий" stays on
+ * one line; a longer name breaks into two balanced lines, never more. A bare
+ * countdown has no caption and keeps its old size. */
+.countdown-overlay-name {
+  font-family: var(--font-mono); font-size: var(--fs-micro); line-height: var(--lh-micro);
+  letter-spacing: var(--tracking-badge); color: var(--muted);
+  margin-top: var(--s-1); text-wrap: balance; overflow-wrap: break-word;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
 .countdown-overlay-actions { display: flex; gap: var(--s-2); justify-content: center; margin-top: var(--s-3); }
+.countdown-overlay-name + .countdown-overlay-actions { margin-top: var(--s-2); }
 .countdown-overlay-btn {
   --ib-size: 34px;
   font-family: var(--font-mono); font-size: var(--fs-md); font-weight: 700;

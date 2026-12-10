@@ -157,6 +157,18 @@ pair's label, and `countdownPairLabels()` names the buttons
 (`tests/countdown-parsing.test.js`). The data text is unchanged; the naming is done
 at render time. Other multi-value lists keep the keyword on the first button only.
 
+A **named** countdown also names its floating tracker: the name is shown small under
+the number, so two trackers open at once ("Progress" and "Consequence") can be told
+apart. `countdownCaption()` derives it at render time from the text itself, never
+stored: English names the countdown in front of the keyword (`a Progress Countdown (12)`
+→ "Progress Countdown", up to three capitalised words, sentence openers like "Start" /
+"The" excluded), Russian behind it, often declined (`Отсчётом Прогресса (10)` →
+«Отсчёт Прогресса»; the first name word is capitalised). A pair's buttons take their
+roles. A bare `Countdown (6)` / `Отсчёт (6)`, or anything that is not plainly a name
+(`countdowns: Yes (2d3)`, `Отсчёт достигает 5`), gets no caption and its tracker looks
+as before. Write a countdown's name next to the keyword, as above, and the tracker
+picks it up.
+
 ## Biome tagging
 
 Eleven biomes describe real terrain and always take priority over the two

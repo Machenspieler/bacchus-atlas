@@ -250,7 +250,12 @@ elsewhere in the app.
     `.dice-result-pop`) stay compact: `--r-sm`, tight padding, `--e-3`
     (tooltip is `--line-strong`; the hint and dice pop use a gold edge).
   - *Modals* (`.modal`, `.adv-art-modal-card`) use `--r-lg` + `--e-4`. The
-    countdown overlay keeps its teal frame as a semantic exception.
+    countdown overlay keeps its teal frame as a semantic exception. A named
+    countdown's tracker carries its name under the number
+    (`.countdown-overlay-name`: the dice pop's notation recipe — mono
+    `--fs-micro`, `--muted`, `--tracking-badge`; at most two balanced lines);
+    the tracker grows from 128px to at most 168px for it, a bare countdown keeps
+    the old size, and the stack stretches its trackers to one shared width.
   A new dropdown/popover joins family A by adding its selector to the grouped rule.
 - **Motion** has two timing tokens (`--t-fast` 120ms, `--t-base` 180ms,
   `--t-slow` 260ms) and two eases (`--ease-out`, `--ease-enter`). Prep

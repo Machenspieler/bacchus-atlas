@@ -12,7 +12,9 @@ const findCountdownMatches = new Function([
   pick(/const COUNTDOWN_KEYWORD_RE = .*;/, 'COUNTDOWN_KEYWORD_RE'),
   pick(/const COUNTDOWN_PAREN_RE = .*;/, 'COUNTDOWN_PAREN_RE'),
   pick(/const COUNTDOWN_ROLL_WORD_RE = .*;/, 'COUNTDOWN_ROLL_WORD_RE'),
+  pick(/const COUNTDOWN_EN_NOT_NAME_RE = .*;/, 'COUNTDOWN_EN_NOT_NAME_RE'),
   pick(/function findCountdownMatches\(text\) \{[\s\S]*?\r?\n\}/, 'findCountdownMatches()'),
+  pick(/function countdownCaption\(before, keyword, after\) \{[\s\S]*?\r?\n\}/, 'countdownCaption()'),
   pick(/function countdownPairLabels\(label, values\) \{[\s\S]*?\r?\n\}/, 'countdownPairLabels()'),
   'globalThis.__countdownPairLabels = countdownPairLabels;',
   'return findCountdownMatches;',
@@ -88,16 +90,16 @@ const countdownPairLabels = globalThis.__countdownPairLabels;
 test('a Challenge / Chase pair names both buttons by role in BOTH languages (BUG-CAT-470)', () => {
   const en = findCountdownMatches('To stem the tide of water, begin a Challenge Countdown (6, 5). If the PCs finish first.')[0];
   assert.deepEqual(countdownPairLabels(en.label, en.values), [
-    { text: 'Progress Countdown (6)', aria: 'Progress Countdown (6)' },
-    { text: 'Consequence Countdown (5)', aria: 'Consequence Countdown (5)' },
+    { text: 'Progress Countdown (6)', aria: 'Progress Countdown (6)', caption: 'Progress Countdown' },
+    { text: 'Consequence Countdown (5)', aria: 'Consequence Countdown (5)', caption: 'Consequence Countdown' },
   ]);
   const chase = findCountdownMatches('Chase Countdown (6, 3). If a PC sits upon the Throne.')[0];
   assert.equal(chase.start, 0);
   assert.deepEqual(countdownPairLabels(chase.label, chase.values).map(b => b.text), ['Progress Countdown (6)', 'Consequence Countdown (3)']);
   const ru = findCountdownMatches('Начните Отсчёт Испытания (6, 5). Если.')[0];
   assert.deepEqual(countdownPairLabels(ru.label, ru.values), [
-    { text: 'Отсчёт Прогресса (6)', aria: 'Отсчёт Прогресса (6)' },
-    { text: 'Отсчёт Последствий (5)', aria: 'Отсчёт Последствий (5)' },
+    { text: 'Отсчёт Прогресса (6)', aria: 'Отсчёт Прогресса (6)', caption: 'Отсчёт Прогресса' },
+    { text: 'Отсчёт Последствий (5)', aria: 'Отсчёт Последствий (5)', caption: 'Отсчёт Последствий' },
   ]);
   const ruChase = findCountdownMatches('Отсчёт Погони (6, 6).')[0];
   assert.deepEqual(countdownPairLabels(ruChase.label, ruChase.values).map(b => b.text), ['Отсчёт Прогресса (6)', 'Отсчёт Последствий (6)']);
@@ -113,4 +115,32 @@ test('other multi-size lists keep the keyword on the first button only', () => {
   ]);
   // a single size never takes the qualifier: "Chase " stays prose before "Countdown (6)"
   assert.equal(findCountdownMatches('A Chase Countdown (6).')[0].label, 'Countdown (6)');
+});
+
+const captionOf = text => findCountdownMatches(text).map(m => m.caption);
+
+test('a named countdown carries its own name for the floating tracker, in both languages', () => {
+  // English names it in front of the keyword, which the button itself leaves out
+  assert.deepEqual(captionOf('Start two dynamic countdowns: a Progress Countdown (12) to represent the work and a Consequence Countdown (10) to represent the risk.'),
+    ['Progress Countdown', 'Consequence Countdown']);
+  assert.deepEqual(captionOf('Activate a Dynamic Progress Countdown (8).'), ['Dynamic Progress Countdown']);
+  assert.deepEqual(captionOf('Progress Countdown (10). Then more.'), ['Progress Countdown']);
+  // Russian names it behind the keyword, often declined: the caption is nominative and capitalised
+  assert.deepEqual(captionOf('Определите цель и запустите два отсчёта: Отсчёт Прогресса (12), отражающий продвижение, и Отсчёт Последствий (10).'),
+    ['Отсчёт Прогресса', 'Отсчёт Последствий']);
+  assert.deepEqual(captionOf('Справьтесь с Отсчётом Прогресса (10).'), ['Отсчёт Прогресса']);
+  assert.deepEqual(captionOf('Завершите Отсчёт прогресса (6).'), ['Отсчёт Прогресса']);
+  assert.deepEqual(captionOf('Запустите Отсчёт Погони Верхом (6).'), ['Отсчёт Погони Верхом']);
+  assert.deepEqual(captionOf('Отсчёт Пожара (Цикл 4).'), ['Отсчёт Пожара']);
+});
+
+test('a bare or non-name countdown gets no caption, so its tracker looks as before', () => {
+  for (const s of [
+    'Start a Countdown (6).', 'Countdown (Loop 1d6).', 'The Countdown (4).', 'Начните Отсчёт (6).',
+    'When the Countdown reaches 5, the Party must make a Group Roll (4).',
+    'Use a Countdown die set to 3 (Loop 3).',
+    'Start three Countdowns, Defenders (4), Populace (4), and Infrastructure (4).',
+    'Запустите два отсчёта: «Да» (2d3) и «Нет» (2d3).',
+    'Используйте кубик Отсчёта d4, выставленную на 3 (Цикл 3).',
+  ]) assert.ok(captionOf(s).every(c => c === ''), s);
 });
