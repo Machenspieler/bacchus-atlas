@@ -1515,6 +1515,10 @@ function syncDetail() {
  * "Static effects" device preference) or the card is not on screen, this is
  * exactly syncDetail(). */
 let morphSourceCard = null;
+/* The card the open detail grew out of, kept for the closing morph: a random
+ * card has no tile of its own for the environment it dealt, so closing must go
+ * back to the card that was actually clicked, not look the environment up. */
+let morphOpenedFrom = null;
 const MORPH_NAME = 'env-card';
 
 function morphAllowed() {
@@ -1542,12 +1546,15 @@ function syncDetailMorphed(prevEnv) {
   const nextEnv = state.route.env;
   const opening = !prevEnv && !!nextEnv;
   const closing = !!prevEnv && !nextEnv;
+  const returnTo = closing ? morphOpenedFrom : null;
+  if (closing || opening) morphOpenedFrom = null;
   if (!(opening || closing) || !morphAllowed()) { syncDetail(); return; }
 
   let from = null;
   if (opening) {
     from = cardOnScreen(source) ? source : cardForEnv(nextEnv);
     if (!cardOnScreen(from)) { syncDetail(); return; }
+    morphOpenedFrom = from;
   } else {
     from = document.getElementById('detail-modal');
     if (!from) { syncDetail(); return; }
@@ -1557,7 +1564,8 @@ function syncDetailMorphed(prevEnv) {
   const transition = document.startViewTransition(() => {
     from.style.viewTransitionName = '';
     syncDetail();
-    target = opening ? document.getElementById('detail-modal') : cardForEnv(prevEnv);
+    target = opening ? document.getElementById('detail-modal')
+      : (cardOnScreen(returnTo) ? returnTo : cardForEnv(prevEnv));
     /* The card's own entrance (modal-in) must never run: it would replay the
      * moment the morph ends and read as a blink. is-rebuild switches it off for
      * the life of this card, not just for the transition. */
