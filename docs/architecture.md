@@ -33,7 +33,7 @@ js/potential-adversary-utils.js — Potential Adversaries parser + Prep recommen
 js/freshcutgrass-utils.js — FreshCutGrass encounter-URL encoder + supported-adversary gate (shared by env detail + Prep); loads after potential-adversary-utils.js, which it requires — the payload is pure ASCII (non-ASCII as JSON `\uXXXX` escapes) because FreshCutGrass decodes it as Latin-1; raw UTF-8 broke Will-O’-The-Wisps and Jack-O’-Lantern (2026-12-07)
 js/battle-points.js     — Battle Points arithmetic (pure)
 js/battle-points-ui.js  — Battle Points summary + popover in the Prep Adversaries header
-js/soundboard-manifest.js — the nine bundled sound effects + stored-level normalization (pure)
+js/soundboard-manifest.js — the ten bundled sound effects + stored-level normalization (pure)
 js/soundboard-icons.js  — the soundboard's inline SVG icons (pure)
 js/soundboard-engine.js — shared Web Audio engine (context injected, so testable)
 js/soundboard-ui.js     — global soundboard panel + header trigger
@@ -945,7 +945,7 @@ rule stays in one place.
 
 ## Global soundboard
 
-A compact, non-modal panel of nine one-shot sound effects, available on every
+A compact, non-modal panel of ten one-shot sound effects, available on every
 route. A GM plays them over music they run elsewhere; the app never plays,
 pauses or ducks music. Product rules: [PD-011](product-decisions.md).
 
@@ -995,8 +995,10 @@ pauses or ducks music. Product rules: [PD-011](product-decisions.md).
   built with `new URL(src, document.baseURI)`, so they resolve under the GitHub
   Pages project base path. They are not content-hashed (only css/js/data are).
 
-- **Icons and sliders:** the nine sound icons are traced from approved artwork
-  (sheets kept in `img/soundboard-icons-source/`, excluded from `dist/`): each is
+- **Icons and sliders:** the ten sound icons are traced from approved artwork
+  (sheets kept in `img/soundboard-icons-source/`, excluded from `dist/`; the owl
+  from its own two-layer source `owl.svg`, traced by the dev-only
+  `scripts/trace-soundboard-icon.js`, which uses `sharp`): each is
   a filled silhouette at 0.22 opacity under a solid line-work layer, both
   `currentColor`, fill-rule `evenodd`, inside a 21px box on the 24px grid
   (`traced()` in `js/soundboard-icons.js`). The panel controls stay hand-drawn
@@ -1010,7 +1012,7 @@ pauses or ducks music. Product rules: [PD-011](product-decisions.md).
 2. Add one entry to `SOUNDS` in `js/soundboard-manifest.js`: `id` (stable —
    it is the storage key), `src` (relative, e.g. `sound/foo.wav`), `icon`,
    `nameKey`, `defaultVolume`.
-3. Add its icon to `ICONS` in `js/soundboard-icons.js` under that `icon` key (match the traced set: silhouette + line-work, `currentColor`).
+3. Add its icon to `ICONS` in `js/soundboard-icons.js` under that `icon` key (match the traced set: silhouette + line-work, `currentColor`). For a new drawing, put a source SVG with `silhouette` and `linework` / `linework-solid` layers on the 24px grid in `img/soundboard-icons-source/` and paste the pair that `node scripts/trace-soundboard-icon.js img/soundboard-icons-source/<name>.svg` prints.
 4. Add the `nameKey` string to `data/i18n.json` in both `en` and `ru`.
 5. The panel grid is four columns wide and fills from the manifest order; a
    ninth sound starts a third row, and each further one fills it, with no other change. Run
