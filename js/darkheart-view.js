@@ -492,7 +492,7 @@ const DarkheartView = (function () {
       const playersChoose = p.outcome === 'landmark-fail-fear';
       choicesHtml.push(`<fieldset class="dh-choice" aria-describedby="dh-penalty-who"><legend>${esc(t(playersChoose ? 'dh_penalty_choose' : 'dh_penalty_cost'))}</legend>
         <div class="dh-choice-opts">
-        <label><input type="radio" name="dh-penalty" value="fd"${ui.penalty === 'fd' ? ' checked' : ''}> +${rule.penalty} ${fdAbbr()}</label>
+        <label><input type="radio" name="dh-penalty" value="fd"${ui.penalty === 'fd' ? ' checked' : ''}> <span>+${rule.penalty} ${fdAbbr()}</span></label>
         <label><input type="radio" name="dh-penalty" value="fear"${ui.penalty === 'fear' ? ' checked' : ''}> +${rule.penalty} ${esc(t('dh_gm_fear'))}</label>
         </div>
         <span class="dh-hint-inline" id="dh-penalty-who">${esc(t(playersChoose ? 'dh_penalty_players_choose' : 'dh_penalty_gm_decides'))}</span>
@@ -845,7 +845,7 @@ const DarkheartView = (function () {
       ${DarkheartNpc.roleForOutcome(outcome) ? '<section id="dh-npc" class="dh-npc-card" aria-label="' + esc(t('dh_npc_title')) + '" hidden></section>' : ''}
       <section class="dh-features${features.length > 1 ? ' is-multi' : ''}" aria-labelledby="dh-feat-h">
         <h4 id="dh-feat-h" class="dh-block-label">${esc(t('dh_features_label'))}</h4>
-        <p class="dh-fd-note"><span class="dh-chip dh-chip--countdown">${fdAbbr()} ${sf.fd}</span><span>${esc(fdLine)}</span></p>
+        <p class="dh-fd-note"><span class="dh-chip dh-chip--countdown"><span>${fdAbbr()} ${sf.fd}</span></span><span>${esc(fdLine)}</span></p>
         ${rosterNoteHtml(scene)}
         ${lore}
         <div class="dh-feature-list">${featureList}</div>
