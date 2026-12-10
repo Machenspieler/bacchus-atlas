@@ -8508,7 +8508,7 @@ function openCountdownOverlay(btn) {
   panel.setAttribute('aria-label', caption || t('countdown_widget'));
   panel.innerHTML = `
     <button type="button" class="icon-btn icon-btn--reach countdown-overlay-close" aria-label="${escapeAttr(t('countdown_close'))}">${ICON_CLOSE}</button>
-    ${dice ? `<button type="button" class="icon-btn icon-btn--utility icon-btn--reach countdown-overlay-reroll" aria-label="${escapeAttr(rerollLabel)}" data-tip="${escapeAttr(rerollLabel)}">${diceIconSVG()}</button>` : ''}
+    ${dice ? `<button type="button" class="icon-btn icon-btn--utility icon-btn--reach countdown-overlay-reroll" aria-label="${escapeAttr(rerollLabel)}" data-tip="${escapeAttr(rerollLabel)}"><img class="countdown-overlay-die" src="img/journey2/dice/d6-3d.png" alt="" width="20" height="20" draggable="false"></button>` : ''}
     <div class="countdown-overlay-value" aria-live="polite">${btn.dataset.count}</div>
     ${caption ? `<div class="countdown-overlay-name" aria-hidden="true">${escapeHtml(caption)}</div>` : ''}
     <div class="countdown-overlay-actions">

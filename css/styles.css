@@ -1888,6 +1888,10 @@ ol.feature-bullets { list-style: decimal; }
 /* A dice-sized countdown's re-roll (PD-118) mirrors the close button in the
  * other top corner, so the tracker's size and layout do not change. */
 .countdown-overlay-reroll { position: absolute; top: var(--s-1); left: var(--s-1); }
+/* The illustrated d6 every reroll in the project wears (Journey panels, the
+ * Darkheart modifier), not a line glyph; it keeps its own colours in every
+ * state like .dice-roll-icon, the button carries hover and focus. */
+.countdown-overlay-die { display: block; width: 20px; height: 20px; object-fit: contain; }
 .countdown-overlay-value {
   font-family: var(--font-mono); font-size: var(--fs-2xl); font-weight: 700; color: var(--teal-soft);
   line-height: var(--lh-2xl); margin-top: var(--s-1);
