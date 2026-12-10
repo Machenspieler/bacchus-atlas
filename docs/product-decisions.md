@@ -2050,3 +2050,7 @@ Amends PD-117 (which wrote it for the catalogue only). The control the reader pr
 1. **Environment cards** from the catalogue and a list (`catalog`, `list`), the Session Prep (picker row or selected tile, `prep`) and the Darkheart scene's "Open environment" link (`darkheart`). On close the card folds into the environment's own tile when it is on screen (a catalogue card, or its selected tile on the Prep), else into the control it came from.
 2. **Item cards** opened from the Prep (icon, row, selected tile) or from an item button inside a card's text: the same morph, for the reader's own dismissal (×, backdrop, Escape); the craft chain and a restack stay plain.
 3. **Not on the Journey map** (`journey`, and the player map): its WebGL canvases make a full-page snapshot the one place the cost is not negligible; a card opened there opens as before. Revisit only with a measurement.
+
+## PD-123: A standing light over the catalogue's tier buttons — tried, removed
+
+Prototyped on 2026-12-10 (commit `c3ce33a`) and removed the same day at the owner's decision: a slow gold light drawing a figure eight over the four tier pentagons of the catalogue toolbar, reflected by them through a pentagon mask (one layer, `transform` animations only, clock-synced phase, off under reduced motion / "Static effects"). It worked and was cheap, but it would have been the site's first standing decorative animation — every other motion is one-shot and answers an action. Do not re-propose without a new reason; the code is in `c3ce33a` if it is ever wanted back.
