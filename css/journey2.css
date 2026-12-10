@@ -327,7 +327,7 @@ body[data-route="playermap"] #grid-wrap { display: block; }
   .j2[data-player] .j2-mapbar .btn:hover:not(:disabled) { background: var(--neutral-hover-bg); }
   /* the route summary: the route bubbles dock as one row above the bar instead of floating over the line (the JS still lays them out; the transform is overridden) */
   .j2[data-player] .j2-route-bubbles { inset: auto var(--j2-side-gap) calc(var(--j2-bar-h) + var(--j2-side-gap)) var(--j2-side-gap); display: flex; gap: var(--s-2); }
-  .j2[data-player] .j2-route-bub { position: relative; flex: 1 1 0; min-width: 0; max-width: none; height: var(--j2-dock-h); align-content: center; padding: var(--s-1) calc(var(--s-3) + 12px) var(--s-1) var(--s-3); transform: none !important; animation: j2-sheet-in var(--j2-sheet-ease); }
+  .j2[data-player] .j2-route-bub { position: relative; flex: 1 1 0; min-width: 0; max-width: none; min-height: var(--j2-dock-h); align-content: center; padding: var(--s-1) calc(var(--s-3) + 12px) var(--s-1) var(--s-3); transform: none !important; animation: j2-sheet-in var(--j2-sheet-ease); }
   .j2[data-player] .j2-route-bub[data-j2-route-strategy="fastest"] { order: -1; }   /* Fastest first, as everywhere else */
   /* the docked summary wears the shared sheet skin: the route's line colour (blue / rust) survives only as a slim key on the left edge, not a foreign 2px frame */
   .j2[data-player] .j2-route-bub, .j2[data-player] .j2-route-bub:not(.is-selected) { border: 1px solid var(--line-strong); border-left: 4px solid var(--rc); opacity: 1; box-shadow: var(--e-3); -webkit-tap-highlight-color: transparent; }

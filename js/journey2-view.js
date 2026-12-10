@@ -3466,7 +3466,9 @@
       const label = t(merged ? 'journey2_route_both' : ROUTE_LABEL[s]);
       const dist = routeDistanceText(r.stats.hexes);
       const stats = r.stats.complete ? fillN('journey2_route_bub_stats', { hexes: n(r.stats.hexes), dist: dist, days: n(r.stats.travelDays) }, [r.stats.hexes, r.stats.travelDays]) : fillN('journey2_route_bub_unknown', { hexes: n(r.stats.hexes), dist: dist }, [r.stats.hexes]);
-      return { label: label, stats: stats };
+      // the docked phone summary wraps this line: a number never parts from its word ("232 km", "6 hexes", "days: 9") and a "·" ends a line rather
+      // than starting one, so it breaks only between the parts
+      return { label: label, stats: stats.replace(/(\d) (?=\p{L})|(:) (?=\d)/gu, '$1$2 ').replace(/ · /g, ' · ') };
     }
 
     /** One persistent button per drawn route (so focus survives a re-render): a click selects the route, a click on the selected one toggles its details. */
