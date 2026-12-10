@@ -2962,15 +2962,27 @@
       const s = Geo.worldToScreen(cam, ctr[0], ctr[1]);
       const x = vp.left - wrap.left + s[0], y = vp.top - wrap.top + s[1];
       if (x < 0 || y < 0 || x > view.w || y > view.h) return null;
-      const xs = data.grid.cellCorners(c.q, c.r).map(p => p[0]);
-      return { x: x, y: y, r: (Math.max.apply(null, xs) - Math.min.apply(null, xs)) / 2 * cam.scale };
+      const pts = data.grid.cellCorners(c.q, c.r), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      return { x: x, y: y, r: (Math.max.apply(null, xs) - Math.min.apply(null, xs)) / 2 * cam.scale, ry: (Math.max.apply(null, ys) - Math.min.apply(null, ys)) / 2 * cam.scale };
     }
 
     function positionLocate() {
-      if (!ui.locate || ui.locate.hidden || !data || !locateSession.state) return;
+      if (!ui.locate || ui.locate.hidden || !data || !locateSession.state) { liftSeekers(); return; }
       // the Shadowblight bubble opened by the same press sits under the party's hex: the compass keeps clear of it, so its × stays clickable (PD-041)
       const bubble = ui.seek && !ui.seek.hidden ? (positionSeekers(), [ui.seek]) : null;
       positionPanel(ui.locate, locateAnchor, null, bubble);
+      liftSeekers();
+    }
+
+    /** Where the compass found no spot clear of the bubble (a narrow window), the bubble is drawn over it, so its buttons stay usable. */
+    function liftSeekers() {
+      if (!ui.seek) return;
+      let over = false;
+      if (!ui.seek.hidden && ui.locate && !ui.locate.hidden) {
+        const a = ui.seek.getBoundingClientRect(), b = ui.locate.getBoundingClientRect();
+        over = a.width > 0 && b.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      }
+      ui.seek.classList.toggle('is-lifted', over);
     }
 
     /** Starts the needle: one CSS transition from the start angle to the frozen final angle (>= 720 + bearing; direct with reduced motion). */
@@ -2989,6 +3001,7 @@
       if (!ui.locate || ui.locate.hidden) { locateNeedleStarted = false; return; }
       const had = ui.locate.contains(document.activeElement);
       ui.locate.hidden = true; ui.locate.style.transform = '';
+      liftSeekers();
       ui.locate.removeAttribute('data-state'); ui.locate.removeAttribute('data-kind'); ui.locate.classList.remove('is-done');
       ui.l.line.textContent = ''; ui.l.dir.textContent = ''; ui.l.dir.hidden = true; ui.l.note.textContent = '';
       ui.l.needle.style.transition = 'none'; ui.l.needle.style.transform = ''; ui.l.needle.removeAttribute('data-final-angle');
@@ -3106,7 +3119,7 @@
       if (!g || !ui.seek) return;
       const s = seekers, active = !!s && !previewMode && !!data;
       ui.seek.hidden = !active;
-      if (!active) { g.innerHTML = ''; return; }
+      if (!active) { g.innerHTML = ''; liftSeekers(); return; }
       const c = Geo.parseCellId(s.origin);
       g.innerHTML = c ? '<path class="j2-seek-frame" d="' + hexPath(c.q, c.r) + '"/>' : '';
       ui.seekCount.textContent = n(s.step);
@@ -3127,7 +3140,7 @@
       const ys = data.grid.cellCorners(c.q, c.r).map(p => p[1]), ctr = data.grid.cellCenter(c.q, c.r);
       const s = Geo.worldToScreen(cam, ctr[0], Math.max.apply(null, ys)), w = ui.seek.offsetWidth, h = ui.seek.offsetHeight;
       let x = vp.left - wrap.left + s[0], y = vp.top - wrap.top + s[1] + 8;               // the bubble's top-centre sits 8 px under the hex
-      x = Math.min(wrap.width - w / 2 - 8, Math.max(w / 2 + 8, x)); y = Math.min(wrap.height - h - 8, Math.max(8, y));
+      x = Math.min(wrap.width - w / 2 - 8, Math.max(w / 2 + Math.max(8, narrowLeftInset(wrap)), x));   // never under the open sidebar / rail (z 5) y = Math.min(wrap.height - h - 8, Math.max(8, y));
       ui.seek.style.transform = 'translate(' + Math.round(x - w / 2) + 'px,' + Math.round(y) + 'px)';
     }
 

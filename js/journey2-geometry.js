@@ -465,7 +465,20 @@
       // `left`: the strip the open sidebar covers (a tablet / half-screen window keeps it visible beside the panel); `bottom`: the top edge of the map bar to stay above
       const left = Math.min(Math.max(0, o.left || 0), Math.max(0, view.w - w - 2 * margin));
       const lowest = o.bottom == null ? maxY : Math.max(margin, Math.min(maxY, o.bottom - h));
-      return { x: Math.max(margin, Math.min(maxX, Math.round(left + (view.w - left - w) / 2))), y: lowest, side: 'narrow', caret: null };
+      const nx = Math.max(margin, Math.min(maxX, Math.round(left + (view.w - left - w) / 2)));
+      // a `slide` rectangle (the Shadowblight bubble under the party's hex) and that hex stay uncovered while the column has room: the panel
+      // keeps its bottom spot if that is clear (a hex high in the column), else moves just above the hex; with no room it stays at the bottom
+      // and the view lifts the bubble over it (PD-041)
+      const slides = all.filter(b => b.slide);
+      if (slides.length) {
+        const keep = slides.slice(), a0 = o.anchor;
+        if (a0) { const ry0 = a0.ry == null ? a0.r : a0.ry; keep.push({ x: a0.x - a0.r, y: a0.y - ry0, w: 2 * a0.r, h: 2 * ry0 }); }
+        const top = Math.min.apply(null, keep.map(b => b.y));
+        for (const y of [lowest, Math.round(top - gap - h)]) {
+          if (y >= margin && y <= lowest && !hits(nx, y, keep)) return { x: nx, y: y, side: 'narrow', caret: null };
+        }
+      }
+      return { x: nx, y: lowest, side: 'narrow', caret: null };
     }
     const a = o.anchor;
     const out = (x, y, side, caret) => ({ x: Math.round(x), y: Math.round(y), side: side, caret: caret });

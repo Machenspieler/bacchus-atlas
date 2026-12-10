@@ -1019,6 +1019,7 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
   font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--parchment);
 }
 .j2-seek[hidden] { display: none; }
+.j2-seek.is-lifted { z-index: 7; }   /* over the compass (z 6) only where it found no spot clear of the bubble (narrow window, PD-041) */
 .j2-seek-btn {
   display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-sm);
   background: transparent; color: var(--fear-soft); font: inherit; font-size: 18px; line-height: 1; cursor: pointer;

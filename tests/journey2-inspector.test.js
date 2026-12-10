@@ -233,6 +233,29 @@ test("placement: a narrow window keeps the panel beside the open sidebar and abo
   assert.ok(p.y + 300 <= 490, "y " + p.y);
 });
 
+test('placement: a narrow window keeps the Shadowblight bubble and the party hex clear when the column has room (PD-041)', () => {
+  const view = { w: 760, h: 830 }, size = { w: 301, h: 478 };
+  const cover = (p, r) => p.x < r.x + r.w && p.x + size.w > r.x && p.y < r.y + r.h && p.y + size.h > r.y;
+  const narrow = (anchor, bubble) => Geo.placeInspector({ view: view, size: size, anchor: anchor, blocked: [Object.assign({ slide: true }, bubble)], narrow: true, left: 428, bottom: 770 });
+  // hex low in the column: the panel moves above the hex
+  const a1 = { x: 485, y: 560, r: 32, ry: 28 }, b1 = { x: 420, y: 596, w: 130, h: 42 };
+  const p1 = narrow(a1, b1), hex1 = { x: a1.x - a1.r, y: a1.y - a1.ry, w: 2 * a1.r, h: 2 * a1.ry };
+  assert.equal(p1.side, 'narrow');
+  assert.ok(!cover(p1, b1) && !cover(p1, hex1), JSON.stringify(p1));
+  assert.ok(p1.y + size.h <= hex1.y && p1.y >= 12, JSON.stringify(p1));
+  // hex high in the column: the bottom spot is already clear and kept
+  const a2 = { x: 485, y: 70, r: 32, ry: 28 }, b2 = { x: 420, y: 106, w: 130, h: 42 };
+  const p2 = narrow(a2, b2);
+  assert.ok(!cover(p2, b2) && p2.y === 770 - size.h, JSON.stringify(p2));
+  // no room either way: the panel stays at its bottom spot (the view then lifts the bubble over it)
+  const a3 = { x: 485, y: 300, r: 32, ry: 28 }, b3 = { x: 420, y: 336, w: 130, h: 42 };
+  const p3 = narrow(a3, b3), plain = Geo.placeInspector({ view: view, size: size, anchor: a3, blocked: [], narrow: true, left: 428, bottom: 770 });
+  assert.deepEqual([p3.x, p3.y], [plain.x, plain.y]);
+  // nothing to avoid: unchanged bottom spot
+  const p4 = Geo.placeInspector({ view: view, size: size, anchor: a1, blocked: [], narrow: true, left: 428, bottom: 770 });
+  assert.equal(p4.y, 770 - size.h);
+});
+
 test('placement: a panel larger than the map is shrunk to fit and never leaves the map area', () => {
   const view = { w: 380, h: 300 };
   const p = Geo.placeInspector({ view: view, size: { w: 440, h: 420 }, anchor: { x: 190, y: 150, r: 20 }, blocked: [] });

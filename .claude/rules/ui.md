@@ -95,7 +95,8 @@ before substantial UI work — this file assumes both.
 ## Journey map panels (audit 2026-10-22)
 
 - Map panels (`.j2-region-inspector` family) sit at z-index 6, above the rail + panel (5). At 641–900px they take the room *beside* the open sidebar
-  (`placeInspector({ narrow, left, bottom })`, `narrowLeftInset()`) and stay above the map bar; <= 640px they use the full width.
+  (`placeInspector({ narrow, left, bottom })`, `narrowLeftInset()`) and stay above the map bar; <= 640px they use the full width. A `slide` rectangle
+  (the Shadowblight bubble) is honoured there too: the compass moves above the party's hex when it fits, else the bubble is lifted over it (`is-lifted`, z 7, PD-041).
 - Opening the inspector from a card moves focus into it (`tabindex="-1"`, the panel precedes the cards in tab order); Esc returns it to the card's button.
 - Rail menus close on Tab (focus continues from their button), support Home / End, and a Campaign action hands focus back to its button.
 - Panel family: every panel has a header X (Locate included); a footer's primary (gold) button is a real action, never "Close". Environment links are teal (reference), not gold.
