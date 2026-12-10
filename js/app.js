@@ -2424,7 +2424,10 @@ function renderGrid() {
   const countDir = lastResultCount && lastResultCount.key === countKey && lastResultCount.n !== list.length
     ? (list.length > lastResultCount.n ? 'tick-up' : 'tick-down') : '';
   lastResultCount = { key: countKey, n: list.length };
-  countBar.innerHTML = `${t('count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}` +
+  /* One span round the whole sentence: the bar is a flex row with a gap (for the
+   * Clear button), so bare text around the number would become three flex items
+   * and each space would be swapped for a 12px gap. */
+  countBar.innerHTML = `<span class="count-text">${t('count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}</span>` +
     (hasActiveFilters() && list.length ? `<button id="clear-filters-btn">${t('clear_filters')}</button>` : '');
   const clearBtn = document.getElementById('clear-filters-btn');
   if (clearBtn) clearBtn.addEventListener('click', clearAllFilters);
