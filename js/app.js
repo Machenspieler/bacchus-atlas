@@ -1564,8 +1564,12 @@ function syncDetailMorphed(prevEnv) {
   const transition = document.startViewTransition(() => {
     from.style.viewTransitionName = '';
     syncDetail();
+    /* Closing: the environment's own tile wins if any part of it is on screen
+     * (a random card dealt "Necromancer's Crypt" folds into that tile when the
+     * reader can see it); otherwise back into the card that was clicked. */
+    const ownCard = closing ? cardForEnv(prevEnv) : null;
     target = opening ? document.getElementById('detail-modal')
-      : (cardOnScreen(returnTo) ? returnTo : cardForEnv(prevEnv));
+      : (cardOnScreen(ownCard) ? ownCard : returnTo);
     /* The card's own entrance (modal-in) must never run: it would replay the
      * moment the morph ends and read as a blink. is-rebuild switches it off for
      * the life of this card, not just for the transition. */
@@ -7889,9 +7893,43 @@ function findCountdownMatches(text) {
       const qualifier = /(?:Challenge|Chase)\s+$/i.exec(segment.slice(0, kwMatch.index));
       if (qualifier) labelStart -= qualifier[0].length;
     }
-    matches.push({ start: labelStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(labelStart, parenEnd) });
+    const kwEnd = kwMatch.index + kwMatch[0].length;
+    const caption = countdownCaption(segment.slice(0, kwMatch.index), kwMatch[0], segment.slice(kwEnd));
+    matches.push({ start: labelStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(labelStart, parenEnd), caption });
   }
   return matches;
+}
+
+/* Capitalised words that open an English sentence or clause in front of the
+ * keyword without naming the countdown ("Start Countdown (6)", "The Countdown"). */
+const COUNTDOWN_EN_NOT_NAME_RE = /^(?:A|An|The|This|That|These|Those|Its|Their|Your|Each|Every|Any|Another|Start|Begin|Activate|Set|Use|Create|Track|Add|Mark|When|If|Then|And|Or|Once|While|After|Before|Until)$/;
+
+/** The countdown's own name, shown small under the number of its floating
+ * tracker so two trackers open at once can be told apart: "Progress Countdown",
+ * «Отсчёт Прогресса»; '' for a countdown with no name of its own ("Countdown (6)",
+ * «Отсчёт (6)»), whose tracker then looks exactly as before. `before` is the
+ * sentence up to the keyword, `after` the text from the keyword to the "(".
+ * English names the countdown in front of the keyword ("a Progress Countdown (12)",
+ * up to three capitalised words), Russian behind it, often declined («Отсчётом
+ * Прогресса (12)» -> «Отсчёт Прогресса»). Anything that is not plainly a name
+ * («Отсчёт достигает 5», "countdowns: Yes (2d3)") gets no caption at all. */
+function countdownCaption(before, keyword, after) {
+  if (/^countdown$/i.test(keyword)) {
+    if (after.trim()) return '';
+    const words = before.trimEnd().split(/\s+/);
+    const name = [];
+    for (let i = words.length - 1; i >= 0 && name.length < 3; i--) {
+      if (!/^[A-Z][a-z’'-]*$/.test(words[i]) || COUNTDOWN_EN_NOT_NAME_RE.test(words[i])) break;
+      name.unshift(words[i]);
+    }
+    return name.length ? `${name.join(' ')} Countdown` : '';
+  }
+  // COUNTDOWN_KEYWORD_RE's \w stops at Cyrillic, so a case ending («-ом», «-а») opens `after`.
+  const words = after.replace(/^[а-яё]*/, '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length || words.length > 4 || !words.every(w => /^[А-ЯЁа-яё-]+$/.test(w))) return '';
+  if (!/^[А-ЯЁ]/.test(words[0]) && !/^(?:прогресса|последствий)$/.test(words[0])) return '';
+  words[0] = words[0][0].toUpperCase() + words[0].slice(1);
+  return `${/^Сч/i.test(keyword) ? 'Счётчик' : 'Отсчёт'} ${words.join(' ')}`;
 }
 
 /** The buttons of a multi-size countdown, "Challenge Countdown (6, 5)":
@@ -7906,7 +7944,7 @@ function countdownPairLabels(label, values) {
   const pair = /^(?:(?:Challenge|Chase) Countdown|Отсчёт (?:Испытания|Погони)|Отсчет (?:Испытания|Погони))\s*$/i.test(prefix) && values.length === 2;
   if (pair) {
     const roles = /[А-Яа-яЁё]/.test(prefix) ? ['Отсчёт Прогресса', 'Отсчёт Последствий'] : ['Progress Countdown', 'Consequence Countdown'];
-    return values.map((v, i) => ({ text: `${roles[i]} (${v})`, aria: `${roles[i]} (${v})` }));
+    return values.map((v, i) => ({ text: `${roles[i]} (${v})`, aria: `${roles[i]} (${v})`, caption: roles[i] }));
   }
   return values.map((v, i) => ({ text: i === 0 ? `${prefix}(${v})` : `(${v})`, aria: `${prefix}(${v})` }));
 }
@@ -8246,12 +8284,12 @@ function renderSpans(container, text, retier) {
        * as the accessible name. */
       countdownPairLabels(match.label, match.values).forEach((b, i) => {
         if (i > 0) container.appendChild(document.createTextNode(' '));
-        const btn = makeCountdownButton(match.values[i], b.text);
+        const btn = makeCountdownButton(match.values[i], b.text, b.caption || match.caption);
         if (b.aria !== b.text) btn.setAttribute('aria-label', b.aria);
         container.appendChild(btn);
       });
     } else {
-      container.appendChild(makeCountdownButton(match.value, match.label));
+      container.appendChild(makeCountdownButton(match.value, match.label, match.caption));
     }
     lastIndex = match.end;
   }
@@ -8407,11 +8445,13 @@ function diceIconSVG() {
 
 /* ---------------- countdown tracker ---------------- */
 
-function makeCountdownButton(value, label) {
+function makeCountdownButton(value, label, caption) {
   const btn = document.createElement('button');
   btn.className = 'countdown-btn';
   btn.type = 'button';
   btn.dataset.count = String(value);
+  // The countdown's own name, for its floating tracker (countdownCaption()); none for a bare one.
+  if (caption) btn.dataset.caption = caption;
   btn.innerHTML = `${countdownIconSVG()}<span>${escapeHtml(label)}</span>`;
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -8433,10 +8473,16 @@ function openCountdownOverlay(btn) {
   const panel = document.createElement('div');
   panel.className = 'countdown-overlay';
   panel.setAttribute('role', 'group');
-  panel.setAttribute('aria-label', t('countdown_widget'));
+  /* A named countdown carries its name under the number, so two trackers open at
+   * once ("Progress" and "Consequence") can be told apart; a bare one looks as it
+   * always did. The name is read off the button, so a language switch, which
+   * reopens the tracker from the new card's button, re-reads it in that language. */
+  const caption = btn.dataset.caption || '';
+  panel.setAttribute('aria-label', caption || t('countdown_widget'));
   panel.innerHTML = `
     <button type="button" class="icon-btn icon-btn--reach countdown-overlay-close" aria-label="${escapeAttr(t('countdown_close'))}">${ICON_CLOSE}</button>
     <div class="countdown-overlay-value" aria-live="polite">${btn.dataset.count}</div>
+    ${caption ? `<div class="countdown-overlay-name" aria-hidden="true">${escapeHtml(caption)}</div>` : ''}
     <div class="countdown-overlay-actions">
       <button type="button" class="icon-btn icon-btn--circle countdown-overlay-btn" data-op="dec" aria-label="${escapeAttr(t('countdown_decrease'))}">&minus;</button>
       <button type="button" class="icon-btn icon-btn--circle countdown-overlay-btn" data-op="inc" aria-label="${escapeAttr(t('countdown_increase'))}">+</button>
