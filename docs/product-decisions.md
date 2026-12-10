@@ -2038,3 +2038,11 @@ All one-shot, user-triggered, compositor-friendly (`transform`/`opacity`, one sh
 6. **A newly dealt Darkheart scene** (a different `scene.id`) settles onto the table (`#dh-scene.is-dealt`); a repaint of the same scene, a language switch or the first paint stay still.
 7. **Forest Difficulty crossing 25 (danger) or 30 (trapped)** pulses a ring around its counter once (twice at the trap) — the moment of crossing only; the flag text and colour remain the standing state.
 8. **Adversary blocks and story seeds open and close smoothly** where the browser supports `interpolate-size` and `::details-content` (`@supports`); scoped to those two classes, never every `<details>`. It is the one height animation (180 ms, one subtree); elsewhere the sections snap as before.
+
+## PD-122: The card morph runs on every page that opens a card
+
+Amends PD-117 (which wrote it for the catalogue only). The control the reader pressed is recorded in the capture phase of the click (`lastActivation`, valid for 800 ms, so Back/Forward and pasted links never borrow a stale one) and the card grows out of it and folds back into it on dismissal:
+
+1. **Environment cards** from the catalogue and a list (`catalog`, `list`), the Session Prep (picker row or selected tile, `prep`) and the Darkheart scene's "Open environment" link (`darkheart`). On close the card folds into the environment's own tile when it is on screen (a catalogue card, or its selected tile on the Prep), else into the control it came from.
+2. **Item cards** opened from the Prep (icon, row, selected tile) or from an item button inside a card's text: the same morph, for the reader's own dismissal (×, backdrop, Escape); the craft chain and a restack stay plain.
+3. **Not on the Journey map** (`journey`, and the player map): its WebGL canvases make a full-page snapshot the one place the cost is not negligible; a card opened there opens as before. Revisit only with a measurement.

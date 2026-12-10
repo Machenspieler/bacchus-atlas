@@ -1674,21 +1674,43 @@ function morphThrough(fromEl, mutate, pickTarget) {
   transition.finished.then(done, done);
 }
 
+/** Where an environment's own tile stands on the page now: a catalogue / list card,
+ * or its selected tile on the Session Prep. */
 function cardForEnv(envId) {
   const link = document.querySelector(`[data-open-env="${CSS.escape(envId)}"]`);
-  return link ? link.closest('.card') : null;
+  if (link) return link.closest('.card');
+  return document.querySelector(`#prep-central-env-list .prep-sel[data-sel-id="${CSS.escape(envId)}"]`);
+}
+
+/* The control the reader last pressed to open a card, on any page: a catalogue card,
+ * a Prep row or tile, the Darkheart "open environment" link. Recorded in the capture
+ * phase of the click that is about to change the address, and good for a moment only,
+ * so a card opened by a pasted link, Back or Forward never borrows a stale one.
+ * The morph is not offered over the Journey map (a heavy canvas, PD-121). */
+const MORPH_ROUTES = ['catalog', 'list', 'prep', 'darkheart'];
+const MORPH_SOURCE_SEL = '[data-open-env], [data-sp-open-env], a[href*="/env/"]';
+let lastActivation = null;
+document.addEventListener('click', e => {
+  const control = e.target.closest && e.target.closest(MORPH_SOURCE_SEL);
+  if (!control) return;
+  lastActivation = { el: control.closest('.card, .prep-sel') || control, at: performance.now() };
+}, true);
+function takeActivation() {
+  const a = lastActivation;
+  lastActivation = null;
+  return a && performance.now() - a.at < 800 && a.el.isConnected ? a.el : null;
 }
 
 /** prevEnv: the card that was open before this change (or null/undefined). */
 function syncDetailMorphed(prevEnv) {
-  const source = morphSourceCard;
+  const source = morphSourceCard || takeActivation();
   morphSourceCard = null;
   const nextEnv = state.route.env;
   const opening = !prevEnv && !!nextEnv;
   const closing = !!prevEnv && !nextEnv;
   const returnTo = closing ? morphOpenedFrom : null;
   if (closing || opening) morphOpenedFrom = null;
-  if (!(opening || closing) || !morphAllowed()) { syncDetail(); return; }
+  if (!(opening || closing) || !morphAllowed() || !MORPH_ROUTES.includes(state.route.name)) { syncDetail(); return; }
 
   let from = null;
   if (opening) {
@@ -6695,7 +6717,7 @@ function bindPrepDelegation(el) {
     }
 
     const openItem = e.target.closest('[data-sp-open-item]');
-    if (openItem) { openItemDetail(openItem.dataset.spOpenItem); return; }
+    if (openItem) { openItemDetail(openItem.dataset.spOpenItem, { fromEl: openItem }); return; }
 
     const removeItem = e.target.closest('[data-sp-remove-item]');
     if (removeItem) {
@@ -7787,9 +7809,12 @@ let closeOpenItemDetail = () => {};
 /* `quiet` is set when this card is being put back on top of a stat block that
  * was rebuilt for the language: the pop-in belongs to opening a card, not to
  * the same card coming back with translated text. */
-function openItemDetail(itemId, { quiet = false } = {}) {
+function openItemDetail(itemId, { quiet = false, fromEl = null } = {}) {
   const item = itemById(itemId);
   if (!item) return;
+  /* Opened from a visible control on a page that morphs (PD-121), the card grows
+   * out of it and folds back into it when the reader dismisses it. */
+  const morphFrom = fromEl && !quiet && MORPH_ROUTES.includes(state.route.name) ? (fromEl.closest('.prep-sel, .prep-item-card, .prep-item-compact-row') || fromEl) : null;
 
   const name = itemField(item, 'name');
   const art = itemImageUrl(item);
@@ -7800,7 +7825,8 @@ function openItemDetail(itemId, { quiet = false } = {}) {
        <button type="button" class="loot-craft-a" data-craft-item="${escapeAttr(row.id)}">${escapeHtml(itemField(itemById(row.id), 'name'))}</button></p>`).join('');
 
   const overlay = document.createElement('div');
-  overlay.className = quiet ? 'modal-overlay is-rebuild' : 'modal-overlay';
+  // is-rebuild also for a morphed opening: modal-in must not replay when the morph ends.
+  overlay.className = quiet || (morphFrom && morphAllowed() && cardOnScreen(morphFrom)) ? 'modal-overlay is-rebuild' : 'modal-overlay';
   overlay.dataset.overlayKind = 'item';
   overlay.innerHTML = `
     <div class="modal loot-modal" data-overlay-card role="dialog" aria-modal="false" aria-labelledby="item-title">
@@ -7831,7 +7857,7 @@ function openItemDetail(itemId, { quiet = false } = {}) {
         <p class="hint loot-src-note">${t('loot_src_note')}</p>
       </div>
     </div>`;
-  document.body.appendChild(overlay);
+  morphThrough(morphFrom, () => document.body.appendChild(overlay), () => overlay.querySelector('.modal'));
 
   // Item text carries its own rolls ("clear 1d4 HP"), so it goes through the
   // same renderer as a feature — minus the tier scaling, which describes an
@@ -7852,7 +7878,15 @@ function openItemDetail(itemId, { quiet = false } = {}) {
     overlay.querySelector('[data-copy-image]')?.remove();
   });
 
-  const teardown = registerOverlay(overlay, closeItem);
+  const teardown = registerOverlay(overlay, dismissItem);
+
+  /* A dismissal by the reader (×, backdrop, Escape) folds the card back into the
+   * control it grew out of; every other close (the craft chain, a restack) is plain. */
+  function dismissItem() {
+    const back = morphFrom && morphFrom.isConnected ? morphFrom : null;
+    if (!back || openItemId !== itemId || closeOpenItemDetail !== closeItem) { closeItem(); return; }
+    morphThrough(overlay.querySelector('.modal'), closeItem, () => back);
+  }
 
   function closeItem() {
     (overlay._countdownOverlays || []).slice().forEach(p => p.remove());
@@ -7867,8 +7901,8 @@ function openItemDetail(itemId, { quiet = false } = {}) {
   openItemId = itemId;
   closeOpenItemDetail = closeItem;
 
-  overlay.querySelector('.modal-close').addEventListener('click', closeItem);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeItem(); });
+  overlay.querySelector('.modal-close').addEventListener('click', dismissItem);
+  overlay.addEventListener('click', e => { if (e.target === overlay) dismissItem(); });
 
   // Walking the craft chain replaces this card rather than stacking another one:
   // the chain is one entry read from a different end, not a second thing to close.
@@ -8620,7 +8654,7 @@ function makeItemButton(id, label) {
   btn.innerHTML = `${itemIconSVG()}<span>${escapeHtml(label)}</span>`;
   btn.addEventListener('click', e => {
     e.stopPropagation();
-    openItemDetail(id);
+    openItemDetail(id, { fromEl: btn });
   });
   return btn;
 }
