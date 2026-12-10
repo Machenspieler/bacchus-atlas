@@ -36,14 +36,14 @@ test('a pair "(6, 5)" is one match carrying both sizes, so the card draws two bu
   assert.deepEqual(findCountdownMatches('Stop the countdown with a Finesse Roll (11, 12).'), []);
 });
 
-test('a countdown written "(Loop XdY)" starts at the highest the dice can show', () => {
+test('a countdown written "(Loop XdY)" reads the highest the dice can show as its value (the start itself is rolled, PD-118)', () => {
   assert.equal(startOf('Countdown (Loop 1d6). Patrol.'), 6);
   assert.equal(startOf('Countdown (Loop 2d6).'), 12);
   assert.equal(startOf('Countdown (Loop d20).'), 20);
   assert.equal(startOf('Отсчёт (Цикл 1d4).'), 4);
 });
 
-test('a flat bonus after the die is part of the starting value: "(Loop 1d6+1)" starts at 7', () => {
+test('a flat bonus after the die counts toward the maximum: "(Loop 1d6+1)" reads 7 (rolled 2-7, PD-118)', () => {
   assert.equal(startOf('Countdown (Loop 1d6+1). This dungeon is populated by roving foes.'), 7);
   assert.equal(startOf('Отсчёт (Цикл 1d6+1). Это подземелье населено патрулями.'), 7);
   assert.equal(startOf('Countdown (Loop 2d4 + 2).'), 10);
@@ -166,4 +166,27 @@ test('a sentence that is not such a list keeps the old reading', () => {
   assert.deepEqual(spans('Activate a Progress Countdown (6) and a Consequence Countdown (4).'),
     [['Countdown (6)', 6, 'Progress Countdown'], ['Countdown (4)', 4, 'Consequence Countdown']]);
   assert.deepEqual(spans('Use a Countdown die set to 3 (Loop 3).'), [['Countdown die set to 3 (Loop 3)', 3, '']]);
+});
+
+const rollCountdownStart = new Function(pick(/function rollCountdownStart\(dice\) \{[\s\S]*?\r?\n\}/, 'rollCountdownStart()') + '\nreturn rollCountdownStart;')();
+
+test('a dice-sized countdown carries its notation: its start is rolled, Loop or not (PD-118)', () => {
+  const dice = text => findCountdownMatches(text).map(m => m.dice);
+  assert.deepEqual(dice('start two countdowns: Yes (2d3) and No (2d3).'), ['2d3', '2d3']);
+  assert.deepEqual(dice('Countdown (Loop 1d6+1).'), ['1d6+1']);
+  assert.deepEqual(dice('Отсчёт Последствий (Цикл d20).'), ['1d20']);
+  // a printed size is not rolled
+  assert.deepEqual(dice('Countdown (6). Countdown (Loop 4). Countdown (6 – Decreasing Loop). Challenge Countdown (6, 5).'), [null, null, null, null]);
+});
+
+test('the rolled start stays within what the dice can show', () => {
+  for (const [notation, lo, hi] of [['2d3', 2, 6], ['1d6+1', 2, 7], ['1d20', 1, 20], ['4d4', 4, 16]]) {
+    const seen = new Set();
+    for (let i = 0; i < 2000; i++) {
+      const v = rollCountdownStart(notation);
+      assert.ok(Number.isInteger(v) && v >= lo && v <= hi, `${notation} -> ${v}`);
+      seen.add(v);
+    }
+    assert.equal(seen.size, hi - lo + 1, `${notation} reaches every value`);
+  }
 });

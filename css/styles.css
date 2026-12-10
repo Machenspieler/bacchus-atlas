@@ -1885,6 +1885,9 @@ ol.feature-bullets { list-style: decimal; }
   text-align: center; min-width: 128px; max-width: 168px; animation: pop-in var(--t-base) var(--ease-enter);
 }
 .countdown-overlay-close { position: absolute; top: var(--s-1); right: var(--s-1); }
+/* A dice-sized countdown's re-roll (PD-118) mirrors the close button in the
+ * other top corner, so the tracker's size and layout do not change. */
+.countdown-overlay-reroll { position: absolute; top: var(--s-1); left: var(--s-1); }
 .countdown-overlay-value {
   font-family: var(--font-mono); font-size: var(--fs-2xl); font-weight: 700; color: var(--teal-soft);
   line-height: var(--lh-2xl); margin-top: var(--s-1);

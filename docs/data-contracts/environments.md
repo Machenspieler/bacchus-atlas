@@ -141,12 +141,14 @@ its own `\n- **On a success,** …` line after an intro paragraph — never as r
 (see `.claude/rules/data.md`, "Roll outcomes are bullets").
 
 A countdown is written `Countdown (6)`, or `Countdown (Loop 1d6)` /
-`Отсчёт (Цикл 1d6)` for a looping one. A `Loop XdY` (or `XdY+Z`) countdown is
-**not** a roll: it starts at, and resets to, the highest the dice can show —
-`Loop 1d6` starts at 6, `Loop 2d6` at 12, `Loop 1d6+1` at 7 — so the whole span
-becomes one countdown button (`findCountdownMatches()` in `js/app.js`,
-`tests/countdown-parsing.test.js`), never a dice button. A flat bonus is read
-only after a die: `(Loop 4+1)` is not a countdown.
+`Отсчёт (Цикл 1d6)` for a looping one. A countdown sized by dice — `(2d3)`,
+`(1d6)`, `(Loop 1d6)`, `(Loop 1d6+1)` — has **no fixed size**: its start is rolled
+when its tracker first opens (`2d3` → 2–6, `Loop 1d6+1` → 2–7), and the tracker's
+dice button rolls it again for a new scene or a Loop countdown's reset (PD-118).
+The whole span is still one countdown button (`findCountdownMatches()` in
+`js/app.js`, `tests/countdown-parsing.test.js`), never a dice-roll button. A flat
+bonus is read only after a die: `(Loop 4+1)` is not a countdown. A printed size,
+`(Loop 4)` / `(6 – Decreasing Loop)`, is never rolled.
 
 A Challenge or Chase pair, `Challenge Countdown (6, 5)` / `Отсчёт Испытания (6, 5)` (also `Chase Countdown` / `Отсчёт Погони`), renders as
 two buttons named for their roles, not for the keyword: **Progress Countdown (6)**

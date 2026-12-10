@@ -7534,7 +7534,7 @@ function openDetailOverlay(envId, carry = null) {
   const countdownBtns = [...overlay.querySelectorAll('.countdown-btn')];
   if (carriedCounts.length && carriedCounts.length === countdownBtns.length) {
     countdownBtns.forEach((btn, i) => {
-      btn.dataset.count = carriedCounts[i].count;
+      if (carriedCounts[i].count !== undefined) btn.dataset.count = carriedCounts[i].count;
       if (carriedCounts[i].open) openCountdownOverlay(btn);
     });
   }
@@ -7863,9 +7863,12 @@ const COUNTDOWN_LIST_RE = /^[a-zа-яё]*\s*[:,]\s*(?:(?:«[^»()]{1,30}»|[A-Z�
  * plain integer, optionally prefixed by a "Loop"/"Цикл" qualifier and/or dice
  * notation (e.g. "(6)", "(Loop 1d6)", "(Цикл d20)", "(Loop 1d6+1)"), then walks
  * back to the nearest sentence boundary and takes the text from the closest
- * preceding countdown keyword up to the parens. A "Loop XdY+Z" countdown starts
- * at the highest the dice can show (X times Y, plus Z), not a roll, so this is
- * matched ahead of the plain dice-roll regex to keep it out of a roll button. */
+ * preceding countdown keyword up to the parens. A countdown sized by dice,
+ * "(2d3)", "(Loop 1d6+1)", has no fixed size: its start is ROLLED when its
+ * tracker first opens, and a Loop one re-rolls on each reset (PD-118) — the
+ * match carries the notation as `dice` ("2d3", "1d6+1") and `value` is only the
+ * highest it can show. It is still one countdown button, matched ahead of the
+ * plain dice-roll regex so the "XdY" never becomes a roll button of its own. */
 function findCountdownMatches(text) {
   const matches = [];
   COUNTDOWN_PAREN_RE.lastIndex = 0;
@@ -7886,7 +7889,8 @@ function findCountdownMatches(text) {
     if (!kwMatch) continue;
     if (COUNTDOWN_ROLL_WORD_RE.test(segment.slice(kwMatch.index + kwMatch[0].length))) continue;
     // m[5] is a plain "(6)" (m[4], a list, is handled above). Otherwise m[1] is the die count (empty for "(d20)"),
-    // m[2] the sides and m[3] an optional flat bonus: "(Loop 1d6+1)" starts at 7.
+    // m[2] the sides and m[3] an optional flat bonus: "(Loop 1d6+1)" rolls 2–7.
+    const dice = m[2] !== undefined ? `${m[1] === '' ? 1 : parseInt(m[1], 10)}d${parseInt(m[2], 10)}${m[3] ? '+' + parseInt(m[3], 10) : ''}` : null;
     const values = m[4] !== undefined ? m[4].split(',').map(v => parseInt(v, 10)) : null;
     const value = values ? values[0] : m[5] !== undefined
       ? parseInt(m[5], 10)
@@ -7908,11 +7912,11 @@ function findCountdownMatches(text) {
     const list = COUNTDOWN_LIST_RE.exec(segment.slice(kwEnd));
     if (list) {
       const itemStart = segmentStart + kwEnd + segment.slice(kwEnd).trimEnd().length - list[1].length;
-      matches.push({ start: itemStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(itemStart, parenEnd), caption: list[1].replace(/^«|»$/g, '') });
+      matches.push({ start: itemStart, end: parenEnd, type: 'countdown', value, values, dice, label: text.slice(itemStart, parenEnd), caption: list[1].replace(/^«|»$/g, '') });
       continue;
     }
     const caption = countdownCaption(segment.slice(0, kwMatch.index), kwMatch[0], segment.slice(kwEnd));
-    matches.push({ start: labelStart, end: parenEnd, type: 'countdown', value, values, label: text.slice(labelStart, parenEnd), caption });
+    matches.push({ start: labelStart, end: parenEnd, type: 'countdown', value, values, dice, label: text.slice(labelStart, parenEnd), caption });
   }
   return matches;
 }
@@ -8306,7 +8310,7 @@ function renderSpans(container, text, retier) {
         container.appendChild(btn);
       });
     } else {
-      container.appendChild(makeCountdownButton(match.value, match.label, match.caption));
+      container.appendChild(makeCountdownButton(match.value, match.label, match.caption, match.dice));
     }
     lastIndex = match.end;
   }
@@ -8462,11 +8466,14 @@ function diceIconSVG() {
 
 /* ---------------- countdown tracker ---------------- */
 
-function makeCountdownButton(value, label, caption) {
+function makeCountdownButton(value, label, caption, dice) {
   const btn = document.createElement('button');
   btn.className = 'countdown-btn';
   btn.type = 'button';
-  btn.dataset.count = String(value);
+  /* A dice-sized countdown has no count until its tracker first opens and rolls
+   * one (PD-118); every other countdown starts at its printed size. */
+  if (dice) btn.dataset.dice = dice;
+  else btn.dataset.count = String(value);
   // The countdown's own name, for its floating tracker (countdownCaption()); none for a bare one.
   if (caption) btn.dataset.caption = caption;
   btn.innerHTML = `${countdownIconSVG()}<span>${escapeHtml(label)}</span>`;
@@ -8495,9 +8502,13 @@ function openCountdownOverlay(btn) {
    * always did. The name is read off the button, so a language switch, which
    * reopens the tracker from the new card's button, re-reads it in that language. */
   const caption = btn.dataset.caption || '';
+  const dice = btn.dataset.dice || '';
+  if (dice && btn.dataset.count === undefined) btn.dataset.count = String(rollCountdownStart(dice));
+  const rerollLabel = dice ? t('countdown_reroll').replace('{dice}', dice) : '';
   panel.setAttribute('aria-label', caption || t('countdown_widget'));
   panel.innerHTML = `
     <button type="button" class="icon-btn icon-btn--reach countdown-overlay-close" aria-label="${escapeAttr(t('countdown_close'))}">${ICON_CLOSE}</button>
+    ${dice ? `<button type="button" class="icon-btn icon-btn--utility icon-btn--reach countdown-overlay-reroll" aria-label="${escapeAttr(rerollLabel)}" data-tip="${escapeAttr(rerollLabel)}">${diceIconSVG()}</button>` : ''}
     <div class="countdown-overlay-value" aria-live="polite">${btn.dataset.count}</div>
     ${caption ? `<div class="countdown-overlay-name" aria-hidden="true">${escapeHtml(caption)}</div>` : ''}
     <div class="countdown-overlay-actions">
@@ -8524,6 +8535,11 @@ function openCountdownOverlay(btn) {
     btn.dataset.count = String(Math.max(0, Number(btn.dataset.count) - 1));
     valueEl.textContent = btn.dataset.count;
   });
+  // A dice-sized countdown re-rolls its start: a fresh scene, or a Loop countdown's reset.
+  panel.querySelector('.countdown-overlay-reroll')?.addEventListener('click', () => {
+    btn.dataset.count = String(rollCountdownStart(dice));
+    valueEl.textContent = btn.dataset.count;
+  });
 
   function closePanel() {
     panel.remove();
@@ -8545,6 +8561,14 @@ function openCountdownOverlay(btn) {
   }
   // Into the widget, like a second open of the same countdown (above).
   panel.querySelector('.countdown-overlay-close').focus({ preventScroll: true });
+}
+
+/** The rolled start of a dice-sized countdown, "2d3" -> 2..6, "1d6+1" -> 2..7 (PD-118). */
+function rollCountdownStart(dice) {
+  const [, n, sides, bonus] = /^(\d+)d(\d+)(?:\+(\d+))?$/.exec(dice);
+  let total = Number(bonus || 0);
+  for (let i = 0; i < Number(n); i++) total += 1 + Math.floor(Math.random() * Number(sides));
+  return total;
 }
 
 function rollDice(btn, count, sides, mod, label) {

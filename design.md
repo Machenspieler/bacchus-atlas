@@ -256,6 +256,9 @@ elsewhere in the app.
     `--fs-micro`, `--muted`, `--tracking-badge`; at most two balanced lines);
     the tracker grows from 128px to at most 168px for it, a bare countdown keeps
     the old size, and the stack stretches its trackers to one shared width.
+    A dice-sized countdown's tracker adds a re-roll (`.countdown-overlay-reroll`,
+    `.icon-btn--utility`, the dice-button hexagon) in the top-left corner,
+    mirroring ×, so its size does not change (PD-118).
   A new dropdown/popover joins family A by adding its selector to the grouped rule.
 - **Motion** has two timing tokens (`--t-fast` 120ms, `--t-base` 180ms,
   `--t-slow` 260ms) and two eases (`--ease-out`, `--ease-enter`). Prep
