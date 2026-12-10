@@ -1552,18 +1552,19 @@ function syncDetailMorphed(prevEnv) {
     from = document.getElementById('detail-modal');
     if (!from) { syncDetail(); return; }
   }
-  const root = document.documentElement;
   from.style.viewTransitionName = MORPH_NAME;
-  root.classList.add('is-morphing');
   let target = null;
   const transition = document.startViewTransition(() => {
     from.style.viewTransitionName = '';
     syncDetail();
     target = opening ? document.getElementById('detail-modal') : cardForEnv(prevEnv);
+    /* The card's own entrance (modal-in) must never run: it would replay the
+     * moment the morph ends and read as a blink. is-rebuild switches it off for
+     * the life of this card, not just for the transition. */
+    if (opening && target) target.closest('.modal-overlay')?.classList.add('is-rebuild');
     if (target && (opening || cardOnScreen(target))) target.style.viewTransitionName = MORPH_NAME;
   });
   const done = () => {
-    root.classList.remove('is-morphing');
     if (target) target.style.viewTransitionName = '';
     if (from) from.style.viewTransitionName = '';
   };

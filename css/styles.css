@@ -1408,9 +1408,8 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 /* Card <-> detail morph (View Transitions, js/app.js syncDetailMorphed). The page
  * itself swaps instantly (no whole-page cross-fade); only the one named pair
  * (the clicked card and the open card) is animated, by the compositor. The
- * overlay's own entrance/exit animations step aside while the browser morphs. */
-.is-morphing .modal-overlay,
-.is-morphing .modal-overlay .modal { animation: none; }
+ * overlay's entrance is switched off by js (`is-rebuild`), for the card's whole
+ * life: lifting it when the morph ended replayed modal-in as a blink. */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-group(env-card) {
