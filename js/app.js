@@ -8527,18 +8527,28 @@ function openCountdownOverlay(btn) {
   panel._btn = btn;
 
   const valueEl = panel.querySelector('.countdown-overlay-value');
-  panel.querySelector('[data-op="inc"]').addEventListener('click', () => {
-    btn.dataset.count = String(Number(btn.dataset.count) + 1);
+  /* The number turns over like a tally: up for +, down for −, landing on its
+   * place. A CSS class replayed on one small element (transform/opacity only),
+   * so the stylesheet's reduced-motion rule squashes it with every other
+   * animation. Reaching 0 lands with one bigger beat. */
+  const setCount = (value, dir) => {
+    btn.dataset.count = String(value);
     valueEl.textContent = btn.dataset.count;
+    valueEl.classList.remove('tick-up', 'tick-down', 'tick-zero');
+    void valueEl.offsetWidth;
+    valueEl.classList.add(value === 0 && dir === 'down' ? 'tick-zero' : dir === 'down' ? 'tick-down' : 'tick-up');
+  };
+  panel.querySelector('[data-op="inc"]').addEventListener('click', () => {
+    setCount(Number(btn.dataset.count) + 1, 'up');
   });
   panel.querySelector('[data-op="dec"]').addEventListener('click', () => {
-    btn.dataset.count = String(Math.max(0, Number(btn.dataset.count) - 1));
-    valueEl.textContent = btn.dataset.count;
+    const next = Math.max(0, Number(btn.dataset.count) - 1);
+    if (next === Number(btn.dataset.count)) return;
+    setCount(next, 'down');
   });
   // A dice-sized countdown re-rolls its start: a fresh scene, or a Loop countdown's reset.
   panel.querySelector('.countdown-overlay-reroll')?.addEventListener('click', () => {
-    btn.dataset.count = String(rollCountdownStart(dice));
-    valueEl.textContent = btn.dataset.count;
+    setCount(rollCountdownStart(dice), 'up');
   });
 
   function closePanel() {
@@ -8574,7 +8584,9 @@ function rollCountdownStart(dice) {
 function rollDice(btn, count, sides, mod, label) {
   const rolls = Array.from({ length: count }, () => 1 + Math.floor(Math.random() * sides));
   const total = rolls.reduce((a, b) => a + b, 0) + mod;
-  showDiceResultPop(btn, label, rolls, mod, total);
+  /* One die showing its highest face: the result gets one gold flash. */
+  const maxed = rolls.length === 1 && sides > 1 && rolls[0] === sides;
+  showDiceResultPop(btn, label, rolls, mod, total, maxed);
 }
 
 let activeDicePop = null;
@@ -8586,13 +8598,13 @@ function dismissDiceResultPop() {
   activeDicePop = null;
 }
 
-function showDiceResultPop(btn, label, rolls, mod, total) {
+function showDiceResultPop(btn, label, rolls, mod, total, maxed = false) {
   /* Only one result at a time — a lingering wider bubble would show its edges
      behind a narrower new one rolled at the same spot. */
   dismissDiceResultPop();
   const rect = btn.getBoundingClientRect();
   const pop = document.createElement('div');
-  pop.className = 'dice-result-pop';
+  pop.className = maxed ? 'dice-result-pop is-max' : 'dice-result-pop';
   pop.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 110)) + 'px';
   pop.style.top = (rect.bottom + 8) + 'px';
   pop.innerHTML = `<div class="notation">${label}</div><div class="value">${total}</div>`;

@@ -1855,7 +1855,26 @@ ol.feature-bullets { list-style: decimal; }
 }
 @keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.9); } to { opacity: 1; transform: none; } }
 .dice-result-pop .notation { font-size: var(--fs-micro); color: var(--muted); letter-spacing: 0.06em; }
-.dice-result-pop .value { font-size: 26px; color: var(--hope-soft); font-weight: 700; line-height: 1.2; }
+.dice-result-pop .value {
+  font-size: 26px; color: var(--hope-soft); font-weight: 700; line-height: 1.2;
+  /* The die comes to rest: drops in tilted and large, overshoots, settles. */
+  animation: dice-land 380ms var(--ease-out) both;
+}
+@keyframes dice-land {
+  0%   { opacity: 0; transform: translateY(-14px) rotate(-10deg) scale(1.35); }
+  55%  { opacity: 1; transform: translateY(2px) rotate(3deg) scale(0.94); }
+  80%  { transform: translateY(0) rotate(-1deg) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+/* The highest face of a single die: one gold flash. The glow is a pre-painted
+ * layer whose opacity alone is animated, never an animated shadow. */
+.dice-result-pop.is-max { overflow: visible; }
+.dice-result-pop.is-max::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--hope), 0 0 18px 4px var(--hope-glow);
+  opacity: 0; animation: dice-max-flash 700ms var(--ease-out) 120ms both;
+}
+@keyframes dice-max-flash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 .dice-result-pop .breakdown { font-size: var(--fs-micro); color: var(--parchment-dim); margin-top: 2px; }
 
 /* ---------- countdown button + overlay ---------- */
@@ -1901,6 +1920,19 @@ ol.feature-bullets { list-style: decimal; }
  * number. The tracker grows to at most 168px, so "Отсчёт Последствий" stays on
  * one line; a longer name breaks into two balanced lines, never more. A bare
  * countdown has no caption and keeps its old size. */
+.countdown-overlay-value.tick-up   { animation: count-tick-up 220ms var(--ease-out) both; }
+.countdown-overlay-value.tick-down { animation: count-tick-down 220ms var(--ease-out) both; }
+@keyframes count-tick-up   { from { opacity: 0; transform: translateY(40%) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes count-tick-down { from { opacity: 0; transform: translateY(-40%) scale(0.9); } to { opacity: 1; transform: none; } }
+/* A tracker that has run down to 0: the number lands with one bigger beat. On
+ * the number alone, never the panel: the panel's own entrance animation must not
+ * be disturbed or it would replay. */
+.countdown-overlay-value.tick-zero { animation: count-zero 420ms var(--ease-out) both; }
+@keyframes count-zero {
+  0%   { opacity: 0; transform: translateY(-40%) scale(1.6); }
+  55%  { opacity: 1; transform: scale(0.92); }
+  100% { opacity: 1; transform: none; }
+}
 .countdown-overlay-name {
   font-family: var(--font-mono); font-size: var(--fs-micro); line-height: var(--lh-micro);
   letter-spacing: var(--tracking-badge); color: var(--muted);
