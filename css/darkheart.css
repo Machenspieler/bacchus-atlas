@@ -80,6 +80,10 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-counter-row { display: flex; align-items: center; gap: var(--s-1); }
 .dh-counter .dh-step-btn { width: var(--h-sm); height: var(--h-sm); }
 .dh-counter-num { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-xl); line-height: 1; color: var(--parchment); min-width: 2.2ch; text-align: center; font-variant-numeric: tabular-nums; }
+/* A hero counter whose number just changed (js renderStatus) turns over like the countdown tracker's: the keyframes are the
+ * global count-tick-up / -down. A flex child, so it transforms. One-shot; the global reduced-motion rule squashes it. */
+.dh-counter-num.tick-up   { animation: count-tick-up 220ms var(--ease-out) both; }
+.dh-counter-num.tick-down { animation: count-tick-down 220ms var(--ease-out) both; }
 .dh-counter--fd .dh-counter-num { color: var(--hope-soft); }
 .dh-counter--fd.is-danger .dh-counter-num, .dh-counter--fd.is-trapped .dh-counter-num { color: var(--fear-soft); }
 /* BUG-DHF-513 (WCAG 1.4.1): danger is also a sign and a word beside the caption, not only the digits' colour. */

@@ -40,6 +40,8 @@ const DarkheartView = (function () {
   /* Whether the result panel has been painted once since the view mounted: a reload shows the standing result without
    * replaying its arrival. Not part of ui, which the confirming actions rebuild. */
   let previewPainted = false;
+  /** The counter values last painted in the hero, to tell a change from a repaint. */
+  const countersPainted = {};
   const fill = (key, vars) => Object.keys(vars).reduce((txt, k) => txt.split('{' + k + '}').join(String(vars[k])), t(key));
 
   /* ---------------- icons (inline, currentColor) ---------------- */
@@ -266,7 +268,18 @@ const DarkheartView = (function () {
         ${counter('heart', 'dh_quest_heart', q.heart, 'dh_quest_heart_down', 'dh_quest_heart_up', 0, X.HEART_START, ' dh-counter--quest' + (q.heart === 0 ? ' is-done' : ''))}
         ${counter('rescue', 'dh_quest_rescue', q.rescue == null ? '–' : q.rescue, 'dh_quest_rescue_down', 'dh_quest_rescue_up', 0, X.RESCUE_MAX, ' dh-counter--quest' + (q.rescue === 0 ? ' is-done' : ''))}
 `);
-    setRegion('helpbtn', `<button type="button" class="dh-help-btn" data-dh-act="help-toggle" aria-expanded="${ui.helpOpen}" aria-controls="dh-help" aria-label="${esc(t('dh_help_label'))}">?</button>`);
+    /* A counter whose number just changed turns over (up for more, down for less), like the countdown tracker. Compared with
+     * the value last painted, so a first paint, a reload and an unrelated re-render stay still; the number sits in freshly
+     * built markup, so the class plays once. Presentation only. */
+    const painted = { fd: s.fd, fear: s.fear, heart: q.heart, rescue: q.rescue };
+    Object.keys(painted).forEach(kind => {
+      const was = countersPainted[kind], now = painted[kind];
+      if (typeof was === 'number' && typeof now === 'number' && was !== now) {
+        region('counters')?.querySelector(`#dh-${kind}-val`)?.classList.add(now > was ? 'tick-up' : 'tick-down');
+      }
+      countersPainted[kind] = now;
+    });
+    setRegion('helpbtn',`<button type="button" class="dh-help-btn" data-dh-act="help-toggle" aria-expanded="${ui.helpOpen}" aria-controls="dh-help" aria-label="${esc(t('dh_help_label'))}">?</button>`);
     const notes = `${ui.helpOpen ? `<div id="dh-help" class="dh-help">
         <p><strong>${esc(t('dh_forest_difficulty'))}.</strong> ${esc(fdNote)}</p>
         <p><strong>${esc(t('dh_gm_fear'))}.</strong> ${esc(t('dh_fear_note'))}</p>
@@ -1327,7 +1340,7 @@ const DarkheartView = (function () {
     host = el;
     deps = dependencies;
     ui = keptUi || freshUi();
-    if (!remount) { idleArtId = null; previewPainted = false; }
+    if (!remount) { idleArtId = null; previewPainted = false; Object.keys(countersPainted).forEach(k => delete countersPainted[k]); }
     mountToken += 1;
     host.innerHTML = `
       <div class="dh-page">

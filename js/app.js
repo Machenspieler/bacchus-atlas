@@ -1521,11 +1521,54 @@ let morphSourceCard = null;
 let morphOpenedFrom = null;
 const MORPH_NAME = 'env-card';
 
-function morphAllowed() {
-  if (typeof document.startViewTransition !== 'function') return false;
+/** Motion that the stylesheet's reduced-motion rule cannot squash (Web Animations,
+ * View Transitions) asks here first: off under the system's reduced motion and
+ * under the "Static effects" device preference (PD-076). */
+function motionAllowed() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pref = (typeof MotionPref !== 'undefined' && lsStorage) ? MotionPref.load(lsStorage) : null;
   return !(typeof MotionPref !== 'undefined' && MotionPref.isStatic(pref, reduced)) && !reduced;
+}
+
+function morphAllowed() {
+  return typeof document.startViewTransition === 'function' && motionAllowed();
+}
+
+/** "Added to a list": a small gold bookmark flies from where the reader acted to
+ * the My Lists ribbon, and the ribbon gives one nod when it arrives. One throw-away
+ * element, one Web Animation on transform/opacity, gone at the end; nothing when
+ * motion is off or the ribbon is not on screen (the player page has none). */
+function flyToLists(fromEl) {
+  const ribbon = document.getElementById('btn-lists');
+  if (!fromEl || !ribbon || !motionAllowed() || typeof Element.prototype.animate !== 'function') return;
+  const a = fromEl.getBoundingClientRect();
+  const b = ribbon.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const size = 22;
+  const x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 2 - size / 2;
+  const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+  const dy = (b.top + Math.min(b.height, 56) / 2) - (a.top + a.height / 2);
+  const chip = document.createElement('div');
+  chip.className = 'list-flight';
+  chip.setAttribute('aria-hidden', 'true');
+  chip.innerHTML = ICON_BOOKMARK;
+  chip.style.cssText = `left:${x0}px;top:${y0}px;width:${size}px;height:${size}px`;
+  document.body.appendChild(chip);
+  const flight = chip.animate([
+    { transform: 'translate(0,0) scale(1)', opacity: 1, offset: 0 },
+    { transform: `translate(${dx * 0.35}px, ${dy * 0.35 - 36}px) scale(1.25)`, opacity: 1, offset: 0.4 },
+    { transform: `translate(${dx}px, ${dy}px) scale(0.55)`, opacity: 0.85, offset: 1 },
+  ], { duration: 560, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' });
+  const land = () => {
+    chip.remove();
+    const target = document.getElementById('btn-lists');
+    if (!target) return;
+    target.classList.remove('receive');
+    void target.offsetWidth;
+    target.classList.add('receive');
+    target.addEventListener('animationend', () => target.classList.remove('receive'), { once: true });
+  };
+  flight.finished.then(land, () => chip.remove());
 }
 
 function cardOnScreen(card) {
@@ -3155,6 +3198,7 @@ function openAddToListPopup(envId) {
       // showing "Added"/"Removed" on top of that would be a false success.
       if (result.ok) {
         showToast((cb.checked ? t('added_to_list') : t('removed_from_list')).replace('{n}', () => isolateUserText(list.name)), cb.checked ? 'success' : 'removed');
+        if (cb.checked) flyToLists(cb);
       }
       // Unticking is not the job finishing, and it also undoes a tick that has
       // a close already pending — either way the popup stays up.
@@ -3207,7 +3251,7 @@ function openAddToListPopup(envId) {
     ]);
     newInput.value = '';
     repaintRows();
-    if (result.ok) showToast(t('added_to_list').replace('{n}', () => isolateUserText(name)));
+    if (result.ok) { showToast(t('added_to_list').replace('{n}', () => isolateUserText(name))); flyToLists(overlay.querySelector('#atl-new-btn')); }
     newInput.focus();
     closeAfterAdd();
   }
