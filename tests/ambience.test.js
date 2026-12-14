@@ -357,3 +357,15 @@ test('the sci-fi channel lists only space scenes and one airship; alien planets 
   assert.equal(reach('the-skyship-windfall')[0].title, 'Steampunk Airship');
   ['moonlight-temple', 'mountain-pass', 'beach-day'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'l'), id));
 });
+
+test('the cyberpunk channel lists only future-city scenes; they lead with space and never reach a fantasy city', () => {
+  assert.equal(data.channels.f.handle, '@FocusSoundscapesMusic');
+  const f = data.tracks.filter(x => x.ch === 'f');
+  assert.ok(f.length >= 10);
+  assert.ok(f.every(x => x.tags[0] === 'space'), f.map(x => x.title).join(' | '));
+  assert.ok(f.every(x => !/blade runner|cyberpunk 2077|night city|wallace/i.test(x.title)), 'no franchise names in our titles');
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  ['conclave-hall', 'operations-center'].forEach(id => assert.ok(reach(id).slice(0, 2).every(x => x.ch === 'f' && x.tags.includes('intrigue')), id));
+  ['port-city', 'magic-city', 'the-harborfront', 'civic-library', 'resting-dagger-inn'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'f'), id));
+  assert.ok(!reach('capital-ship-assault').some(x => x.ch === 'f' && x.tags.includes('peaceful')), 'a calm market never reaches an assault');
+});
