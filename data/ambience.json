@@ -56,7 +56,8 @@
    "wonder",
    "ritual",
    "romantic",
-   "heroic"
+   "heroic",
+   "combat"
   ]
  },
  "channels": {
@@ -1593,6 +1594,241 @@
    ]
   },
   {
+   "id": "sd1Otp7s1Fk",
+   "ch": "b",
+   "title": "Surprise!",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ZXXGpziGgs4",
+   "ch": "b",
+   "title": "Fiend Fight",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "QnX4rkyygOg",
+   "ch": "b",
+   "title": "Quirky Combat",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat"
+   ]
+  },
+  {
+   "id": "2GX9lVHfnxs",
+   "ch": "b",
+   "title": "Low Level Combat",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "WahaiTaVw2k",
+   "ch": "b",
+   "title": "Aberration Fight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "ha7gIWdxidE",
+   "ch": "b",
+   "title": "Ancient Construct Fight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "3YO67uD8TAo",
+   "ch": "b",
+   "title": "Battle Arena",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "zp8ZlBUGdgs",
+   "ch": "b",
+   "title": "Skeleton Battle",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "Cnse9bjma9s",
+   "ch": "b",
+   "title": "Mage Battle",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "H8n7K3jABhI",
+   "ch": "b",
+   "title": "Epic Fight",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "8Q7cioftmKs",
+   "ch": "b",
+   "title": "Ambush!",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "YWLllXzFFA8",
+   "ch": "b",
+   "title": "Ship Combat",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "ship",
+    "sea",
+    "combat"
+   ]
+  },
+  {
+   "id": "tBI63CPbW9c",
+   "ch": "b",
+   "title": "Dungeon Boss",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "_YpKEpF0oxo",
+   "ch": "b",
+   "title": "Duel",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense",
+    "heroic"
+   ]
+  },
+  {
+   "id": "CMjWhGWKWqU",
+   "ch": "b",
+   "title": "Epic Combat",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "mWT11B_-sjQ",
+   "ch": "b",
+   "title": "Final Boss",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "c4-S9N1ecOo",
+   "ch": "b",
+   "title": "Pirate Attack!",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "ship",
+    "combat"
+   ]
+  },
+  {
+   "id": "wz4gTbWZmq0",
+   "ch": "b",
+   "title": "The Last Fight",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "xdhwil8WlEM",
+   "ch": "b",
+   "title": "Battle of Lost Souls",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "5TeUMQ37m0g",
+   "ch": "b",
+   "title": "Assault of Tenacity",
+   "min": 58,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
    "id": "RRXVLosHQtY",
    "ch": "r",
    "title": "Aarakocra Ambience",
@@ -2254,6 +2490,707 @@
    "kind": "music",
    "tags": [
     "sorrowful"
+   ]
+  },
+  {
+   "id": "h7szIT-O6Zc",
+   "ch": "r",
+   "title": "Azers Fire Fight",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "volcano",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "U08Jx36Owy4",
+   "ch": "r",
+   "title": "Axe Beaks Fight",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "plains",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "F09ONHQ7aWg",
+   "ch": "r",
+   "title": "Living Tree Fight",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "X5K7f5tkSA8",
+   "ch": "r",
+   "title": "Assassin Fight",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "7CR23JqgZCw",
+   "ch": "r",
+   "title": "Arch-Hag Fight",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "rGIHl3o3rfA",
+   "ch": "r",
+   "title": "Epic Combat",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "eV-_tiT2ypc",
+   "ch": "r",
+   "title": "Arcanaloth Fight",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "2_dGgIRypnQ",
+   "ch": "r",
+   "title": "Ankheg Fight",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "plains",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "uFDdDkv-XvI",
+   "ch": "r",
+   "title": "Animated Objects Fight",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "xRgrG1paKco",
+   "ch": "r",
+   "title": "Animal Lord Fight",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "yz2Siv28gjg",
+   "ch": "r",
+   "title": "Air Elemental Fight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "sky",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "0Cw5kOX7VkA",
+   "ch": "r",
+   "title": "Aboleth Fight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "lbLdNxKzOq0",
+   "ch": "r",
+   "title": "Aarakocra Fight",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "sky",
+    "mountain",
+    "combat"
+   ]
+  },
+  {
+   "id": "VIUZGwQVmng",
+   "ch": "r",
+   "title": "Dark Sun Battle Music",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "wasteland",
+    "combat"
+   ]
+  },
+  {
+   "id": "XNS0FtsNe3w",
+   "ch": "r",
+   "title": "New Land, New Fight",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "xMtoNGOLV0s",
+   "ch": "r",
+   "title": "Demonic Invasion",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "qE7L0mF1Hrg",
+   "ch": "r",
+   "title": "Caves of Chaos",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ieZrvRJ2qCI",
+   "ch": "r",
+   "title": "City Under Attack",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "city",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "EwXjWnR0mIc",
+   "ch": "r",
+   "title": "Fiend Fight",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "7RR_Pw4CBmY",
+   "ch": "r",
+   "title": "Epic Dragon Fight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "WMLpIGpUeoA",
+   "ch": "r",
+   "title": "Warsong Battle",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "3fpU21bquCU",
+   "ch": "r",
+   "title": "Arcane Duel Mastery",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "epGl9iELI3s",
+   "ch": "r",
+   "title": "Automaton Brawl",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "nDPc0FFn_Rs",
+   "ch": "r",
+   "title": "Battle Arena",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ca6EPy2rEzg",
+   "ch": "r",
+   "title": "Castle Invasion",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "LQjQcHBrAts",
+   "ch": "r",
+   "title": "Dare of the Storm",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "storm",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "m-1S1V1PZHA",
+   "ch": "r",
+   "title": "Deadly Combat",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "378jfMSW8V4",
+   "ch": "r",
+   "title": "Tense Fight",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "2OCf9z3OZXM",
+   "ch": "r",
+   "title": "Boss Encounter: Efreeti's Bargain",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "mW0GqxhJqvc",
+   "ch": "r",
+   "title": "Epic Fight: Hag Coven",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "ecJjYjVM5Ds",
+   "ch": "r",
+   "title": "Valkyrie's Call",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "X2_KfR-xF2Y",
+   "ch": "r",
+   "title": "Warg Scouts",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "FCdk4Hg31LA",
+   "ch": "r",
+   "title": "Epic Fight: Storm Giant",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "storm",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "ZJWU85xQwp4",
+   "ch": "r",
+   "title": "Low Level Combat: Owlbear Nest",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "cSf58dzPlew",
+   "ch": "r",
+   "title": "Low Level Combat: Awakened Skeletons",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "F71QAFFzX0c",
+   "ch": "r",
+   "title": "Desert Fight",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "LNnn_tjO9mY",
+   "ch": "r",
+   "title": "Low Level Combat: Goblin Ambush in the Woods",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "w6cDmnsVDt8",
+   "ch": "r",
+   "title": "For the Emperor",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "space",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "lgB-U8yDh_c",
+   "ch": "r",
+   "title": "Night Forest Ambush!",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "0v5AUb_ltmM",
+   "ch": "r",
+   "title": "Low Level Combat: Zombies & Undead",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "CEIG9gDlEIE",
+   "ch": "r",
+   "title": "Low Level Combat: Gnolls on the Road",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "road",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "HpZR2dK0mAI",
+   "ch": "r",
+   "title": "Epic Fight: Fire Giant",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "volcano",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "C8OxuNQTr5g",
+   "ch": "r",
+   "title": "Heroic Action",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "_ZkvPUay54s",
+   "ch": "r",
+   "title": "Tavern Brawl",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
+   "id": "nzywyvJ6FIA",
+   "ch": "r",
+   "title": "Epic Fight: Harpy Combat",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "mountain",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ADKU9F3Kpw4",
+   "ch": "r",
+   "title": "Epic Fight: Tribal Combat",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "o6AWxpUlkn8",
+   "ch": "r",
+   "title": "Dinosaur Race",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "festival",
+    "tense"
+   ]
+  },
+  {
+   "id": "donMBqUvZ98",
+   "ch": "r",
+   "title": "Epic Fight: Lich Combat",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "R7P58EVtC50",
+   "ch": "r",
+   "title": "Epic Fight: Vampire Combat",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "CdUDLLsSwZQ",
+   "ch": "r",
+   "title": "Templar Incursion",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "pYSs3dBoXbI",
+   "ch": "r",
+   "title": "Epic Fight: Demon Lord Combat",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "7UZQ-OW_8_0",
+   "ch": "r",
+   "title": "Space Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "space",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "NFxHC0a2dAA",
+   "ch": "r",
+   "title": "Epic Fight: Orc Invasion",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "gAgneIS4U-w",
+   "ch": "r",
+   "title": "Cyberpunk Street Fight",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "qCbjgRnZCJc",
+   "ch": "r",
+   "title": "Dragon Boss Fight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "i-ZdUvk9xXw",
+   "ch": "r",
+   "title": "Low Level Combat",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Mr-T13aG6iE",
+   "ch": "r",
+   "title": "Aberration Fight!",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "gkdX7kQaxZA",
+   "ch": "r",
+   "title": "Ambush!",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "BWoGeXrNs_g",
+   "ch": "r",
+   "title": "Epic Fight",
+   "min": 70,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
    ]
   },
   {
@@ -6442,6 +7379,53 @@
    ]
   },
   {
+   "id": "nOHVRrrmX8Y",
+   "ch": "a",
+   "title": "Crossing the Twin Towers Path",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "mysterious",
+    "tense"
+   ]
+  },
+  {
+   "id": "EJsdBQYgsC0",
+   "ch": "a",
+   "title": "Demonweb Pits",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "planar",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "PPMnbGOTUms",
+   "ch": "a",
+   "title": "The Kingdom of the Stone Giants",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "mountain",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "7-oPIBbPt2Y",
+   "ch": "a",
+   "title": "Reigns of Terror",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "dread"
+   ]
+  },
+  {
    "id": "achtBG7PCwg",
    "ch": "m",
    "title": "Night Owl",
@@ -7136,6 +8120,373 @@
    ]
   },
   {
+   "id": "v47sp0_hh4U",
+   "ch": "c",
+   "title": "Storm Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "storm",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ZFOe_Wb3XjQ",
+   "ch": "c",
+   "title": "Sci-fi Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "SrB7d7TXotU",
+   "ch": "c",
+   "title": "Laser Sword Duel",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "RQaOGdDCbWQ",
+   "ch": "c",
+   "title": "Trebuchet Siege",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "oYowCtXkIPs",
+   "ch": "c",
+   "title": "Demonic Siege",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "r0oo2igHtCM",
+   "ch": "c",
+   "title": "Forest Ambush",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ZsqgpFMWInI",
+   "ch": "c",
+   "title": "Lizardmen War Drums",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "jungle",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "FxoatHti3oY",
+   "ch": "c",
+   "title": "Monster Fighting Pit",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "1pRbmNwPz3w",
+   "ch": "c",
+   "title": "Crumbling Platform Boss Fight",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ruins",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "kMSGIrc0yqs",
+   "ch": "c",
+   "title": "Battle of the Blood God",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "pGUKNNu42Vw",
+   "ch": "c",
+   "title": "Lost War / Return of the Defeated",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "road",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "bfGdYOKBZus",
+   "ch": "c",
+   "title": "18th Century War",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "QGQltGAWAU0",
+   "ch": "c",
+   "title": "Haunted Battlefield",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "JElsb_pLXqg",
+   "ch": "c",
+   "title": "After a Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "wasteland",
+    "combat",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "PFpAPHbYTWo",
+   "ch": "c",
+   "title": "Winter War",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Vx0bqo88XG8",
+   "ch": "c",
+   "title": "Blood War",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "vXqVrspYuLs",
+   "ch": "c",
+   "title": "Chariot Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "plains",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "3bY-zIGNZxs",
+   "ch": "c",
+   "title": "Valhalla Eternal Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "V7vl9iIZgMI",
+   "ch": "c",
+   "title": "Waiting in Ambush",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "thnSlpl5pIU",
+   "ch": "c",
+   "title": "Forest Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "RoBjokc-s8M",
+   "ch": "c",
+   "title": "Naval Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "ship",
+    "combat"
+   ]
+  },
+  {
+   "id": "gD8o7ShYnXo",
+   "ch": "c",
+   "title": "Horse Archer",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "plains",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "oBsHWwmXbcM",
+   "ch": "c",
+   "title": "Sword Duel",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "26Byt2pNV4M",
+   "ch": "c",
+   "title": "Dragon's Rampage",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "fire",
+    "city",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "wo1Z8DdOrqA",
+   "ch": "c",
+   "title": "Tavern Brawl",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
+   "id": "tELTUn9jP5M",
+   "ch": "c",
+   "title": "Archer Volleys",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Bz0Cye__3AQ",
+   "ch": "c",
+   "title": "Battle Charge",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "EQIrzBh1EIk",
+   "ch": "c",
+   "title": "War Dance",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "ritual",
+    "heroic"
+   ]
+  },
+  {
+   "id": "MGQDtF_-UvE",
+   "ch": "c",
+   "title": "Battle March",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "heroic",
+    "tense",
+    "road"
+   ]
+  },
+  {
+   "id": "OvX9YrCg0K4",
+   "ch": "c",
+   "title": "Rowdy Arena",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "JEUTQJzKef4",
+   "ch": "c",
+   "title": "Raging Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
    "id": "DPAwTqig4_c",
    "ch": "u",
    "title": "Crossing the Desert",
@@ -7668,6 +9019,843 @@
    ]
   },
   {
+   "id": "szRu8DEe7aU",
+   "ch": "t",
+   "title": "Arcane Construct Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ZLj5zhjhSC8",
+   "ch": "t",
+   "title": "Mage Duel",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "VTtsfzntvJg",
+   "ch": "t",
+   "title": "Mummy Battle — Guardians of the Eternal Tomb",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "desert",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "MiecM_DaWtI",
+   "ch": "t",
+   "title": "Forgotten Bestiary — Monster Battles",
+   "min": 700,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "qLP8hkVXVcw",
+   "ch": "t",
+   "title": "Haunted Bridge Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "jS0NtdiJJSo",
+   "ch": "t",
+   "title": "Dragon Lord Battle — Storm on the Mountain Summit",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "mountain",
+    "storm",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "zgNqVfrxGr8",
+   "ch": "t",
+   "title": "Demon Invasion — Seal the Abyssal Rift",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "iC1lVy_bb9U",
+   "ch": "t",
+   "title": "Haunted Harvest — Cursed Farmland",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "plains",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "4RbRlyiXSJE",
+   "ch": "t",
+   "title": "Reality-Warping Boss — The Impossible Gaze",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "EM1qBbku1oo",
+   "ch": "t",
+   "title": "Void Boss — Beyond Reality",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "planar",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "5N2m8CCB3dM",
+   "ch": "t",
+   "title": "Psionic Hive — Escape the Psychic Hunt",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "LSusxKW5lQw",
+   "ch": "t",
+   "title": "Lich Ritual — Stop the Final Spell",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "ritual",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "6Xv-O2wLM0A",
+   "ch": "t",
+   "title": "Orc & Goblin War Camp",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "7xCubDensRI",
+   "ch": "t",
+   "title": "Vampire Lord — Gothic Mansion",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "HgrAc0sO3L4",
+   "ch": "t",
+   "title": "Spider Lair — Escape the Webbed Caverns",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "j-R6z6P4rNc",
+   "ch": "t",
+   "title": "Werewolf — Hunt Beneath the Blood Moon",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "LP0Ew0rt6ig",
+   "ch": "t",
+   "title": "High Seas — Monsters, Docks & Ocean Battles",
+   "min": 697,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "NG7q6tPaexE",
+   "ch": "t",
+   "title": "Climb Through the Arrow-Storm",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "mountain",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Dvf71Jqz9Tc",
+   "ch": "t",
+   "title": "Last Stand Amid the Storm Fleet",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "storm",
+    "combat"
+   ]
+  },
+  {
+   "id": "GWT8gVVcUWs",
+   "ch": "t",
+   "title": "Battle in the Sunken Temple",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "temple",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "GHw63jsQ9fQ",
+   "ch": "t",
+   "title": "Leviathan Awakens Beneath the Storm",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "storm",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "ggWImYzB9X8",
+   "ch": "t",
+   "title": "Battle in the Abyssal Currents",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "D1g_xdql8AA",
+   "ch": "t",
+   "title": "Tiger Ambush in the Emerald Jungle",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "zizF8djvGsk",
+   "ch": "t",
+   "title": "Ambush in the Pirate Port Alleys",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "city",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "UbuaR-oe1no",
+   "ch": "t",
+   "title": "Stone Guardians Awaken in the Jungle Temple",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "temple",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ta6PYVi3-6o",
+   "ch": "t",
+   "title": "Ghost Warship in the Black Fog",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "haunted",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "nlJSl_voFhQ",
+   "ch": "t",
+   "title": "Fight for Control of the Deck",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "ship",
+    "sea",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "22yUzDHLyRA",
+   "ch": "t",
+   "title": "Pirates Storm the Docks",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "town",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "DZg_FT5Wo08",
+   "ch": "t",
+   "title": "Cannons Across the Burning Sea",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "jCV9JJpLQbk",
+   "ch": "t",
+   "title": "Sea Monster Beneath the Hull",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "v2lUVJK_CI4",
+   "ch": "t",
+   "title": "Battle Lost in the Fog",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "mysterious",
+    "tense"
+   ]
+  },
+  {
+   "id": "BRo5fqWV4XU",
+   "ch": "t",
+   "title": "Hunt Through the Haunted Forest",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "haunted",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "eP3dJ7L_V8I",
+   "ch": "t",
+   "title": "Fight in the Collapsed Mine Tunnels",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "underdark",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "nO-nL7WX_Zw",
+   "ch": "t",
+   "title": "Battle Beneath the Crystal Vaults",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "GUI4dyyyYWQ",
+   "ch": "t",
+   "title": "Spells Collide in the Dark",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "MEfofjwSuLI",
+   "ch": "t",
+   "title": "Fights and Brawls",
+   "min": 690,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "n_s-49u4qnk",
+   "ch": "t",
+   "title": "Festival Duel Beneath Lantern Lights",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "fRnu76b6z00",
+   "ch": "t",
+   "title": "Spirits Swarm the Ruined Manor",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "ruins",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "00iWPBnDcXU",
+   "ch": "t",
+   "title": "The Fight Spreads Through the Docks",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "town",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "o5jeoS8K-ZE",
+   "ch": "t",
+   "title": "City Walls Under Siege",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "city",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "2VbuseUBkB4",
+   "ch": "t",
+   "title": "Fight or Die — Arena",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "HcP0qsfWApk",
+   "ch": "t",
+   "title": "Fight for Honor — Knight Tournament",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "castle",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "IYgoxOF1aA0",
+   "ch": "t",
+   "title": "Protect the Crown — Royal Ambush",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "hIeHa8f1ook",
+   "ch": "t",
+   "title": "They Strike from the Shadows",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "AexxtBwFCJk",
+   "ch": "t",
+   "title": "The Law Is Hunting You",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "city",
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "FtFDHkKgqes",
+   "ch": "t",
+   "title": "The Slimes Are Everywhere",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "5BcWwhtv2Os",
+   "ch": "t",
+   "title": "Guilt Is Decided by Steel — Knightly Duel",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense",
+    "heroic"
+   ]
+  },
+  {
+   "id": "UfCV_PUBwqw",
+   "ch": "t",
+   "title": "Knives in the Shadows",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "city",
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "jsYoEy1e_h8",
+   "ch": "t",
+   "title": "They Never Stop — Undead Horde",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "MOaLcP7eP78",
+   "ch": "t",
+   "title": "This Realm Was Never Meant for You",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "Ptz4w2wW0NU",
+   "ch": "t",
+   "title": "The Ritual Is Almost Complete... Stop Them",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "ritual",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "zOtNs82-jnw",
+   "ch": "t",
+   "title": "Spirits of the Wild",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "ritual"
+   ]
+  },
+  {
+   "id": "WQNwAx381Zc",
+   "ch": "t",
+   "title": "This Ends Tonight",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "VETvOnjg21Q",
+   "ch": "t",
+   "title": "You Hear a Branch Snap... The Ambush Has Begun",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "sSDmzMyMgBw",
+   "ch": "t",
+   "title": "Remembrances of Snowy Adventures — Snow Battles",
+   "min": 708,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "AsenjGeHEsA",
+   "ch": "t",
+   "title": "Fire Meets Ice — Survive the Giants' Wrath",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "mountain",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "tj-kjUdwqbY",
+   "ch": "t",
+   "title": "Ancient Weapons Reactivate",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "qdYf_I0acbY",
+   "ch": "t",
+   "title": "Someone Threw a Mug",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
+   "id": "Bd3qMHRv37Y",
+   "ch": "t",
+   "title": "Frost Spirits Awaken",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "x5zzw9PQes4",
+   "ch": "t",
+   "title": "The Wild Hunt Rides",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "darkwood",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "RpMGhsQf2aQ",
+   "ch": "t",
+   "title": "The Ice Cracks — Elementals Rise",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "FQlRRjvA6nk",
+   "ch": "t",
+   "title": "You Enter the Ice Dragon's Lair",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "cave",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "pyfaOx8Xqdo",
+   "ch": "t",
+   "title": "Ancient Frost Fortress Awakens",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "castle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "C5LWRU_RyBg",
+   "ch": "t",
+   "title": "They Awaken in the Blizzard",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "storm",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "dXaj1IaX72w",
+   "ch": "t",
+   "title": "Abyssal Battle — Eldritch Wasteland",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "wasteland",
+    "cosmic",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "bN34ioDoJaE",
+   "ch": "t",
+   "title": "Enchanted Fey Forest Battle",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "wXJK_Nj9SbY",
+   "ch": "t",
+   "title": "Undead Battle — Dark Graveyard",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
    "id": "TQt1d54ilIM",
    "ch": "o",
    "title": "Moonwater Sanctum — Sacred Water Temple",
@@ -7689,6 +9877,163 @@
     "temple",
     "ritual",
     "mysterious"
+   ]
+  },
+  {
+   "id": "S3_6vmn9rdg",
+   "ch": "o",
+   "title": "Mimic Ate My Backpack",
+   "min": 119,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "combat"
+   ]
+  },
+  {
+   "id": "4bRhdEcXKvY",
+   "ch": "o",
+   "title": "Tavern Brawl Food Fight",
+   "min": 120,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
+   "id": "LB8NXVXQwcU",
+   "ch": "o",
+   "title": "The Eye Tyrant Awakens",
+   "min": 52,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "WTB9RFChY9A",
+   "ch": "o",
+   "title": "Vampire Lord",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "jWlPix9HR2Q",
+   "ch": "o",
+   "title": "Goblin Ambush",
+   "min": 141,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "wmohjMQXc6o",
+   "ch": "o",
+   "title": "Breach at the Gate",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "SVw70H7D-Xo",
+   "ch": "o",
+   "title": "Ballroom Betrayal",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "3Fnl7cxnKL0",
+   "ch": "o",
+   "title": "Fight for Survival — Gladiator Arena",
+   "min": 111,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "YzpI_OA1HNw",
+   "ch": "o",
+   "title": "Boarding Party",
+   "min": 78,
+   "kind": "music",
+   "tags": [
+    "ship",
+    "sea",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "R2M9pIMUH1M",
+   "ch": "o",
+   "title": "Ancient White Dragon",
+   "min": 108,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "wasteland",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "1JYufqY1f-U",
+   "ch": "o",
+   "title": "Sword Dance Battle",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "hizwUXC9o14",
+   "ch": "o",
+   "title": "Ambush on the Road",
+   "min": 98,
+   "kind": "music",
+   "tags": [
+    "road",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "8B9GSF0pv0o",
+   "ch": "o",
+   "title": "The Battle for Survival",
+   "min": 70,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
    ]
   },
   {
@@ -7798,6 +10143,211 @@
    "tags": [
     "infernal",
     "castle",
+    "dread"
+   ]
+  },
+  {
+   "id": "tjp2nboomgg",
+   "ch": "h",
+   "title": "Icewind Dale — Doom of Ythryn (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "ruins",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "9-Q7UB_OWrM",
+   "ch": "h",
+   "title": "Icewind Dale — Caves of Hunger (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "cave",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "QRB3ZhG8cJo",
+   "ch": "h",
+   "title": "Icewind Dale — Auril's Abode (Combat)",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "hTQemyGacIU",
+   "ch": "h",
+   "title": "Icewind Dale — Destruction's Light (Combat)",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "YimM1dIbfl0",
+   "ch": "h",
+   "title": "Icewind Dale — Sunblight (Combat)",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "dungeon",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "UP64TGXPhys",
+   "ch": "h",
+   "title": "Icewind Dale (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "XCNz68eHbQY",
+   "ch": "h",
+   "title": "Icewind Dale — Ten Towns (Combat)",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "town",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "1Bt7TXgr7H8",
+   "ch": "h",
+   "title": "The Nine Hells — Nessus (Combat)",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "vfc7_scJovg",
+   "ch": "h",
+   "title": "The Nine Hells — Cania (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "frozen",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "U-MwWJ5QT94",
+   "ch": "h",
+   "title": "The Nine Hells — Maladomini (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "ruins",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "ghaRPJRvxkU",
+   "ch": "h",
+   "title": "The Nine Hells — Malbolge (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "mountain",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "ORI68XrFhUI",
+   "ch": "h",
+   "title": "The Nine Hells — Stygia (Combat)",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "frozen",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "KcrkNnfra2g",
+   "ch": "h",
+   "title": "The Nine Hells — Phlegethos (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "volcano",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "a3PW3E80V4s",
+   "ch": "h",
+   "title": "The Nine Hells — Minauros (Combat)",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "swamp",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "geNwfMN4VuE",
+   "ch": "h",
+   "title": "The Nine Hells — Dis (Combat)",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "city",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "Pc7qqYROUNM",
+   "ch": "h",
+   "title": "The Nine Hells — Avernus (Combat)",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "wasteland",
+    "combat",
     "dread"
    ]
   },
@@ -8032,6 +10582,19 @@
    ]
   },
   {
+   "id": "tFsVLeJsuLE",
+   "ch": "g",
+   "title": "Avernus Eternal Battle",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "wasteland",
+    "combat",
+    "dread"
+   ]
+  },
+  {
    "id": "aaktyV_zdwg",
    "ch": "s",
    "title": "Avernus — 1st Circle of Hell",
@@ -8150,6 +10713,64 @@
     "infernal",
     "planar",
     "dread"
+   ]
+  },
+  {
+   "id": "nq8ES02WZ_I",
+   "ch": "s",
+   "title": "Black Powder Warfare",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "_-ck4DAGtzs",
+   "ch": "s",
+   "title": "Naval Battle",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "ship",
+    "combat"
+   ]
+  },
+  {
+   "id": "0rl7AatkjfA",
+   "ch": "s",
+   "title": "Full Scale War",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "0p79IBaksXU",
+   "ch": "s",
+   "title": "Bar Room Brawl",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
+   "id": "x7QdTwSzyvQ",
+   "ch": "s",
+   "title": "Battlefield",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
    ]
   },
   {
@@ -8310,6 +10931,79 @@
    "tags": [
     "space",
     "planar",
+    "tense"
+   ]
+  },
+  {
+   "id": "--BOpb44BUs",
+   "ch": "y",
+   "title": "Icewind Dale — Battle Mix",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "oEb5AdTtTqU",
+   "ch": "y",
+   "title": "Spelljammer — Battle Mix",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ZPfGuDg2b3c",
+   "ch": "y",
+   "title": "Underdark — Battle Mix",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Lvi0zKKLKWA",
+   "ch": "y",
+   "title": "Forgotten Realms — Battle Mix",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "84CEmF0o3WY",
+   "ch": "y",
+   "title": "Dragonlords — Battle Mix",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "DNp4b5V5kR4",
+   "ch": "y",
+   "title": "Battle in Sigil",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "city",
+    "combat",
     "tense"
    ]
   },
@@ -8549,6 +11243,30 @@
    ]
   },
   {
+   "id": "5MBS6FQ4-qw",
+   "ch": "l",
+   "title": "Sci-Fi War",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "EqbufPdA5GI",
+   "ch": "l",
+   "title": "Space Battle",
+   "min": 119,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
    "id": "hXu5uQIh8vs",
    "ch": "f",
    "title": "Snackbar — Hidden Alleyway in the Rain",
@@ -8747,6 +11465,110 @@
     "tense",
     "heroic"
    ]
+  },
+  {
+   "id": "gPvYT8Dy82g",
+   "ch": "d",
+   "title": "Ambush",
+   "min": 31,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Jg6H6vN322s",
+   "ch": "d",
+   "title": "Arena",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ofYvTL2fzuA",
+   "ch": "d",
+   "title": "Betrayal",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "J9FmOAsPeLg",
+   "ch": "d",
+   "title": "Battlemage",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "E7s3axW3JsU",
+   "ch": "d",
+   "title": "Carpe Noctem",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "XGCiElEnYHM",
+   "ch": "d",
+   "title": "The Paladin",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "zRGGgo3Z0GY",
+   "ch": "d",
+   "title": "Bushido",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "fwW6DGYEw88",
+   "ch": "d",
+   "title": "Ambush",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "qmysSMdSZCE",
+   "ch": "d",
+   "title": "Together We Stand",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
   }
  ],
  "environments": {
@@ -8916,9 +11738,10 @@
    "dread"
   ],
   "fighting-arena": [
-   "city",
+   "festival",
+   "combat",
    "tense",
-   "festival"
+   "city"
   ],
   "gang-hideout": [
    "intrigue",
@@ -8960,6 +11783,7 @@
    "road"
   ],
   "quickdraw": [
+   "combat",
    "tense",
    "heroic"
   ],
@@ -9053,6 +11877,7 @@
    "peaceful"
   ],
   "hold-the-line": [
+   "combat",
    "tense",
    "castle",
    "heroic"
@@ -9063,6 +11888,7 @@
   ],
   "raiding-party": [
    "coast",
+   "combat",
    "tense",
    "town"
   ],
@@ -9076,6 +11902,7 @@
    "tense"
   ],
   "duel": [
+   "combat",
    "tense",
    "heroic"
   ],
@@ -9481,6 +12308,7 @@
    "sorrowful"
   ],
   "ambushed": [
+   "combat",
    "tense",
    "road"
   ],
@@ -9489,6 +12317,7 @@
    "peaceful"
   ],
   "ambushers": [
+   "combat",
    "tense",
    "road"
   ],
@@ -9524,6 +12353,7 @@
   ],
   "castle-siege": [
    "castle",
+   "combat",
    "tense",
    "heroic"
   ],
@@ -9534,8 +12364,9 @@
    "tense"
   ],
   "pitched-battle": [
-   "tense",
-   "heroic"
+   "combat",
+   "heroic",
+   "tense"
   ],
   "divine-usurpation": [
    "temple",
@@ -9611,6 +12442,7 @@
   ],
   "hakturi-ambush": [
    "jungle",
+   "combat",
    "tense"
   ],
   "undersea-trench": [
@@ -9748,9 +12580,10 @@
    "eerie"
   ],
   "fighting-pit": [
-   "tavern",
+   "festival",
+   "combat",
    "tense",
-   "festival"
+   "tavern"
   ],
   "catacomb-tunnels": [
    "crypt",
@@ -9801,12 +12634,14 @@
   ],
   "sovereignty-entanglements": [
    "space",
+   "combat",
    "tense"
   ],
   "canyon-dogfight": [
    "desert",
-   "tense",
-   "sky"
+   "combat",
+   "sky",
+   "tense"
   ],
   "deadly-jungle": [
    "jungle",
@@ -9824,8 +12659,9 @@
    "wonder"
   ],
   "epic-duel": [
-   "tense",
-   "heroic"
+   "combat",
+   "heroic",
+   "tense"
   ],
   "sovereignty-outpost": [
    "camp",
@@ -9834,6 +12670,7 @@
   ],
   "capital-ship-assault": [
    "space",
+   "combat",
    "tense"
   ],
   "capital-ship-high-alert": [
@@ -9872,6 +12709,7 @@
   ],
   "planetary-invasion": [
    "space",
+   "combat",
    "tense",
    "dread"
   ],
@@ -9965,8 +12803,8 @@
   ],
   "defense-of-the-river-fort": [
    "castle",
+   "combat",
    "tense",
-   "heroic",
    "river"
   ],
   "garden-of-the-tranquil-order": [
@@ -9985,8 +12823,9 @@
   ],
   "the-proving-pyre": [
    "festival",
+   "combat",
    "heroic",
-   "tense"
+   "fire"
   ],
   "teal-heart-inn": [
    "tavern",
@@ -10083,6 +12922,7 @@
   ],
   "bandit-attack": [
    "town",
+   "combat",
    "tense"
   ],
   "desecrated-graveyard": [
@@ -10216,6 +13056,7 @@
   ],
   "planar-incursion-invasion": [
    "planar",
+   "combat",
    "infernal",
    "dread"
   ],
@@ -10236,6 +13077,7 @@
   ],
   "the-squealing-boar-tavern-brawl": [
    "tavern",
+   "combat",
    "festival",
    "tense"
   ],
@@ -10251,6 +13093,7 @@
   ],
   "siege-of-the-story-tree": [
    "fey",
+   "combat",
    "tense",
    "dread"
   ],
@@ -10274,10 +13117,12 @@
    "eerie"
   ],
   "surrounded": [
+   "combat",
    "tense",
    "heroic"
   ],
   "high-noon": [
+   "combat",
    "tense",
    "town"
   ],
@@ -10307,6 +13152,7 @@
   ],
   "stagecoach-ambush": [
    "road",
+   "combat",
    "tense",
    "plains"
   ],
@@ -10504,6 +13350,7 @@
   ],
   "war-of-the-woods": [
    "forest",
+   "combat",
    "tense",
    "heroic"
   ],
@@ -10523,6 +13370,7 @@
    "wasteland"
   ],
   "for-stonebreak": [
+   "combat",
    "tense",
    "wasteland",
    "castle"
@@ -10567,8 +13415,9 @@
   ],
   "last-round-big-bar-brawl": [
    "tavern",
-   "tense",
-   "festival"
+   "combat",
+   "festival",
+   "tense"
   ],
   "hidden-shrine-of-saint-bungus": [
    "temple",
@@ -10661,6 +13510,7 @@
   ],
   "hostile-encampment": [
    "camp",
+   "combat",
    "tense",
    "dread"
   ],
@@ -10679,8 +13529,9 @@
    "heroic"
   ],
   "battle-of-apex-predators": [
-   "tense",
    "jungle",
+   "combat",
+   "tense",
    "heroic"
   ],
   "volcanic-eruption-lost-lands": [
@@ -10699,6 +13550,7 @@
   ],
   "combat-extraction": [
    "space",
+   "combat",
    "tense"
   ],
   "massive-power-core": [
@@ -10708,6 +13560,7 @@
   ],
   "deep-space-battlefield": [
    "space",
+   "combat",
    "tense",
    "dread"
   ],
@@ -10797,269 +13650,14 @@
    "reason": "not a track"
   },
   {
-   "id": "h7szIT-O6Zc",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "U08Jx36Owy4",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "F09ONHQ7aWg",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "X5K7f5tkSA8",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "7CR23JqgZCw",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "rGIHl3o3rfA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "eV-_tiT2ypc",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "2_dGgIRypnQ",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "uFDdDkv-XvI",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "xRgrG1paKco",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "yz2Siv28gjg",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "0Cw5kOX7VkA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "lbLdNxKzOq0",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "VIUZGwQVmng",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "XNS0FtsNe3w",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "xMtoNGOLV0s",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "qE7L0mF1Hrg",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "ieZrvRJ2qCI",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "EwXjWnR0mIc",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "7RR_Pw4CBmY",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "WMLpIGpUeoA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "3fpU21bquCU",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "epGl9iELI3s",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "nDPc0FFn_Rs",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "ca6EPy2rEzg",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "LQjQcHBrAts",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "m-1S1V1PZHA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "378jfMSW8V4",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "2OCf9z3OZXM",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "mW0GqxhJqvc",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "ecJjYjVM5Ds",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "X2_KfR-xF2Y",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "FCdk4Hg31LA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "ZJWU85xQwp4",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "cSf58dzPlew",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "F71QAFFzX0c",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
    "id": "okChtRH5uXc",
    "ch": "r",
    "reason": "off-theme"
   },
   {
-   "id": "LNnn_tjO9mY",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "w6cDmnsVDt8",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "lgB-U8yDh_c",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "0v5AUb_ltmM",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "CEIG9gDlEIE",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
    "id": "Ovmkn75JOH4",
    "ch": "r",
    "reason": "off-theme"
-  },
-  {
-   "id": "HpZR2dK0mAI",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "C8OxuNQTr5g",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "_ZkvPUay54s",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "nzywyvJ6FIA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "ADKU9F3Kpw4",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "o6AWxpUlkn8",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "donMBqUvZ98",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "R7P58EVtC50",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "CdUDLLsSwZQ",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "pYSs3dBoXbI",
-   "ch": "r",
-   "reason": "combat"
   },
   {
    "id": "0baFQzKGgSs",
@@ -11077,149 +13675,9 @@
    "reason": "off-theme"
   },
   {
-   "id": "7UZQ-OW_8_0",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "NFxHC0a2dAA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "gAgneIS4U-w",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "qCbjgRnZCJc",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "i-ZdUvk9xXw",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "Mr-T13aG6iE",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
    "id": "oVZ8KGtZtwY",
    "ch": "r",
    "reason": "off-theme"
-  },
-  {
-   "id": "gkdX7kQaxZA",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "BWoGeXrNs_g",
-   "ch": "r",
-   "reason": "combat"
-  },
-  {
-   "id": "sd1Otp7s1Fk",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "ZXXGpziGgs4",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "QnX4rkyygOg",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "2GX9lVHfnxs",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "WahaiTaVw2k",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "ha7gIWdxidE",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "3YO67uD8TAo",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "zp8ZlBUGdgs",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "Cnse9bjma9s",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "H8n7K3jABhI",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "8Q7cioftmKs",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "YWLllXzFFA8",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "tBI63CPbW9c",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "_YpKEpF0oxo",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "CMjWhGWKWqU",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "mWT11B_-sjQ",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "c4-S9N1ecOo",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "wz4gTbWZmq0",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "xdhwil8WlEM",
-   "ch": "b",
-   "reason": "combat"
-  },
-  {
-   "id": "5TeUMQ37m0g",
-   "ch": "b",
-   "reason": "combat"
   },
   {
    "id": "sfCqQ6i3vW0",
@@ -12325,11 +14783,6 @@
    "id": "x3x7G_TJr1U",
    "ch": "g",
    "reason": "out of scope"
-  },
-  {
-   "id": "tFsVLeJsuLE",
-   "ch": "g",
-   "reason": "combat"
   },
   {
    "id": "uIH1tIWmhOE",
@@ -22247,11 +24700,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "nq8ES02WZ_I",
-   "ch": "s",
-   "reason": "combat"
-  },
-  {
    "id": "MNhqyKxMMf8",
    "ch": "s",
    "reason": "out of scope"
@@ -22312,11 +24760,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "_-ck4DAGtzs",
-   "ch": "s",
-   "reason": "combat"
-  },
-  {
    "id": "9Fa0jWXzmI0",
    "ch": "s",
    "reason": "out of scope"
@@ -22370,11 +24813,6 @@
    "id": "aTaIFSnReOs",
    "ch": "s",
    "reason": "out of scope"
-  },
-  {
-   "id": "0rl7AatkjfA",
-   "ch": "s",
-   "reason": "combat"
   },
   {
    "id": "mGi-Hyg7D9Y",
@@ -22827,11 +25265,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "0p79IBaksXU",
-   "ch": "s",
-   "reason": "combat"
-  },
-  {
    "id": "atp0MuIQc_M",
    "ch": "s",
    "reason": "out of scope"
@@ -22930,11 +25363,6 @@
    "id": "E72yDpAfrgY",
    "ch": "s",
    "reason": "out of scope"
-  },
-  {
-   "id": "x7QdTwSzyvQ",
-   "ch": "s",
-   "reason": "combat"
   },
   {
    "id": "7KFoj-SOfHs",
@@ -23802,11 +26230,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "nOHVRrrmX8Y",
-   "ch": "a",
-   "reason": "combat"
-  },
-  {
    "id": "sQA4o7rP9Bc",
    "ch": "a",
    "reason": "out of scope"
@@ -24037,11 +26460,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "EJsdBQYgsC0",
-   "ch": "a",
-   "reason": "combat"
-  },
-  {
    "id": "JEvneBeCvmI",
    "ch": "a",
    "reason": "out of scope"
@@ -24050,11 +26468,6 @@
    "id": "dDeNggikI0k",
    "ch": "a",
    "reason": "out of scope"
-  },
-  {
-   "id": "PPMnbGOTUms",
-   "ch": "a",
-   "reason": "combat"
   },
   {
    "id": "XLxapj8Ht4w",
@@ -24090,11 +26503,6 @@
    "id": "cXoP1PJF0ak",
    "ch": "a",
    "reason": "out of scope"
-  },
-  {
-   "id": "7-oPIBbPt2Y",
-   "ch": "a",
-   "reason": "combat"
   },
   {
    "id": "WjG9R0DUmZo",
@@ -24814,7 +27222,7 @@
   {
    "id": "m9VAbObZCMc",
    "ch": "c",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "l4hk3vOumag",
@@ -24882,11 +27290,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "v47sp0_hh4U",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "9IjLfddFXfA",
    "ch": "c",
    "reason": "out of scope"
@@ -24895,16 +27298,6 @@
    "id": "U8BRk_yU8IU",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "ZFOe_Wb3XjQ",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
-   "id": "SrB7d7TXotU",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "VUrsrwWJbSQ",
@@ -24924,7 +27317,7 @@
   {
    "id": "culyhXNNA6I",
    "ch": "c",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "btoQ0sDQ_lg",
@@ -24947,11 +27340,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "RQaOGdDCbWQ",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "BIbe7P_wTzw",
    "ch": "c",
    "reason": "out of scope"
@@ -24965,16 +27353,6 @@
    "id": "02f51SpJ5lE",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "oYowCtXkIPs",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
-   "id": "r0oo2igHtCM",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "hQ24zbRWX0s",
@@ -25022,19 +27400,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "ZsqgpFMWInI",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "n7eqHf0dhcU",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "FxoatHti3oY",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "MT_1a_qTlvU",
@@ -25045,11 +27413,6 @@
    "id": "63gM4uwgCG0",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "1pRbmNwPz3w",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "i34oK0OJ9-A",
@@ -25065,11 +27428,6 @@
    "id": "ea_3C_bxCbU",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "kMSGIrc0yqs",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "4O3V9H8IAjY",
@@ -25309,7 +27667,7 @@
   {
    "id": "WU8Qoifk0yo",
    "ch": "c",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "QAVs2W7wKR0",
@@ -25377,11 +27735,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "pGUKNNu42Vw",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "zgwgzjnLuVo",
    "ch": "c",
    "reason": "out of scope"
@@ -25399,7 +27752,7 @@
   {
    "id": "t6mNGG6g378",
    "ch": "c",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "Os1yu1ZXyUI",
@@ -25487,19 +27840,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "bfGdYOKBZus",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "LboMqM5mEFA",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "QGQltGAWAU0",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "QVQD9_eB8Qg",
@@ -25560,11 +27903,6 @@
    "id": "4hLE7zm1yww",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "JElsb_pLXqg",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "ou245Tc6tt4",
@@ -25644,7 +27982,7 @@
   {
    "id": "7DVo4NiYyUc",
    "ch": "c",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "gXJM1L1cFpw",
@@ -25712,11 +28050,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "PFpAPHbYTWo",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "Rpim1NAFT18",
    "ch": "c",
    "reason": "out of scope"
@@ -25777,11 +28110,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "Vx0bqo88XG8",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "PPQtr5PDaL8",
    "ch": "c",
    "reason": "out of scope"
@@ -25827,11 +28155,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "vXqVrspYuLs",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "rJlbizvKSGU",
    "ch": "c",
    "reason": "out of scope"
@@ -25845,11 +28168,6 @@
    "id": "m3qV0ZvHLXU",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "3bY-zIGNZxs",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "jFCTt0VH2R4",
@@ -25875,11 +28193,6 @@
    "id": "YyKW2EmGVO8",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "V7vl9iIZgMI",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "TUKaKXdam9s",
@@ -25947,11 +28260,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "thnSlpl5pIU",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "mOMOX0FoKP4",
    "ch": "c",
    "reason": "out of scope"
@@ -25967,11 +28275,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "RoBjokc-s8M",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "BkmO28ihl2Y",
    "ch": "c",
    "reason": "out of scope"
@@ -25982,11 +28285,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "gD8o7ShYnXo",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "-bP2oZy9Kjg",
    "ch": "c",
    "reason": "out of scope"
@@ -25995,11 +28293,6 @@
    "id": "tZSLkRLreFQ",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "oBsHWwmXbcM",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "7sEI8_MW16Q",
@@ -26022,11 +28315,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "26Byt2pNV4M",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "128kAIlwh4g",
    "ch": "c",
    "reason": "out of scope"
@@ -26040,11 +28328,6 @@
    "id": "p2tO8lNCRRI",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "wo1Z8DdOrqA",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "xcdBdAUXo3Y",
@@ -26084,7 +28367,7 @@
   {
    "id": "6aA1Jh0ohd4",
    "ch": "c",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "qXAkVD4qvHY",
@@ -26102,19 +28385,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "tELTUn9jP5M",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "4BAdhivcV90",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "Bz0Cye__3AQ",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "nNpDCYUaaFg",
@@ -26160,11 +28433,6 @@
    "id": "4ovTEOsPnCk",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "EQIrzBh1EIk",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "QgJsoaUdHys",
@@ -26215,11 +28483,6 @@
    "id": "HuKBWPd-PI4",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "MGQDtF_-UvE",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "N5M6stAd8uY",
@@ -26277,11 +28540,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "OvX9YrCg0K4",
-   "ch": "c",
-   "reason": "combat"
-  },
-  {
    "id": "5Ze-4Ez0mXc",
    "ch": "c",
    "reason": "out of scope"
@@ -26305,11 +28563,6 @@
    "id": "wm6AaLi-pzQ",
    "ch": "c",
    "reason": "out of scope"
-  },
-  {
-   "id": "JEUTQJzKef4",
-   "ch": "c",
-   "reason": "combat"
   },
   {
    "id": "vuc0LK4LNWI",
@@ -27072,31 +29325,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "szRu8DEe7aU",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "ZLj5zhjhSC8",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "VTtsfzntvJg",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "MiecM_DaWtI",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "qLP8hkVXVcw",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "1SHPv35iweg",
    "ch": "t",
    "reason": "out of scope"
@@ -27107,39 +29335,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "jS0NtdiJJSo",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "bT0_BYrsNmo",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "zgNqVfrxGr8",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "iC1lVy_bb9U",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "4RbRlyiXSJE",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "EM1qBbku1oo",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "5N2m8CCB3dM",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "c4UJrD5CiVw",
@@ -27147,29 +29345,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "LSusxKW5lQw",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "6Xv-O2wLM0A",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "7xCubDensRI",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "MWTOZQtsI8w",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "HgrAc0sO3L4",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "kAuTCOiDV2w",
@@ -27177,19 +29355,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "j-R6z6P4rNc",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "4AZyRRpnqek",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "LP0Ew0rt6ig",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "q0GQZCBdJDo",
@@ -27200,11 +29368,6 @@
    "id": "F1X_AoCEbew",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "NG7q6tPaexE",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "A_ZiXPDO0Rc",
@@ -27227,16 +29390,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "Dvf71Jqz9Tc",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "GWT8gVVcUWs",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "xDECM3e-cF0",
    "ch": "t",
    "reason": "out of scope"
@@ -27252,29 +29405,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "GHw63jsQ9fQ",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "ggWImYzB9X8",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "D1g_xdql8AA",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "jCyqTJVTrxY",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "zizF8djvGsk",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "wbwBHZVXfUU",
@@ -27287,19 +29420,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "UbuaR-oe1no",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "VREeB_ZIx4Y",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "ta6PYVi3-6o",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "T-pV8lBa2H4",
@@ -27307,19 +29430,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "nlJSl_voFhQ",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "KScksrR0p8A",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "22yUzDHLyRA",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "dxRWq3CfL-w",
@@ -27332,16 +29445,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "DZg_FT5Wo08",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "jCV9JJpLQbk",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "tOELvO_LFp0",
    "ch": "t",
    "reason": "out of scope"
@@ -27352,34 +29455,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "v2lUVJK_CI4",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "BRo5fqWV4XU",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "2XLGJEtUThk",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "eP3dJ7L_V8I",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "nO-nL7WX_Zw",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "GUI4dyyyYWQ",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "xQjdXZQIubE",
@@ -27387,19 +29465,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "MEfofjwSuLI",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "JySqjWSnB4M",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "n_s-49u4qnk",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "T2SNdamhVEA",
@@ -27409,12 +29477,7 @@
   {
    "id": "LDmLnzIWdLc",
    "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "fRnu76b6z00",
-   "ch": "t",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "e3T_PjD0_Gk",
@@ -27422,39 +29485,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "00iWPBnDcXU",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "o5jeoS8K-ZE",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "vApf5yD17ig",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "2VbuseUBkB4",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "HcP0qsfWApk",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "IYgoxOF1aA0",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "hIeHa8f1ook",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "AEC7oPlfy5g",
@@ -27467,19 +29500,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "AexxtBwFCJk",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "_7-Hjg1pnYI",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "FtFDHkKgqes",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "xs9cHmtu8EU",
@@ -27497,19 +29520,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "5BcWwhtv2Os",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "PZE72I5X3yY",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "UfCV_PUBwqw",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "_eUS51jVhGM",
@@ -27522,49 +29535,14 @@
    "reason": "out of scope"
   },
   {
-   "id": "jsYoEy1e_h8",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "MOaLcP7eP78",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "Ptz4w2wW0NU",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "ADSw5bYxjPA",
    "ch": "t",
    "reason": "out of scope"
   },
   {
-   "id": "zOtNs82-jnw",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "WQNwAx381Zc",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "VETvOnjg21Q",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "sSDmzMyMgBw",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "Sd8vQzQzUKo",
    "ch": "t",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "Y5QEoPmp_T8",
@@ -27577,19 +29555,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "AsenjGeHEsA",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "pYTQAPwhCRI",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "tj-kjUdwqbY",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "2JB-dHLqYkU",
@@ -27597,29 +29565,14 @@
    "reason": "out of scope"
   },
   {
-   "id": "qdYf_I0acbY",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "HGHNrgNs0ZY",
    "ch": "t",
    "reason": "out of scope"
   },
   {
-   "id": "Bd3qMHRv37Y",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "R2cth32pecg",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "x5zzw9PQes4",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "KlqZSj9TYFg",
@@ -27637,16 +29590,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "RpMGhsQf2aQ",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "FQlRRjvA6nk",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "oAe458qD194",
    "ch": "t",
    "reason": "out of scope"
@@ -27662,11 +29605,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "pyfaOx8Xqdo",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "jlbT53PPW-Y",
    "ch": "t",
    "reason": "out of scope"
@@ -27677,34 +29615,14 @@
    "reason": "out of scope"
   },
   {
-   "id": "C5LWRU_RyBg",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "toFuDtgVVYw",
    "ch": "t",
    "reason": "out of scope"
   },
   {
-   "id": "dXaj1IaX72w",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
-   "id": "bN34ioDoJaE",
-   "ch": "t",
-   "reason": "combat"
-  },
-  {
    "id": "duIy2wjd-Gg",
    "ch": "t",
    "reason": "out of scope"
-  },
-  {
-   "id": "wXJK_Nj9SbY",
-   "ch": "t",
-   "reason": "combat"
   },
   {
    "id": "zYWRHiYKGd8",
@@ -27715,11 +29633,6 @@
    "id": "mMzKH3JNBDE",
    "ch": "o",
    "reason": "out of scope"
-  },
-  {
-   "id": "S3_6vmn9rdg",
-   "ch": "o",
-   "reason": "combat"
   },
   {
    "id": "OUsRi5zIhpg",
@@ -27752,11 +29665,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "4bRhdEcXKvY",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
    "id": "URzUVmUx-K0",
    "ch": "o",
    "reason": "out of scope"
@@ -27782,26 +29690,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "LB8NXVXQwcU",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "WTB9RFChY9A",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "jWlPix9HR2Q",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "wmohjMQXc6o",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
    "id": "ZQd4vxOqrb8",
    "ch": "o",
    "reason": "out of scope"
@@ -27814,7 +29702,7 @@
   {
    "id": "Vxx-mC4ZDks",
    "ch": "o",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "ttFHiQn80G0",
@@ -27832,36 +29720,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "SVw70H7D-Xo",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "3Fnl7cxnKL0",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "YzpI_OA1HNw",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "R2M9pIMUH1M",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "1JYufqY1f-U",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
-   "id": "hizwUXC9o14",
-   "ch": "o",
-   "reason": "combat"
-  },
-  {
    "id": "INmL2d4WIH0",
    "ch": "o",
    "reason": "out of scope"
@@ -27870,11 +29728,6 @@
    "id": "8ZlVxCHpTfs",
    "ch": "o",
    "reason": "out of scope"
-  },
-  {
-   "id": "8B9GSF0pv0o",
-   "ch": "o",
-   "reason": "combat"
   },
   {
    "id": "vvNnY6yiHqE",
@@ -27917,19 +29770,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "tjp2nboomgg",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
    "id": "qy6a4nt4eg8",
    "ch": "h",
    "reason": "out of scope"
-  },
-  {
-   "id": "9-Q7UB_OWrM",
-   "ch": "h",
-   "reason": "combat"
   },
   {
    "id": "DD3z0wDiybE",
@@ -27937,19 +29780,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "QRB3ZhG8cJo",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
    "id": "HLi6UvFYcvc",
    "ch": "h",
    "reason": "out of scope"
-  },
-  {
-   "id": "hTQemyGacIU",
-   "ch": "h",
-   "reason": "combat"
   },
   {
    "id": "l-v78GgQXz8",
@@ -27957,29 +29790,14 @@
    "reason": "out of scope"
   },
   {
-   "id": "YimM1dIbfl0",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
    "id": "P0JxjrupmII",
    "ch": "h",
    "reason": "out of scope"
   },
   {
-   "id": "UP64TGXPhys",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
    "id": "WLKpXLxvVVg",
    "ch": "h",
    "reason": "out of scope"
-  },
-  {
-   "id": "XCNz68eHbQY",
-   "ch": "h",
-   "reason": "combat"
   },
   {
    "id": "gUoUoTAl7_A",
@@ -28035,51 +29853,6 @@
    "id": "-4qVWkDyZeI",
    "ch": "h",
    "reason": "out of scope"
-  },
-  {
-   "id": "1Bt7TXgr7H8",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "vfc7_scJovg",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "U-MwWJ5QT94",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "ghaRPJRvxkU",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "ORI68XrFhUI",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "KcrkNnfra2g",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "a3PW3E80V4s",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "geNwfMN4VuE",
-   "ch": "h",
-   "reason": "combat"
-  },
-  {
-   "id": "Pc7qqYROUNM",
-   "ch": "h",
-   "reason": "combat"
   },
   {
    "id": "Q-vnSjxEeVI",
@@ -28257,11 +30030,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "--BOpb44BUs",
-   "ch": "y",
-   "reason": "combat"
-  },
-  {
    "id": "u2lQ8MTePt4",
    "ch": "y",
    "reason": "out of scope"
@@ -28282,29 +30050,14 @@
    "reason": "out of scope"
   },
   {
-   "id": "oEb5AdTtTqU",
-   "ch": "y",
-   "reason": "combat"
-  },
-  {
    "id": "9QKuoWwGDLg",
    "ch": "y",
    "reason": "out of scope"
   },
   {
-   "id": "ZPfGuDg2b3c",
-   "ch": "y",
-   "reason": "combat"
-  },
-  {
    "id": "EopQVFbara4",
    "ch": "y",
    "reason": "out of scope"
-  },
-  {
-   "id": "Lvi0zKKLKWA",
-   "ch": "y",
-   "reason": "combat"
   },
   {
    "id": "HZH7KAyDYj0",
@@ -28317,11 +30070,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "84CEmF0o3WY",
-   "ch": "y",
-   "reason": "combat"
-  },
-  {
    "id": "VAvYew9nqzw",
    "ch": "y",
    "reason": "out of scope"
@@ -28330,11 +30078,6 @@
    "id": "EyH2GlcDYbc",
    "ch": "y",
    "reason": "out of scope"
-  },
-  {
-   "id": "DNp4b5V5kR4",
-   "ch": "y",
-   "reason": "combat"
   },
   {
    "id": "v7hjLm8rz_I",
@@ -28557,11 +30300,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "5MBS6FQ4-qw",
-   "ch": "l",
-   "reason": "combat"
-  },
-  {
    "id": "5tXeYhoa8uU",
    "ch": "l",
    "reason": "out of scope"
@@ -28629,7 +30367,7 @@
   {
    "id": "51atevREizs",
    "ch": "l",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "WtG8_CO2xxE",
@@ -28700,11 +30438,6 @@
    "id": "TPs5PGBarIA",
    "ch": "l",
    "reason": "out of scope"
-  },
-  {
-   "id": "EqbufPdA5GI",
-   "ch": "l",
-   "reason": "combat"
   },
   {
    "id": "mjPranvybgk",
@@ -30409,7 +32142,7 @@
   {
    "id": "biE2vvI8Xd0",
    "ch": "d",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "2E_mAF2IYMk",
@@ -30424,7 +32157,7 @@
   {
    "id": "3mvetGnL-kc",
    "ch": "d",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "FztGn9VAxZo",
@@ -30454,7 +32187,7 @@
   {
    "id": "Go4TIl8gao0",
    "ch": "d",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "fi2OAywA1NI",
@@ -30479,7 +32212,7 @@
   {
    "id": "cn9mrEqSALY",
    "ch": "d",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "SDPCdJg51xg",
@@ -30499,7 +32232,7 @@
   {
    "id": "287bTI_G0sY",
    "ch": "d",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "qJzmYc3e18o",
@@ -30519,7 +32252,7 @@
   {
    "id": "IeUigL6h-wM",
    "ch": "d",
-   "reason": "combat"
+   "reason": "out of scope"
   },
   {
    "id": "zJ0MwDTkuQ4",
@@ -30537,11 +32270,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "gPvYT8Dy82g",
-   "ch": "d",
-   "reason": "combat"
-  },
-  {
    "id": "9s-ZyewKzrs",
    "ch": "d",
    "reason": "out of scope"
@@ -30550,11 +32278,6 @@
    "id": "fhJyXSvBhrk",
    "ch": "d",
    "reason": "out of scope"
-  },
-  {
-   "id": "Jg6H6vN322s",
-   "ch": "d",
-   "reason": "combat"
   },
   {
    "id": "FTgEjbwWTWQ",
@@ -30570,11 +32293,6 @@
    "id": "O5ZGg9dSvk0",
    "ch": "d",
    "reason": "out of scope"
-  },
-  {
-   "id": "ofYvTL2fzuA",
-   "ch": "d",
-   "reason": "combat"
   },
   {
    "id": "Mjli4GqLiPo",
@@ -30602,11 +32320,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "J9FmOAsPeLg",
-   "ch": "d",
-   "reason": "combat"
-  },
-  {
    "id": "tWMdAx9-VYE",
    "ch": "d",
    "reason": "out of scope"
@@ -30620,11 +32333,6 @@
    "id": "__KaYO6UKRQ",
    "ch": "d",
    "reason": "out of scope"
-  },
-  {
-   "id": "E7s3axW3JsU",
-   "ch": "d",
-   "reason": "combat"
   },
   {
    "id": "mA15X0-ULd0",
@@ -30647,11 +32355,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "XGCiElEnYHM",
-   "ch": "d",
-   "reason": "combat"
-  },
-  {
    "id": "9k3DAiSs3ow",
    "ch": "d",
    "reason": "out of scope"
@@ -30660,11 +32363,6 @@
    "id": "Mj9R4p7D7sg",
    "ch": "d",
    "reason": "out of scope"
-  },
-  {
-   "id": "zRGGgo3Z0GY",
-   "ch": "d",
-   "reason": "combat"
   },
   {
    "id": "v6idxP5gEOo",
@@ -30677,19 +32375,9 @@
    "reason": "out of scope"
   },
   {
-   "id": "fwW6DGYEw88",
-   "ch": "d",
-   "reason": "combat"
-  },
-  {
    "id": "2nqinnSh7ZU",
    "ch": "d",
    "reason": "out of scope"
-  },
-  {
-   "id": "qmysSMdSZCE",
-   "ch": "d",
-   "reason": "combat"
   },
   {
    "id": "Mr6UXhV_G7s",

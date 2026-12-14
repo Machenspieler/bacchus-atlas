@@ -34,11 +34,24 @@ test('the validator rejects an unknown tag, a duplicate recording and a recordin
   assert.match(messages, /Must be one of combat, off-theme, not a track, out of scope/);
 });
 
-test('combat music is never listed: no recording whose title says fight, battle, combat or duel', () => {
-  const combat = /\b(fight|battle|combat|duel|brawl|assault|boss)\b/i;
-  // "Prepare for Battle" is the tension before a fight, a category of its own on its channel, not a fight
-  assert.deepEqual(data.tracks.filter(t => combat.test(t.title.replace(/^Prepare for Battle$/, ''))).map(t => t.title), []);
-  assert.ok(data.skipped.some(s => s.reason === 'combat'));
+test('combat music is opt-in: every fight recording carries combat and reaches only an environment that does', () => {
+  const combat = /\b(fight|fights|battle|battles|combat|duel|brawl|brawls|assault|boss|ambush|siege)\b/i;
+  // the tension before a fight, the march to it and the defeat after it are not fights
+  const notFights = ['Prepare for Battle', 'Battle March', 'Lost War / Return of the Defeated'];
+  assert.deepEqual(data.tracks.filter(t => combat.test(t.title) && !notFights.includes(t.title) && !Ambience.isCombat(t)).map(t => t.title), []);
+  assert.ok(data.vocabulary.moods.includes('combat'));
+  const fights = data.tracks.filter(t => Ambience.isCombat(t));
+  assert.ok(fights.length >= 200 && fights.every(t => t.min >= 30), 'hour-long fights only');
+  assert.ok(!data.skipped.some(s => s.reason === 'combat'), 'a fight is listed with its tag, not skipped');
+  envs.forEach(env => {
+    if (Ambience.envTags(data, env).includes('combat')) return;
+    assert.ok(!Ambience.candidates(data, env).some(t => Ambience.isCombat(t)), env.id);
+  });
+  // the same recording is out of reach without the tag and in reach with it
+  const brawl = envs.find(e => e.id === 'the-squealing-boar-tavern-brawl');
+  const without = Object.assign({}, data, { environments: Object.assign({}, data.environments, { [brawl.id]: ['tavern', 'festival', 'tense'] }) });
+  assert.ok(!Ambience.candidates(without, brawl).some(t => Ambience.isCombat(t)));
+  assert.ok(Ambience.isCombat(Ambience.best(data, brawl)), Ambience.best(data, brawl).title);
 });
 
 test('every environment has at least three suitable recordings, best first, no repeats', () => {
@@ -172,7 +185,7 @@ test('the nature channel lists only nature soundscapes; its horror is opt-in by 
   assert.ok(data.skipped.some(s => s.ch === 'g' && s.reason === 'out of scope'));
   const hell = g.filter(t => t.tags.includes('infernal'));
   assert.ok(hell.length >= 9 && hell.every(t => Ambience.isHorror(t, data)), 'the hell series is horror');
-  assert.ok(data.skipped.some(x => x.id === 'tFsVLeJsuLE' && x.reason === 'combat'), 'Avernus Eternal Battle');
+  assert.ok(Ambience.isCombat(g.find(x => x.id === 'tFsVLeJsuLE')), 'Avernus Eternal Battle');
   ['volcanic-eruption', 'hollow-peak-into-the-maw', 'scorching-dungeon'].forEach(id => {
     assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => hell.includes(t)), id);
   });
@@ -205,11 +218,11 @@ test('a long recording shows whole hours, a short one minutes', () => {
 
 test('the D&D channel lists only its sea and storm scenes and its Nine Hells; its naval battle is combat', () => {
   assert.equal(data.channels.s.handle, '@SwordCoastSoundscapes');
-  const s = data.tracks.filter(t => t.ch === 's');
+  const s = data.tracks.filter(t => t.ch === 's' && !Ambience.isCombat(t));
   assert.ok(s.length >= 10);
   assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater', 'infernal'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
   assert.equal(s.filter(t => t.tags[0] === 'infernal').length, 10, 'nine circles and the Great Abyss');
-  assert.ok(data.skipped.some(x => x.id === '_-ck4DAGtzs' && x.reason === 'combat'), 'Naval Battle');
+  assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === '_-ck4DAGtzs')), 'Naval Battle');
   const voyage = Ambience.candidates(data, envs.find(e => e.id === 'ocean-voyage'));
   assert.ok(voyage.some(t => t.ch === 's') && voyage.some(t => t.tags.includes('ship') && t.tags.includes('storm')), 'a voyage keeps a storm at sea');
 });
@@ -226,7 +239,7 @@ test('a plain storm opens on real thunder, never on a magical storm', () => {
 test('the cave channel lists only caves, dungeons and crypts; its horror pieces reach only dark places', () => {
   assert.equal(data.channels.a.handle, '@soundscapesandambience');
   assert.ok(!data.channels.a.dark);
-  const a = data.tracks.filter(t => t.ch === 'a');
+  const a = data.tracks.filter(t => t.ch === 'a' && !Ambience.isCombat(t));
   assert.ok(a.length >= 20);
   assert.ok(a.every(t => ['cave', 'dungeon', 'underdark', 'crypt'].includes(t.tags[0])), a.map(t => t.title).join(' | '));
   const cthulhu = a.find(t => t.title === 'Cave of Cthulhu');
@@ -253,11 +266,15 @@ test('the forest channel lists only forests and swamps; its dark pieces reach on
 test('the town channel lists only towns, taverns, courts and temples; its brawls and sieges are combat', () => {
   assert.equal(data.channels.c.handle, '@TheAmbienceChannel');
   assert.ok(!data.channels.c.dark);
-  const c = data.tracks.filter(t => t.ch === 'c');
+  const c = data.tracks.filter(t => t.ch === 'c' && !Ambience.isCombat(t));
   assert.ok(c.length >= 30);
   const places = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'castle', 'temple', 'library', 'sewer', 'dungeon', 'camp', 'haunted', 'coast', 'fire'];
-  assert.ok(c.every(t => places.includes(t.tags[0])), c.map(t => t.title + ' ' + t.tags[0]).join(' | '));
-  assert.ok(data.skipped.some(x => x.id === 'wo1Z8DdOrqA' && x.reason === 'combat'), 'Tavern Brawl');
+  // its war pieces that are not fights: a march, a defeat, the field after a battle
+  const war = ['Battle March', 'Lost War / Return of the Defeated'];
+  assert.deepEqual(c.filter(t => !places.includes(t.tags[0])).map(t => t.title).sort(), war.slice().sort());
+  const calm = c.filter(t => !war.includes(t.title));
+  assert.ok(calm.every(t => places.includes(t.tags[0])), calm.map(t => t.title + ' ' + t.tags[0]).join(' | '));
+  assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'wo1Z8DdOrqA')), 'Tavern Brawl');
   const inn = Ambience.candidates(data, envs.find(e => e.id === 'resting-dagger-inn'));
   assert.ok(inn.slice(0, 3).some(t => t.ch === 'c' && t.tags[0] === 'tavern'), inn.map(t => t.title).join(' | '));
   assert.ok(!inn.some(t => Ambience.isHorror(t, data)));
@@ -298,10 +315,10 @@ test('the sailing-ship channel lists only ships and harbours; its ghost ship rea
 
 test('the magic channel lists only magic and temple scenes; its battles are combat and its jungle temples stay in the jungle', () => {
   assert.equal(data.channels.t.handle, '@TavernMusicbox');
-  const t = data.tracks.filter(x => x.ch === 't');
+  const t = data.tracks.filter(x => x.ch === 't' && !Ambience.isCombat(x));
   assert.ok(t.length >= 10);
   assert.ok(t.every(x => ['arcane', 'library', 'temple'].some(y => x.tags.includes(y))), t.map(x => x.title).join(' | '));
-  assert.ok(data.skipped.some(x => x.id === 'ZLj5zhjhSC8' && x.reason === 'combat'), 'Mage Duel Battle Music');
+  assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'ZLj5zhjhSC8')), 'Mage Duel Battle Music');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
   assert.equal(reach('eternal-observatory')[0].title, "Wizard's Observatory Above the Sleeping City");
   assert.ok(reach('archmages-tower').slice(0, 3).every(x => x.ch === 't'));
@@ -313,7 +330,7 @@ test('the magic channel lists only magic and temple scenes; its battles are comb
 
 test('the sanctum channel lists only its two sanctums; the calm water sanctum never reaches a dark temple', () => {
   assert.equal(data.channels.o.handle, '@TheSoundingRealm');
-  const o = data.tracks.filter(x => x.ch === 'o');
+  const o = data.tracks.filter(x => x.ch === 'o' && !Ambience.isCombat(x));
   assert.deepEqual(o.map(x => x.id).sort(), ['TQt1d54ilIM', 'XNxk0Fy_C1Y']);
   assert.ok(o.every(x => x.tags[0] === 'temple'));
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
@@ -323,10 +340,10 @@ test('the sanctum channel lists only its two sanctums; the calm water sanctum ne
 
 test('the Nine Hells channel lists only its nine ambient circles; their combat versions are combat and hell stays in hell', () => {
   assert.equal(data.channels.h.handle, '@TheTavernBard');
-  const h = data.tracks.filter(x => x.ch === 'h');
+  const h = data.tracks.filter(x => x.ch === 'h' && !Ambience.isCombat(x));
   assert.equal(h.length, 9);
   assert.ok(h.every(x => x.tags[0] === 'infernal' && Ambience.isHorror(x, data)));
-  assert.ok(data.skipped.some(x => x.id === 'Pc7qqYROUNM' && x.reason === 'combat'), 'Avernus (Combat Music)');
+  assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'Pc7qqYROUNM')), 'Avernus (Combat Music)');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
   ['circles-below-dis', 'infernal-railyard', 'prison-city-pyrrhexis'].forEach(id => assert.ok(reach(id).slice(0, 3).some(x => x.title === 'The Nine Hells — Dis'), id));
   assert.ok(reach('the-metal-throne-of-sin').slice(0, 3).some(x => x.title === 'The Nine Hells — Nessus'));
@@ -335,10 +352,10 @@ test('the Nine Hells channel lists only its nine ambient circles; their combat v
 
 test('the planes channel lists only the heavens, the astral and Spelljammer; the heavens never reach a dread plane', () => {
   assert.equal(data.channels.y.handle, '@hypercardioide');
-  const y = data.tracks.filter(x => x.ch === 'y');
+  const y = data.tracks.filter(x => x.ch === 'y' && !Ambience.isCombat(x));
   assert.ok(y.length >= 10);
   assert.ok(y.every(x => x.tags.includes('planar')), y.map(x => x.title).join(' | '));
-  assert.ok(data.skipped.some(x => x.id === 'oEb5AdTtTqU' && x.reason === 'combat'), 'Spelljammer battle mix');
+  assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'oEb5AdTtTqU')), 'Spelljammer battle mix');
   assert.ok(data.skipped.some(x => x.id === '92XIVekG7i0' && x.reason === 'out of scope'), 'Baator is not a heaven');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
   assert.equal(reach('astral-realm')[0].title, 'Astral Plane');
@@ -351,10 +368,10 @@ test('the planes channel lists only the heavens, the astral and Spelljammer; the
 
 test('the sci-fi channel lists only space scenes and one airship; alien planets stay in space', () => {
   assert.equal(data.channels.l.handle, '@AmbienceLab');
-  const l = data.tracks.filter(x => x.ch === 'l');
+  const l = data.tracks.filter(x => x.ch === 'l' && !Ambience.isCombat(x));
   assert.ok(l.length >= 15);
   assert.ok(l.every(x => x.tags[0] === 'space' || x.title === 'Steampunk Airship'), l.map(x => x.title).join(' | '));
-  assert.ok(data.skipped.some(x => x.id === 'EqbufPdA5GI' && x.reason === 'combat'), 'Space Battle');
+  assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'EqbufPdA5GI')), 'Space Battle');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
   ['asteroid-chase', 'orbital-drop', 'capital-ship-assault', 'lunar-surface'].forEach(id => {
     assert.ok(reach(id).filter(x => x.tags[0] === 'space').length >= 10, id);
@@ -427,7 +444,7 @@ test('a settlement in trouble opens on a settlement in trouble, never on a calm 
   assert.equal(best('raging-fire').title, 'Building on Fire');
   assert.equal(best('ghost-town').title, 'Ruined Town');
   assert.equal(best('burnin-settlement').title, 'Village Fire');
-  ['bandit-attack', 'occupied-town', 'high-noon', 'practice-makes-perfect', 'burnin-settlement'].forEach(id => {
+  ['bandit-attack', 'occupied-town', 'practice-makes-perfect', 'burnin-settlement'].forEach(id => {
     const list = Ambience.candidates(data, envs.find(e => e.id === id));
     assert.ok(!list.some(t => t.tags.includes('peaceful')), id);
     assert.ok(list.slice(0, 3).every(t => t.tags.some(x => ['town', 'village', 'fire'].includes(x))), id + ': ' + list.map(t => t.title).join(' | '));
@@ -437,17 +454,21 @@ test('a settlement in trouble opens on a settlement in trouble, never on a calm 
   assert.notEqual(best('lost-village').title, 'Raided Village');
 });
 
-test('a fight scene opens on the tension before the fight, never on combat music (Adventurer\'s Music Pack, PD-124)', () => {
+test('a fight opens on combat music; the scene before it opens on the tension before the fight (Adventurer\'s Music Pack, PD-124)', () => {
   assert.equal(data.channels.d.handle, '@adventurersmusicpack');
   assert.ok(!data.channels.d.dark);
-  const d = data.tracks.filter(t => t.ch === 'd');
-  assert.deepEqual(d.map(t => t.title).sort(), ['Onward', 'Prepare for Battle'], 'only its "Prepare for Battle" pieces');
+  const d = data.tracks.filter(t => t.ch === 'd' && !Ambience.isCombat(t));
+  assert.deepEqual(d.map(t => t.title).sort(), ['Onward', 'Prepare for Battle'], 'its "Prepare for Battle" pieces');
   assert.ok(d.every(t => t.tags[0] === 'tense' && t.tags.includes('heroic')));
-  assert.ok(data.skipped.filter(s => s.ch === 'd' && s.reason === 'combat').length >= 10, 'its battle music stays out');
+  assert.ok(data.tracks.filter(t => t.ch === 'd' && Ambience.isCombat(t)).length >= 5, 'and its battle music');
   const best = id => Ambience.best(data, envs.find(e => e.id === id));
-  ['pitched-battle', 'duel', 'epic-duel', 'surrounded', 'quickdraw', 'the-final-stretch', 'hold-the-line', 'suiting-up'].forEach(id => {
-    assert.ok(best(id).ch === 'd', id + ': ' + best(id).title);
+  ['pitched-battle', 'duel', 'epic-duel', 'surrounded', 'quickdraw', 'hold-the-line', 'castle-siege', 'ambushed',
+    'the-squealing-boar-tavern-brawl', 'fighting-arena', 'war-of-the-woods', 'capital-ship-assault', 'stagecoach-ambush'].forEach(id => {
+    assert.ok(Ambience.isCombat(best(id)), id + ': ' + best(id).title);
   });
+  ['the-final-stretch', 'suiting-up'].forEach(id => assert.ok(best(id).ch === 'd' && !Ambience.isCombat(best(id)), id + ': ' + best(id).title));
+  assert.equal(best('castle-siege').tags[0], 'castle');
+  assert.equal(best('raiding-party').tags[0], 'coast');
   assert.equal(best('obstacle-course').title, 'Army Marching');
   // a calm place never gets them: they are tense
   envs.forEach(env => {
