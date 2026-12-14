@@ -349,6 +349,24 @@ function warnStraightQuotes(node, jsonPath, reporter, idLabel) {
   }
 }
 
+/* Range names follow daggerheart.ru/rule/range (docs/translation-glossary.md): Very Close is «Близко» /
+ * «Близкая дистанция», Close «Средне» / «Средняя». «Очень Близкая» is not a range; it reads one step too
+ * close and was written 92 times before this check. Every *.ru string except the raw import text. */
+const RU_VERY_CLOSE_CALQUE = /[Оо]чень\s+[Бб]лизк/;
+function checkRuRangeNames(node, jsonPath, reporter, idLabel) {
+  if (!isPlainObject(node) && !Array.isArray(node)) return;
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'rawText' || k === 'en') continue;
+    const p = Array.isArray(node) ? `${jsonPath}[${k}]` : `${jsonPath}.${k}`;
+    if (k === 'ru' && !Array.isArray(node)) {
+      const values = typeof v === 'string' ? [[p, v]] : Array.isArray(v) ? v.map((x, i) => [`${p}[${i}]`, x]) : [];
+      for (const [vp, text] of values) {
+        if (typeof text === 'string' && RU_VERY_CLOSE_CALQUE.test(text)) reporter.error(vp, `Environment "${idLabel}" Russian text says «Очень Близк…»; Very Close is «Близкая дистанция» (daggerheart.ru/rule/range).`, idLabel);
+      }
+    } else if (v && typeof v === 'object') checkRuRangeNames(v, p, reporter, idLabel);
+  }
+}
+
 function validateFeaturedAdversaryEntry(fa, jsonPath, reporter, idLabel, facts) {
   if (!isPlainObject(fa)) { reporter.error(jsonPath, `Entry must be an object, got ${describeType(fa)}.`, idLabel); return; }
   checkDangerousKeys(fa, jsonPath, reporter);
@@ -474,6 +492,7 @@ function validateEnvironments(data, file, diagnostics) {
     }
 
     warnStraightQuotes(env, p, reporter, idLabel);
+    checkRuRangeNames(env, p, reporter, idLabel);
 
     if (env.rawText !== undefined) validateBilingualString(env.rawText, `${p}.rawText`, reporter, { requireEn: false });
     if (env.lore !== undefined) validateBilingualString(env.lore, `${p}.lore`, reporter, { requireEn: false });

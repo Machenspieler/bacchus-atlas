@@ -168,6 +168,14 @@ Environment text, settled by the 2026-10-27 proofreading pass:
   дистанции», «в пределах Дальней дистанции»; never «в Средней дистанции».
   (The range enums above — «Средне», «Далеко» — are the card labels, not
   sentence wording.)
+- **Very Close is «Близкая дистанция», never «Очень Близкая»** (owner
+  decision 2026-12-14, source <https://daggerheart.ru/rule/range>: «Вплотную
+  › Близко › Средне › Далеко › Очень Далеко», in a sentence «в пределах
+  Близкой дистанции»). Close is «Средняя», so «Очень Близкая» reads one step
+  too close. The catalogue had it 92 times; all now say «Близк…», and
+  `scripts/validate-data.js` fails any Russian environment text with
+  «Очень Близк…». The range name is capitalised, the noun is not
+  («Близкой дистанции»).
 - **Items named in an environment** use the Russian name and property
   wording from `data/items.json` («Ботинки Хождения по Воде», «Камень
   Облика»), not a fresh translation — see

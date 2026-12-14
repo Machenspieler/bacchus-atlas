@@ -415,6 +415,24 @@ test('a straight apostrophe or quote in English environment text warns; curly on
   assert.deepEqual(paths, ['$.environments[0].impulses.en[0]', '$.environments[0].lore.en']);
 });
 
+/* Very Close is «Близкая дистанция» (daggerheart.ru/rule/range); «Очень Близкая» fails in any Russian field. */
+test('«Очень Близкая» in Russian environment text fails; «Близкой», English text and rawText pass', () => {
+  const result = validateRepositoryData(buildFixture({
+    environments: v => {
+      const env = v.environments[0];
+      env.lore = bi('Very close by', 'Совсем рядом');
+      env.impulses = { en: ['Close in'], ru: ['Подойти на Очень Близкую дистанцию'] };
+      env.rawText = bi('', 'на Очень Близкой дистанции');
+      env.features = [
+        { type: 'passive', name: bi('A', 'А'), description: bi('Within Very Close range.', 'В пределах Очень Близкой дистанции.') },
+        { type: 'passive', name: bi('B', 'Б'), description: bi('Within Very Close range.', 'В пределах Близкой дистанции.') },
+      ];
+    },
+  }));
+  const paths = errorsOf(result).filter(d => /Очень Близк/.test(d.message)).map(d => d.path).sort();
+  assert.deepEqual(paths, ['$.environments[0].features[0].description.ru', '$.environments[0].impulses.ru[0]']);
+});
+
 /* ---------------- 12: unknown featured adversary reference ---------------- */
 
 test('unknown featured adversary reference fails', () => {

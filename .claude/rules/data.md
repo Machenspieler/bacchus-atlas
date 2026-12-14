@@ -92,7 +92,9 @@ for the environment schema in full before editing `data/environments.json`.
   Village — not the catalogue's Glider/Парашют item) can't be settled from
   the data; leave it and ask for the frame's text.
 - **Range wording in Russian text:** "на Средней дистанции" or "в пределах
-  Средней дистанции", never "в Средней дистанции" (glossary).
+  Средней дистанции", never "в Средней дистанции" (glossary). Very Close
+  is «Близкая дистанция», never «Очень Близкая» (daggerheart.ru/rule/range;
+  `validate-data` fails it).
 - **Roll outcomes are bullets, never run-on prose** (owner decision, 2026-12-07, after Bandit Hideout's
   "Fight Your Way Through" read as one block). When a feature lists what happens per roll result — Success /
   Failure, with Hope / with Fear, Critical Success, "On a success… On a failure…" — the intro stays a paragraph and
