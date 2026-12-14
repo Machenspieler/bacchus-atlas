@@ -19,6 +19,7 @@
   var WEIGHTS = [3, 2, 1, 1];
   var MIN_SCORE = 4;      // two second-place tags, or a first-place tag against anything else shared
   var MAX_CANDIDATES = 12;
+  var MIN_CHOICES = 3;
 
   /* Moods that cannot share a scene. A recording whose mood clashes with one of the environment's
    * moods is never offered, however well the place matches (a calm "Green Plains" for a tense duel):
@@ -30,6 +31,23 @@
     eerie: ['peaceful', 'romantic'],
     romantic: ['dread', 'eerie'],
   };
+
+  /* Horror is opt-in. A recording carrying a dark tag (most of Rest for the Wicked) is offered only to an
+   * environment that is itself dark: a dark mood or a place of the dead. A calm port city never opens
+   * on Innsmouth, a fortress never on the Brides of Dracula, a river never on a haunted oil rig. */
+  var HORROR_TRACK_TAGS = ['dread', 'eerie', 'haunted', 'crypt', 'infernal'];
+  var DARK_ENV_TAGS = ['dread', 'eerie', 'haunted', 'crypt', 'infernal'];
+
+  /* A whole channel can be dark (`channels.<key>.dark`: Rest for the Wicked is dark ambient through and
+   * through, even a desert goddess), or one recording by its tags. */
+  function isHorror(track, data) {
+    var ch = data && data.channels && data.channels[track.ch];
+    if (ch && ch.dark) return true;
+    return (track.tags || []).some(function (t) { return HORROR_TRACK_TAGS.indexOf(t) >= 0; });
+  }
+  function isDark(envT) {
+    return envT.some(function (t) { return DARK_ENV_TAGS.indexOf(t) >= 0; });
+  }
 
   function clashes(trackTags, envT) {
     return trackTags.some(function (m) {
@@ -82,18 +100,36 @@
    * not the environment's own never qualifies on a stray third tag. */
   function candidates(data, env) {
     if (!data || !Array.isArray(data.tracks)) return [];
-    var et = envTags(data, env);
+    /* A tag no recording carries yet (river: none of the three channels has a river) steps aside, so the
+     * environment is matched on its next tags (a river's water) instead of on nothing. */
+    var carried = {};
+    data.tracks.forEach(function (tr) { tr.tags.forEach(function (t) { carried[t] = true; }); });
+    var et = envTags(data, env).filter(function (t) { return carried[t]; });
     var lead = et.slice(0, 2);
+    var dark = isDark(et);
+    var places = {};
+    ((data.vocabulary && data.vocabulary.places) || []).forEach(function (t) { places[t] = true; });
+    var envPlaces = et.filter(function (t) { return places[t]; });
     var rows = [];
     data.tracks.forEach(function (tr, index) {
       var shared = lead.some(function (t) { return tr.tags.indexOf(t) >= 0; });
-      if (!shared || clashes(tr.tags, et)) return;
+      if (!shared || clashes(tr.tags, et) || (!dark && isHorror(tr, data))) return;
       var s = score(tr.tags, et);
       if (s < MIN_SCORE) return;
-      rows.push({ track: tr, score: s, tie: jitter(env.id, tr.id), index: index });
+      /* The place must agree: a recording's main place (its first place tag) is one of the environment's
+       * places. A river and "Tense Negotiations" share a mood, a river and "Pirate Tavern" share the sea,
+       * but neither is the river's place. A recording with no place (a pure mood) and an environment with
+       * no place (a duel, a storm) are matched on mood alone. */
+      var trPlace = tr.tags.filter(function (t) { return places[t]; })[0];
+      var placeOk = !envPlaces.length || !trPlace || envPlaces.indexOf(trPlace) >= 0;
+      rows.push({ track: tr, score: s, placeOk: placeOk, tie: jitter(env.id, tr.id), index: index });
     });
     rows.sort(function (a, b) { return b.score - a.score || a.tie - b.tie || a.index - b.index; });
-    return rows.slice(0, MAX_CANDIDATES).map(function (r) { return r.track; });
+    /* Recordings of the right place come first; only when there are fewer than MIN_CHOICES of them is the
+     * list topped up with mood-only matches, so no card is left with a single link. */
+    var strict = rows.filter(function (r) { return r.placeOk; });
+    var list = strict.length >= MIN_CHOICES ? strict : strict.concat(rows.filter(function (r) { return !r.placeOk; }).slice(0, MIN_CHOICES - strict.length));
+    return list.slice(0, MAX_CANDIDATES).map(function (r) { return r.track; });
   }
 
   /** The best match, or null. */
@@ -115,5 +151,5 @@
   }
 
   return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
-    envTags: envTags, clashes: clashes, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl };
+    envTags: envTags, clashes: clashes, isHorror: isHorror, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl };
 });

@@ -61,8 +61,9 @@ test('a track must share one of the environment\'s first two tags', () => {
   const env = { id: 'x', type: 'event', biomes: [] };
   const fake = { tracks: [{ id: 'aaaaaaaaaaa', ch: 'b', title: 'T', min: 60, kind: 'music', tags: ['sea', 'peaceful', 'tavern', 'city'] }], environments: { x: ['tavern', 'peaceful', 'city'] } };
   assert.equal(Ambience.candidates(fake, env).length, 1);
+  fake.tracks.push({ id: 'bbbbbbbbbbb', ch: 'b', title: 'Woods', min: 60, kind: 'music', tags: ['forest', 'jungle'] });
   fake.environments.x = ['forest', 'jungle', 'sea', 'tavern'];
-  assert.equal(Ambience.candidates(fake, env).length, 0, 'a match on tags three and four alone never qualifies');
+  assert.deepEqual(Ambience.candidates(fake, env).map(t => t.title), ['Woods'], 'a match on tags three and four alone never qualifies');
 });
 
 test('an environment the data does not list falls back to its biomes and type', () => {
@@ -110,4 +111,40 @@ test('opening All matches moves focus into the list and scrolls it into view; th
   assert.match(block, /scroller\.scrollBy\(/);
   const css = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   assert.match(css, /\.ambience-list li:last-child \{ border-bottom: 0; \}/);
+});
+
+test('horror is opt-in: a dark recording or a dark channel only reaches a dark environment', () => {
+  envs.forEach(env => {
+    const et = Ambience.envTags(data, env);
+    if (Ambience.isDark(et)) return;
+    Ambience.candidates(data, env).forEach(t => assert.ok(!Ambience.isHorror(t, data), `${env.id} <- ${t.title}`));
+  });
+  assert.equal(data.channels.w.dark, true, 'Rest for the Wicked is dark ambient as a whole');
+  const portCity = envs.find(e => e.id === 'port-city');
+  assert.ok(!/Innsmouth/.test(Ambience.best(data, portCity).title));
+  const vampires = envs.find(e => e.id === 'vampires-castle');
+  assert.ok(Ambience.candidates(data, vampires).some(t => t.ch === 'w'), 'a dark place still gets dark ambient');
+});
+
+test('a river is matched on water (no channel has a river yet), never on a haunted oil rig or a negotiation', () => {
+  const river = envs.find(e => e.id === 'raging-river');
+  assert.equal(data.environments['raging-river'][0], 'river');
+  assert.ok(!data.tracks.some(t => t.tags.includes('river')), 'river steps aside only while no recording carries it');
+  const list = Ambience.candidates(data, river);
+  assert.ok(list.length >= 3);
+  assert.equal(list[0].title, 'Sea Adventure');
+  assert.ok(list.every(t => t.tags.includes('sea') || !t.tags.some(x => data.vocabulary.places.includes(x))), list.map(t => t.title).join(' | '));
+  assert.ok(!list.some(t => /Oil Rig|Negotiations|Tavern/.test(t.title)));
+});
+
+test('the place must agree: tracks of another place only top a thin list up to three', () => {
+  const tracks = [
+    { id: 'aaaaaaaaaaa', ch: 'b', title: 'Tense Talks', min: 60, kind: 'music', tags: ['tense', 'intrigue'] },
+    { id: 'bbbbbbbbbbb', ch: 'b', title: 'Waves', min: 60, kind: 'music', tags: ['sea', 'tense'] },
+  ];
+  const fake = { vocabulary: { places: ['sea', 'intrigue'], moods: ['tense'] }, channels: { b: { name: 'B', handle: '@b' } }, tracks, environments: { x: ['sea', 'tense'] } };
+  const env = { id: 'x', type: 'traversal', biomes: [] };
+  assert.deepEqual(Ambience.candidates(fake, env).map(t => t.title), ['Waves', 'Tense Talks'], 'top-up keeps the right place first');
+  for (let i = 0; i < 3; i++) tracks.push({ id: 'c' + i + 'cccccccccc'.slice(0, 9), ch: 'b', title: 'Sea ' + i, min: 60, kind: 'music', tags: ['sea'] });
+  assert.ok(!Ambience.candidates(fake, env).some(t => t.title === 'Tense Talks'), 'with three of the right place, the wrong place is dropped');
 });

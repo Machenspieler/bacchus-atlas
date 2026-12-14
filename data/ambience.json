@@ -32,6 +32,7 @@
    "volcano",
    "plains",
    "coast",
+   "river",
    "sea",
    "ship",
    "underwater",
@@ -60,7 +61,8 @@
  "channels": {
   "w": {
    "name": "Rest for the Wicked",
-   "handle": "@restforthewicked6842"
+   "handle": "@restforthewicked6842",
+   "dark": true
   },
   "r": {
    "name": "RPG Soundtracks",
@@ -3876,7 +3878,7 @@
   ],
   "jungle-path": [
    "jungle",
-   "road",
+   "swamp",
    "tense"
   ],
   "lizardfolk-village": [
@@ -3926,8 +3928,8 @@
   ],
   "court-of-hounds": [
    "fey",
-   "castle",
-   "dread"
+   "darkwood",
+   "eerie"
   ],
   "deserted-moor": [
    "swamp",
@@ -3945,9 +3947,9 @@
    "dread"
   ],
   "mystic-ring": [
+   "mysterious",
    "ritual",
-   "plains",
-   "mysterious"
+   "plains"
   ],
   "scorching-dungeon": [
    "dungeon",
@@ -4048,9 +4050,9 @@
    "road"
   ],
   "quickdraw": [
-  "tense",
-  "heroic"
- ],
+   "tense",
+   "heroic"
+  ],
   "rooftop-chase": [
    "city",
    "tense",
@@ -4094,8 +4096,8 @@
   ],
   "valley-of-death": [
    "crypt",
-   "wasteland",
-   "dread"
+   "sorrowful",
+   "eerie"
   ],
   "fortress": [
    "castle",
@@ -4165,7 +4167,7 @@
   ],
   "duel": [
    "tense",
-   "castle"
+   "heroic"
   ],
   "heist": [
    "intrigue",
@@ -4204,7 +4206,7 @@
   "crystal-wasteland": [
    "wasteland",
    "cosmic",
-   "wonder"
+   "mysterious"
   ],
   "dragons-lair": [
    "cave",
@@ -4252,9 +4254,9 @@
    "mysterious"
   ],
   "alcon-maw": [
-   "cave",
    "volcano",
-   "tense"
+   "tense",
+   "cave"
   ],
   "arcanists-laboratory": [
    "arcane",
@@ -4284,7 +4286,8 @@
   "castle-of-wails": [
    "castle",
    "haunted",
-   "sorrowful"
+   "sorrowful",
+   "coast"
   ],
   "chthon-verlies": [
    "dungeon",
@@ -4328,8 +4331,8 @@
   ],
   "horizon-lake": [
    "sea",
-   "dread",
-   "mysterious"
+   "tense",
+   "heroic"
   ],
   "infernal-railyard": [
    "infernal",
@@ -4384,9 +4387,9 @@
    "sorrowful"
   ],
   "waterfalls-of-light-and-dark": [
+   "river",
    "wonder",
-   "mysterious",
-   "forest"
+   "mysterious"
   ],
   "yifangs-blackened-sands": [
    "desert",
@@ -4420,8 +4423,7 @@
   ],
   "frozen-lake": [
    "frozen",
-   "tense",
-   "peaceful"
+   "tense"
   ],
   "chronon-pools": [
    "swamp",
@@ -4466,7 +4468,7 @@
   "stop-the-collapse-of-reality": [
    "planar",
    "cosmic",
-   "tense"
+   "dread"
   ],
   "neverhome-corridors": [
    "haunted",
@@ -4502,6 +4504,8 @@
    "mysterious"
   ],
   "divert-the-river": [
+   "river",
+   "sea",
    "cave",
    "tense"
   ],
@@ -4554,17 +4558,17 @@
   "field-of-dreams": [
    "plains",
    "fey",
-   "wonder"
+   "sorrowful"
   ],
   "raging-river": [
+   "river",
    "sea",
    "tense"
   ],
   "abandoned-grove": [
    "forest",
    "ruins",
-   "sorrowful",
-   "peaceful"
+   "sorrowful"
   ],
   "ambushed": [
    "tense",
@@ -4668,7 +4672,7 @@
   ],
   "deep-underground-cave": [
    "cave",
-   "dread"
+   "eerie"
   ],
   "forest-wildfire": [
    "forest",
@@ -4762,8 +4766,8 @@
   ],
   "tower-of-the-moon": [
    "arcane",
-   "mysterious",
-   "wonder"
+   "eerie",
+   "mysterious"
   ],
   "rifle-canyon-run": [
    "desert",
@@ -4786,8 +4790,8 @@
   ],
   "rats-nest-tavern": [
    "underdark",
-   "tavern",
-   "sewer"
+   "sewer",
+   "eerie"
   ],
   "midnight-monstrosity": [
    "road",
@@ -4841,8 +4845,9 @@
    "dread"
   ],
   "industrial-mine": [
-   "cave",
    "underdark",
+   "dungeon",
+   "cave",
    "tense"
   ],
   "arcane-laboratory": [
@@ -4910,9 +4915,9 @@
    "heroic"
   ],
   "sovereignty-outpost": [
-   "space",
    "camp",
-   "tense"
+   "tense",
+   "space"
   ],
   "capital-ship-assault": [
    "space",
@@ -4950,7 +4955,7 @@
   "korathi-temple": [
    "temple",
    "ruins",
-   "mysterious"
+   "eerie"
   ],
   "planetary-invasion": [
    "space",
@@ -4962,13 +4967,13 @@
    "tense"
   ],
   "orphanmaker-river": [
+   "river",
    "sea",
-   "eerie",
-   "dread"
+   "tense"
   ],
   "the-ritual-of-renewal": [
    "ritual",
-   "wonder",
+   "dread",
    "mysterious"
   ],
   "the-skyship-windfall": [
@@ -4992,14 +4997,14 @@
    "intrigue"
   ],
   "the-fortress": [
-   "castle",
    "camp",
-   "tense"
+   "tense",
+   "castle"
   ],
   "the-garden": [
    "sky",
-   "peaceful",
-   "wonder"
+   "market",
+   "peaceful"
   ],
   "the-garage": [
    "city",
@@ -5048,7 +5053,8 @@
   "defense-of-the-river-fort": [
    "castle",
    "tense",
-   "heroic"
+   "heroic",
+   "river"
   ],
   "garden-of-the-tranquil-order": [
    "temple",
@@ -5096,12 +5102,13 @@
   "jungle-river-village": [
    "village",
    "jungle",
-   "peaceful"
+   "peaceful",
+   "river"
   ],
   "hallow-rest": [
    "crypt",
    "sorrowful",
-   "peaceful"
+   "mysterious"
   ],
   "gnarled-glen": [
    "darkwood",
@@ -5110,18 +5117,18 @@
   ],
   "frozen-chalice": [
    "frozen",
-   "mysterious",
-   "wonder"
+   "heroic",
+   "mysterious"
   ],
   "frosted-timber": [
    "frozen",
-   "peaceful",
+   "sorrowful",
    "mysterious"
   ],
   "blade-root-sanctum": [
    "forest",
-   "ruins",
-   "mysterious"
+   "temple",
+   "tense"
   ],
   "portal-beyond": [
    "planar",
@@ -5130,7 +5137,7 @@
   ],
   "the-undermarket": [
    "market",
-   "underdark",
+   "sewer",
    "intrigue"
   ],
   "resting-dagger-inn": [
@@ -5188,8 +5195,7 @@
    "tense"
   ],
   "raging-fire": [
-   "tense",
-   "dread"
+   "tense"
   ],
   "road-blockade": [
    "road",
@@ -5251,8 +5257,8 @@
   ],
   "hallowed-cathedral": [
    "temple",
-   "peaceful",
-   "wonder"
+   "wonder",
+   "heroic"
   ],
   "masquerade-ball-atlas": [
    "festival",
@@ -5353,11 +5359,11 @@
   ],
   "surrounded": [
    "tense",
-   "dread"
+   "heroic"
   ],
   "high-noon": [
    "tense",
-   "plains"
+   "town"
   ],
   "friendly-campfire": [
    "camp",
@@ -5401,7 +5407,7 @@
   "stranded-in-the-desert": [
    "desert",
    "wasteland",
-   "tense"
+   "sorrowful"
   ],
   "cosmic-crash": [
    "space",
@@ -5483,8 +5489,8 @@
   ],
   "blue-hole": [
    "underwater",
-   "cave",
-   "mysterious"
+   "mysterious",
+   "cave"
   ],
   "blighted-village": [
    "village",
@@ -5504,7 +5510,7 @@
   "seaside": [
    "coast",
    "town",
-   "peaceful"
+   "intrigue"
   ],
   "hollow-peak-ascent": [
    "mountain",
@@ -5517,12 +5523,14 @@
   ],
   "meadow-marsh": [
    "plains",
+   "peaceful",
    "swamp",
-   "peaceful"
+   "wonder"
   ],
   "brush-canyon": [
    "desert",
-   "mysterious"
+   "mysterious",
+   "temple"
   ],
   "the-spined-wastes": [
    "desert",
@@ -5552,7 +5560,7 @@
   "empty-cliffside-village": [
    "village",
    "ruins",
-   "sorrowful"
+   "eerie"
   ],
   "collapsing-floor-pirates": [
    "dungeon",
@@ -5585,7 +5593,7 @@
   "mirror-lake-crossing": [
    "sea",
    "mysterious",
-   "eerie"
+   "tense"
   ],
   "to-leave-or-not-to-leave": [
    "tense",
@@ -5594,6 +5602,7 @@
   ],
   "for-all-the-marbles": [
    "tense",
+   "intrigue",
    "wasteland"
   ],
   "for-stonebreak": [
@@ -5706,12 +5715,13 @@
   ],
   "hissing-plains": [
    "plains",
+   "tense",
    "mysterious"
   ],
   "caravan": [
    "road",
-   "camp",
-   "peaceful"
+   "intrigue",
+   "tense"
   ],
   "chase": [
    "road",
@@ -5751,7 +5761,8 @@
   ],
   "battle-of-apex-predators": [
    "tense",
-   "dread"
+   "jungle",
+   "heroic"
   ],
   "volcanic-eruption-lost-lands": [
    "volcano",
@@ -5831,6 +5842,7 @@
    "city"
   ],
   "lucent-river-rapids": [
+   "river",
    "sea",
    "tense",
    "jungle"
