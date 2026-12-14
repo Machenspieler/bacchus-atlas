@@ -4418,6 +4418,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .nav-hint-list li { display: flex; align-items: center; gap: var(--s-2); }
 .nav-hint-list svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
 .nav-hint-close { min-height: 44px; width: 100%; }
+.nav-hint.is-settled { animation: none; }
 @media (min-width: 801px) { .nav-hint { display: none; } }
 
 /* Empty Prep: one quiet line of purpose under "nothing selected". */

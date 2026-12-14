@@ -1916,16 +1916,19 @@ function maybeShowNavHint(header, current) {
     const el = document.createElement('div');
     el.className = 'nav-hint';
     el.setAttribute('role', 'status');
-    el.innerHTML = `<p class="nav-hint-text">${t('nav_hint')}</p>
-      <ul class="nav-hint-list">${RIBBONS.map(r => `<li>${r.icon()}<span>${t(r.label)}</span></li>`).join('')}</ul>
-      <button type="button" class="btn-ghost nav-hint-close">${t('nav_hint_ok')}</button>`;
     const close = () => { document.removeEventListener('keydown', onKey, true); el.remove(); navHintEl = false; };
     const onKey = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey, true);
-    el.querySelector('.nav-hint-close').addEventListener('click', close);
+    el.addEventListener('click', e => { if (e.target.closest('.nav-hint-close')) close(); });
     el.addEventListener('nav-hint-close', close);
     navHintEl = el;
+  } else {
+    navHintEl.classList.add('is-settled');   // re-attached by a header rebuild: no second entrance animation
   }
+  // Filled on every header render, so a language switch while it is open re-words it.
+  navHintEl.innerHTML = `<p class="nav-hint-text">${t('nav_hint')}</p>
+    <ul class="nav-hint-list">${RIBBONS.map(r => `<li>${r.icon()}<span>${t(r.label)}</span></li>`).join('')}</ul>
+    <button type="button" class="btn-ghost nav-hint-close">${t('nav_hint_ok')}</button>`;
   header.appendChild(navHintEl);
   header.querySelectorAll('.ribbon').forEach(b => b.addEventListener('click', () => navHintEl && navHintEl.dispatchEvent(new Event('nav-hint-close')), { once: true }));
 }
