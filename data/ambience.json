@@ -111,6 +111,10 @@
   "o": {
    "name": "The Sounding Realm",
    "handle": "@TheSoundingRealm"
+  },
+  "h": {
+   "name": "The Tavern Bard",
+   "handle": "@TheTavernBard"
   }
  },
  "tracks": [
@@ -7664,6 +7668,116 @@
     "temple",
     "ritual",
     "mysterious"
+   ]
+  },
+  {
+   "id": "hEPXYS2pAJA",
+   "ch": "h",
+   "title": "The Nine Hells — Avernus",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "wasteland",
+    "tense",
+    "dread"
+   ]
+  },
+  {
+   "id": "WUEgtXqtON8",
+   "ch": "h",
+   "title": "The Nine Hells — Dis",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "city",
+    "dread"
+   ]
+  },
+  {
+   "id": "cRfcSyOHpvY",
+   "ch": "h",
+   "title": "The Nine Hells — Minauros",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "swamp",
+    "dread"
+   ]
+  },
+  {
+   "id": "YAdjsPZLe54",
+   "ch": "h",
+   "title": "The Nine Hells — Phlegethos",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "volcano",
+    "dread"
+   ]
+  },
+  {
+   "id": "NuR6f-VFw28",
+   "ch": "h",
+   "title": "The Nine Hells — Stygia",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "r8JoU9DdtLo",
+   "ch": "h",
+   "title": "The Nine Hells — Malbolge",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "mountain",
+    "dread"
+   ]
+  },
+  {
+   "id": "5Ife6OftNx4",
+   "ch": "h",
+   "title": "The Nine Hells — Maladomini",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "ruins",
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "KCEFMKF_gAM",
+   "ch": "h",
+   "title": "The Nine Hells — Cania",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "4ll4j8-Aq80",
+   "ch": "h",
+   "title": "The Nine Hells — Nessus",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "castle",
+    "dread"
    ]
   }
  ],
@@ -26935,6 +27049,201 @@
    "id": "_fmaxEFHDwA",
    "ch": "o",
    "reason": "out of scope"
+  },
+  {
+   "id": "v4qv84T1XZc",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NtiyV_0lC10",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3vuQypAMRfs",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_mVoUSLnxGM",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "umlooFKtVNE",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9MvMlt_IeXE",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tjp2nboomgg",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "qy6a4nt4eg8",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9-Q7UB_OWrM",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "DD3z0wDiybE",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QRB3ZhG8cJo",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "HLi6UvFYcvc",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "hTQemyGacIU",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "l-v78GgQXz8",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YimM1dIbfl0",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "P0JxjrupmII",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UP64TGXPhys",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "WLKpXLxvVVg",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XCNz68eHbQY",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "gUoUoTAl7_A",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uuUT0-5mk6c",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qRNmE92h4QM",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tdiTfhYylg0",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6JW7z3uXmd0",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jp8LFUGgLL4",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9vBNjZIicd8",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9IBKRD7URrM",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "olBx2_TQ0AQ",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oNhfPsOvbTc",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-4qVWkDyZeI",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1Bt7TXgr7H8",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "vfc7_scJovg",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "U-MwWJ5QT94",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "ghaRPJRvxkU",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "ORI68XrFhUI",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "KcrkNnfra2g",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "a3PW3E80V4s",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "geNwfMN4VuE",
+   "ch": "h",
+   "reason": "combat"
+  },
+  {
+   "id": "Pc7qqYROUNM",
+   "ch": "h",
+   "reason": "combat"
   }
  ]
 }

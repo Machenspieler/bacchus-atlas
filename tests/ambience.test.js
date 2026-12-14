@@ -307,3 +307,15 @@ test('the sanctum channel lists only its two sanctums; the calm water sanctum ne
   assert.equal(reach('drowned-sanctum')[0].id, 'TQt1d54ilIM');
   ['darkened-temple', 'unhallowed-ground'].forEach(id => assert.ok(!reach(id).some(x => x.id === 'TQt1d54ilIM'), id));
 });
+
+test('the Nine Hells channel lists only its nine ambient circles; their combat versions are combat and hell stays in hell', () => {
+  assert.equal(data.channels.h.handle, '@TheTavernBard');
+  const h = data.tracks.filter(x => x.ch === 'h');
+  assert.equal(h.length, 9);
+  assert.ok(h.every(x => x.tags[0] === 'infernal' && Ambience.isHorror(x, data)));
+  assert.ok(data.skipped.some(x => x.id === 'Pc7qqYROUNM' && x.reason === 'combat'), 'Avernus (Combat Music)');
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  ['circles-below-dis', 'infernal-railyard', 'prison-city-pyrrhexis'].forEach(id => assert.equal(reach(id)[0].title, 'The Nine Hells — Dis', id));
+  assert.equal(reach('the-metal-throne-of-sin')[0].title, 'The Nine Hells — Nessus');
+  ['volcanic-eruption', 'hollow-peak-into-the-maw', 'scorching-dungeon'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'h'), id));
+});
