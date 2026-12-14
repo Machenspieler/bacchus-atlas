@@ -2205,3 +2205,22 @@ Where: `js/search-index.js` (`BIOME_WORDS`, `biomeHintsFor`), `js/app.js` (`biom
 **Not done.** No Ukrainian / Belarusian → Russian mapping (those readers get English unless Russian is also in their list), no third language, no in-page "switch language?" banner.
 
 Tests: `tests/lang-detect.test.js`.
+
+## PD-131: Search reads past typos
+
+Decided 2026-12-14 (owner: "make typo tolerance in the search", after the search audit listed it as the main gap left by PD-127).
+
+**Decision.** Every search box (the catalogue and a list view, Prep's environment, adversary and item pickers, and the biome hint, PD-129) reads a misspelt word as the word it most likely meant: «пустня» finds the deserts, «дракн» the dragon's lair, «таверан» the taverns, "dargon", "swmap", "cemetary", "abandonned mine" what the right spelling finds. Nothing in the interface changes; there is no "did you mean" line.
+
+**Rules** (`js/search-index.js`, the one core, PD-127):
+- **Only a word the corpus lacks.** A query word is corrected only when no record of that search box has it as a word, a word start, or (from four letters) inside a word. A word the corpus has is never corrected, so such a query returns exactly what it returned before, in the same order, and a word the user is still typing («пусты») stays a prefix. A form the corpus lacks («драконами») counts as unknown too, and is read through its ending stem plus the corrections — which finds every form of «дракон», where the old suffix cut («драко-») missed half.
+- **How far.** One typo from five letters, two from nine — a letter missed, added, changed, or two neighbours swapped (edit distance with transpositions). Shorter words get none («лсе», «лесс»: too many real words sit one letter away). The first letter must be right.
+- **Against what.** The search box's own vocabulary — every word of its records and each word's ending stem, so «дракн» reaches «дракон» even where only «дракона» occurs. The nearest forms win (distance 1 beats 2), the five most frequent of them; each also matches its other forms («пустыня» → «пустыне», «пустынная»).
+- **Weight.** A correction scores the field's prefix points (a table may give a fifth column), less 0.01 for each rarer correction, so the likelier word leads among equals («дракон» before «драка»); a name still beats a description.
+- **The typo's own stem.** A misspelt word keeps only its ending stem, never a suffix cut: «пустня» no longer finds «пустой» through «пуст-», and «заброшеная» (one н) finds «заброшенная».
+
+**Accepted.** Several words can sit one typo away: «горад» shows cities first, then mountains («гора»). Two typos in a short word («кладбше») find nothing. A tier number is never corrected (Prep's tier field has no fuzzy points).
+
+**Not done.** No wrong-keyboard-layout reading («ktc» for «лес»), no "showing results for …" line, no phonetic matching.
+
+Where: `js/search-index.js` (`editDistance`, `typoBudget`, `buildVocabulary`, `vocabularyFor`, `correctionsFor`, `prepareQuery`, `scoreRecord`), `js/prep-utils.js` (`prepareToolbarQuery`), `js/app.js` (`sortedFilteredEnvs`, `biomeHintIds`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.

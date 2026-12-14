@@ -863,6 +863,14 @@ test('Prep: rankBySearch with a blank query returns the list unchanged (a copy)'
   assert.notEqual(out, list);
 });
 
+test('Prep: a misspelt name still finds its card, in the filter and the ranking (PD-131)', () => {
+  assert.deepEqual(toolbarFilter({ search: 'Moonlti' }).map(e => e.id), ['moonlit-glade']);
+  assert.deepEqual(toolbarFilter({ search: 'затонуыший' }).map(e => e.id), ['sunken-reef']);
+  assert.deepEqual(SPU.rankBySearch(TOOLBAR_ENVS, toolbarIndex(), 'Fogotten').map(e => e.id), ['forgotten-crypt']);
+  assert.deepEqual(toolbarFilter({ search: 'Moonlit' }).map(e => e.id), ['moonlit-glade'], 'a real word is untouched');
+  assert.deepEqual(toolbarFilter({ search: 'ранг 5' }), [], 'a tier is never corrected into another tier');
+});
+
 test('Prep: a tier alias matches only as a whole word ("ран" is not "ранг")', () => {
   assert.deepEqual(toolbarFilter({ search: 'ран' }), []);
   assert.deepEqual(toolbarFilter({ search: 'ранг 2' }).map(e => e.id), ['market-square']);

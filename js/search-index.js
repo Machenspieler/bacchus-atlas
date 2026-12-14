@@ -20,6 +20,14 @@
    - A one-word query that carries an ending is also searched by its stem
      («леса» finds «лесу»); a page may add alias groups (the catalogue's
      place names); WORD > ALIAS > PREFIX > INFIX.
+   - Typos (PD-131): a query word of five letters or more that the corpus
+     does not contain itself — not as a word, a word start or (four letters
+     on) inside a word — is also read as the nearest words the corpus does
+     contain: one typo from five letters, two from nine (a letter missed,
+     added, changed, or two neighbours swapped), the first letter always
+     right; its stem then loses any suffix cut («пустня» is not «пуст-»).
+     A FUZZY hit is worth the field's prefix points (or its own fifth
+     column). A word the corpus has is never "corrected".
    - Score: each query word takes its best field-and-fit points, the record
      scores their mean, plus small bonuses (repeated whole-word hits, the
      words standing together as a phrase) that never reach the next level.
@@ -112,16 +120,151 @@
    * expands only as a whole and only when it is a single word of at least
    * MIN_ALIAS_QUERY letters (see aliasTermsFor()).
    */
-  function prepareQuery(rawQuery, aliasGroups) {
+  function prepareQuery(rawQuery, aliasGroups, vocabulary) {
     const normalized = normalizeText(rawQuery || '');
     if (!normalized) return { normalized: '', empty: true, words: [], aliasTerms: [] };
-    const words = normalized.split(' ').map(text => ({ text, stem: stemFor(text) }));
+    const words = normalized.split(' ').map(text => {
+      const word = { text, stem: stemFor(text), fuzzy: null };
+      const fuzzy = vocabulary ? correctionsFor(word, vocabulary) : null;
+      // A misspelt word's suffix stem is noise («пустня» → «пуст»): keep only
+      // its ending stem («заброшеная» → «заброшен», still every form) beside
+      // the corrections, each with its own forms.
+      if (fuzzy) { word.fuzzy = fuzzy; word.stem = endingStem(text); }
+      return word;
+    });
     return {
       normalized,
       empty: false,
       words,
       aliasTerms: aliasGroups ? aliasTermsFor(normalized, aliasGroups) : [],
     };
+  }
+
+  /* ---------------- typos (PD-131) ----------------
+   * The corpus's vocabulary — every distinct word of every record — is built
+   * once per index (cached on the index object, rebuilt only if its size
+   * changes) and is what a query word is checked against. */
+  const TYPO_ONE = 5;          // one typo from this many letters
+  const TYPO_TWO = 9;          // two typos from this many letters
+  const MAX_CORRECTIONS = 5;   // the most frequent of the nearest words
+  const vocabularyCache = new WeakMap();
+
+  function typoBudget(length) {
+    return length >= TYPO_TWO ? 2 : length >= TYPO_ONE ? 1 : 0;
+  }
+
+  /** Edit distance with adjacent transpositions (optimal string alignment),
+   * cut short: anything above `max` returns max + 1. */
+  function editDistance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev2 = null;
+    let prev = [];
+    for (let j = 0; j <= b.length; j++) prev.push(j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      let rowMin = i;
+      for (let j = 1; j <= b.length; j++) {
+        let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+        cur.push(v);
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > max) return max + 1;
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  /** Every distinct word of `records` (plain `{ field: normalized text }`
+   * objects): `text` — the words one per line, scanned like a field;
+   * `counts` — in how many records each word occurs; `byFirst` — what a
+   * typo could stand for, grouped by first letter: every word of four letters
+   * on and its ending stem («дракона» → «дракон», so «дракн» is near even
+   * where only the genitive occurs); `formCounts` — how often each. */
+  function buildVocabulary(records) {
+    const counts = new Map();
+    for (const record of records || []) {
+      if (!record) continue;
+      const seen = new Set();
+      for (const key of Object.keys(record)) {
+        const text = record[key];
+        if (typeof text !== 'string' || !text) continue;
+        for (const w of text.split(/\s+/)) if (w) seen.add(w);
+      }
+      for (const w of seen) counts.set(w, (counts.get(w) || 0) + 1);
+    }
+    const formCounts = new Map();
+    const addForm = (form, n) => formCounts.set(form, (formCounts.get(form) || 0) + n);
+    for (const [w, n] of counts) {
+      if (w.length < TYPO_ONE - 1 || !/^\p{L}+$/u.test(w)) continue;
+      addForm(w, n);
+      const stem = endingStem(w);
+      if (stem && stem !== w && stem.length >= TYPO_ONE - 1) addForm(stem, n);
+    }
+    const byFirst = new Map();
+    for (const form of formCounts.keys()) {
+      if (!byFirst.has(form[0])) byFirst.set(form[0], []);
+      byFirst.get(form[0]).push(form);
+    }
+    return { text: '\n' + [...counts.keys()].join('\n'), counts, byFirst, formCounts };
+  }
+
+  /** The vocabulary of an index (a Map of records), built on first use. */
+  function vocabularyFor(index) {
+    if (!index || typeof index.values !== 'function') return null;
+    let vocabulary = vocabularyCache.get(index);
+    if (!vocabulary || vocabulary.size !== index.size) {
+      vocabulary = buildVocabulary(index.values());
+      vocabulary.size = index.size;
+      vocabularyCache.set(index, vocabulary);
+    }
+    return vocabulary;
+  }
+
+  /** A word's stem with the inflectional ending cut and nothing more
+   * («лесами» → «лес», but «пустня» → «пустн», not «пуст»). */
+  function endingStem(text) {
+    if (/^[а-я]+$/.test(text)) {
+      const e = text.match(RU_ENDING_TAIL);
+      const stem = e ? text.slice(0, text.length - e[0].length) : '';
+      return stem.length >= MIN_STEM ? stem : null;
+    }
+    return stemFor(text);
+  }
+
+  /** True when the corpus has `text` itself: as a word, a word start, or
+   * (four letters on) inside a word. A form the corpus lacks is not known —
+   * a typo often looks like a form («заброшеная» = «заброшен» + «ая») — and
+   * keeps its ending stem beside the corrections instead. */
+  function isKnownWord(text, vocabulary) {
+    return scanField(vocabulary.text, text, 'query', text.length >= MIN_INFIX).fit > 0;
+  }
+
+  /** The words a misspelt query word most likely meant: null for a short or
+   * a known word or when nothing is near enough; else the nearest words (the
+   * smallest distance found), most frequent first, at most MAX_CORRECTIONS,
+   * each `{ text, stem }` — the stem an ending stem only, so «пустыня»
+   * reaches «пустыне», never «пустые». */
+  function correctionsFor(word, vocabulary) {
+    const text = word.text;
+    const budget = typoBudget(text.length);
+    if (!budget || !/^\p{L}+$/u.test(text) || isKnownWord(text, vocabulary)) return null;
+    let best = budget + 1;
+    let found = [];
+    for (const candidate of vocabulary.byFirst.get(text[0]) || []) {
+      const d = editDistance(text, candidate, Math.min(budget, best));
+      if (d < best) { best = d; found = [candidate]; }
+      else if (d === best && d <= budget) found.push(candidate);
+    }
+    if (!found.length) return null;
+    return found
+      .sort((a, b) => vocabulary.formCounts.get(b) - vocabulary.formCounts.get(a) || (a < b ? -1 : 1))
+      .slice(0, MAX_CORRECTIONS)
+      .map(c => {
+        const stem = endingStem(c);
+        return { text: c, stem: stem && stem !== c ? stem : null };
+      });
   }
 
   /* ---------------- scoring ---------------- */
@@ -131,6 +274,15 @@
   const PREFIX = 2;  // a longer, different word that starts with the query word
   const INFIX = 1;   // the query word inside a longer word (four letters or more)
   const FIT_INDEX = { [WORD]: 0, [ALIAS]: 1, [PREFIX]: 2, [INFIX]: 3 };
+  // A typo correction (PD-131) takes a table's optional fifth column, else its
+  // prefix points: a near word is about as sure as a word the user is still
+  // typing. Each later (rarer) correction gives up a hair, so the likelier word
+  // leads among equals («дракн»: «дракон» before «драка»).
+  const FUZZY_COLUMN = 4;
+  const FUZZY_STEP = 0.01;
+  function fuzzyPoints(table) {
+    return table.length > FUZZY_COLUMN ? table[FUZZY_COLUMN] : table[FIT_INDEX[PREFIX]];
+  }
 
   // Bonuses stay below 1 together, and the closest two levels of any page's
   // table are at least 1 apart, so a bonus never lifts a record a level.
@@ -173,9 +325,10 @@
 
   /**
    * How well `record` (a plain `{ field: normalized text }` object) answers a
-   * prepared query, given `points`: `{ field: [word, alias, prefix, infix] }`.
-   * A field listed with 0 for a fit never takes that fit (0 alias = aliases
-   * never reach it; 0 infix = no infix there). 0 = no match; an empty query
+   * prepared query, given `points`: `{ field: [word, alias, prefix, infix,
+   * fuzzy?] }` (fuzzy defaults to the prefix points). A field listed with 0
+   * for a fit never takes that fit (0 alias = aliases never reach it; 0 infix
+   * = no infix there). 0 = no match; an empty query
    * scores 1 for every record (everything matches, nothing is preferred).
    */
   function scoreRecord(record, preparedQuery, points) {
@@ -205,6 +358,11 @@
           }
         }
         if (fit) best = Math.max(best, table[FIT_INDEX[fit]] || 0);
+        else if (word.fuzzy && fuzzyPoints(table) > 0) {
+          const at = word.fuzzy.findIndex(term =>
+            scanField(text, term.text, 'stem', false).fit || (term.stem && scanField(text, term.stem, 'stem', false).fit));
+          if (at >= 0) best = Math.max(best, fuzzyPoints(table) - at * FUZZY_STEP);
+        }
       }
       if (!best) return 0;
       total += best;
@@ -320,9 +478,10 @@
     return index;
   }
 
-  /** The catalogue's query: normalized, stemmed, expanded by SEARCH_ALIASES. */
-  function prepareSearchQuery(rawQuery) {
-    return prepareQuery(rawQuery, SEARCH_ALIASES);
+  /** The catalogue's query: normalized, stemmed, expanded by SEARCH_ALIASES,
+   * and — given the catalogue's `index` — read past typos. */
+  function prepareSearchQuery(rawQuery, index) {
+    return prepareQuery(rawQuery, SEARCH_ALIASES, vocabularyFor(index));
   }
 
   /** The catalogue's score for one environment record (0 = no match). */
@@ -360,17 +519,20 @@
     badlands: ['volcano', 'wasteland', 'barren', 'вулкан', 'пустошь'],
     settlement: ['city', 'town', 'village', 'город', 'деревня', 'поселок', 'село'],
   };
-  const BIOME_HINT_POINTS = { words: [1, 0, 0, 0] }; // whole words and their forms only
+  // Whole words and their forms only — and a typo the catalogue corrected.
+  const BIOME_HINT_POINTS = { words: [1, 0, 0, 0, 1] };
   const MAX_BIOME_HINTS = 2;
 
   /**
    * The biomes a raw query names, in the order of `biomeIds`, at most
    * MAX_BIOME_HINTS. Every word of the query must be a whole word (or a form
    * of one) of that biome's vocabulary: "тёмный лес" offers nothing, "rolling
-   * hills" offers Rolling. `labels` is `{ id: [labelEn, labelRu] }`.
+   * hills" offers Rolling. `labels` is `{ id: [labelEn, labelRu] }`. Given
+   * the catalogue's `index`, a misspelt word is read exactly as the
+   * catalogue reads it («пустня» → «пустыня» → Drylands).
    */
-  function biomeHintsFor(rawQuery, biomeIds, labels) {
-    const prepared = prepareQuery(rawQuery);
+  function biomeHintsFor(rawQuery, biomeIds, labels, index) {
+    const prepared = prepareQuery(rawQuery, null, vocabularyFor(index));
     if (prepared.empty) return [];
     const hits = [];
     for (const id of biomeIds || []) {
@@ -392,6 +554,12 @@
     scoreRecord: scoreRecord,
     rankByScore: rankByScore,
     MIN_INFIX: MIN_INFIX,
+    // typos
+    editDistance: editDistance,
+    buildVocabulary: buildVocabulary,
+    vocabularyFor: vocabularyFor,
+    correctionsFor: correctionsFor,
+    typoBudget: typoBudget,
     // the catalogue's environment index
     SEARCH_ALIASES: SEARCH_ALIASES,
     MIN_ALIAS_QUERY: MIN_ALIAS_QUERY,

@@ -483,6 +483,22 @@ biome's i18n labels plus `BIOME_WORDS`, whole words and forms only, at most
 two, never `universal`, never a biome already selected) and
 `applyBiomeHint()` swaps the search for that biome filter.
 
+Typos (PD-131) are read by the same core. `SearchIndex.vocabularyFor(index)`
+builds each index's vocabulary on first use — every distinct word, the text
+it is scanned as, and every word of four letters on plus its ending stem
+grouped by first letter — and caches it on the index (a WeakMap, rebuilt only
+when the index's size changes). `prepareQuery(raw, aliases, vocabulary)` asks
+`correctionsFor()` about each query word: a word of five letters or more that
+the vocabulary does not hold (as a word, a word start, or inside a word from
+four letters) gets the nearest forms within one edit (two from nine letters;
+`editDistance()` counts adjacent swaps as one; first letter fixed), the most
+frequent five, and its stem becomes the ending stem only. `scoreRecord()`
+scores a correction at the field's prefix points (or an optional fifth
+column), less 0.01 per rank. The callers only pass their index:
+`prepareSearchQuery(search, state.environmentSearchIndex)`,
+`biomeHintsFor(…, state.environmentSearchIndex)`, and Prep's
+`prepareToolbarQuery(query, index)` inside `js/prep-utils.js`.
+
 ## Prep's compact "All Environments" toolbar
 
 The `#/prep` environment picker's search/Tier/counter row is a

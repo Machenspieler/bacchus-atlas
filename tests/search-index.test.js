@@ -184,8 +184,19 @@ test('no stem for a bare stem, a short word or a word without an ending', () => 
   assert.equal(stemFor('ice'), null);
 });
 
-test('prepared query creation does not access environment records', () => {
-  assert.equal(prepareSearchQuery.length, 1);
+test('query preparation reads the index only to build its vocabulary, once (PD-131)', () => {
+  assert.equal(prepareSearchQuery.length, 2);
+  const index = buildEnvironmentSearchIndex([makeEnv()]);
+  let reads = 0;
+  const values = index.values.bind(index);
+  index.values = () => { reads++; return values(); };
+  prepareSearchQuery('рынок', index);
+  prepareSearchQuery('рынак', index);
+  prepareSearchQuery('шепчущй', index);
+  assert.equal(reads, 1, 'the vocabulary is cached on the index');
+  index.set('env-2', buildEnvironmentSearchRecord(makeEnv({ id: 'env-2' })));
+  prepareSearchQuery('рынак', index);
+  assert.equal(reads, 2, 'a grown index rebuilds it');
 });
 
 /* ---------------- matching: words, not substrings (PD-127) ---------------- */
@@ -488,7 +499,7 @@ test('production data/environments.json builds a complete, valid index', () => {
 const shipped = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/environments.json'), 'utf8')).environments;
 const shippedIndex = buildEnvironmentSearchIndex(shipped);
 function ranked(query) {
-  const prepared = prepareSearchQuery(query);
+  const prepared = prepareSearchQuery(query, shippedIndex);
   return shipped
     .map(env => ({ env, points: score(shippedIndex.get(env.id), prepared) }))
     .filter(x => x.points > 0)
@@ -553,6 +564,74 @@ test('«тёмный лес»: the two environments «…в Тёмном Лес�
   assert.ok(head.every(name => /тёмном лесу/i.test(name)), head.join(' | '));
 });
 
+/* ---------------- typos (PD-131) ---------------- */
+
+test('edit distance counts a missed, added, changed or swapped letter as one, and stops past the limit', () => {
+  const { editDistance } = SearchIndex;
+  assert.equal(editDistance('дракон', 'дракон', 1), 0);
+  assert.equal(editDistance('дракн', 'дракон', 1), 1);
+  assert.equal(editDistance('драконн', 'дракон', 1), 1);
+  assert.equal(editDistance('дракан', 'дракон', 1), 1);
+  assert.equal(editDistance('дракно', 'дракон', 1), 1, 'two neighbours swapped');
+  assert.equal(editDistance('дркн', 'дракон', 1), 2, 'past the limit: limit + 1');
+  assert.equal(editDistance('abandonned', 'abandoned', 2), 1);
+});
+
+test('typo budget: none below five letters, one from five, two from nine', () => {
+  const { typoBudget } = SearchIndex;
+  assert.deepEqual([3, 4, 5, 8, 9, 12].map(typoBudget), [0, 0, 1, 1, 2, 2]);
+});
+
+const fuzzyOf = query => prepareSearchQuery(query, shippedIndex).words.map(w => w.fuzzy && w.fuzzy.map(f => f.text));
+
+test('a word the catalogue has — whole, as a word start or inside a word — is never corrected', () => {
+  for (const query of ['лес', 'лестница', 'волк', 'лютоволк', 'пустыня', 'пусты', 'скелет', 'тёмный', 'forest', 'fores', 'dragon', 'таверна', 'драконов']) {
+    assert.deepEqual(fuzzyOf(query), [null], query);
+  }
+});
+
+test('short words and a wrong first letter are never corrected', () => {
+  assert.deepEqual(fuzzyOf('лсе'), [null]);
+  assert.deepEqual(fuzzyOf('лесс'), [null]);
+  const wrongStart = fuzzyOf('устыня')[0] || [];
+  assert.ok(!wrongStart.includes('пустыня'), 'the first letter is always right');
+});
+
+test('the shipped catalogue: a misspelt word finds what the right word finds, best first', () => {
+  const cases = [
+    ['пустня', /пустын/i], ['дракн', /дракон/i], ['таверан', /таверн/i], ['тавенра', /таверн/i],
+    ['библиотка', /библиотек/i], ['вамипр', /вампир/i], ['заброшеная', /заброшенн/i], ['скелте', /скелет/i],
+  ];
+  for (const [typo, name] of cases) {
+    const head = ranked(typo)[0];
+    assert.ok(head && name.test(head.name.ru), `${typo} → ${head && head.name.ru}`);
+  }
+  for (const [typo, name] of [['dargon', /dragon/i], ['swmap', /swamp|marsh|bog/i], ['cemetary', /cemetery|graveyard/i], ['abandonned mine', /abandoned mine/i]]) {
+    const head = ranked(typo)[0];
+    assert.ok(head && name.test(head.name.en), `${typo} → ${head && head.name.en}`);
+  }
+});
+
+test('a typo only adds: a correct query returns exactly what it returned without typo tolerance', () => {
+  for (const query of ['лес', 'тёмный лес', 'лестница', 'волк', 'храм', 'skeleton', 'merchant row']) {
+    const plain = shipped.filter(env => score(shippedIndex.get(env.id), prepareSearchQuery(query)) > 0).map(e => e.id);
+    assert.deepEqual(ranked(query).map(e => e.id).sort(), plain.sort(), query);
+  }
+});
+
+test('a correction scores the field\'s prefix points: below any whole-word hit of a real word', () => {
+  const index = buildEnvironmentSearchIndex([makeEnv({ name: { en: 'Dragon Lair', ru: 'Логово дракона' } })]);
+  const record = index.get('env-1');
+  assert.equal(score(record, prepareSearchQuery('дракн', index)), SearchIndex.POINTS.name[2]);
+  assert.equal(score(record, prepareSearchQuery('дракн')), 0, 'without the index there is no correction');
+});
+
+test('a misspelt word keeps its ending stem, not a suffix cut («пустня» is not «пуст-»)', () => {
+  const word = prepareSearchQuery('пустня', shippedIndex).words[0];
+  assert.equal(word.stem, 'пустн');
+  assert.ok(ranked('пустня').every(env => /пустын/i.test(SearchIndex.normalizeText(JSON.stringify(env)))));
+});
+
 /* ---------------- biome hint (PD-129) ---------------- */
 
 const I18N = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
@@ -587,6 +666,20 @@ test('biome hint: every biome but universal has a vocabulary, and no word sits i
       assert.deepEqual(hint(word), [id], `${word} names ${id} only`);
     }
   }
+});
+
+test('biome hint: a typo the catalogue corrects names the biome too', () => {
+  const hintIn = query => SearchIndex.biomeHintsFor(query, BIOME_IDS, BIOME_LABELS, shippedIndex);
+  assert.deepEqual(hintIn('пустня'), ['drylands']);
+  assert.deepEqual(hintIn('swmap'), ['wetland']);
+  assert.deepEqual(hintIn('лес'), ['forest']);
+  assert.deepEqual(hintIn('лесной пожар'), []);
+});
+
+test('js/app.js passes the catalogue index to the query and the hint (typos, PD-131)', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
+  assert.ok(src.includes('SearchIndex.prepareSearchQuery(state.filters.search, state.environmentSearchIndex)'));
+  assert.ok(src.includes('SearchIndex.biomeHintsFor(search, BIOMES, labels, state.environmentSearchIndex)'));
 });
 
 test('js/app.js offers the hint from the status bar and swaps the search for the filter', () => {

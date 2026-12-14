@@ -358,8 +358,9 @@
     return seen.join(' ');
   }
 
-  function prepareToolbarQuery(query) {
-    return SearchIndex.prepareQuery(query);
+  /** Given the picker's `index`, a misspelt word is read past (PD-131). */
+  function prepareToolbarQuery(query, index) {
+    return SearchIndex.prepareQuery(query, null, SearchIndex.vocabularyFor(index));
   }
 
   function toolbarScore(record, prepared) {
@@ -370,10 +371,10 @@
    * first, equal scores keeping the caller's order. A blank query returns the
    * list unchanged (a copy). Entries that do not match are dropped. */
   function rankBySearch(entries, index, query, idOf) {
-    var prepared = query && query.words ? query : prepareToolbarQuery(query);
+    var byIndex = index || new Map();
+    var prepared = query && query.words ? query : prepareToolbarQuery(query, byIndex);
     var list = (entries || []).slice();
     if (prepared.empty) return list;
-    var byIndex = index || new Map();
     var keyOf = idOf || function (entry) { return entry.id; };
     return SearchIndex.rankByScore(list, function (entry) { return toolbarScore(byIndex.get(keyOf(entry)), prepared); });
   }
@@ -432,8 +433,8 @@
   function filterEnvironmentsByToolbar(environments, index, options) {
     var opts = options || {};
     var tiers = toSet(opts.tiers);
-    var prepared = prepareToolbarQuery(opts.search);
     var byIndex = index || new Map();
+    var prepared = prepareToolbarQuery(opts.search, byIndex);
     return (environments || []).filter(function (env) {
       if (tiers.size) {
         var own = Array.isArray(env.tiers) && env.tiers.length ? env.tiers : [env.tier];
@@ -525,8 +526,8 @@
     var opts = options || {};
     var tiers = toSet(opts.tiers);
     var types = toSet(opts.types);
-    var prepared = prepareToolbarQuery(opts.search);
     var byIndex = index || new Map();
+    var prepared = prepareToolbarQuery(opts.search, byIndex);
     return (adversaries || []).filter(function (adv) {
       if (tiers.size && !tiers.has(adv.tier)) return false;
       if (types.size && !types.has(adv.type)) return false;
@@ -794,8 +795,8 @@
     var types = toSet(opts.types);
     var sources = toSet(opts.sources);
     var criteria = extractItemNumberCriteria(opts.search);
-    var prepared = prepareToolbarQuery(criteria.rest);
     var byIndex = haystackIndex || new Map();
+    var prepared = prepareToolbarQuery(criteria.rest, byIndex);
     var rollTotal = opts.rollTotal == null ? null : opts.rollTotal;
     return (items || []).filter(function (item) {
       if (types.size && !types.has(item.kind)) return false;

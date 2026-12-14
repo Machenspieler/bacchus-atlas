@@ -152,7 +152,10 @@ and rank through it; a page only supplies its fields and points
 (`SearchIndex.POINTS`, `PrepUtils.NAME_META_POINTS`) and its display order
 for ties. Never add a second matcher. A query that names a terrain gets a
 "Show the Forest biome" link in the status bar (`BIOME_WORDS`,
-`biomeHintsFor()`, PD-129) that swaps the search for the biome filter. Adding a searchable field means updating
+`biomeHintsFor()`, PD-129) that swaps the search for the biome filter. A
+word of five letters or more that no record contains is read past one typo
+(two from nine letters) against the index's own vocabulary (`vocabularyFor()`,
+`correctionsFor()`, PD-131); a word the corpus has is never corrected. Adding a searchable field means updating
 `js/search-index.js`, not reaching for `JSON.stringify(environment)`. Full
 contract: [docs/architecture.md](docs/architecture.md) "Environment search
 index", [docs/product-decisions.md](docs/product-decisions.md) PD-127.

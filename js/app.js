@@ -2395,7 +2395,7 @@ function envMatchesFilters(env) {
 function sortedFilteredEnvs() {
   const collator = new Intl.Collator(state.lang, { sensitivity: 'base', numeric: true });
   const byTierThenName = (a, b) => a.tier - b.tier || collator.compare(envName(a), envName(b));
-  const preparedQuery = SearchIndex.prepareSearchQuery(state.filters.search);
+  const preparedQuery = SearchIndex.prepareSearchQuery(state.filters.search, state.environmentSearchIndex);
   const envs = currentEnvs().filter(env => envMatchesFilters(env));
   if (preparedQuery.empty) return envs.sort(byTierThenName);
   const scores = new Map();
@@ -2600,7 +2600,7 @@ function biomeHintIds() {
   if (!search || !search.trim()) return [];
   const labels = {};
   for (const id of BIOMES) labels[id] = [state.i18n.en?.['biome_' + id], state.i18n.ru?.['biome_' + id]];
-  return SearchIndex.biomeHintsFor(search, BIOMES, labels).filter(id => !state.filters.biomes.has(id));
+  return SearchIndex.biomeHintsFor(search, BIOMES, labels, state.environmentSearchIndex).filter(id => !state.filters.biomes.has(id));
 }
 
 function biomeHintButtonsHtml() {
