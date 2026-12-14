@@ -7428,6 +7428,18 @@ function mountAmbience(host, env) {
       ul.hidden = !open;
       more.setAttribute('aria-expanded', String(open));
       more.querySelector('.ambience-more-label').textContent = open ? t('ambience_all_hide') : t('ambience_all').replace('{n}', String(list.length));
+      if (!open) return;
+      // Opening moves the reader into the list: focus its first link and bring the whole list into view (as much of it
+      // as fits, never past the button that opened it), so a button near the bottom of the screen never unfolds off-screen.
+      const first = ul.querySelector('a');
+      if (first) first.focus({ preventScroll: true });
+      const behavior = motionAllowed() ? 'smooth' : 'auto';
+      const scroller = more.closest('.modal-overlay') || document.scrollingElement;
+      const view = scroller.getBoundingClientRect();
+      const top = more.getBoundingClientRect().top;
+      const bottom = ul.getBoundingClientRect().bottom;
+      const overflow = bottom - Math.min(view.bottom, window.innerHeight);
+      if (overflow > 0) scroller.scrollBy({ top: Math.min(overflow + 16, top - Math.max(view.top, 0) - 16), behavior });
     });
   }).catch(err => { console.error('ambience:', err); });
 }

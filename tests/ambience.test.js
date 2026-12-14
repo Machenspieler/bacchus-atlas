@@ -102,3 +102,12 @@ test('a recording whose mood clashes with the environment is never offered (Quic
   assert.equal(Ambience.clashes(['frozen', 'peaceful'], ['frozen', 'tense', 'peaceful']), false);
   assert.equal(Ambience.clashes(['plains', 'peaceful'], ['tense', 'plains']), true);
 });
+
+test('opening All matches moves focus into the list and scrolls it into view; the footer rule closes the list', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+  const block = app.slice(app.indexOf('function mountAmbience'), app.indexOf('function openDetailOverlay'));
+  assert.match(block, /first\.focus\(\{ preventScroll: true \}\)/);
+  assert.match(block, /scroller\.scrollBy\(/);
+  const css = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  assert.match(css, /\.ambience-list li:last-child \{ border-bottom: 0; \}/);
+});

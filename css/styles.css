@@ -1567,6 +1567,8 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 .ambience-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; border-top: 1px solid var(--line); }
 .ambience-list[hidden] { display: none; }
 .ambience-list li { border-bottom: 1px solid var(--line); }
+/* The card footer's own top rule closes the list: no second line right above it. */
+.ambience-list li:last-child { border-bottom: 0; }
 .ambience-item {
   display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-2) 0;
   color: var(--parchment); text-decoration: none; --ext-icon-size: var(--icon-sm);
