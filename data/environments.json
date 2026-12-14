@@ -47074,6 +47074,131 @@
         "wetland"
       ],
       "source": "Resting Dagger"
+    },
+    {
+      "id": "court-tomb-of-the-last-lady",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 14,
+      "name": {
+        "en": "Court-Tomb of the Last Lady",
+        "ru": "Двор-гробница Последней Госпожи"
+      },
+      "lore": {
+        "en": "Dark stone halls and demonic red lights await any who would seek audience, a court of the undead eyeing them impassively.",
+        "ru": "Тёмные каменные залы и демонические красные огни ждут каждого, кто ищет аудиенции; двор нежити бесстрастно смотрит на пришедших."
+      },
+      "impulses": {
+        "en": [
+          "Exploit the living",
+          "uphold the ancient laws",
+          "venerate the undead empress"
+        ],
+        "ru": [
+          "Использовать живых",
+          "хранить древние законы",
+          "почитать императрицу-нежить"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Entombed Empress",
+          "Entombed Cat Beast",
+          "Entombed Elite Guard",
+          "Entombed Skin Beetles",
+          "Entombed Stonemason",
+          "Entombed Necropriest"
+        ],
+        "ru": [
+          "Погребённая Императрица",
+          "Погребённый Кошачий Зверь",
+          "Погребённый Элитный Страж",
+          "Погребённые Кожееды",
+          "Погребённый Каменщик",
+          "Погребённый Некрожрец"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Names of the Dead",
+            "ru": "Имена мёртвых"
+          },
+          "description": {
+            "en": "If the PCs use the proper names of the dead and their historical places, they gain Advantage on Presence Rolls here; if they are wrong, however, the Empress summons her Entombed Cat Beast to consume them for her amusement.",
+            "ru": "Если персонажи называют подлинные имена мёртвых и места, связанные с их историей, они получают Преимущество на Броски на Влияние здесь; но если они ошибаются, Императрица призывает своего Погребённого Кошачьего Зверя, чтобы тот сожрал их ей на потеху."
+          },
+          "prompt": {
+            "en": "How confident is the party that they really remember the name of her birthplace?",
+            "ru": "Насколько отряд уверен, что действительно помнит название места её рождения?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Deathly Gallery",
+            "ru": "Галерея смерти"
+          },
+          "description": {
+            "en": "There is an Entombed Empress, 3 Entombed Necropriests, and 4 Entombed Elite Guards in the main chamber. Each holds secrets and desires, but the Guards may only speak when spoken to. At the Empress’s command, all will attack as one.",
+            "ru": "В главном зале находятся Погребённая Императрица, 3 Погребённых Некрожреца и 4 Погребённых Элитных Стража. У каждого есть свои тайны и желания, но Стражи могут говорить, только когда к ним обращаются. По приказу Императрицы все нападут как один."
+          },
+          "prompt": {
+            "en": "What divisions have festered over the ages between the priests? Between subjects and ruler? Eternity is a long time.",
+            "ru": "Какие разногласия назревали веками между жрецами? Между подданными и правительницей? Вечность — это долго."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Traps Galore",
+            "ru": "Западни повсюду"
+          },
+          "description": {
+            "en": "If the party attempts to sneak around the lair or steal anything and fails, the floor opens up, and they drop into a pit with twice as many Entombed Skin Beetles as there are party members.",
+            "ru": "Если отряд пытается прокрасться по логову или что-нибудь украсть и терпит неудачу, пол раскрывается, и персонажи падают в яму, где вдвое больше Погребённых Кожеедов, чем членов отряда."
+          },
+          "prompt": {
+            "en": "What’s left of the last people who fell down here—any metal objects?",
+            "ru": "Что осталось от тех, кто упал сюда последним, — есть ли там какие-нибудь металлические предметы?"
+          }
+        }
+      ],
+      "story_seeds": [
+        {
+          "title": {
+            "en": "In Rakalapresh’s Service",
+            "ru": "На службе у Ракалапреш"
+          },
+          "body": {
+            "en": "A PC accidentally broke a curse tablet in a ruin. It solved their immediate problem, but their body has slowly necrotized since. The party discovers they have accidentally pledged themselves as a funerary gift in the Court-Tomb of Rakalapresh, Undying May She Reign. If they don’t get removed from the guest list, they’re going to devolve into an obedient undead mummy.",
+            "ru": "Персонаж случайно разбил проклятую табличку в руинах. Это решило его насущную проблему, но с тех пор тело медленно некротизируется. Отряд выясняет, что персонаж по неосторожности обязался стать погребальным даром в Дворе-гробнице Ракалапреш, Бессмертной, да правит она вечно. Если его не вычеркнут из списка гостей, он выродится в послушную мумию-нежить."
+          },
+          "prompt": {
+            "en": "What does Rakalapresh want that the party can offer? Do the PCs see a way of getting their friend free without her blessing? Would she even let them go? Can she?",
+            "ru": "Что нужно Ракалапреш такого, что может предложить отряд? Видят ли персонажи способ освободить своего друга без её благословения? Отпустит ли она их вообще? Может ли она?"
+          }
+        },
+        {
+          "title": {
+            "en": "Every Story Ends",
+            "ru": "Каждой истории приходит конец"
+          },
+          "body": {
+            "en": "An old friend, nearing the end, wishes to know the ending of the Song of Pale Reeds, an ancient poetic epic whose final chapter was lost to time long ago. None living know the lines.",
+            "ru": "Старый друг, приближаясь к концу жизни, хочет узнать финал «Песни бледных тростников» — древнего поэтического эпоса, последняя глава которого давно утрачена. Из живых никто не знает этих строк."
+          },
+          "prompt": {
+            "en": "What price will the Empress demand?",
+            "ru": "Какую цену потребует Императрица?"
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "Resting Dagger"
     }
   ]
 }
