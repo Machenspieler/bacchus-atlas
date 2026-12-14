@@ -10595,6 +10595,19 @@
    ]
   },
   {
+   "id": "nEjMmL1nfsk",
+   "ch": "g",
+   "title": "Battle In City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "city",
+    "combat",
+    "tense"
+   ]
+  },
+  {
    "id": "aaktyV_zdwg",
    "ch": "s",
    "title": "Avernus — 1st Circle of Hell",
@@ -16806,11 +16819,6 @@
   },
   {
    "id": "UlbxDQMo1o4",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "nEjMmL1nfsk",
    "ch": "g",
    "reason": "out of scope"
   },
