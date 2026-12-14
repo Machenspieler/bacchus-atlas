@@ -250,7 +250,7 @@ test('the town channel lists only towns, taverns, courts and temples; its brawls
   assert.ok(!data.channels.c.dark);
   const c = data.tracks.filter(t => t.ch === 'c');
   assert.ok(c.length >= 30);
-  const places = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'castle', 'temple', 'library', 'sewer', 'dungeon', 'camp', 'haunted', 'coast'];
+  const places = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'castle', 'temple', 'library', 'sewer', 'dungeon', 'camp', 'haunted', 'coast', 'fire'];
   assert.ok(c.every(t => places.includes(t.tags[0])), c.map(t => t.title + ' ' + t.tags[0]).join(' | '));
   assert.ok(data.skipped.some(x => x.id === 'wo1Z8DdOrqA' && x.reason === 'combat'), 'Tavern Brawl');
   const inn = Ambience.candidates(data, envs.find(e => e.id === 'resting-dagger-inn'));
@@ -287,7 +287,8 @@ test('the sailing-ship channel lists only ships and harbours; its ghost ship rea
   assert.ok(reach('realm-of-the-dead').includes(ghost));
   ['ocean-voyage', 'beach-day', 'the-skyship-windfall', 'horizon-lake'].forEach(id => assert.ok(!reach(id).includes(ghost), id));
   assert.equal(reach('the-harborfront')[0].title, 'Coming into Port in a Pirate Republic');
-  assert.ok(reach('ocean-voyage').slice(0, 3).some(t => t.ch === 'p'));
+  // four equally fitting ship recordings (no extra place, weather or mood) are ordered by the stable jitter
+  assert.ok(reach('ocean-voyage').slice(0, 5).some(t => t.ch === 'p'));
 });
 
 test('the magic channel lists only magic and temple scenes; its battles are combat and its jungle temples stay in the jungle', () => {
@@ -368,4 +369,48 @@ test('the cyberpunk channel lists only future-city scenes; they lead with space 
   ['conclave-hall', 'operations-center'].forEach(id => assert.ok(reach(id).slice(0, 2).every(x => x.ch === 'f' && x.tags.includes('intrigue')), id));
   ['port-city', 'magic-city', 'the-harborfront', 'civic-library', 'resting-dagger-inn'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'f'), id));
   assert.ok(!reach('capital-ship-assault').some(x => x.ch === 'f' && x.tags.includes('peaceful')), 'a calm market never reaches an assault');
+});
+
+test('on an equal score a recording with no place, weather or mood the environment lacks comes first', () => {
+  const env = { id: 'x', type: 'traversal', biomes: [] };
+  const tr = (id, tags) => ({ id: id.padEnd(11, 'x'), ch: 'b', title: id, min: 60, kind: 'ambience', tags });
+  const fake = { vocabulary: data.vocabulary, channels: { b: { name: 'B', handle: '@b' } }, environments: { x: ['desert', 'wasteland'] },
+    tracks: [tr('camp', ['desert', 'camp']), tr('rain', ['desert', 'storm']), tr('awe', ['desert', 'wonder']), tr('plain', ['desert'])] };
+  assert.deepEqual(Ambience.candidates(fake, env).map(t => t.title), ['plain', 'awe', 'rain', 'camp']);
+});
+
+test('the catalogue: a desert opens on desert, a fountain square on a city, a magical pub on a tavern', () => {
+  const best = id => Ambience.best(data, envs.find(e => e.id === id));
+  ['sand-sea', 'harsh-desert', 'rifle-canyon-run', 'deathrace', 'scorched-dunes', 'stranded-in-the-desert'].forEach(id => {
+    const t = best(id);
+    assert.deepEqual(t.tags.filter(x => data.vocabulary.places.includes(x)), ['desert'], id + ': ' + t.title);
+  });
+  assert.ok(!best('hightower-fountain').tags.includes('frozen'));
+  assert.ok(!best('the-living-pub').tags.includes('sea'));
+  assert.ok(!best('ruined-castle').tags.includes('jungle'));
+  assert.ok(!best('archmages-tower').tags.includes('frozen'));
+  assert.equal(best('the-commanders-dinner').title, 'Medieval Feast');
+  assert.ok(best('saurian-city').tags[0] === 'jungle' && best('saurian-city').tags.includes('temple'));
+  assert.equal(best('astral-realm').title, 'Astral Plane', 'an alien planet\'s nature is not the Astral');
+});
+
+test('a dread place never opens on an awed recording (a Deep One city is not "Underwater City")', () => {
+  assert.equal(Ambience.clashes(['underwater', 'city', 'wonder'], ['underwater', 'city', 'dread']), true);
+  assert.equal(Ambience.clashes(['cosmic', 'wonder'], ['cosmic', 'wonder', 'dread']), false, 'unless the place carries both');
+  envs.forEach(env => {
+    const et = Ambience.envTags(data, env);
+    if (!et.includes('dread') || et.includes('wonder')) return;
+    Ambience.candidates(data, env).forEach(t => assert.ok(!t.tags.includes('wonder'), env.id + ' <- ' + t.title));
+  });
+  assert.match(Ambience.best(data, envs.find(e => e.id === 'deep-one-city')).title, /Dagon|R’lyeh|Kraken/);
+});
+
+test('fire is a place: a fire opens on a fire, and no forest that is not burning gets the burning forest', () => {
+  assert.ok(data.vocabulary.places.includes('fire'));
+  const best = id => Ambience.best(data, envs.find(e => e.id === id));
+  ['raging-fire', 'forest-wildfire', 'burning-heart-of-the-woods', 'burnin-settlement'].forEach(id => assert.equal(best(id).tags[0], 'fire', id));
+  assert.equal(best('burnin-settlement').title, 'Village Fire');
+  ['root-rush-rescue', 'blade-root-sanctum', 'war-of-the-woods', 'hunter-or-hunted'].forEach(id => {
+    assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => t.tags.includes('fire')), id);
+  });
 });

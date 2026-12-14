@@ -30,6 +30,7 @@
    "mountain",
    "frozen",
    "volcano",
+   "fire",
    "plains",
    "coast",
    "river",
@@ -4776,7 +4777,8 @@
    "tags": [
     "planar",
     "wonder",
-    "mysterious"
+    "mysterious",
+    "cosmic"
    ]
   },
   {
@@ -4855,7 +4857,8 @@
    "kind": "ambience",
    "tags": [
     "planar",
-    "wonder"
+    "wonder",
+    "cosmic"
    ]
   },
   {
@@ -5203,6 +5206,7 @@
    "min": 60,
    "kind": "ambience",
    "tags": [
+    "fire",
     "forest",
     "tense"
    ]
@@ -7012,6 +7016,7 @@
    "min": 60,
    "kind": "ambience",
    "tags": [
+    "fire",
     "village",
     "tense"
    ]
@@ -8705,9 +8710,10 @@
    "dread"
   ],
   "mystic-ring": [
+   "ruins",
    "mysterious",
-   "ritual",
-   "plains"
+   "plains",
+   "ritual"
   ],
   "scorching-dungeon": [
    "dungeon",
@@ -9377,6 +9383,7 @@
   ],
   "burning-heart-of-the-woods": [
    "forest",
+   "fire",
    "dread",
    "tense"
   ],
@@ -9433,6 +9440,7 @@
    "eerie"
   ],
   "forest-wildfire": [
+   "fire",
    "forest",
    "tense"
   ],
@@ -9618,9 +9626,10 @@
    "wonder"
   ],
   "interdimensional-building": [
-   "planar",
    "arcane",
-   "wonder"
+   "planar",
+   "wonder",
+   "mysterious"
   ],
   "asteroid-chase": [
    "space",
@@ -9740,9 +9749,9 @@
    "heroic"
   ],
   "the-commanders-dinner": [
+   "castle",
    "festival",
-   "intrigue",
-   "castle"
+   "intrigue"
   ],
   "bankburgh-chase": [
    "city",
@@ -9953,6 +9962,7 @@
    "tense"
   ],
   "raging-fire": [
+   "fire",
    "tense"
   ],
   "road-blockade": [
@@ -9989,7 +9999,8 @@
   "heros-tomb": [
    "crypt",
    "sorrowful",
-   "heroic"
+   "heroic",
+   "mysterious"
   ],
   "shipwreck": [
    "coast",
@@ -10054,7 +10065,8 @@
   "planar-incursion-arcane-vortex": [
    "planar",
    "arcane",
-   "dread"
+   "dread",
+   "storm"
   ],
   "planar-incursion-invasion": [
    "planar",
@@ -10165,7 +10177,8 @@
   "stranded-in-the-desert": [
    "desert",
    "wasteland",
-   "sorrowful"
+   "sorrowful",
+   "tense"
   ],
   "cosmic-crash": [
    "space",
@@ -10487,7 +10500,8 @@
   ],
   "scorched-dunes": [
    "desert",
-   "wasteland"
+   "wasteland",
+   "tense"
   ],
   "overgrown-ruins": [
    "ruins",
@@ -10504,8 +10518,8 @@
    "dread"
   ],
   "saurian-city": [
-   "city",
    "jungle",
+   "city",
    "temple"
   ],
   "the-dinosaur-derby": [
@@ -10571,9 +10585,10 @@
    "peaceful"
   ],
   "burnin-settlement": [
+   "fire",
    "town",
-   "tense",
-   "sorrowful"
+   "village",
+   "tense"
   ],
   "ghost-town": [
    "town",
@@ -10597,7 +10612,8 @@
   "the-harborfront": [
    "coast",
    "market",
-   "city"
+   "city",
+   "ship"
   ],
   "lucent-river-rapids": [
    "river",

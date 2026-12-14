@@ -27,10 +27,16 @@
   var MOOD_CONFLICTS = {
     peaceful: ['tense', 'dread', 'eerie'],
     tense: ['peaceful'],
-    dread: ['peaceful', 'romantic'],
+    dread: ['peaceful', 'romantic', 'wonder'],
     eerie: ['peaceful', 'romantic'],
     romantic: ['dread', 'eerie'],
+    /* An awed, marvelling recording is not a dread place's sound (a Deep One city is not "Underwater City"). */
+    wonder: ['dread'],
   };
+
+  /* Weather is a lighter mismatch than a wrong place: a castle "in the rain" is still the castle, so on a tie a
+   * recording with weather the environment lacks yields only to one with no extra place or weather at all. */
+  var WEATHER_TAGS = ['storm'];
 
   /* Horror is opt-in. A recording carrying a dark tag (most of Rest for the Wicked) is offered only to an
    * environment that is itself dark: a dark mood or a place of the dead. A calm port city never opens
@@ -122,9 +128,16 @@
        * no place (a duel, a storm) are matched on mood alone. */
       var trPlace = tr.tags.filter(function (t) { return places[t]; })[0];
       var placeOk = !envPlaces.length || !trPlace || envPlaces.indexOf(trPlace) >= 0;
-      rows.push({ track: tr, score: s, placeOk: placeOk, tie: jitter(env.id, tr.id), index: index });
+      /* Places the recording names that the environment does not have ("Desert Cave" for a sand sea, "Snowy City"
+       * for a fountain square): on an equal score the recording with fewer of them comes first, then the one with
+       * less weather the environment lacks, then the one with fewer moods it lacks ("Desert" before an awed
+       * "Desert Sands" for a hopeless desert). Only then does the stable jitter decide. */
+      var extra = tr.tags.filter(function (t) { return places[t] && et.indexOf(t) < 0; });
+      var weather = extra.filter(function (t) { return WEATHER_TAGS.indexOf(t) >= 0; }).length;
+      var moods = tr.tags.filter(function (t) { return !places[t] && et.indexOf(t) < 0; }).length;
+      rows.push({ track: tr, score: s, placeOk: placeOk, foreign: extra.length - weather, weather: weather, moods: moods, tie: jitter(env.id, tr.id), index: index });
     });
-    rows.sort(function (a, b) { return b.score - a.score || a.tie - b.tie || a.index - b.index; });
+    rows.sort(function (a, b) { return b.score - a.score || a.foreign - b.foreign || a.weather - b.weather || a.moods - b.moods || a.tie - b.tie || a.index - b.index; });
     /* Recordings of the right place come first; only when there are fewer than MIN_CHOICES of them is the
      * list topped up with mood-only matches, so no card is left with a single link. */
     var strict = rows.filter(function (r) { return r.placeOk; });
