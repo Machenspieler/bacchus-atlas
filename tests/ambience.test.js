@@ -179,10 +179,13 @@ test('the nature channel lists only nature soundscapes; its horror is opt-in by 
   assert.ok(g.every(t => t.kind === 'ambience' && t.min >= 30), 'hour-long ambience only');
   // settlements only from its "settlement in trouble" scenes (panic, riot, raid, plague, ruin): never a calm one
   const settlement = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'library', 'intrigue'];
-  const troubled = g.filter(t => settlement.includes(t.tags[0]));
-  assert.deepEqual(troubled.map(t => t.title).sort(), ['Angry Crowd', 'Battle In City', 'Collapsing City', 'Darkwood Village', 'Evening in the City', 'Panicking Crowd', 'Plague', 'Raided Village', 'Ruined Town']);
+  const troubled = g.filter(t => settlement.includes(t.tags[0]) && !Ambience.isCombat(t));
+  assert.deepEqual(troubled.map(t => t.title).sort(), ['Angry Crowd', 'Collapsing City', 'Darkwood Village', 'Evening in the City', 'Panicking Crowd', 'Plague', 'Raided Village', 'Ruined Town']);
   assert.ok(troubled.every(t => !t.tags.includes('peaceful') && t.tags.some(x => ['tense', 'sorrowful', 'dread', 'eerie'].includes(x))), 'no settlements');
   assert.ok(data.skipped.some(s => s.ch === 'g' && s.reason === 'out of scope'));
+  // its battle soundscapes are listed behind the combat opt-in; its combat music series is not
+  assert.ok(g.filter(t => Ambience.isCombat(t)).length >= 19);
+  assert.ok(!g.some(t => /Combat Music/.test(t.title)));
   const hell = g.filter(t => t.tags.includes('infernal'));
   assert.ok(hell.length >= 9 && hell.every(t => Ambience.isHorror(t, data)), 'the hell series is horror');
   assert.ok(Ambience.isCombat(g.find(x => x.id === 'tFsVLeJsuLE')), 'Avernus Eternal Battle');
@@ -469,6 +472,10 @@ test('a fight opens on combat music; the scene before it opens on the tension be
   });
   ['the-final-stretch', 'suiting-up'].forEach(id => assert.ok(best(id).ch === 'd' && !Ambience.isCombat(best(id)), id + ': ' + best(id).title));
   assert.equal(best('castle-siege').tags[0], 'castle');
+  // Ghelfi's battle soundscapes: a siege, a knights' skirmish, a melee
+  assert.ok(Ambience.candidates(data, envs.find(e => e.id === 'castle-siege')).slice(0, 3).some(t => t.ch === 'g' && /Siege/.test(t.title)));
+  assert.equal(best('hold-the-line').title, 'Melee Fight — Knights Skirmish');
+  assert.equal(best('ambushed').title, 'Small Melee Battle');
   assert.equal(best('raiding-party').tags[0], 'coast');
   assert.equal(best('obstacle-course').title, 'Army Marching');
   // a calm place never gets them: they are tense

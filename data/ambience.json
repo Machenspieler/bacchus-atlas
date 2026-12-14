@@ -10608,6 +10608,225 @@
    ]
   },
   {
+   "id": "Z98ZMt1zc94",
+   "ch": "g",
+   "title": "Small Melee Battle",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "XtdcruDOEbE",
+   "ch": "g",
+   "title": "Melee Fight — Knights Skirmish",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense",
+    "heroic"
+   ]
+  },
+  {
+   "id": "-pSCxok55zw",
+   "ch": "g",
+   "title": "Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "qolll-pomPo",
+   "ch": "g",
+   "title": "Battle With Monsters",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "VaKVLWZrG-4",
+   "ch": "g",
+   "title": "Battle With Magic",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "5Z1CjNzeQ04",
+   "ch": "g",
+   "title": "Battle With Monsters and Magic — Dragons, Wizards",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "arcane",
+    "combat",
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "EspwQ6Phw0g",
+   "ch": "g",
+   "title": "Siege Battle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "h2IxYod9pW8",
+   "ch": "g",
+   "title": "Siege With Monsters",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "0Rzi72BrwnE",
+   "ch": "g",
+   "title": "Siege With Magic",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "2rcrrNwUphk",
+   "ch": "g",
+   "title": "Siege With Monsters and Magic — Trebuchets, Creatures, Spells",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "LnlddcV5bAY",
+   "ch": "g",
+   "title": "Battle In City (With Monsters)",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "town",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "v5c0zLmVZR4",
+   "ch": "g",
+   "title": "Arena Fight",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "FIXRdRvD1vA",
+   "ch": "g",
+   "title": "Arena Group Fight With Magic",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "am2SL1uO_8o",
+   "ch": "g",
+   "title": "Battle Aftermath — Gravediggers, Crows, Fires",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "wasteland",
+    "combat",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "pliDSDhfDJM",
+   "ch": "g",
+   "title": "Battle Aftermath — Agonizing Fighters, Burning Corpses",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "wasteland",
+    "combat",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "AeyuFHjRgGA",
+   "ch": "g",
+   "title": "Battlefield Ghosts",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "9YsAbXuMjgs",
+   "ch": "g",
+   "title": "Zombies Attacking Door",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "51oNUaOpMUo",
+   "ch": "g",
+   "title": "Ground Battle (Sci-Fi)",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "combat",
+    "tense"
+   ]
+  },
+  {
    "id": "aaktyV_zdwg",
    "ch": "s",
    "title": "Avernus — 1st Circle of Hell",
@@ -15308,11 +15527,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "Z98ZMt1zc94",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "qbqOpJIegcQ",
    "ch": "g",
    "reason": "out of scope"
@@ -16063,11 +16277,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "am2SL1uO_8o",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "FjOsnoqN1TE",
    "ch": "g",
    "reason": "out of scope"
@@ -16358,11 +16567,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "XtdcruDOEbE",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "nfnSX35Wi3M",
    "ch": "g",
    "reason": "out of scope"
@@ -16449,11 +16653,6 @@
   },
   {
    "id": "inG4BLxwlJ4",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "51oNUaOpMUo",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -16548,11 +16747,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "9YsAbXuMjgs",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "b1DUhonNQXM",
    "ch": "g",
    "reason": "out of scope"
@@ -16569,11 +16763,6 @@
   },
   {
    "id": "hEGUC-g0WOk",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "FIXRdRvD1vA",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -16633,11 +16822,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "v5c0zLmVZR4",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "IoOsnVFOgpM",
    "ch": "g",
    "reason": "out of scope"
@@ -16659,11 +16843,6 @@
   },
   {
    "id": "nA6WZCslSiY",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "0Rzi72BrwnE",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -16768,17 +16947,7 @@
    "reason": "out of scope"
   },
   {
-   "id": "h2IxYod9pW8",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "qj0boS-gQTY",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "LnlddcV5bAY",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -16789,11 +16958,6 @@
   },
   {
    "id": "8tuzOaJA7F8",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "pliDSDhfDJM",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -16873,17 +17037,7 @@
    "reason": "out of scope"
   },
   {
-   "id": "2rcrrNwUphk",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "nwMquXfnpLw",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "AeyuFHjRgGA",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -16954,11 +17108,6 @@
   },
   {
    "id": "7S4an5Et6Oc",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "5Z1CjNzeQ04",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -17038,11 +17187,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "VaKVLWZrG-4",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "szh7tRHL0eo",
    "ch": "g",
    "reason": "out of scope"
@@ -17083,11 +17227,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "qolll-pomPo",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "2UnwwWvqYIc",
    "ch": "g",
    "reason": "out of scope"
@@ -17099,11 +17238,6 @@
   },
   {
    "id": "or7IiL1i5sE",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "EspwQ6Phw0g",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -17279,11 +17413,6 @@
   },
   {
    "id": "pv7sc85UZ-4",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "-pSCxok55zw",
    "ch": "g",
    "reason": "out of scope"
   },
