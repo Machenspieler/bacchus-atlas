@@ -326,3 +326,19 @@ test('the Nine Hells channel lists only its nine ambient circles; their combat v
   assert.ok(reach('the-metal-throne-of-sin').slice(0, 3).some(x => x.title === 'The Nine Hells — Nessus'));
   ['volcanic-eruption', 'hollow-peak-into-the-maw', 'scorching-dungeon'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'h'), id));
 });
+
+test('the planes channel lists only the heavens, the astral and Spelljammer; the heavens never reach a dread plane', () => {
+  assert.equal(data.channels.y.handle, '@hypercardioide');
+  const y = data.tracks.filter(x => x.ch === 'y');
+  assert.ok(y.length >= 10);
+  assert.ok(y.every(x => x.tags.includes('planar')), y.map(x => x.title).join(' | '));
+  assert.ok(data.skipped.some(x => x.id === 'oEb5AdTtTqU' && x.reason === 'combat'), 'Spelljammer battle mix');
+  assert.ok(data.skipped.some(x => x.id === '92XIVekG7i0' && x.reason === 'out of scope'), 'Baator is not a heaven');
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  assert.equal(reach('astral-realm')[0].title, 'Astral Plane');
+  assert.equal(reach('cloudy-sky')[0].title, 'Elemental Plane of Air');
+  const heavens = ['Mount Celestia', 'Elysium', 'Beastlands', 'Arborea', 'Ysgard', 'Positive Energy Plane'];
+  ['chaos-realm', 'shadow-surge', 'extraplanar-breach', 'shattered-lands'].forEach(id => {
+    assert.ok(!reach(id).some(x => x.ch === 'y' && heavens.includes(x.title)), id);
+  });
+});

@@ -115,6 +115,10 @@
   "h": {
    "name": "The Tavern Bard",
    "handle": "@TheTavernBard"
+  },
+  "y": {
+   "name": "hyper cardioide",
+   "handle": "@hypercardioide"
   }
  },
  "tracks": [
@@ -8009,6 +8013,167 @@
     "infernal",
     "planar",
     "dread"
+   ]
+  },
+  {
+   "id": "NNTqM_VTiBk",
+   "ch": "y",
+   "title": "Astral Plane",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "wonder",
+    "mysterious",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "g8JKJ_bGcXw",
+   "ch": "y",
+   "title": "Ethereal Plane",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "8CSBMJGTNnw",
+   "ch": "y",
+   "title": "Positive Energy Plane",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "hVhSd6ncvjM",
+   "ch": "y",
+   "title": "Elemental Plane of Air",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "sky",
+    "planar",
+    "wonder"
+   ]
+  },
+  {
+   "id": "sz-AJIz7NXw",
+   "ch": "y",
+   "title": "Mount Celestia",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "mountain",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "EhQ5dsAMJcY",
+   "ch": "y",
+   "title": "Bytopia",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "kahrtPlntU8",
+   "ch": "y",
+   "title": "Elysium",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "LF6q2xdZ2MU",
+   "ch": "y",
+   "title": "Beastlands",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "forest",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "d8z6f5_EOfw",
+   "ch": "y",
+   "title": "Arborea",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "fey",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "4Mz-czEDSls",
+   "ch": "y",
+   "title": "Ysgard",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "heroic",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "bi0_D6Z0FLA",
+   "ch": "y",
+   "title": "Arcadia",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "QXzEgc98H6A",
+   "ch": "y",
+   "title": "Spelljammer — Calm",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "space",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "sSTSHe4aXsA",
+   "ch": "y",
+   "title": "Spelljammer — Tension",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "space",
+    "planar",
+    "tense"
    ]
   }
  ],
@@ -27380,6 +27545,396 @@
    "id": "Pc7qqYROUNM",
    "ch": "h",
    "reason": "combat"
+  },
+  {
+   "id": "Q-vnSjxEeVI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Li3UhDKQXPk",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HrLWhNPR1Yc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KtRc6_KherU",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kMeCTdRCWmQ",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_0w0RimNxVs",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Umm268CUXZI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oyzN_v36BxQ",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "S6jxEL7ge8k",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wvZhdulToY8",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GnCQRi2CfqA",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "S_RJymPYu28",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "zC3oZb58hag",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fITZa9IqGFc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-VImgylD00Y",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TO3sBkPIhlo",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uBXEFGH2HaI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bw762LxD0hU",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kySqWBcuzYs",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dXIbbxPF67M",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3CfZdyGsiNc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mAZPcjN2l-Q",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rtOrGmiijmc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2ioexy6nlzo",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qst4N2h42HI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uYjDHYpclKI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FQ_nJ1Zo9kE",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "J-IdSYZYR4o",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "92XIVekG7i0",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GsfNPWIhWcQ",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lGC2EqDjJUQ",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BUNCyQ2JGNc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V4dDfOLg_Wo",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2uLRtSI1S0k",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "aQuLKjPnNb4",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "--BOpb44BUs",
+   "ch": "y",
+   "reason": "combat"
+  },
+  {
+   "id": "u2lQ8MTePt4",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8nsMZaOBZ1c",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V0Ixt4GpobI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fCVR1xis3IY",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oEb5AdTtTqU",
+   "ch": "y",
+   "reason": "combat"
+  },
+  {
+   "id": "9QKuoWwGDLg",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZPfGuDg2b3c",
+   "ch": "y",
+   "reason": "combat"
+  },
+  {
+   "id": "EopQVFbara4",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Lvi0zKKLKWA",
+   "ch": "y",
+   "reason": "combat"
+  },
+  {
+   "id": "HZH7KAyDYj0",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OSyO3UaHs1U",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "84CEmF0o3WY",
+   "ch": "y",
+   "reason": "combat"
+  },
+  {
+   "id": "VAvYew9nqzw",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EyH2GlcDYbc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DNp4b5V5kR4",
+   "ch": "y",
+   "reason": "combat"
+  },
+  {
+   "id": "v7hjLm8rz_I",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RaPUWu3Hje4",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Jgb1w6ekxJs",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PgiuBDhRqWc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "C39neepMR7I",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UvViZ5nsUs0",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_Y4Gkum_d70",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Vhg88ZWwRVs",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sDAN1cdjXh8",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "b4RAsUDHV7k",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KMO42M4lB0c",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lmcsxFNtW0Y",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IvcKcR15oXw",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UluPqRSqsp4",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8JJGN2TTM5E",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2pRXqEmqavM",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qIZ7CtJdHhI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wV3yJq-CxMc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wzjCORdcIzI",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "b5wW6ZSOdyw",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YDSWvMAV5Kc",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "trYTxDiYJKY",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SQB3G-Xcwh8",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KIJEqdXOWzE",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "m0PcjlGAsDk",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "t1_qaVlQUN4",
+   "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CUlZLA1YsOU",
+   "ch": "y",
+   "reason": "out of scope"
   }
  ]
 }
