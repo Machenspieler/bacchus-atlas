@@ -28,6 +28,11 @@
      right; its stem then loses any suffix cut («пустня» is not «пуст-»).
      A FUZZY hit is worth the field's prefix points (or its own fifth
      column). A word the corpus has is never "corrected".
+   - Wrong keyboard layout (PD-132): a typed token (a run between spaces)
+     the corpus does not know, typed on the other layout of the same keys
+     (ЙЦУКЕН ↔ QWERTY: «ktc» = «лес», «ащкуые» = forest), is read as that
+     other text when the corpus knows it — as a whole word or a form of
+     one, or from four letters as any word start. Before typos.
    - Score: each query word takes its best field-and-fit points, the record
      scores their mean, plus small bonuses (repeated whole-word hits, the
      words standing together as a phrase) that never reach the next level.
@@ -121,8 +126,9 @@
    * MIN_ALIAS_QUERY letters (see aliasTermsFor()).
    */
   function prepareQuery(rawQuery, aliasGroups, vocabulary) {
-    const normalized = normalizeText(rawQuery || '');
+    let normalized = normalizeText(rawQuery || '');
     if (!normalized) return { normalized: '', empty: true, words: [], aliasTerms: [] };
+    if (vocabulary) normalized = fixLayout(rawQuery, vocabulary);
     const words = normalized.split(' ').map(text => {
       const word = { text, stem: stemFor(text), fuzzy: null };
       const fuzzy = vocabulary ? correctionsFor(word, vocabulary) : null;
@@ -239,6 +245,66 @@
    * keeps its ending stem beside the corrections instead. */
   function isKnownWord(text, vocabulary) {
     return scanField(vocabulary.text, text, 'query', text.length >= MIN_INFIX).fit > 0;
+  }
+
+  /* ---------------- wrong keyboard layout (PD-132) ----------------
+   * The same keys on the Russian ЙЦУКЕН and the English QWERTY layouts,
+   * shifted keys included, so «,jq» (бой) and «;enm» (жуть) read right: the
+   * punctuation is converted before normalization would drop it. */
+  const EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`QWERTYUIOP{}ASDFGHJKL:\"ZXCVBNM<>~";
+  const RU_KEYS = 'йцукенгшщзхъфывапролджэячсмитьбюёЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮЁ';
+  const EN_TO_RU = new Map();
+  const RU_TO_EN = new Map();
+  for (let i = 0; i < EN_KEYS.length; i++) {
+    EN_TO_RU.set(EN_KEYS[i], RU_KEYS[i]);
+    if (/\p{L}/u.test(EN_KEYS[i])) RU_TO_EN.set(RU_KEYS[i], EN_KEYS[i]);
+  }
+  const HAS_LATIN = /[a-z]/i;
+  const HAS_CYRILLIC = /[а-яё]/i;
+
+  /** `token` as typed on the other layout, or null when it holds both
+   * scripts or neither. */
+  function switchLayout(token) {
+    const latin = HAS_LATIN.test(token);
+    const cyrillic = HAS_CYRILLIC.test(token);
+    if (latin === cyrillic) return null;
+    const map = latin ? EN_TO_RU : RU_TO_EN;
+    let out = '';
+    for (const ch of token) out += map.get(ch) || ch;
+    return out;
+  }
+
+  /** The other layout is taken only on firmer ground than the token it
+   * replaces: a whole word or a form of one, or from four letters any word
+   * start («kt» stays until «ktc» = «лес»; «дут» never becomes "len…"). */
+  function isFirmWord(text, vocabulary) {
+    const fit = scanField(vocabulary.text, text, 'query', false).fit;
+    return fit === WORD || (fit > 0 && text.length >= MIN_INFIX);
+  }
+
+  /** The normalized query with every unknown token that the corpus knows on
+   * the other layout switched to it. A token that is a typo on both layouts
+   * («kjujdj» typed «kfujdj» = «лагово») switches when only the other layout
+   * has a correction; one that corrects on its own layout ("forset") stays. */
+  function fixLayout(rawQuery, vocabulary) {
+    const out = [];
+    const corrects = w => !!correctionsFor({ text: w }, vocabulary);
+    for (const token of String(rawQuery).split(/\s+/)) {
+      const own = normalizeText(token);
+      if (!own) continue;
+      const words = own.split(' ');
+      if (!words.every(w => isKnownWord(w, vocabulary))) {
+        const other = normalizeText(switchLayout(token.normalize('NFKC')) || '');
+        const otherWords = other ? other.split(' ') : [];
+        if (other && (otherWords.every(w => isFirmWord(w, vocabulary)) ||
+            (!words.some(corrects) && otherWords.every(w => isFirmWord(w, vocabulary) || corrects(w))))) {
+          out.push(other);
+          continue;
+        }
+      }
+      out.push(own);
+    }
+    return out.join(' ') || normalizeText(rawQuery);
   }
 
   /** The words a misspelt query word most likely meant: null for a short or
@@ -554,6 +620,8 @@
     scoreRecord: scoreRecord,
     rankByScore: rankByScore,
     MIN_INFIX: MIN_INFIX,
+    // wrong keyboard layout
+    switchLayout: switchLayout,
     // typos
     editDistance: editDistance,
     buildVocabulary: buildVocabulary,

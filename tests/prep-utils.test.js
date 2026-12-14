@@ -871,6 +871,12 @@ test('Prep: a misspelt name still finds its card, in the filter and the ranking 
   assert.deepEqual(toolbarFilter({ search: 'ранг 5' }), [], 'a tier is never corrected into another tier');
 });
 
+test('Prep: a name typed on the wrong keyboard layout finds its card (PD-132)', () => {
+  assert.deepEqual(toolbarFilter({ search: 'keyyfz' }).map(e => e.id), ['moonlit-glade'], 'keyyfz = лунная');
+  assert.deepEqual(toolbarFilter({ search: 'ьщщтдше' }).map(e => e.id), ['moonlit-glade'], 'ьщщтдше = moonlit');
+  assert.deepEqual(SPU.rankBySearch(TOOLBAR_ENVS, toolbarIndex(), 'pf,snsq').map(e => e.id), ['forgotten-crypt'], 'pf,snsq = забытый');
+});
+
 test('Prep: a tier alias matches only as a whole word ("ран" is not "ранг")', () => {
   assert.deepEqual(toolbarFilter({ search: 'ран' }), []);
   assert.deepEqual(toolbarFilter({ search: 'ранг 2' }).map(e => e.id), ['market-square']);

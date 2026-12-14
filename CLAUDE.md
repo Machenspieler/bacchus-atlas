@@ -155,7 +155,9 @@ for ties. Never add a second matcher. A query that names a terrain gets a
 `biomeHintsFor()`, PD-129) that swaps the search for the biome filter. A
 word of five letters or more that no record contains is read past one typo
 (two from nine letters) against the index's own vocabulary (`vocabularyFor()`,
-`correctionsFor()`, PD-131); a word the corpus has is never corrected. Adding a searchable field means updating
+`correctionsFor()`, PD-131); a word the corpus has is never corrected. A
+token typed on the wrong keyboard layout («ktc») is read on the other one
+(`switchLayout()`, `fixLayout()`, PD-132) when only that one is known. Adding a searchable field means updating
 `js/search-index.js`, not reaching for `JSON.stringify(environment)`. Full
 contract: [docs/architecture.md](docs/architecture.md) "Environment search
 index", [docs/product-decisions.md](docs/product-decisions.md) PD-127.

@@ -499,6 +499,15 @@ column), less 0.01 per rank. The callers only pass their index:
 `biomeHintsFor(…, state.environmentSearchIndex)`, and Prep's
 `prepareToolbarQuery(query, index)` inside `js/prep-utils.js`.
 
+Wrong keyboard layout (PD-132) runs first, in the same `prepareQuery()` and
+only with a vocabulary: `fixLayout()` splits the raw query on spaces and, for
+each token the vocabulary does not know, takes `switchLayout(token)` (the
+ЙЦУКЕН ↔ QWERTY key map, punctuation keys included, applied before
+normalization) when every resulting word passes `isFirmWord()` — a whole word
+or form, or from four letters a word start — or when only that layout has a
+typo correction. `prepared.normalized` is the switched text, so aliases and
+the phrase bonus read it too.
+
 ## Prep's compact "All Environments" toolbar
 
 The `#/prep` environment picker's search/Tier/counter row is a

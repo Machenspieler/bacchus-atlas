@@ -2221,6 +2221,23 @@ Decided 2026-12-14 (owner: "make typo tolerance in the search", after the search
 
 **Accepted.** Several words can sit one typo away: «горад» shows cities first, then mountains («гора»). Two typos in a short word («кладбше») find nothing. A tier number is never corrected (Prep's tier field has no fuzzy points).
 
-**Not done.** No wrong-keyboard-layout reading («ktc» for «лес»), no "showing results for …" line, no phonetic matching.
+**Not done.** No "showing results for …" line, no phonetic matching. (Wrong keyboard layout: PD-132.)
 
 Where: `js/search-index.js` (`editDistance`, `typoBudget`, `buildVocabulary`, `vocabularyFor`, `correctionsFor`, `prepareQuery`, `scoreRecord`), `js/prep-utils.js` (`prepareToolbarQuery`), `js/app.js` (`sortedFilteredEnvs`, `biomeHintIds`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.
+
+## PD-132: Search reads a query typed on the wrong keyboard layout
+
+Decided 2026-12-14 (owner: "make the search work in the wrong layout", the item PD-131 left out).
+
+**Decision.** Every search box (the same set as PD-131) reads a word typed with the keyboard on the other layout as the word meant: «ktc» finds the forests, «ntvysq ktc» the two «…в Тёмном Лесу», «nfdthyf» the taverns, «,jq» battles, and the other way round «ащкуые» = forest, «вкфпщт» = dragon. The results are exactly those of the right spelling. Nothing in the interface changes; the field keeps what was typed.
+
+**Rules** (`js/search-index.js`, before typos):
+- **Keys, not letters.** The Russian ЙЦУКЕН and the English QWERTY layouts, Shift included, punctuation keys too (`,` = б, `.` = ю, `;` = ж, `'` = э, `[` `]` = х ъ, `` ` `` = ё), so the switch reads the raw text before normalization drops the punctuation. A token holding both scripts, or neither, is never switched.
+- **Per token.** Each run between spaces is decided on its own, so a query can mix a right word and a switched one.
+- **Only an unknown token, only onto firmer ground.** A token whose every word the search box knows (PD-131's test: a word, a word start, or from four letters inside a word) is never switched: "the", "total", "forest", "лес" stay. The other layout is taken only when the search box has it as a whole word or a form of one, or (from four letters) as any word start: «kt» stays until «ktc» = «лес», and «дут» never becomes the start of an English word.
+- **With typos.** A token that is a typo on both layouts switches when only the other layout has a correction («lhfrjyy» = «драконн» → дракон); one that corrects on its own layout ("forset" → forest) stays where it is.
+- Aliases (the catalogue's place-name groups) and the biome hint (PD-129) read the switched text.
+
+**Accepted.** A wrong-layout token that the search box happens to know on its own layout stays literal (rare: a Latin string that starts an English word). A typo that sits inside a longer word is "known" by PD-131 and so neither corrected nor switched («лагово» is inside «благовония»).
+
+Where: `js/search-index.js` (`switchLayout`, `isFirmWord`, `fixLayout`, `prepareQuery`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.

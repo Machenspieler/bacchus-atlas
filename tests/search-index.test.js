@@ -632,6 +632,52 @@ test('a misspelt word keeps its ending stem, not a suffix cut («пустня» 
   assert.ok(ranked('пустня').every(env => /пустын/i.test(SearchIndex.normalizeText(JSON.stringify(env)))));
 });
 
+/* ---------------- wrong keyboard layout (PD-132) ---------------- */
+
+const BIOME_IDS_LAYOUT = ['forest', 'wetland'];
+
+const idsOf = list => list.map(e => e.id);
+
+test('switchLayout maps the same keys between ЙЦУКЕН and QWERTY, punctuation keys and Shift included', () => {
+  const { switchLayout } = SearchIndex;
+  assert.equal(switchLayout('ktc'), 'лес');
+  assert.equal(switchLayout('Ktc'), 'Лес');
+  assert.equal(switchLayout(',jq'), 'бой');
+  assert.equal(switchLayout(';enm'), 'жуть');
+  assert.equal(switchLayout('ащкуые'), 'forest');
+  assert.equal(switchLayout('ktc1'), 'лес1');
+  assert.equal(switchLayout('лесktc'), null, 'both scripts: no layout to switch to');
+  assert.equal(switchLayout('123'), null);
+});
+
+test('the shipped catalogue: a query typed on the wrong layout finds exactly what the right one finds', () => {
+  const pairs = [['ktc', 'лес'], ['ntvysq ktc', 'тёмный лес'], [',jq', 'бой'], ['nfdthyf', 'таверна'],
+    ['crtktn', 'скелет'], ['ащкуые', 'forest'], ['вкфпщт', 'dragon'], ['ыцфьз', 'swamp']];
+  for (const [typed, meant] of pairs) {
+    const want = idsOf(ranked(meant));
+    assert.ok(want.length, meant);
+    assert.deepEqual(idsOf(ranked(typed)), want, `${typed} = ${meant}`);
+  }
+});
+
+test('a token the catalogue knows is never switched, and a short one waits for a whole word', () => {
+  const textOf = query => prepareSearchQuery(query, shippedIndex).normalized;
+  for (const query of ['the', 'total', 'forest', 'лес', 'dragon', "witches' brew"]) assert.equal(textOf(query), SearchIndex.normalizeText(query), query);
+  assert.equal(textOf('kt'), 'kt', '«ле» is only a word start: not yet');
+  assert.equal(textOf('дут'), 'дут', 'three letters that only start an English word stay');
+  assert.equal(textOf('forset'), 'forset', 'a typo on its own layout stays a typo, not a layout');
+});
+
+test('layout and typo together: a token that corrects only on the other layout switches', () => {
+  const head = ranked('lhfrjyy')[0]; // «драконн»
+  assert.ok(head && /дракон/i.test(head.name.ru), head && head.name.ru);
+});
+
+test('aliases and the biome hint follow the switched text', () => {
+  assert.ok(prepareSearchQuery('nfdthy', shippedIndex).aliasTerms.includes('tavern'));
+  assert.deepEqual(SearchIndex.biomeHintsFor('ktc', BIOME_IDS_LAYOUT, null, shippedIndex), ['forest']);
+});
+
 /* ---------------- biome hint (PD-129) ---------------- */
 
 const I18N = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
