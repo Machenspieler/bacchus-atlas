@@ -2210,7 +2210,7 @@ Tests: `tests/lang-detect.test.js`.
 
 Decided 2026-12-14 (owner: "make typo tolerance in the search", after the search audit listed it as the main gap left by PD-127).
 
-**Decision.** Every search box (the catalogue and a list view, Prep's environment, adversary and item pickers, and the biome hint, PD-129) reads a misspelt word as the word it most likely meant: «пустня» finds the deserts, «дракн» the dragon's lair, «таверан» the taverns, "dargon", "swmap", "cemetary", "abandonned mine" what the right spelling finds. Nothing in the interface changes; there is no "did you mean" line.
+**Decision.** Every search box (the catalogue and a list view, Prep's environment, adversary and item pickers, and the biome hint, PD-129) reads a misspelt word as the word it most likely meant: «пустня» finds the deserts, «дракн» the dragon's lair, «таверан» the taverns, "dargon", "swmap", "cemetary", "abandonned mine" what the right spelling finds. The catalogue's status bar names the corrected query (PD-133).
 
 **Rules** (`js/search-index.js`, the one core, PD-127):
 - **Only a word the corpus lacks.** A query word is corrected only when no record of that search box has it as a word, a word start, or (from four letters) inside a word. A word the corpus has is never corrected, so such a query returns exactly what it returned before, in the same order, and a word the user is still typing («пусты») stays a prefix. A form the corpus lacks («драконами») counts as unknown too, and is read through its ending stem plus the corrections — which finds every form of «дракон», where the old suffix cut («драко-») missed half.
@@ -2221,7 +2221,7 @@ Decided 2026-12-14 (owner: "make typo tolerance in the search", after the search
 
 **Accepted.** Several words can sit one typo away: «горад» shows cities first, then mountains («гора»). Two typos in a short word («кладбше») find nothing. A tier number is never corrected (Prep's tier field has no fuzzy points).
 
-**Not done.** No "showing results for …" line, no phonetic matching. (Wrong keyboard layout: PD-132.)
+**Not done.** No phonetic matching. (Wrong keyboard layout: PD-132; the "Showing results for …" line: PD-133.)
 
 Where: `js/search-index.js` (`editDistance`, `typoBudget`, `buildVocabulary`, `vocabularyFor`, `correctionsFor`, `prepareQuery`, `scoreRecord`), `js/prep-utils.js` (`prepareToolbarQuery`), `js/app.js` (`sortedFilteredEnvs`, `biomeHintIds`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.
 
@@ -2229,7 +2229,7 @@ Where: `js/search-index.js` (`editDistance`, `typoBudget`, `buildVocabulary`, `v
 
 Decided 2026-12-14 (owner: "make the search work in the wrong layout", the item PD-131 left out).
 
-**Decision.** Every search box (the same set as PD-131) reads a word typed with the keyboard on the other layout as the word meant: «ktc» finds the forests, «ntvysq ktc» the two «…в Тёмном Лесу», «nfdthyf» the taverns, «,jq» battles, and the other way round «ащкуые» = forest, «вкфпщт» = dragon. The results are exactly those of the right spelling. Nothing in the interface changes; the field keeps what was typed.
+**Decision.** Every search box (the same set as PD-131) reads a word typed with the keyboard on the other layout as the word meant: «ktc» finds the forests, «ntvysq ktc» the two «…в Тёмном Лесу», «nfdthyf» the taverns, «,jq» battles, and the other way round «ащкуые» = forest, «вкфпщт» = dragon. The results are exactly those of the right spelling. The field keeps what was typed; the catalogue's status bar names what was searched (PD-133).
 
 **Rules** (`js/search-index.js`, before typos):
 - **Keys, not letters.** The Russian ЙЦУКЕН and the English QWERTY layouts, Shift included, punctuation keys too (`,` = б, `.` = ю, `;` = ж, `'` = э, `[` `]` = х ъ, `` ` `` = ё), so the switch reads the raw text before normalization drops the punctuation. A token holding both scripts, or neither, is never switched.
@@ -2241,3 +2241,17 @@ Decided 2026-12-14 (owner: "make the search work in the wrong layout", the item 
 **Accepted.** A wrong-layout token that the search box happens to know on its own layout stays literal (rare: a Latin string that starts an English word). A typo that sits inside a longer word is "known" by PD-131 and so neither corrected nor switched («лагово» is inside «благовония»).
 
 Where: `js/search-index.js` (`switchLayout`, `isFirmWord`, `fixLayout`, `prepareQuery`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.
+
+## PD-133: The catalogue says what it searched for when it read the query differently
+
+Decided 2026-12-14 (owner: "make the line «Showing results for …»", after PD-131 and PD-132 left the reading silent).
+
+**Decision.** When the catalogue (or a list view) read the search other than typed — a word on the other keyboard layout (PD-132) or a misspelt word (PD-131) — its status bar adds one line after the count: «Показаны результаты по запросу «лес»» / "Showing results for “dragon”". The query is in the reading colour (`--parchment`), the sentence muted like the rest of the bar, after the same "·" separator as the bar's links. The field keeps what the reader typed. The bar is the page's live region, so a screen reader hears the line with the count.
+
+**What it names.** The whole query as the search read it: switched tokens in their other layout, each misspelt word as its likeliest correction that is a real word (never a bare stem: «таверан» → «таверна», not «таверн»), the other words as typed (`SearchIndex.interpretedQuery()`, normalized: ё reads е). No line when nothing was reread, when the alias groups only widened the search, or when the "correction" is just another form of the typed word («драконами» → «дракона»: the corpus lacks the form, the reader did not misspell it). Where several corrections are searched («горад»: город, гора), the line names the likeliest one.
+
+**Layout.** On desktop the status is one unwrapped line; a very long query ends in an ellipsis rather than pushing past the bar. On a phone the line wraps with the rest of the status.
+
+**Not done.** No "Search instead for «ktc»" link (a literal mode would be new state for a rare need). Prep's pickers get no line: their toolbars have only a compact counter (hidden on a phone), and the matched names are visible in the list itself.
+
+Where: `js/search-index.js` (`interpretedQuery`, `word.shown` in `prepareQuery`), `js/app.js` (`searchReadAsHtml`, `renderGrid`), `css/styles.css` (`.search-read-as`), `data/i18n.json` (`search_read_as`), `tests/search-index.test.js`.

@@ -126,24 +126,42 @@
    * MIN_ALIAS_QUERY letters (see aliasTermsFor()).
    */
   function prepareQuery(rawQuery, aliasGroups, vocabulary) {
-    let normalized = normalizeText(rawQuery || '');
-    if (!normalized) return { normalized: '', empty: true, words: [], aliasTerms: [] };
-    if (vocabulary) normalized = fixLayout(rawQuery, vocabulary);
+    const typed = normalizeText(rawQuery || '');
+    if (!typed) return { normalized: '', typed: '', empty: true, words: [], aliasTerms: [] };
+    const normalized = vocabulary ? fixLayout(rawQuery, vocabulary) : typed;
     const words = normalized.split(' ').map(text => {
       const word = { text, stem: stemFor(text), fuzzy: null };
       const fuzzy = vocabulary ? correctionsFor(word, vocabulary) : null;
       // A misspelt word's suffix stem is noise («пустня» → «пуст»): keep only
       // its ending stem («заброшеная» → «заброшен», still every form) beside
       // the corrections, each with its own forms.
-      if (fuzzy) { word.fuzzy = fuzzy; word.stem = endingStem(text); }
+      if (fuzzy) {
+        word.fuzzy = fuzzy;
+        word.stem = endingStem(text);
+        // What the line "Showing results for …" names: the likeliest real word
+        // (a bare stem such as «таверн» is not one) — unless that is only
+        // another form of what was typed («драконами» → «дракона»: not a fix).
+        const shown = (fuzzy.find(f => vocabulary.counts.has(f.text)) || fuzzy[0]).text;
+        if (!(word.stem && shown.startsWith(word.stem))) word.shown = shown;
+      }
       return word;
     });
     return {
       normalized,
+      typed,
       empty: false,
       words,
       aliasTerms: aliasGroups ? aliasTermsFor(normalized, aliasGroups) : [],
     };
+  }
+
+  /** The query as the search read it, when that is not what was typed
+   * (PD-133): the other keyboard layout, the likeliest correction of each
+   * misspelt word. Null when the search took the words as typed. */
+  function interpretedQuery(preparedQuery) {
+    if (!preparedQuery || preparedQuery.empty) return null;
+    const read = preparedQuery.words.map(w => w.shown || w.text).join(' ');
+    return read === preparedQuery.typed ? null : read;
   }
 
   /* ---------------- typos (PD-131) ----------------
@@ -617,6 +635,7 @@
     isInflection: isInflection,
     stemFor: stemFor,
     prepareQuery: prepareQuery,
+    interpretedQuery: interpretedQuery,
     scoreRecord: scoreRecord,
     rankByScore: rankByScore,
     MIN_INFIX: MIN_INFIX,

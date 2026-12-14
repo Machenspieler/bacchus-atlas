@@ -508,6 +508,13 @@ or form, or from four letters a word start — or when only that layout has a
 typo correction. `prepared.normalized` is the switched text, so aliases and
 the phrase bonus read it too.
 
+`prepared.typed` keeps the query as typed (normalized), and a corrected word
+carries `shown` — its likeliest correction that is a real word, unless that is
+only another form of the typed word. `SearchIndex.interpretedQuery(prepared)`
+joins the words as read and returns it when it differs from `typed`;
+`searchReadAsHtml()` in `renderGrid()` turns it into the status bar's
+"Showing results for …" line (PD-133).
+
 ## Prep's compact "All Environments" toolbar
 
 The `#/prep` environment picker's search/Tier/counter row is a

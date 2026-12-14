@@ -678,6 +678,37 @@ test('aliases and the biome hint follow the switched text', () => {
   assert.deepEqual(SearchIndex.biomeHintsFor('ktc', BIOME_IDS_LAYOUT, null, shippedIndex), ['forest']);
 });
 
+/* ---------------- "Showing results for …" (PD-133) ---------------- */
+
+test('interpretedQuery names what the search read when it is not what was typed', () => {
+  const read = query => SearchIndex.interpretedQuery(prepareSearchQuery(query, shippedIndex));
+  assert.equal(read('ktc'), 'лес');
+  assert.equal(read('ntvysq ktc'), 'темный лес');
+  assert.equal(read('пустня'), 'пустыня');
+  assert.equal(read('таверан'), 'таверна', 'a real word, never a bare stem («таверн»)');
+  assert.equal(read('дракн'), 'дракон', 'the likeliest correction');
+  assert.equal(read('abandonned mine'), 'abandoned mine', 'the words read as typed stay');
+  assert.equal(read('ащкуые'), 'forest');
+});
+
+test('interpretedQuery is null when the words were taken as typed', () => {
+  const read = query => SearchIndex.interpretedQuery(prepareSearchQuery(query, shippedIndex));
+  for (const query of ['', '  ', 'лес', 'Тёмный лес', '«Лес»', 'dragon', 'kt', 'лесами']) assert.equal(read(query), null, query);
+  assert.equal(read('драконами'), null, 'another form of the typed word is not a correction');
+  assert.equal(SearchIndex.interpretedQuery(prepareSearchQuery('ktc')), null, 'no index, nothing reinterpreted');
+});
+
+test('js/app.js puts the line in the catalogue status bar, from the same prepared query', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
+  const fn = src.match(/function searchReadAsHtml\([\s\S]*?\r?\n}\r?\n/);
+  assert.ok(fn, 'searchReadAsHtml() not found');
+  assert.ok(fn[0].includes('SearchIndex.interpretedQuery(SearchIndex.prepareSearchQuery(search, state.environmentSearchIndex))'));
+  assert.ok(/escapeHtml\(quoted\)/.test(fn[0]), 'the query is escaped');
+  assert.ok(/countBar\.innerHTML = [\s\S]{0,300}searchReadAsHtml\(\)/.test(src), 'rendered into the status bar');
+  const i18n = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
+  for (const lang of ['en', 'ru']) assert.ok(i18n[lang].search_read_as.includes('{query}'), lang);
+});
+
 /* ---------------- biome hint (PD-129) ---------------- */
 
 const I18N = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));

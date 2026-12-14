@@ -935,6 +935,15 @@ button.rank-icon:focus-visible { outline: var(--focus-ring); outline-offset: var
   content: "·"; display: inline-block; margin-right: var(--s-2);
   color: var(--muted); text-decoration: none;
 }
+/* "Showing results for «лес»" (PD-133): plain status text, the query itself
+ * in the reading colour so it stands out from the sentence round it. */
+.result-count .search-read-as::before {
+  content: "·"; display: inline-block; margin-right: var(--s-2); color: var(--muted);
+}
+.result-count .search-read-as-q { color: var(--parchment); }
+/* The desktop status is one unwrapped line: a very long query ends in an
+ * ellipsis instead of pushing past the bar (the live region still reads it all). */
+.result-count .search-read-as { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* #toolbar dissolves so the list bar, the filter toolbar and the status become
  * items of .catalog-bar. Below 901px they are full-width flex rows (the status
@@ -986,7 +995,7 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
   .catalog-bar .list-context-bar, .catalog-bar .skeleton-toolbar { flex: 1 1 100%; }
   .catalog-bar .toolbar-filters > .field, .catalog-bar .search-field { flex-shrink: 0; margin-block: var(--bar-pad-top) var(--bar-pad-bottom); }
   .catalog-bar .rank-pills { flex-wrap: nowrap; }
-  .catalog-bar .result-count { margin: var(--bar-pad-top) 0 var(--bar-pad-bottom); flex-wrap: nowrap; white-space: nowrap; }
+  .catalog-bar .result-count { margin: var(--bar-pad-top) 0 var(--bar-pad-bottom); flex-wrap: nowrap; white-space: nowrap; max-width: 100%; }
 }
 
 /* Tablet widths (a phone's short ribbons clear the row on their own): the same

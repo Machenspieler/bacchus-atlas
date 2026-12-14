@@ -2517,6 +2517,7 @@ function renderGrid() {
    * Clear button), so bare text around the number would become three flex items
    * and each space would be swapped for a 12px gap. */
   countBar.innerHTML = `<span class="count-text">${t('count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}</span>` +
+    searchReadAsHtml() +
     biomeHintButtonsHtml() +
     (hasActiveFilters() && list.length ? `<button id="clear-filters-btn">${t('clear_filters')}</button>` : '');
   const clearBtn = document.getElementById('clear-filters-btn');
@@ -2587,6 +2588,20 @@ function bindGridDelegation(el) {
     const clear = e.target.closest('[data-clear-filters]');
     if (clear) clearAllFilters();
   });
+}
+
+/* ---------------- "Showing results for …" (PD-133) ----------------
+ * When the search read the query other than typed — the other keyboard layout
+ * (PD-132) or a misspelt word (PD-131) — the status bar says what it searched
+ * for, so «ktc» showing forests is not a mystery. The quotes come with the
+ * query, in the reading language's own style. */
+function searchReadAsHtml() {
+  const search = state.filters.search;
+  if (!search || !search.trim()) return '';
+  const read = SearchIndex.interpretedQuery(SearchIndex.prepareSearchQuery(search, state.environmentSearchIndex));
+  if (!read) return '';
+  const quoted = state.lang === 'ru' ? `«${read}»` : `“${read}”`;
+  return `<span class="search-read-as">${escapeHtml(t('search_read_as')).replace('{query}', `<span class="search-read-as-q">${escapeHtml(quoted)}</span>`)}</span>`;
 }
 
 /* ---------------- biome hint (PD-129) ----------------
