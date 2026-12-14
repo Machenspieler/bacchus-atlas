@@ -107,6 +107,10 @@
   "t": {
    "name": "Tavern Musicbox",
    "handle": "@TavernMusicbox"
+  },
+  "o": {
+   "name": "The Sounding Realm",
+   "handle": "@TheSoundingRealm"
   }
  },
  "tracks": [
@@ -7636,6 +7640,30 @@
     "jungle",
     "temple",
     "wonder"
+   ]
+  },
+  {
+   "id": "TQt1d54ilIM",
+   "ch": "o",
+   "title": "Moonwater Sanctum — Sacred Water Temple",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "mysterious",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "XNxk0Fy_C1Y",
+   "ch": "o",
+   "title": "Ember Sanctum — Sacred Fire Temple",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "ritual",
+    "mysterious"
    ]
   }
  ],
@@ -26731,6 +26759,181 @@
   {
    "id": "zYWRHiYKGd8",
    "ch": "t",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mMzKH3JNBDE",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "S3_6vmn9rdg",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "OUsRi5zIhpg",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AUfBvwKd3jY",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tigSHL5codA",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "hRi6P3ooK94",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "u9_51fZsYpQ",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "y1XUa5kdaNo",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4bRhdEcXKvY",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "URzUVmUx-K0",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Rq8B4PG2p2Q",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lEJQfXrOm_k",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "njSK54KrDAk",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BZ_rxF5FwKU",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LB8NXVXQwcU",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "WTB9RFChY9A",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "jWlPix9HR2Q",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "wmohjMQXc6o",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "ZQd4vxOqrb8",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DumELGZWP6I",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Vxx-mC4ZDks",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "ttFHiQn80G0",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YnmMH_g2mos",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rNftpmbzAwc",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SVw70H7D-Xo",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "3Fnl7cxnKL0",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "YzpI_OA1HNw",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "R2M9pIMUH1M",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "1JYufqY1f-U",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "hizwUXC9o14",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "INmL2d4WIH0",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8ZlVxCHpTfs",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8B9GSF0pv0o",
+   "ch": "o",
+   "reason": "combat"
+  },
+  {
+   "id": "vvNnY6yiHqE",
+   "ch": "o",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_fmaxEFHDwA",
+   "ch": "o",
    "reason": "out of scope"
   }
  ]

@@ -297,3 +297,13 @@ test('the magic channel lists only magic and temple scenes; its battles are comb
   });
   ['laboratory', 'the-laboratory'].forEach(id => assert.ok(!reach(id).some(x => x.tags.includes('peaceful')), id));
 });
+
+test('the sanctum channel lists only its two sanctums; the calm water sanctum never reaches a dark temple', () => {
+  assert.equal(data.channels.o.handle, '@TheSoundingRealm');
+  const o = data.tracks.filter(x => x.ch === 'o');
+  assert.deepEqual(o.map(x => x.id).sort(), ['TQt1d54ilIM', 'XNxk0Fy_C1Y']);
+  assert.ok(o.every(x => x.tags[0] === 'temple'));
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  assert.equal(reach('drowned-sanctum')[0].id, 'TQt1d54ilIM');
+  ['darkened-temple', 'unhallowed-ground'].forEach(id => assert.ok(!reach(id).some(x => x.id === 'TQt1d54ilIM'), id));
+});
