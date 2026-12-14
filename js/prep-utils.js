@@ -11,7 +11,8 @@
 
    No DOM, no application state, no i18n, no persistence — same shape as
    js/route-utils.js and js/list-utils.js, loaded as a plain <script> in the
-   browser (before js/app.js, data-cache-version="ui") and required() as-is
+   browser (after js/search-index.js, whose search core the three pickers
+   use, and before js/app.js, data-cache-version="ui") and required() as-is
    from a Node test (see tests/prep-utils.test.js).
 
    js/safe-storage.js validates a stored value's *shape* independently (its
@@ -21,9 +22,9 @@
    stored localStorage value.
    ============================================================ */
 (function (root, factory) {
-  if (typeof module !== 'undefined' && module.exports) module.exports = factory();
-  else root.PrepUtils = factory();
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('./search-index.js'));
+  else root.PrepUtils = factory(root.SearchIndex);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (SearchIndex) {
   'use strict';
 
   var MAX_ENVIRONMENTS = 3;
@@ -326,41 +327,68 @@
     };
   }
 
-  /* ---------------- environment search (compact "All Environments" toolbar) ----------------
-   * A single reusable normalizer feeds both sides of the match: the indexed
-   * text built once per environment (below) and every raw query typed into
-   * the search field. Lowercases, applies Unicode NFKC, folds ё -> е, and
-   * replaces every run of punctuation/separators/hyphens/whitespace with one
-   * space (trimmed) — so "Tier-1", "tier  1" and "Tier 1" all normalize
-   * identically. No fuzzy matching or typo correction: this is deterministic
-   * substring matching only. */
-  function normalizeSearchToken(value) {
-    var str = String(value == null ? '' : value);
-    if (typeof str.normalize === 'function') str = str.normalize('NFKC');
-    str = str.toLowerCase().replace(/ё/g, 'е');
-    str = str.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-    return str;
+  /* The three Prep pickers search through the site's one search core
+   * (js/search-index.js, PD-127): the same normalization (NFKC, ё→е,
+   * apostrophes dropped, punctuation to spaces), words ANDed in any order,
+   * whole word / inflection > prefix > infix (four letters or more), and a
+   * relevance order. A picker's record has up to four fields:
+   * - `name` (EN + RU);
+   * - `meta`: its type, biome or kind vocabulary — a hit here ranks below one
+   *   in the name, so "лес" lists «Жуткий Лес» before every environment that
+   *   is merely tagged Forest;
+   * - `tier`: the tier aliases ("1", "tier", "ранг", "t1"…), each word once —
+   *   whole words only, so "ран" no longer matches every record through
+   *   «ранг», and a multi-tier record is not favoured for repeating them;
+   * - `source`: an item's book vocabulary ("core", "hope and fear") — the
+   *   weakest, so "hope" lists Hopekeeper Locket before the 120 items that
+   *   merely come from Hope & Fear. */
+  var NAME_META_POINTS = {
+    name: [100, 0, 35, 10],
+    meta: [50, 0, 30, 0],
+    tier: [50, 0, 0, 0],
+    source: [20, 0, 10, 0],
+  };
+
+  /** A field of distinct words (the tier aliases), each kept once. */
+  function uniqueWordsField(parts) {
+    var seen = [];
+    SearchIndex.joinField(parts).split(/\s+/).forEach(function (word) {
+      if (word && seen.indexOf(word) === -1) seen.push(word);
+    });
+    return seen.join(' ');
   }
 
-  /** Splits a normalized query into AND-matched tokens. Empty for a blank
-   * query, so callers can treat "no tokens" as "match everything" without a
-   * separate empty check. */
-  function tokenizeEnvironmentQuery(query) {
-    var normalized = normalizeSearchToken(query);
-    return normalized ? normalized.split(' ') : [];
+  function prepareToolbarQuery(query) {
+    return SearchIndex.prepareQuery(query);
+  }
+
+  function toolbarScore(record, prepared) {
+    return SearchIndex.scoreRecord(record, prepared, NAME_META_POINTS);
+  }
+
+  /** Stable relevance order for an already display-sorted list: best match
+   * first, equal scores keeping the caller's order. A blank query returns the
+   * list unchanged (a copy). Entries that do not match are dropped. */
+  function rankBySearch(entries, index, query, idOf) {
+    var prepared = query && query.words ? query : prepareToolbarQuery(query);
+    var list = (entries || []).slice();
+    if (prepared.empty) return list;
+    var byIndex = index || new Map();
+    var keyOf = idOf || function (entry) { return entry.id; };
+    return SearchIndex.rankByScore(list, function (entry) { return toolbarScore(byIndex.get(keyOf(entry)), prepared); });
   }
 
   /** The raw (unnormalized) fields one environment contributes to its
-   * compact-toolbar search text: bilingual name, tier (as a bare number and
-   * as every "tier N"/"rank N"/"ранг N" alias — see the Prep header
-   * spec), canonical type + its EN/RU label, and every biome id it carries
-   * plus its EN/RU label. `i18nEn`/`i18nRu` are plain `{ key: value }`
-   * dictionaries (e.g. `state.i18n.en`/`state.i18n.ru` in js/app.js) — this
-   * stays a pure function of its arguments, with no access to application
-   * state itself. Lore, features, story seeds, source text, and adversaries
-   * are deliberately excluded — see "Search Field" in the compact-header
-   * spec for what this search covers and what it doesn't. See "Biome
-   * tagging" in CLAUDE.md for the fixed set of biome ids. */
+   * compact-toolbar search record: bilingual name; as `meta` its canonical
+   * type + EN/RU label and every biome id it carries plus its EN/RU label;
+   * as `tier` its tier as a bare number and every "tier N"/"rank N"/"ранг N"
+   * alias (see the Prep header spec). `i18nEn`/`i18nRu` are plain
+   * `{ key: value }` dictionaries (e.g. `state.i18n.en`/`state.i18n.ru` in
+   * js/app.js) — this stays a pure function of its arguments, with no access
+   * to application state itself. Lore, features, story seeds, source text,
+   * and adversaries are deliberately excluded — the catalogue's own search
+   * covers those. See "Biome tagging" in CLAUDE.md for the fixed set of
+   * biome ids. */
   function environmentIndexRawFields(env, i18nEn, i18nRu) {
     var enDict = i18nEn || {};
     var ruDict = i18nRu || {};
@@ -372,13 +400,17 @@
     var biomeFields = (env.biomes || []).flatMap(function (id) {
       return [id, enDict['biome_' + id], ruDict['biome_' + id]];
     });
-    return [env.name && env.name.en, env.name && env.name.ru].concat(tierFields, typeFields, biomeFields);
+    return {
+      name: [env.name && env.name.en, env.name && env.name.ru],
+      meta: [].concat(typeFields, biomeFields),
+      tier: tierFields,
+    };
   }
 
-  /** The precomputed, locale-independent search text for one environment —
-   * every field above, normalized once and joined with spaces. */
-  function buildEnvironmentSearchText(env, i18nEn, i18nRu) {
-    return normalizeSearchToken(environmentIndexRawFields(env, i18nEn, i18nRu).filter(Boolean).join(' '));
+  /** The precomputed, locale-independent search record for one environment. */
+  function buildEnvironmentSearchRecord(env, i18nEn, i18nRu) {
+    var raw = environmentIndexRawFields(env, i18nEn, i18nRu);
+    return { name: SearchIndex.joinField(raw.name), meta: SearchIndex.joinField(raw.meta), tier: uniqueWordsField(raw.tier) };
   }
 
   /** One record per environment, keyed by id — built once when the catalogue
@@ -387,36 +419,27 @@
   function buildEnvironmentSearchIndex(environments, i18nEn, i18nRu) {
     var index = new Map();
     (environments || []).forEach(function (env) {
-      index.set(env.id, buildEnvironmentSearchText(env, i18nEn, i18nRu));
+      index.set(env.id, buildEnvironmentSearchRecord(env, i18nEn, i18nRu));
     });
     return index;
   }
 
-  /** AND across tokens, OR across the fields already folded into `searchText`
-   * — an empty token list (blank query) matches everything. */
-  function matchesEnvironmentTokens(searchText, tokens) {
-    if (!tokens || !tokens.length) return true;
-    return tokens.every(function (token) { return searchText.indexOf(token) !== -1; });
-  }
-
   /** The compact toolbar's full filter: a Tier multiselect (`options.tiers`,
-   * OR within the set, no restriction when empty) ANDed with the tokenized
-   * text query, matched against the precomputed `index`
-   * (`buildEnvironmentSearchIndex()`). `options.tokens` lets a caller
-   * tokenize once and reuse it (e.g. across a memoized filter pass);
-   * otherwise it's derived from `options.search`. Never mutates
-   * `environments`; ordering is preserved (no relevance sort). */
+   * OR within the set, no restriction when empty) ANDed with the text query,
+   * matched against the precomputed `index` (`buildEnvironmentSearchIndex()`).
+   * Never mutates `environments`; keeps their order — the caller sorts for
+   * display, then applies rankBySearch() for the relevance order. */
   function filterEnvironmentsByToolbar(environments, index, options) {
     var opts = options || {};
     var tiers = toSet(opts.tiers);
-    var tokens = opts.tokens || tokenizeEnvironmentQuery(opts.search);
+    var prepared = prepareToolbarQuery(opts.search);
     var byIndex = index || new Map();
     return (environments || []).filter(function (env) {
       if (tiers.size) {
         var own = Array.isArray(env.tiers) && env.tiers.length ? env.tiers : [env.tier];
         if (!own.some(function (n) { return tiers.has(n); })) return false;
       }
-      return matchesEnvironmentTokens(byIndex.get(env.id) || '', tokens);
+      return prepared.empty || toolbarScore(byIndex.get(env.id), prepared) > 0;
     });
   }
 
@@ -435,10 +458,8 @@
   /* ---------------- adversary search (compact "All Adversaries" toolbar) ----------------
    * Same precomputed-index shape as the environment toolbar's own
    * buildEnvironmentSearchIndex()/filterEnvironmentsByToolbar() above (built
-   * once, reused across every keystroke/filter pass), reusing that same
-   * normalizeSearchToken()/tokenizeEnvironmentQuery()/matchesEnvironmentTokens()
-   * machinery — none of it is actually environment-specific, it just
-   * operates on a precomputed searchText string and a token list. Kept as a
+   * once, reused across every keystroke/filter pass), scored by the same
+   * search core with the same name/meta points. Kept as a
    * separate index/builder rather than folding adversaries into the
    * environment one because the alias set a bare "1"/"tier1"/"t1"/"тир 1"
    * adversary query needs is richer than what the environment toolbar's own
@@ -464,8 +485,8 @@
   }
 
   /** The raw (unnormalized) fields one adversary contributes to its
-   * compact-toolbar search text: bilingual name, every Tier alias above,
-   * the raw Type key, and its EN/RU Type label. `i18nEn`/`i18nRu` are plain
+   * compact-toolbar search record: bilingual name, the raw Type key and its
+   * EN/RU Type label (`meta`), and every Tier alias above (`tier`). `i18nEn`/`i18nRu` are plain
    * `{ key: value }` dictionaries (e.g. state.i18n.en/state.i18n.ru) —
    * stays a pure function of its arguments, no application state access. */
   function adversaryIndexRawFields(adv, i18nEn, i18nRu) {
@@ -474,13 +495,13 @@
     var tier = adv.tier;
     var tierFields = (tier === 0 || tier) ? adversaryTierAliasFields(tier) : [];
     var typeFields = adv.type ? [adv.type, enDict['adversary_type_' + adv.type], ruDict['adversary_type_' + adv.type]] : [];
-    return [adv.name && adv.name.en, adv.name && adv.name.ru].concat(tierFields, typeFields);
+    return { name: [adv.name && adv.name.en, adv.name && adv.name.ru], meta: typeFields, tier: tierFields };
   }
 
-  /** The precomputed, locale-independent search text for one adversary —
-   * every field above, normalized once and joined with spaces. */
-  function buildAdversarySearchText(adv, i18nEn, i18nRu) {
-    return normalizeSearchToken(adversaryIndexRawFields(adv, i18nEn, i18nRu).filter(Boolean).join(' '));
+  /** The precomputed, locale-independent search record for one adversary. */
+  function buildAdversarySearchRecord(adv, i18nEn, i18nRu) {
+    var raw = adversaryIndexRawFields(adv, i18nEn, i18nRu);
+    return { name: SearchIndex.joinField(raw.name), meta: SearchIndex.joinField(raw.meta), tier: uniqueWordsField(raw.tier) };
   }
 
   /** One record per adversary, keyed by id — built once when the Prep
@@ -488,28 +509,28 @@
   function buildAdversarySearchIndex(adversaries, i18nEn, i18nRu) {
     var index = new Map();
     (adversaries || []).forEach(function (adv) {
-      index.set(adv.id, buildAdversarySearchText(adv, i18nEn, i18nRu));
+      index.set(adv.id, buildAdversarySearchRecord(adv, i18nEn, i18nRu));
     });
     return index;
   }
 
   /** The compact toolbar's full adversary filter: a Tier multiselect
    * (`options.tiers`, OR within the set) and a Type multiselect
-   * (`options.types`, OR within the set) each AND the tokenized text query
-   * (AND across tokens), matched against the precomputed `index`
-   * (buildAdversarySearchIndex()). An empty Tier/Type group imposes no
-   * restriction. Never mutates `adversaries`; ordering is preserved (no
-   * relevance sort — the caller applies its own localized sort). */
+   * (`options.types`, OR within the set) each AND the text query, matched
+   * against the precomputed `index` (buildAdversarySearchIndex()). An empty
+   * Tier/Type group imposes no restriction. Never mutates `adversaries`;
+   * keeps their order — the caller sorts for display, then applies
+   * rankBySearch() for the relevance order. */
   function filterAdversariesByToolbar(adversaries, index, options) {
     var opts = options || {};
     var tiers = toSet(opts.tiers);
     var types = toSet(opts.types);
-    var tokens = opts.tokens || tokenizeEnvironmentQuery(opts.search);
+    var prepared = prepareToolbarQuery(opts.search);
     var byIndex = index || new Map();
     return (adversaries || []).filter(function (adv) {
       if (tiers.size && !tiers.has(adv.tier)) return false;
       if (types.size && !types.has(adv.type)) return false;
-      return matchesEnvironmentTokens(byIndex.get(adv.id) || '', tokens);
+      return prepared.empty || toolbarScore(byIndex.get(adv.id), prepared) > 0;
     });
   }
 
@@ -661,14 +682,13 @@
   }
 
   /* ---------------- item search + filters (compact "All Items" toolbar) ----------------
-   * Reuses the same precomputed-index + normalizeSearchToken()/
-   * tokenizeEnvironmentQuery()/matchesEnvironmentTokens() machinery the
-   * environment/adversary toolbars above already established — none of it
-   * is actually environment-specific. The one genuinely new piece is
+   * Reuses the same precomputed-index + search-core scoring the
+   * environment/adversary toolbars above already established. The one
+   * genuinely new piece is
    * numeric/range extraction (an exact book roll number, "#30", "1-10",
    * a reversed range): it has to run on a *lightly* normalized copy of
    * the raw query — case-folded and with every Unicode dash variant
-   * collapsed to a plain "-" — before normalizeSearchToken() gets a
+   * collapsed to a plain "-" — before the core's normalization gets a
    * chance to erase that dash into a bare space, which would make "1-10"
    * and "1 10" indistinguishable by the time a range regex saw it. */
 
@@ -682,34 +702,33 @@
   };
 
   /** The raw (unnormalized) fields one item contributes to its
-   * compact-toolbar search text: bilingual name plus every EN/RU alias
-   * word for its own Kind and Source. `item.kind`/`item.src` are always
+   * compact-toolbar search record: bilingual name, every EN/RU alias word
+   * for its own Kind (`meta`) and for its Source (`source`). `item.kind`/`item.src` are always
    * one of the fixed keys above, so — unlike the environment/adversary
    * indexes — this never needs an i18n dictionary; the alias lists above
    * already are the localized vocabulary. */
   function itemIndexRawFields(item) {
     var kindAliases = ITEM_KIND_ALIASES[item.kind] || [];
     var srcAliases = ITEM_SOURCE_ALIASES[item.src] || [];
-    return [item.en && item.en.name, item.ru && item.ru.name].concat(kindAliases, srcAliases);
+    return { name: [item.en && item.en.name, item.ru && item.ru.name], meta: kindAliases, source: srcAliases };
   }
 
-  /** The precomputed, locale-independent search text for one item — every
-   * field above, normalized once (through the same normalizeSearchToken()
-   * the environment/adversary toolbars use) and joined with spaces. */
-  function buildItemSearchText(item) {
-    return normalizeSearchToken(itemIndexRawFields(item).filter(Boolean).join(' '));
+  /** The precomputed, locale-independent search record for one item. */
+  function buildItemSearchRecord(item) {
+    var raw = itemIndexRawFields(item);
+    return { name: SearchIndex.joinField(raw.name), meta: SearchIndex.joinField(raw.meta), source: SearchIndex.joinField(raw.source) };
   }
 
   /** One record per item, keyed by id — built once when the Prep
    * catalogue loads, never rebuilt per keystroke or per filter pass. */
   function buildItemSearchIndex(items) {
     var index = new Map();
-    (items || []).forEach(function (item) { index.set(item.id, buildItemSearchText(item)); });
+    (items || []).forEach(function (item) { index.set(item.id, buildItemSearchRecord(item)); });
     return index;
   }
 
   /** Collapses only case and Unicode dash variants — deliberately not the
-   * full normalizeSearchToken() punctuation strip, which would erase the
+   * core's full punctuation strip, which would erase the
    * "-" a range query needs before extractItemNumberCriteria() below ever
    * sees it. */
   function lightlyNormalizeItemQuery(value) {
@@ -763,9 +782,8 @@
    * the set), an active dice-roll filter (`options.rollTotal`, exact
    * `item.roll` equality), and the search query — itself split into
    * numeric/range criteria (OR within that group) ANDed with whatever
-   * keyword text remains (tokenized via tokenizeEnvironmentQuery(),
-   * matched via matchesEnvironmentTokens() against the precomputed
-   * `haystackIndex`, AND across tokens) — every group ANDs with every
+   * keyword text remains (scored by the search core against the precomputed
+   * `haystackIndex`, words ANDed) — every group ANDs with every
    * other. An empty Kind/Source group or a `null` `rollTotal` imposes no
    * restriction of its own. Never mutates `items`; ordering is
    * preserved — the caller still applies its own sort
@@ -776,7 +794,7 @@
     var types = toSet(opts.types);
     var sources = toSet(opts.sources);
     var criteria = extractItemNumberCriteria(opts.search);
-    var tokens = tokenizeEnvironmentQuery(criteria.rest);
+    var prepared = prepareToolbarQuery(criteria.rest);
     var byIndex = haystackIndex || new Map();
     var rollTotal = opts.rollTotal == null ? null : opts.rollTotal;
     return (items || []).filter(function (item) {
@@ -784,8 +802,14 @@
       if (sources.size && !sources.has(item.src)) return false;
       if (rollTotal != null && item.roll !== rollTotal) return false;
       if (!itemNumberCriteriaMatches(criteria, item.roll)) return false;
-      return matchesEnvironmentTokens(byIndex.get(item.id) || '', tokens);
+      return prepared.empty || toolbarScore(byIndex.get(item.id), prepared) > 0;
     });
+  }
+
+  /** The item picker's relevance order: rankBySearch() on the keyword part of
+   * the query only (a roll number or range filters, it does not rank). */
+  function rankItemsBySearch(items, haystackIndex, search) {
+    return rankBySearch(items, haystackIndex, extractItemNumberCriteria(search).rest);
   }
 
   /** Sum of `diceCount` independent 1-12 draws — the item browser's dice
@@ -840,16 +864,15 @@
     toggleEnvironment: toggleEnvironment,
     environmentActionState: environmentActionState,
     removeEnvironment: removeEnvironment,
-    normalizeSearchToken: normalizeSearchToken,
-    tokenizeEnvironmentQuery: tokenizeEnvironmentQuery,
-    buildEnvironmentSearchText: buildEnvironmentSearchText,
+    NAME_META_POINTS: NAME_META_POINTS,
+    rankBySearch: rankBySearch,
+    buildEnvironmentSearchRecord: buildEnvironmentSearchRecord,
     buildEnvironmentSearchIndex: buildEnvironmentSearchIndex,
-    matchesEnvironmentTokens: matchesEnvironmentTokens,
     filterEnvironmentsByToolbar: filterEnvironmentsByToolbar,
     ADVERSARY_TIERS: ADVERSARY_TIERS,
     ADVERSARY_TYPES: ADVERSARY_TYPES,
     adversaryTierAliasFields: adversaryTierAliasFields,
-    buildAdversarySearchText: buildAdversarySearchText,
+    buildAdversarySearchRecord: buildAdversarySearchRecord,
     buildAdversarySearchIndex: buildAdversarySearchIndex,
     filterAdversariesByToolbar: filterAdversariesByToolbar,
     sortByTierThenName: sortByTierThenName,
@@ -865,11 +888,12 @@
     pluralForm: pluralForm,
     ITEM_KIND_ALIASES: ITEM_KIND_ALIASES,
     ITEM_SOURCE_ALIASES: ITEM_SOURCE_ALIASES,
-    buildItemSearchText: buildItemSearchText,
+    buildItemSearchRecord: buildItemSearchRecord,
     buildItemSearchIndex: buildItemSearchIndex,
     extractItemNumberCriteria: extractItemNumberCriteria,
     itemNumberCriteriaMatches: itemNumberCriteriaMatches,
     filterItemsByToolbar: filterItemsByToolbar,
+    rankItemsBySearch: rankItemsBySearch,
     rollNd12: rollNd12,
   };
 });

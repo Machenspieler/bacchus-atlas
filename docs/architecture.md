@@ -434,31 +434,47 @@ On `#/` and `#/lists/<id>`, at 901px and wider, `.toolbar` and `.toolbar-filters
 
 ## Environment search index
 
-`js/search-index.js` (`SearchIndex`) builds a `Map<environmentId, { name,
-secondary, body, adversaries }>` once, in `setEnvironmentCatalog()`, right
-after `environments.json` loads — never rebuilt on language switch or filter
-change, and never stored as a hidden property on the environment records
-themselves. Each field is one folded string (EN then RU, parts joined by a
-line break, whitespace runs collapsed): `name`; `secondary` = impulses and
-feature names; `body` = feature descriptions and prompts, rawText, lore;
-`adversaries` = potential_adversaries. Type, biomes, source and story seeds
-are not searchable text.
+`js/search-index.js` (`SearchIndex`) is the site's one search core (PD-127)
+and the catalogue's environment index on top of it. The core —
+`normalizeText()`, `joinField()`, `prepareQuery()`, `scoreRecord()`,
+`rankByScore()` — is used by every search box: the catalogue (and a list
+view, which shares it) and Prep's three pickers (`js/prep-utils.js`, which
+loads after it). Its rules, the same everywhere:
 
+- **Normalization**, index and query alike: Unicode NFKC (a decomposed ё or
+  й is the typed letter), lower case, ё→е, every apostrophe form dropped
+  inside a word (dragon’s = dragons), every other run of punctuation,
+  separators or whitespace one space. Parts of a field are joined by a line
+  break.
+- **Words, ANDed, in any order.** Each query word must start a word of the
+  text: WORD when the rest of that word is empty or a listed inflection
+  (Russian endings, optionally after н / ск / ов / ев; English s, es, ed,
+  ing…), else PREFIX; a query word of four letters or more (`MIN_INFIX`) may
+  also sit inside a word, INFIX («волк» → «лютоволк»). A one-word query with
+  an ending is also searched by its stem (`stemFor()`); a page may pass alias
+  groups (the catalogue's `SEARCH_ALIASES`, single-word queries only).
+- **Score:** a page's table `{ field: [word, alias, prefix, infix] }` gives
+  the points (a 0 turns that fit off in that field); each query word takes
+  its best field-and-fit points, the record their mean, plus bonuses under 1
+  (repeated whole-word hits, the words together as a phrase). 0 = no match.
+  `rankByScore()` is a stable descending sort, so the page's own order
+  breaks ties.
+
+The catalogue's index is a `Map<environmentId, { name, secondary, body,
+adversaries }>` built once, in `setEnvironmentCatalog()`, right after
+`environments.json` loads — never rebuilt on language switch or filter
+change, and never stored as a hidden property on the environment records
+themselves: `name`; `secondary` = impulses and feature names; `body` =
+feature descriptions and prompts, rawText, lore; `adversaries` =
+potential_adversaries (points `SearchIndex.POINTS`; aliases never reach the
+roster). Type, biomes, source and story seeds are not searchable text.
 `sortedFilteredEnvs()` calls `SearchIndex.prepareSearchQuery()` once per
-filtering pass (normalized text, the stem of an inflected one-word query,
-alias terms), keeps the environments that pass `envMatchesFilters()` (the
-facet filters only), and asks `SearchIndex.score()` once per environment:
-0 drops it, otherwise the grid is ordered by score, ties by tier then
-displayed name; with no query the order is tier then name, as before.
-Neither function may rebuild text haystacks or traverse `env.features`
-itself. Matching and ranking (PD-127): a query must start a word; a hit is a
-whole word when the rest of that word is empty or a listed inflection,
-otherwise a weaker prefix hit; aliases reach every field but `adversaries`;
-points per field and fit live in `SearchIndex.POINTS`. Both the indexed text
-and the query pass through the same `foldText()`: Unicode NFC (a decomposed ё
-or й is the typed letter), lower case, ё→е, and apostrophes / quotation marks
-folded to `'` / `"` (’ ‘ ʼ → ', “ ” « » → "), so straight and curled
-punctuation match each other in either direction.
+filtering pass, keeps the environments that pass `envMatchesFilters()` (the
+facet filters only), and asks `SearchIndex.score()` once per environment;
+with a query the grid is ordered by score, ties by tier then displayed name,
+and with none by tier then name. Neither function may rebuild text haystacks
+or traverse `env.features` itself. The search field clears on Escape when it
+has text (an empty field lets Escape through).
 
 ## Prep's compact "All Environments" toolbar
 
@@ -466,19 +482,22 @@ The `#/prep` environment picker's search/Tier/counter row is a
 second, narrower environment search index — deliberately separate from
 `js/search-index.js`'s main-catalog one above, since it covers a different,
 smaller field set (name/tier/type/biome only, never lore/features/story
-seeds/source/adversaries) and needs multi-token AND matching plus tier
-aliases the main catalog's alias-group search doesn't. `js/prep-utils.js`
-owns it: `buildEnvironmentSearchIndex()` builds a `Map<envId, searchText>`
-once (in `setEnvironmentCatalog()`, alongside the main index — state.i18n is
-already loaded by the time that runs, see "Application startup" above), each
-record already carrying both EN/RU name, every `tier N`/`rank N`/`ранг N`
-alias for that environment's tier, its type's canonical id + EN/RU label,
-and each biome id + EN/RU label, all pre-normalized through the shared
-`normalizeSearchToken()` (Unicode NFKC, ё→е folding, punctuation/whitespace
-collapsed to single spaces). `filterEnvironmentsByToolbar()` ANDs a Tier
-multiselect (`state.prepUI.envFilters.tiers`, OR within the set,
-same Set-based shape as `advFilters.tiers`) with the tokenized query
-against that precomputed text — never rebuilt per keystroke.
+seeds/source/adversaries) and tier aliases the catalogue doesn't need; it
+matches and ranks through the same search core (PD-127). `js/prep-utils.js`
+owns it: `buildEnvironmentSearchIndex()` builds a `Map<envId, { name, meta,
+tier }>` once (in `setEnvironmentCatalog()`, alongside the main index —
+state.i18n is already loaded by the time that runs, see "Application
+startup" above): `name` = both EN/RU names, `meta` = its type's canonical id
++ EN/RU label and each biome id + EN/RU label, `tier` = every distinct word
+of the `N`/`tier N`/`rank N`/`ранг N` aliases. All three Prep pickers share
+`PrepUtils.NAME_META_POINTS` (name > meta > tier > source; tier words match
+whole only, so "ран" is not «ранг»). `filterEnvironmentsByToolbar()` ANDs a
+Tier multiselect (`state.prepUI.envFilters.tiers`, OR within the set, same
+Set-based shape as `advFilters.tiers`) with the query against that
+precomputed record — never rebuilt per keystroke — and keeps the incoming
+order; `prepFilteredEnvs()` sorts by tier and name, then
+`PrepUtils.rankBySearch()` puts the best match first (ties keep that
+order).
 
 The toolbar itself lives *inside* `.prep-picker-list` as a plain static
 block stacked above `#prep-env-list` (the row list, one level deeper here
@@ -526,22 +545,25 @@ collapsible Filters disclosure + "Selected only" checkbox + standalone
 `selectedOnly` state left anywhere in `state.prepUI`.
 
 `js/prep-utils.js` owns the search side: `buildAdversarySearchIndex()`
-builds a `Map<advId, searchText>` once (in `setPrepCatalog()`,
+builds a `Map<advId, { name, meta, tier }>` once (in `setPrepCatalog()`,
 alongside `state.adversaryPrepSearchIndex` — state.i18n is already loaded by
 the time that runs), each record carrying both EN/RU name, a richer set of
 Tier aliases than the environment index's own
 (`adversaryTierAliasFields()`: bare digit, `tier N`/`tierN`/`tN`,
 `ранг N`/`рангN`, `тир N`/`тирN` — covering `tier1`/`t1`/`тир 1`/`тир1`,
-which the environment toolbar's own aliases don't need to), the raw Type
-key, and its EN/RU label. `filterAdversariesByToolbar()` ANDs a Tier
-multiselect and a Type multiselect (`state.prepUI.advFilters.tiers`/
-`.types`, each OR within its own set, same Set-based shape as the
-environment toolbar's `envFilters.tiers`) with the tokenized query against
-that precomputed text — reusing the same `tokenizeEnvironmentQuery()`/
-`matchesEnvironmentTokens()` machinery the environment toolbar's own
-`filterEnvironmentsByToolbar()` uses (neither is actually
-environment-specific; they just operate on a precomputed string and a
-token list). The old `filterAdversaries()`/"Selected only" filtering no
+which the environment toolbar's own aliases don't need to) as `tier`, the
+raw Type key and its EN/RU label as `meta`. `filterAdversariesByToolbar()`
+ANDs a Tier multiselect and a Type multiselect
+(`state.prepUI.advFilters.tiers`/`.types`, each OR within its own set, same
+Set-based shape as the environment toolbar's `envFilters.tiers`) with the
+query, scored by the same search core and points as the environment
+toolbar; `prepFilteredAdversaries()` sorts by tier and name and then ranks
+with `PrepUtils.rankBySearch()`, and `advPickerListHtml()` re-ranks each of
+the recommended / other groups after `partitionRecommendedAdversaries()`
+re-sorts them. Items work the same way (`buildItemSearchIndex()`: `name`,
+`meta` = kind aliases, `source` = book aliases; `rankItemsBySearch()` ranks
+by the keyword part only — a roll number or range filters, it never
+reorders). The old `filterAdversaries()`/"Selected only" filtering no
 longer exists.
 
 `refreshAdvPicker()` only ever replaces `#prep-adv-list`/`#prep-adv-count`,

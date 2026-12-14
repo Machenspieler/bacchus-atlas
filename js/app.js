@@ -2063,7 +2063,7 @@ function renderToolbar() {
             <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/>
             <line x1="13.6" y1="13.6" x2="18" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <input type="text" id="f-search" aria-label="${t('search_label')}" placeholder="${t('search_placeholder')}" value="${escapeAttr(state.filters.search)}">
+          <input type="text" id="f-search" aria-label="${t('search_label')}" placeholder="${t('search_placeholder')}" value="${escapeAttr(state.filters.search)}" autocomplete="off" spellcheck="false" enterkeyhint="search">
           <button type="button" class="icon-btn icon-btn--reach search-clear-btn" id="f-search-clear" aria-label="${t('clear_search')}" style="${state.filters.search ? '' : 'display:none;'}">${ICON_CLOSE}</button>
         </div>
       </div>
@@ -2152,7 +2152,7 @@ function renderToolbar() {
     renderToolbar();
     document.getElementById('f-toggle').focus();
   });
-  searchClearBtn.addEventListener('click', () => {
+  const clearCatalogSearch = () => {
     clearTimeout(searchTimer);
     state.filters.search = '';
     resetCatalogVisibility();
@@ -2160,6 +2160,15 @@ function renderToolbar() {
     searchClearBtn.style.display = 'none';
     searchInput.focus();
     renderGrid();
+  };
+  searchClearBtn.addEventListener('click', clearCatalogSearch);
+  // Escape clears a filled field, as it does in Prep's search fields; an
+  // empty field lets Escape through to whatever else listens for it.
+  searchInput.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !searchInput.value) return;
+    e.preventDefault();
+    e.stopPropagation();
+    clearCatalogSearch();
   });
   el.querySelectorAll('#f-tiers .rank-icon').forEach(btn => btn.addEventListener('click', () => {
     const tier = Number(btn.dataset.tier);
@@ -4271,7 +4280,9 @@ function prepFilteredEnvs() {
     search: state.prepUI.envSearch,
   });
   const collator = new Intl.Collator(state.lang, { sensitivity: 'base', numeric: true });
-  return PrepUtils.sortByTierThenName(filtered, env => env.tier, (a, b) => collator.compare(envName(a), envName(b)));
+  const sorted = PrepUtils.sortByTierThenName(filtered, env => env.tier, (a, b) => collator.compare(envName(a), envName(b)));
+  // With a search, best match first; ties keep the tier-then-name order (PD-127).
+  return PrepUtils.rankBySearch(sorted, state.environmentPrepSearchIndex, state.prepUI.envSearch);
 }
 
 function envCountText() {
@@ -4416,7 +4427,8 @@ function prepFilteredAdversaries() {
       types: state.prepUI.advFilters.types,
     });
   const collator = new Intl.Collator(state.lang, { sensitivity: 'base', numeric: true });
-  return PrepUtils.sortByTierThenName(filtered, adv => adv.tier, (a, b) => collator.compare(spName(a), spName(b)));
+  const sorted = PrepUtils.sortByTierThenName(filtered, adv => adv.tier, (a, b) => collator.compare(spName(a), spName(b)));
+  return PrepUtils.rankBySearch(sorted, state.adversaryPrepSearchIndex, state.prepUI.advSearch);
 }
 
 function advCountText() {
@@ -4527,8 +4539,12 @@ function advPickerListHtml(prep) {
     return `<div role="list"${listLabel}>${advs.map(adv => advPickerRowHtml(adv, prep)).join('')}</div>`;
   }
   const collator = new Intl.Collator(state.lang, { sensitivity: 'base', numeric: true });
-  const { recommended, rest } = PrepUtils.partitionRecommendedAdversaries(
+  const parts = PrepUtils.partitionRecommendedAdversaries(
     advs, recommendations, adv => adv.tier, (a, b) => collator.compare(spName(a), spName(b)));
+  // The partition re-sorts each group by tier and name; with a search, each
+  // group is then put back in relevance order (PD-127).
+  const recommended = PrepUtils.rankBySearch(parts.recommended, state.adversaryPrepSearchIndex, state.prepUI.advSearch);
+  const rest = PrepUtils.rankBySearch(parts.rest, state.adversaryPrepSearchIndex, state.prepUI.advSearch);
   const envNameById = new Map(allEnvs().map(env => [env.id, envName(env)]));
   const restHtml = rest.length
     ? `<div role="list"${listLabel}>${rest.map(adv => advPickerRowHtml(adv, prep)).join('')}</div>`
@@ -4731,13 +4747,15 @@ function itemBrowserFilterOptions() {
 /** Type/Source/search/roll only narrow the set; the surviving items are
  * then ordered by PrepUtils.sortItemsForPrep() — book roll number
  * (1 -> 99), then Source (core -> Hope and Fear), then Kind (item ->
- * consumable), then alphabetically — see
+ * consumable), then alphabetically — and, with search words, best match
+ * first (PD-127; a roll number or range filters but does not rank) — see
  * PrepUtils.filterItemsByToolbar() for the filter itself. */
 function prepFilteredItems() {
   const filtered = PrepUtils.filterItemsByToolbar(
     prepItems(), state.itemBrowserSearchIndex, itemBrowserFilterOptions());
   const collator = new Intl.Collator(state.lang, { sensitivity: 'base', numeric: true });
-  return PrepUtils.sortItemsForPrep(filtered, (a, b) => collator.compare(itemField(a, 'name'), itemField(b, 'name')));
+  const sorted = PrepUtils.sortItemsForPrep(filtered, (a, b) => collator.compare(itemField(a, 'name'), itemField(b, 'name')));
+  return PrepUtils.rankItemsBySearch(sorted, state.itemBrowserSearchIndex, state.prepUI.itemSearch);
 }
 
 /** "{n} of {total}" — {total} is always the grand 240-item Prep

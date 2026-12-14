@@ -156,10 +156,11 @@ test('a query below MIN_ALIAS_QUERY is not expanded', () => {
   assert.deepEqual(prepareSearchQuery('m'.repeat(MIN_ALIAS_QUERY - 1)).aliasTerms, []);
 });
 
-test('a multi-word query is not expanded and not stemmed', () => {
-  const q = prepareSearchQuery('market stall');
+test('a multi-word query is not alias-expanded; it splits into words, each with its own stem', () => {
+  const q = prepareSearchQuery('market stalls');
   assert.deepEqual(q.aliasTerms, []);
-  assert.equal(q.stem, null);
+  assert.deepEqual(q.words.map(w => w.text), ['market', 'stalls']);
+  assert.equal(q.words[1].stem, 'stall');
 });
 
 test('existing alias groups produce the expected configured terms', () => {
@@ -169,7 +170,8 @@ test('existing alias groups produce the expected configured terms', () => {
 test('an inflected one-word query carries its stem', () => {
   assert.equal(stemFor('леса'), 'лес');
   assert.equal(stemFor('болото'), 'болот');
-  assert.equal(stemFor('лесной'), 'лес');
+  assert.equal(stemFor('лесной'), 'лесн', 'a suffix + ending cut never leaves a three-letter stem');
+  assert.equal(stemFor('темный'), 'темн', 'not «тем», which would find the pronoun');
   assert.equal(stemFor('горы'), 'гор');
   assert.equal(stemFor('forests'), 'forest');
 });
@@ -227,10 +229,10 @@ test('a longer word that starts with the query still matches, but weaker', () =>
 test('literal phrase, punctuation and multi-word matching', () => {
   const r = rec({ rawText: { en: "Merchant's Row, at dusk!", ru: '' }, features: [{ name: { en: 'Glowing Stall', ru: '' } }] });
   assert.equal(matches(r, q("merchant's row")), true);
-  assert.equal(matches(r, q('merchant row')), false);
+  assert.equal(matches(r, q('merchant row')), true, 'merchant’s reads as merchants, an inflection of merchant');
   assert.equal(matches(r, q('glowing stall')), true);
   assert.equal(matches(r, q('glowing st')), true, 'the last word may still be typed');
-  assert.equal(matches(r, q('lowing stall')), false);
+  assert.equal(matches(r, q('ow stall')), false, 'a word of under four letters never matches inside a word');
 });
 
 test('adversary names are found when typed outright', () => {
@@ -261,8 +263,65 @@ test('search is independent of active UI language', () => {
 });
 
 test('isInflection accepts endings and rejects other word tails', () => {
-  for (const rest of ['', 'а', 'у', 'ами', 'ной', 'ская', 'овый', 's', "'s", 'ed', 'ing']) assert.ok(isInflection(rest), rest);
+  for (const rest of ['', 'а', 'у', 'ами', 'ной', 'ская', 'овый', 's', 'es', 'ed', 'ing']) assert.ok(isInflection(rest), rest);
   for (const rest of ['тница', 'ть', 'ник', 'од', 'berg', 'ce']) assert.ok(!isInflection(rest), rest);
+});
+
+/* ---------------- the shared core: punctuation, word order, infix (PD-127) ---------------- */
+
+test('punctuation never decides a match: colons, apostrophes, trailing commas', () => {
+  const r = rec({ name: { en: 'Drakkenheim: Outer City', ru: '' }, lore: { en: "The Dragon’s Lair, at dusk.", ru: '' } });
+  assert.ok(matches(r, q('drakkenheim outer city')));
+  assert.ok(matches(r, q('dragons lair')));
+  assert.ok(matches(r, q("dragon's lair")));
+  assert.equal(score(r, q('dusk,')), score(r, q('dusk')));
+  assert.equal(score(r, q('dusk.')), score(r, q('dusk')));
+});
+
+test('a query of only punctuation is an empty query', () => {
+  assert.equal(prepareSearchQuery('-').empty, true);
+  assert.equal(prepareSearchQuery(" ' ").empty, true);
+});
+
+test('query words are ANDed in any order, across fields', () => {
+  const r = rec({ name: { en: 'The Squealing Boar Tavern Brawl', ru: '' }, lore: { en: 'Faerie lights', ru: 'Огни фейри' }, features: [{ name: { en: '', ru: 'Тёмный лес' } }] });
+  assert.ok(matches(r, q('brawl tavern')));
+  assert.ok(matches(r, q('лес фейри')));
+  assert.equal(matches(r, q('tavern dragon')), false, 'every word must match');
+});
+
+test('each word of a multi-word query matches its inflections', () => {
+  const r = rec({ name: { en: 'x', ru: 'Портал Фейри в Тёмном Лесу' } });
+  assert.ok(matches(r, q('тёмный лес')));
+});
+
+test('a query word of four letters or more also matches inside a word, at the lowest weight', () => {
+  const r = rec({ potential_adversaries: { en: ['Dire Wolf'], ru: ['Лютоволк'] }, lore: { en: 'a bonfire burns', ru: '' } });
+  assert.ok(matches(r, q('волк')), 'лютоволк');
+  assert.ok(matches(r, q('fire')), 'bonfire');
+  const infix = score(r, q('волк'));
+  const word = score(rec({ potential_adversaries: { en: [], ru: ['Волк'] } }), q('волк'));
+  assert.ok(word > infix);
+  assert.equal(SearchIndex.MIN_INFIX, 4);
+});
+
+test('words standing together as a phrase rank above the same words apart', () => {
+  const together = rec({ lore: { en: 'a dark forest lies ahead', ru: '' } });
+  const apart = rec({ lore: { en: 'a forest, dark and cold', ru: '' } });
+  assert.ok(score(together, q('dark forest')) > score(apart, q('dark forest')));
+});
+
+test('rankByScore is stable for equal scores and drops non-matches', () => {
+  const entries = [{ id: 'a', s: 1 }, { id: 'b', s: 5 }, { id: 'c', s: 1 }, { id: 'd', s: 0 }];
+  assert.deepEqual(SearchIndex.rankByScore(entries, e => e.s).map(e => e.id), ['b', 'a', 'c']);
+});
+
+test('scoreRecord: a 0 in a field\'s table turns that fit off there', () => {
+  const r = { name: 'лютоволк', meta: 'ранг 1' };
+  const points = { name: [100, 0, 35, 0], meta: [50, 0, 0, 0] };
+  assert.equal(SearchIndex.scoreRecord(r, SearchIndex.prepareQuery('волк'), points), 0, 'no infix');
+  assert.equal(SearchIndex.scoreRecord(r, SearchIndex.prepareQuery('ран'), points), 0, 'no prefix');
+  assert.equal(SearchIndex.scoreRecord(r, SearchIndex.prepareQuery('ранг'), points), 50);
 });
 
 /* ---------------- ranking (PD-127) ---------------- */
@@ -298,7 +357,7 @@ test('repeated mentions add a bonus that never crosses into the next level', () 
   const once = rec({ lore: { en: 'one dragon', ru: '' } });
   const many = rec({ lore: { en: 'dragon dragon dragon dragon dragon dragon dragon', ru: '' } });
   assert.ok(score(many, q('dragon')) > score(once, q('dragon')));
-  assert.ok(score(many, q('dragon')) < SearchIndex.POINTS.body[3] + 1, 'stays below the next level up');
+  assert.ok(score(many, q('dragon')) < SearchIndex.POINTS.body[0] + 1, 'stays below the next level up');
 });
 
 /* ---------------- index lifecycle ---------------- */
@@ -436,7 +495,7 @@ function ranked(query) {
     .sort((a, b) => b.points - a.points || a.env.tier - b.env.tier)
     .map(x => x.env);
 }
-const ruWords = env => SearchIndex.foldText(env.name.ru).split(/[^\p{L}]+/u);
+const ruWords = env => SearchIndex.normalizeText(env.name.ru).split(/[^\p{L}]+/u);
 
 test('«лес»: every environment with the forest in its Russian name comes first', () => {
   const list = ranked('лес');
@@ -461,7 +520,7 @@ test('«лес»: a name that only starts with the letters («…лестниц�
   const stairs = list.findIndex(env => ruWords(env).some(w => w.startsWith('лестниц')));
   assert.ok(stairs > 0, 'the stairs environment is still found');
   const prepared = prepareSearchQuery('лес');
-  for (const env of list.slice(0, stairs)) assert.ok(score(shippedIndex.get(env.id), prepared) >= SearchIndex.POINTS.body[3]);
+  for (const env of list.slice(0, stairs)) assert.ok(score(shippedIndex.get(env.id), prepared) >= SearchIndex.POINTS.body[0]);
 });
 
 test('"ice" no longer matches service, notice, price…', () => {
@@ -473,6 +532,25 @@ test('«таверна» finds the taverns by name first, then the inns through 
   const list = ranked('таверна');
   assert.ok(list.slice(0, 3).every(env => /таверн/i.test(env.name.ru)));
   assert.ok(list.some(env => /трактир/i.test(env.name.ru)));
+});
+
+test('«волк» finds every environment whose roster has a Лютоволк (compound words)', () => {
+  const ids = new Set(ranked('волк').map(env => env.id));
+  const withDireWolf = shipped.filter(env => (env.potential_adversaries?.ru || []).some(n => /лютоволк/i.test(n)));
+  assert.ok(withDireWolf.length > 0);
+  for (const env of withDireWolf) assert.ok(ids.has(env.id), env.name.ru);
+});
+
+test('a name typed without its punctuation still comes first', () => {
+  const env = shipped.find(e => /:/.test(e.name.en));
+  assert.ok(env, 'the data has a name with a colon');
+  const typed = env.name.en.replace(/[:’']/g, '');
+  assert.equal(ranked(typed)[0].id, env.id, typed);
+});
+
+test('«тёмный лес»: the two environments «…в Тёмном Лесу» come first', () => {
+  const head = ranked('тёмный лес').slice(0, 2).map(env => env.name.ru);
+  assert.ok(head.every(name => /тёмном лесу/i.test(name)), head.join(' | '));
 });
 
 /* ---------------- static regression assertions ---------------- */
@@ -551,7 +629,7 @@ test('straight and curly apostrophes / quotes match each other in either directi
     assert.ok(matches(curled, prepareSearchQuery(q)), `${q} vs «» data`);
     assert.ok(matches(straight, prepareSearchQuery(q)), `${q} vs straight data`);
   }
-  assert.equal(matches(curled, prepareSearchQuery("witch's")), false, 'a different word still does not match');
+  assert.equal(matches(curled, prepareSearchQuery("wizard's")), false, 'a different word still does not match');
 });
 
 test('the shipped catalogue: a straight apostrophe finds an environment whose name is curled', () => {

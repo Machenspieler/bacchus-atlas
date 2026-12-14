@@ -843,6 +843,62 @@ test('extractItemNumberCriteria never throws on malformed input', () => {
   assert.doesNotThrow(() => SPU.extractItemNumberCriteria(null));
 });
 
+/* ---------------- Prep search on the shared core: relevance (PD-127) ---------------- */
+
+test('Prep environments: a name hit ranks above a biome or type hit', () => {
+  const envs = [
+    { id: 'tagged', name: { en: 'Moss Hollow', ru: 'Моховая Лощина' }, tier: 1, type: 'exploration', biomes: ['forest'] },
+    { id: 'named', name: { en: 'Eerie Forest', ru: 'Жуткий Лес' }, tier: 2, type: 'exploration', biomes: ['settlement'] },
+  ];
+  const index = SPU.buildEnvironmentSearchIndex(envs, { biome_forest: 'Forest' }, { biome_forest: 'Лесное' });
+  const filtered = SPU.filterEnvironmentsByToolbar(envs, index, { search: 'лес' });
+  assert.deepEqual(filtered.map(e => e.id), ['tagged', 'named'], 'the filter keeps the incoming order');
+  assert.deepEqual(SPU.rankBySearch(filtered, index, 'лес').map(e => e.id), ['named', 'tagged']);
+});
+
+test('Prep: rankBySearch with a blank query returns the list unchanged (a copy)', () => {
+  const list = TOOLBAR_ENVS.slice();
+  const out = SPU.rankBySearch(list, toolbarIndex(), '  ');
+  assert.deepEqual(out.map(e => e.id), list.map(e => e.id));
+  assert.notEqual(out, list);
+});
+
+test('Prep: a tier alias matches only as a whole word ("ран" is not "ранг")', () => {
+  assert.deepEqual(toolbarFilter({ search: 'ран' }), []);
+  assert.deepEqual(toolbarFilter({ search: 'ранг 2' }).map(e => e.id), ['market-square']);
+});
+
+test('Prep adversaries: a four-letter word finds a compound name, a three-letter one never matches mid-word', () => {
+  assert.deepEqual(advToolbarFilter({ search: 'волк' }).map(a => a.id), ['dire-wolf']);
+  const advs = [{ id: 'apprentice', name: { en: 'Apprentice Assassin', ru: 'Убийца Ученик' }, tier: 1, type: 'skulk' }];
+  assert.deepEqual(advToolbarFilter({ search: 'ice' }, advs), []);
+});
+
+test('Prep adversaries: inflected Russian forms match', () => {
+  assert.deepEqual(advToolbarFilter({ search: 'Морской Ведьмы' }).map(a => a.id), ['sea-hex']);
+});
+
+test('Prep items: an inflected query finds the other forms («зелья» → «Зелье»)', () => {
+  const items = [{ id: 'p', kind: 'consumable', src: 'core', roll: 7, en: { name: 'Minor Health Potion' }, ru: { name: 'Малое Зелье Лечения' } }];
+  assert.deepEqual(SPU.filterItemsByToolbar(items, SPU.buildItemSearchIndex(items), { search: 'зелья' }).map(i => i.id), ['p']);
+});
+
+test('Prep items: a name hit ranks above the book name ("hope")', () => {
+  const items = [
+    { id: 'hnf', kind: 'item', src: 'hnf', roll: 1, en: { name: 'Caltrops' }, ru: { name: 'Шипы' } },
+    { id: 'named', kind: 'item', src: 'core', roll: 39, en: { name: 'Hopekeeper Locket' }, ru: { name: 'Медальон' } },
+  ];
+  const index = SPU.buildItemSearchIndex(items);
+  const filtered = SPU.filterItemsByToolbar(items, index, { search: 'hope' });
+  assert.deepEqual(SPU.rankItemsBySearch(filtered, index, 'hope').map(i => i.id), ['named', 'hnf']);
+});
+
+test('Prep items: a roll number or range filters but never reorders', () => {
+  const ids = itemToolbarFilter({ search: '1-30' }).map(i => i.id);
+  const ranked = SPU.rankItemsBySearch(itemToolbarFilter({ search: '1-30' }), SPU.buildItemSearchIndex(PREP_LOOT_ITEMS), '1-30');
+  assert.deepEqual(ranked.map(i => i.id), ids);
+});
+
 /* ---------------- rollNd12 ---------------- */
 
 test('rollNd12 sums diceCount independent 1-12 draws', () => {
