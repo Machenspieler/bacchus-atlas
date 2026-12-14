@@ -199,7 +199,7 @@ test('the D&D channel lists only its sea and storm scenes; its naval battle is c
   assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
   assert.ok(data.skipped.some(x => x.id === '_-ck4DAGtzs' && x.reason === 'combat'), 'Naval Battle');
   const voyage = Ambience.candidates(data, envs.find(e => e.id === 'ocean-voyage'));
-  assert.ok(voyage.some(t => t.title === 'Ship In Storm'));
+  assert.ok(voyage.some(t => t.ch === 's') && voyage.some(t => t.tags.includes('ship') && t.tags.includes('storm')), 'a voyage keeps a storm at sea');
 });
 
 test('a plain storm opens on real thunder, never on a magical storm', () => {
@@ -267,4 +267,18 @@ test('the desert and mountain channel lists only deserts, mountains and snow; a 
   ['perilous-cliff', 'haunted-mountain-pass', 'cliffside-ascent'].forEach(id => {
     assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => t.title === 'Village in a Mountain Pass'), id);
   });
+});
+
+test('the sailing-ship channel lists only ships and harbours; its ghost ship reaches only dark seas', () => {
+  assert.equal(data.channels.p.handle, '@UnderSilentSails');
+  const p = data.tracks.filter(t => t.ch === 'p');
+  assert.ok(p.length >= 10);
+  assert.ok(p.every(t => t.tags.includes('ship')), p.map(t => t.title).join(' | '));
+  const ghost = p.find(t => t.title === 'Pirate Ghost Ship');
+  assert.ok(Ambience.isHorror(ghost, data));
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  assert.ok(reach('realm-of-the-dead').includes(ghost));
+  ['ocean-voyage', 'beach-day', 'the-skyship-windfall', 'horizon-lake'].forEach(id => assert.ok(!reach(id).includes(ghost), id));
+  assert.equal(reach('the-harborfront')[0].title, 'Coming into Port in a Pirate Republic');
+  assert.ok(reach('ocean-voyage').slice(0, 3).some(t => t.ch === 'p'));
 });

@@ -99,6 +99,10 @@
   "u": {
    "name": "Martia’s Muses",
    "handle": "@MartiasMuses"
+  },
+  "p": {
+   "name": "Under Silent Sails",
+   "handle": "@UnderSilentSails"
   }
  },
  "tracks": [
@@ -7289,6 +7293,203 @@
    "tags": [
     "frozen",
     "peaceful"
+   ]
+  },
+  {
+   "id": "8r38Ulrc8AI",
+   "ch": "p",
+   "title": "Crossing the Caribbean on a Pirate Ship — A Storm After Dark",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm",
+    "tense"
+   ]
+  },
+  {
+   "id": "NZJDWF-1e8Y",
+   "ch": "p",
+   "title": "Aboard a Pirate Ship — Gentle Waves & Creaking Timbers",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "PeLGwkpC2mA",
+   "ch": "p",
+   "title": "Below Deck During an Ocean Storm",
+   "min": 480,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm"
+   ]
+  },
+  {
+   "id": "W6sU_3UJBB4",
+   "ch": "p",
+   "title": "Beside a Pirate Ship — Tropical Rain & Distant Thunder",
+   "min": 483,
+   "kind": "ambience",
+   "tags": [
+    "coast",
+    "ship",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "761JOP1KXrI",
+   "ch": "p",
+   "title": "Royal Navy Warship at Anchor — Gentle Waves & Ship Creaks",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "coast",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "UcLAjZEl2uU",
+   "ch": "p",
+   "title": "A Night Aboard a Clipper Ship — Moonlit Voyage at Sea",
+   "min": 480,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "FuePUuAkl7o",
+   "ch": "p",
+   "title": "Night Watch on a Pirate Ship",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "hLiET9WUsgg",
+   "ch": "p",
+   "title": "Merchant Ship Captain's Cabin after a Monsoon",
+   "min": 480,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "F2a4NDrUdw4",
+   "ch": "p",
+   "title": "Coming into Port in a Pirate Republic",
+   "min": 480,
+   "kind": "ambience",
+   "tags": [
+    "coast",
+    "ship",
+    "town",
+    "market"
+   ]
+  },
+  {
+   "id": "-Q_P_cRQcvk",
+   "ch": "p",
+   "title": "Warship in Heavy Rain — Ocean Waves & Creaking Wood",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm"
+   ]
+  },
+  {
+   "id": "IW25dnuWYA4",
+   "ch": "p",
+   "title": "Inside a Pirate Ship's Gun Deck — Atlantic Storm",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "storm",
+    "tense"
+   ]
+  },
+  {
+   "id": "T1rcpRu0V-E",
+   "ch": "p",
+   "title": "Pirate Ghost Ship",
+   "min": 484,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "ship",
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "yZR7Jjz38Wk",
+   "ch": "p",
+   "title": "Crossing the Ocean Aboard a Galleon — Rain & Waves",
+   "min": 482,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea"
+   ]
+  },
+  {
+   "id": "uEWGCUMp3J0",
+   "ch": "p",
+   "title": "A Storm at Sea — Inside a Warship",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm",
+    "tense"
+   ]
+  },
+  {
+   "id": "rVeJT-5wsK8",
+   "ch": "p",
+   "title": "Stormy Pirate Captain's Cabin",
+   "min": 482,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm"
+   ]
+  },
+  {
+   "id": "Eo6g_aaD0o0",
+   "ch": "p",
+   "title": "Pirate Ship in an Atlantic Storm — Rain, Waves & Creaking Wood",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm",
+    "tense"
    ]
   }
  ],
@@ -25734,6 +25935,16 @@
   {
    "id": "28HbGX2RzUU",
    "ch": "u",
+   "reason": "out of scope"
+  },
+  {
+   "id": "N88YZRrzdz0",
+   "ch": "p",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JVMHZegH-O8",
+   "ch": "p",
    "reason": "out of scope"
   }
  ]
