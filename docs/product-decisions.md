@@ -2184,7 +2184,9 @@ Where: `js/search-index.js` (the core: `normalizeText`, `prepareQuery`, `scoreRe
 
 **Rules for any further one-time hint.** The flag is written before the hint is shown, through `SafeStorage.writeRaw`; if it cannot be saved the hint is skipped (never repeated every visit, never a storage-failure banner for a hint). Never on the player page (`#/map/<link>`, no storage). A hint is a popover anchored to its control, never a modal, and never takes focus. "Once" means once per browser, not per person; that is accepted.
 
-## PD-129: The catalogue offers the biome filter when a search names a terrain
+## PD-129: The catalogue offers the biome filter when a search names a terrain — tried, removed
+
+**Removed 2026-12-14** (owner: "remove the «Show the Forest biome» hint link"). The status bar under the search shows the count and "Clear filters" only; `BIOME_WORDS`, `biomeHintsFor()`, `biomeHintIds()` / `biomeHintButtonsHtml()` / `applyBiomeHint()` and the `biome_hint*` strings are gone, and a test keeps them out. The search itself is unchanged: «лес» still finds what mentions a forest; the Biome filter is where the terrain is chosen. The record below is kept as it was decided.
 
 Decided 2026-12-14 (owner: "make the biome filter hint in the search", after the search audit found «лес» meaning two things — 48 environments that mention a forest in the catalogue, every Forest-tagged environment in Prep).
 
@@ -2210,7 +2212,7 @@ Tests: `tests/lang-detect.test.js`.
 
 Decided 2026-12-14 (owner: "make typo tolerance in the search", after the search audit listed it as the main gap left by PD-127).
 
-**Decision.** Every search box (the catalogue and a list view, Prep's environment, adversary and item pickers, and the biome hint, PD-129) reads a misspelt word as the word it most likely meant: «пустня» finds the deserts, «дракн» the dragon's lair, «таверан» the taverns, "dargon", "swmap", "cemetary", "abandonned mine" what the right spelling finds. The catalogue's status bar names the corrected query (PD-133).
+**Decision.** Every search box (the catalogue and a list view, Prep's environment, adversary and item pickers) reads a misspelt word as the word it most likely meant: «пустня» finds the deserts, «дракн» the dragon's lair, «таверан» the taverns, "dargon", "swmap", "cemetary", "abandonned mine" what the right spelling finds. Nothing in the interface changes (a "Showing results for …" line was tried and removed, PD-133).
 
 **Rules** (`js/search-index.js`, the one core, PD-127):
 - **Only a word the corpus lacks.** A query word is corrected only when no record of that search box has it as a word, a word start, or (from four letters) inside a word. A word the corpus has is never corrected, so such a query returns exactly what it returned before, in the same order, and a word the user is still typing («пусты») stays a prefix. A form the corpus lacks («драконами») counts as unknown too, and is read through its ending stem plus the corrections — which finds every form of «дракон», where the old suffix cut («драко-») missed half.
@@ -2221,7 +2223,7 @@ Decided 2026-12-14 (owner: "make typo tolerance in the search", after the search
 
 **Accepted.** Several words can sit one typo away: «горад» shows cities first, then mountains («гора»). Two typos in a short word («кладбше») find nothing. A tier number is never corrected (Prep's tier field has no fuzzy points).
 
-**Not done.** No phonetic matching. (Wrong keyboard layout: PD-132; the "Showing results for …" line: PD-133.)
+**Not done.** No phonetic matching. (Wrong keyboard layout: PD-132.)
 
 Where: `js/search-index.js` (`editDistance`, `typoBudget`, `buildVocabulary`, `vocabularyFor`, `correctionsFor`, `prepareQuery`, `scoreRecord`), `js/prep-utils.js` (`prepareToolbarQuery`), `js/app.js` (`sortedFilteredEnvs`, `biomeHintIds`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.
 
@@ -2229,20 +2231,22 @@ Where: `js/search-index.js` (`editDistance`, `typoBudget`, `buildVocabulary`, `v
 
 Decided 2026-12-14 (owner: "make the search work in the wrong layout", the item PD-131 left out).
 
-**Decision.** Every search box (the same set as PD-131) reads a word typed with the keyboard on the other layout as the word meant: «ktc» finds the forests, «ntvysq ktc» the two «…в Тёмном Лесу», «nfdthyf» the taverns, «,jq» battles, and the other way round «ащкуые» = forest, «вкфпщт» = dragon. The results are exactly those of the right spelling. The field keeps what was typed; the catalogue's status bar names what was searched (PD-133).
+**Decision.** Every search box (the same set as PD-131) reads a word typed with the keyboard on the other layout as the word meant: «ktc» finds the forests, «ntvysq ktc» the two «…в Тёмном Лесу», «nfdthyf» the taverns, «,jq» battles, and the other way round «ащкуые» = forest, «вкфпщт» = dragon. The results are exactly those of the right spelling. Nothing in the interface changes; the field keeps what was typed (PD-133's line was removed).
 
 **Rules** (`js/search-index.js`, before typos):
 - **Keys, not letters.** The Russian ЙЦУКЕН and the English QWERTY layouts, Shift included, punctuation keys too (`,` = б, `.` = ю, `;` = ж, `'` = э, `[` `]` = х ъ, `` ` `` = ё), so the switch reads the raw text before normalization drops the punctuation. A token holding both scripts, or neither, is never switched.
 - **Per token.** Each run between spaces is decided on its own, so a query can mix a right word and a switched one.
 - **Only an unknown token, only onto firmer ground.** A token whose every word the search box knows (PD-131's test: a word, a word start, or from four letters inside a word) is never switched: "the", "total", "forest", "лес" stay. The other layout is taken only when the search box has it as a whole word or a form of one, or (from four letters) as any word start: «kt» stays until «ktc» = «лес», and «дут» never becomes the start of an English word.
 - **With typos.** A token that is a typo on both layouts switches when only the other layout has a correction («lhfrjyy» = «драконн» → дракон); one that corrects on its own layout ("forset" → forest) stays where it is.
-- Aliases (the catalogue's place-name groups) and the biome hint (PD-129) read the switched text.
+- Aliases (the catalogue's place-name groups) read the switched text.
 
 **Accepted.** A wrong-layout token that the search box happens to know on its own layout stays literal (rare: a Latin string that starts an English word). A typo that sits inside a longer word is "known" by PD-131 and so neither corrected nor switched («лагово» is inside «благовония»).
 
 Where: `js/search-index.js` (`switchLayout`, `isFirmWord`, `fixLayout`, `prepareQuery`), `tests/search-index.test.js`, `tests/prep-utils.test.js`.
 
-## PD-133: The catalogue says what it searched for when it read the query differently
+## PD-133: The catalogue says what it searched for when it read the query differently — tried, removed
+
+**Removed 2026-12-14** (owner: "remove «showing results for …»"), the day it shipped. Typo and layout reading (PD-131, PD-132) stay silent: the field keeps what was typed and the results speak for themselves. `interpretedQuery()`, `word.shown` / `prepared.typed`, `searchReadAsHtml()`, `.search-read-as` and `search_read_as` are gone, and a test keeps them out. The record below is kept as it was decided.
 
 Decided 2026-12-14 (owner: "make the line «Showing results for …»", after PD-131 and PD-132 left the reading silent).
 

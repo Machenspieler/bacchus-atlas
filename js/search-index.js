@@ -127,7 +127,7 @@
    */
   function prepareQuery(rawQuery, aliasGroups, vocabulary) {
     const typed = normalizeText(rawQuery || '');
-    if (!typed) return { normalized: '', typed: '', empty: true, words: [], aliasTerms: [] };
+    if (!typed) return { normalized: '', empty: true, words: [], aliasTerms: [] };
     const normalized = vocabulary ? fixLayout(rawQuery, vocabulary) : typed;
     const words = normalized.split(' ').map(text => {
       const word = { text, stem: stemFor(text), fuzzy: null };
@@ -135,33 +135,15 @@
       // A misspelt word's suffix stem is noise («пустня» → «пуст»): keep only
       // its ending stem («заброшеная» → «заброшен», still every form) beside
       // the corrections, each with its own forms.
-      if (fuzzy) {
-        word.fuzzy = fuzzy;
-        word.stem = endingStem(text);
-        // What the line "Showing results for …" names: the likeliest real word
-        // (a bare stem such as «таверн» is not one) — unless that is only
-        // another form of what was typed («драконами» → «дракона»: not a fix).
-        const shown = (fuzzy.find(f => vocabulary.counts.has(f.text)) || fuzzy[0]).text;
-        if (!(word.stem && shown.startsWith(word.stem))) word.shown = shown;
-      }
+      if (fuzzy) { word.fuzzy = fuzzy; word.stem = endingStem(text); }
       return word;
     });
     return {
       normalized,
-      typed,
       empty: false,
       words,
       aliasTerms: aliasGroups ? aliasTermsFor(normalized, aliasGroups) : [],
     };
-  }
-
-  /** The query as the search read it, when that is not what was typed
-   * (PD-133): the other keyboard layout, the likeliest correction of each
-   * misspelt word. Null when the search took the words as typed. */
-  function interpretedQuery(preparedQuery) {
-    if (!preparedQuery || preparedQuery.empty) return null;
-    const read = preparedQuery.words.map(w => w.shown || w.text).join(' ');
-    return read === preparedQuery.typed ? null : read;
   }
 
   /* ---------------- typos (PD-131) ----------------
@@ -577,57 +559,6 @@
     return score(record, preparedQuery) > 0;
   }
 
-  /* ============================================================
-     Biome hint (PD-129)
-     ============================================================
-   * When the whole query names a terrain, the catalogue offers the biome
-   * filter beside the results ("лес" → "Show the Forest biome"). A biome is
-   * named by its own label in either language (passed in from i18n) or by one
-   * of these place words — the terrains the biome table in
-   * docs/data-contracts/environments.md says it covers, nothing looser: no
-   * building or room ("temple", "market" are searches, not terrain), no word
-   * that names another biome's label (the heath is rolling land, but
-   * «пустошь» is the Badlands label in Russian), no word with a common other
-   * sense ("wood", "mine"). `universal` ("Other") is never offered. */
-  const BIOME_WORDS = {
-    underground: ['cave', 'cavern', 'подземелье', 'подземный', 'пещера', 'шахта', 'рудник'],
-    aquatic: ['lake', 'sea', 'ocean', 'reef', 'delta', 'озеро', 'море', 'океан', 'риф', 'дельта'],
-    wetland: ['swamp', 'marsh', 'bog', 'fen', 'болото', 'топь', 'трясина'],
-    grassland: ['plain', 'plains', 'veldt', 'savannah', 'steppe', 'meadow', 'равнина', 'степь', 'саванна', 'луг'],
-    tropical: ['jungle', 'rainforest', 'mangrove', 'джунгли', 'тропики', 'мангры'],
-    forest: ['forest', 'woods', 'grove', 'лес', 'роща', 'чаща', 'бор'],
-    drylands: ['desert', 'canyon', 'prairie', 'dune', 'пустыня', 'каньон', 'прерия', 'дюна'],
-    rolling: ['hill', 'moor', 'heath', 'chaparral', 'холм'],
-    mountain: ['mountain', 'peak', 'alpine', 'plateau', 'гора', 'плато'],
-    frozen: ['tundra', 'taiga', 'glacier', 'ice', 'snow', 'arctic', 'тундра', 'тайга', 'ледник', 'лед', 'снег'],
-    badlands: ['volcano', 'wasteland', 'barren', 'вулкан', 'пустошь'],
-    settlement: ['city', 'town', 'village', 'город', 'деревня', 'поселок', 'село'],
-  };
-  // Whole words and their forms only — and a typo the catalogue corrected.
-  const BIOME_HINT_POINTS = { words: [1, 0, 0, 0, 1] };
-  const MAX_BIOME_HINTS = 2;
-
-  /**
-   * The biomes a raw query names, in the order of `biomeIds`, at most
-   * MAX_BIOME_HINTS. Every word of the query must be a whole word (or a form
-   * of one) of that biome's vocabulary: "тёмный лес" offers nothing, "rolling
-   * hills" offers Rolling. `labels` is `{ id: [labelEn, labelRu] }`. Given
-   * the catalogue's `index`, a misspelt word is read exactly as the
-   * catalogue reads it («пустня» → «пустыня» → Drylands).
-   */
-  function biomeHintsFor(rawQuery, biomeIds, labels, index) {
-    const prepared = prepareQuery(rawQuery, null, vocabularyFor(index));
-    if (prepared.empty) return [];
-    const hits = [];
-    for (const id of biomeIds || []) {
-      if (!BIOME_WORDS[id]) continue;
-      const record = { words: joinField([id, ...((labels && labels[id]) || []), ...BIOME_WORDS[id]]) };
-      if (scoreRecord(record, prepared, BIOME_HINT_POINTS) > 0) hits.push(id);
-      if (hits.length === MAX_BIOME_HINTS) break;
-    }
-    return hits;
-  }
-
   return {
     // the core
     normalizeText: normalizeText,
@@ -635,7 +566,6 @@
     isInflection: isInflection,
     stemFor: stemFor,
     prepareQuery: prepareQuery,
-    interpretedQuery: interpretedQuery,
     scoreRecord: scoreRecord,
     rankByScore: rankByScore,
     MIN_INFIX: MIN_INFIX,
@@ -657,8 +587,5 @@
     prepareSearchQuery: prepareSearchQuery,
     score: score,
     matches: matches,
-    // the biome hint
-    BIOME_WORDS: BIOME_WORDS,
-    biomeHintsFor: biomeHintsFor,
   };
 });

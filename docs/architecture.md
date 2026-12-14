@@ -477,12 +477,6 @@ and with none by tier then name. Neither function may rebuild text haystacks
 or traverse `env.features` itself. The search field clears on Escape when it
 has text (an empty field lets Escape through).
 
-When the whole query names a terrain, `renderGrid()` adds a biome hint to the
-status bar (PD-129): `biomeHintIds()` asks `SearchIndex.biomeHintsFor()` (the
-biome's i18n labels plus `BIOME_WORDS`, whole words and forms only, at most
-two, never `universal`, never a biome already selected) and
-`applyBiomeHint()` swaps the search for that biome filter.
-
 Typos (PD-131) are read by the same core. `SearchIndex.vocabularyFor(index)`
 builds each index's vocabulary on first use — every distinct word, the text
 it is scanned as, and every word of four letters on plus its ending stem
@@ -495,8 +489,7 @@ four letters) gets the nearest forms within one edit (two from nine letters;
 frequent five, and its stem becomes the ending stem only. `scoreRecord()`
 scores a correction at the field's prefix points (or an optional fifth
 column), less 0.01 per rank. The callers only pass their index:
-`prepareSearchQuery(search, state.environmentSearchIndex)`,
-`biomeHintsFor(…, state.environmentSearchIndex)`, and Prep's
+`prepareSearchQuery(search, state.environmentSearchIndex)` and Prep's
 `prepareToolbarQuery(query, index)` inside `js/prep-utils.js`.
 
 Wrong keyboard layout (PD-132) runs first, in the same `prepareQuery()` and
@@ -508,12 +501,9 @@ or form, or from four letters a word start — or when only that layout has a
 typo correction. `prepared.normalized` is the switched text, so aliases and
 the phrase bonus read it too.
 
-`prepared.typed` keeps the query as typed (normalized), and a corrected word
-carries `shown` — its likeliest correction that is a real word, unless that is
-only another form of the typed word. `SearchIndex.interpretedQuery(prepared)`
-joins the words as read and returns it when it differs from `typed`;
-`searchReadAsHtml()` in `renderGrid()` turns it into the status bar's
-"Showing results for …" line (PD-133).
+The status bar under the search shows only the count and "Clear filters": the
+biome hint (PD-129) and the "Showing results for …" line (PD-133) were tried
+and removed.
 
 ## Prep's compact "All Environments" toolbar
 

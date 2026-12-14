@@ -634,7 +634,6 @@ test('a misspelt word keeps its ending stem, not a suffix cut («пустня» 
 
 /* ---------------- wrong keyboard layout (PD-132) ---------------- */
 
-const BIOME_IDS_LAYOUT = ['forest', 'wetland'];
 
 const idsOf = list => list.map(e => e.id);
 
@@ -673,98 +672,22 @@ test('layout and typo together: a token that corrects only on the other layout s
   assert.ok(head && /дракон/i.test(head.name.ru), head && head.name.ru);
 });
 
-test('aliases and the biome hint follow the switched text', () => {
+test('aliases follow the switched text', () => {
   assert.ok(prepareSearchQuery('nfdthy', shippedIndex).aliasTerms.includes('tavern'));
-  assert.deepEqual(SearchIndex.biomeHintsFor('ktc', BIOME_IDS_LAYOUT, null, shippedIndex), ['forest']);
 });
 
-/* ---------------- "Showing results for …" (PD-133) ---------------- */
+/* ---------------- the status bar stays quiet (PD-129 / PD-133 removed) ---------------- */
 
-test('interpretedQuery names what the search read when it is not what was typed', () => {
-  const read = query => SearchIndex.interpretedQuery(prepareSearchQuery(query, shippedIndex));
-  assert.equal(read('ktc'), 'лес');
-  assert.equal(read('ntvysq ktc'), 'темный лес');
-  assert.equal(read('пустня'), 'пустыня');
-  assert.equal(read('таверан'), 'таверна', 'a real word, never a bare stem («таверн»)');
-  assert.equal(read('дракн'), 'дракон', 'the likeliest correction');
-  assert.equal(read('abandonned mine'), 'abandoned mine', 'the words read as typed stay');
-  assert.equal(read('ащкуые'), 'forest');
-});
-
-test('interpretedQuery is null when the words were taken as typed', () => {
-  const read = query => SearchIndex.interpretedQuery(prepareSearchQuery(query, shippedIndex));
-  for (const query of ['', '  ', 'лес', 'Тёмный лес', '«Лес»', 'dragon', 'kt', 'лесами']) assert.equal(read(query), null, query);
-  assert.equal(read('драконами'), null, 'another form of the typed word is not a correction');
-  assert.equal(SearchIndex.interpretedQuery(prepareSearchQuery('ktc')), null, 'no index, nothing reinterpreted');
-});
-
-test('js/app.js puts the line in the catalogue status bar, from the same prepared query', () => {
-  const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
-  const fn = src.match(/function searchReadAsHtml\([\s\S]*?\r?\n}\r?\n/);
-  assert.ok(fn, 'searchReadAsHtml() not found');
-  assert.ok(fn[0].includes('SearchIndex.interpretedQuery(SearchIndex.prepareSearchQuery(search, state.environmentSearchIndex))'));
-  assert.ok(/escapeHtml\(quoted\)/.test(fn[0]), 'the query is escaped');
-  assert.ok(/countBar\.innerHTML = [\s\S]{0,300}searchReadAsHtml\(\)/.test(src), 'rendered into the status bar');
-  const i18n = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
-  for (const lang of ['en', 'ru']) assert.ok(i18n[lang].search_read_as.includes('{query}'), lang);
-});
-
-/* ---------------- biome hint (PD-129) ---------------- */
-
-const I18N = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
-const BIOME_IDS = ['underground', 'aquatic', 'wetland', 'grassland', 'tropical', 'forest', 'drylands', 'rolling', 'mountain', 'frozen', 'badlands', 'settlement', 'universal'];
-const BIOME_LABELS = Object.fromEntries(BIOME_IDS.map(id => [id, [I18N.en['biome_' + id], I18N.ru['biome_' + id]]]));
-const hint = query => SearchIndex.biomeHintsFor(query, BIOME_IDS, BIOME_LABELS);
-
-test('biome hint: a terrain word or a biome label, in any form and either language, names its biome', () => {
-  const cases = {
-    лес: 'forest', леса: 'forest', Лесное: 'forest', forests: 'forest',
-    болота: 'wetland', swamp: 'wetland', горы: 'mountain', море: 'aquatic', sea: 'aquatic',
-    ice: 'frozen', лёд: 'frozen', пустыня: 'drylands', пустоши: 'badlands', пещеры: 'underground',
-    джунгли: 'tropical', 'rolling hills': 'rolling', деревня: 'settlement',
-  };
-  for (const [query, id] of Object.entries(cases)) assert.deepEqual(hint(query), [id], query);
-});
-
-test('biome hint: nothing for a query that is more than the terrain, or not a terrain at all', () => {
-  for (const query of ['', '   ', 'тёмный лес', 'лесной пожар', 'лестница', 'ле', 'season', 'храм', 'temple', 'market', 'water', 'другое', 'other']) {
-    assert.deepEqual(hint(query), [], query);
-  }
-});
-
-test('biome hint: every biome but universal has a vocabulary, and no word sits in two biomes', () => {
-  const words = SearchIndex.BIOME_WORDS;
-  assert.deepEqual(Object.keys(words).sort(), BIOME_IDS.filter(id => id !== 'universal').sort());
-  const seen = new Map();
-  for (const [id, list] of Object.entries(words)) {
-    for (const word of list) {
-      assert.ok(!seen.has(word), `${word} is in ${seen.get(word)} and ${id}`);
-      seen.set(word, id);
-      assert.deepEqual(hint(word), [id], `${word} names ${id} only`);
-    }
-  }
-});
-
-test('biome hint: a typo the catalogue corrects names the biome too', () => {
-  const hintIn = query => SearchIndex.biomeHintsFor(query, BIOME_IDS, BIOME_LABELS, shippedIndex);
-  assert.deepEqual(hintIn('пустня'), ['drylands']);
-  assert.deepEqual(hintIn('swmap'), ['wetland']);
-  assert.deepEqual(hintIn('лес'), ['forest']);
-  assert.deepEqual(hintIn('лесной пожар'), []);
-});
-
-test('js/app.js passes the catalogue index to the query and the hint (typos, PD-131)', () => {
+test('js/app.js passes the catalogue index to the query (typos, PD-131)', () => {
   const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
   assert.ok(src.includes('SearchIndex.prepareSearchQuery(state.filters.search, state.environmentSearchIndex)'));
-  assert.ok(src.includes('SearchIndex.biomeHintsFor(search, BIOMES, labels, state.environmentSearchIndex)'));
 });
 
-test('js/app.js offers the hint from the status bar and swaps the search for the filter', () => {
+test('the status bar carries no biome hint and no "Showing results for" line (owner, 2026-12-14)', () => {
   const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
-  assert.ok(src.includes('SearchIndex.biomeHintsFor('), 'matching goes through SearchIndex');
-  const apply = src.match(/function applyBiomeHint\([\s\S]*?\r?\n}\r?\n/);
-  assert.ok(apply, 'applyBiomeHint() not found');
-  assert.ok(/state\.filters\.search = ''/.test(apply[0]) && /state\.filters\.biomes\.add\(id\)/.test(apply[0]));
+  for (const gone of ['biomeHint', 'applyBiomeHint', 'searchReadAs', 'interpretedQuery']) assert.ok(!src.includes(gone), gone);
+  const i18n = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
+  for (const lang of ['en', 'ru']) for (const key of ['biome_hint', 'biome_hint_aria', 'search_read_as']) assert.ok(!(key in i18n[lang]), `${lang}.${key}`);
 });
 
 /* ---------------- static regression assertions ---------------- */
