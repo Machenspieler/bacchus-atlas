@@ -83,6 +83,10 @@
   "s": {
    "name": "Sword Coast Soundscapes",
    "handle": "@SwordCoastSoundscapes"
+  },
+  "a": {
+   "name": "Soundscapes & Ambience",
+   "handle": "@soundscapesandambience"
   }
  },
  "tracks": [
@@ -6065,6 +6069,328 @@
    "tags": [
     "frozen",
     "storm"
+   ]
+  },
+  {
+   "id": "hcrBDo9ceoM",
+   "ch": "a",
+   "title": "The Cave",
+   "min": 69,
+   "kind": "ambience",
+   "tags": [
+    "cave",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "ryNCIUypJ80",
+   "ch": "a",
+   "title": "Catacombs",
+   "min": 68,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "eerie"
+   ]
+  },
+  {
+   "id": "wv1irDZ_gxI",
+   "ch": "a",
+   "title": "The Deep Hollow",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "eerie"
+   ]
+  },
+  {
+   "id": "tYuswsxQTxU",
+   "ch": "a",
+   "title": "The Cave (Ambient Music)",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "wMdTT4Rtn2g",
+   "ch": "a",
+   "title": "The Abandoned Cave",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "qeEsdAVhMO4",
+   "ch": "a",
+   "title": "Cave of Wonders",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "wonder"
+   ]
+  },
+  {
+   "id": "nJzslkewKt4",
+   "ch": "a",
+   "title": "Echoes from the Primordial Cave",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "wonder",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "NUpScjKK7Zk",
+   "ch": "a",
+   "title": "Cave of the Obsidian Pyramid",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "7zkQpKh64dA",
+   "ch": "a",
+   "title": "The Cavernous Citadel",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "castle",
+    "wonder"
+   ]
+  },
+  {
+   "id": "tMYxZVm6kJg",
+   "ch": "a",
+   "title": "Dragon’s Lair",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "tense"
+   ]
+  },
+  {
+   "id": "YHpgAn1G1Hs",
+   "ch": "a",
+   "title": "Inside the Goblin’s Lair",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "tense"
+   ]
+  },
+  {
+   "id": "GxzXYZwgXlw",
+   "ch": "a",
+   "title": "Cave to the Underdark",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "cave",
+    "tense"
+   ]
+  },
+  {
+   "id": "9BLaU1dkBpQ",
+   "ch": "a",
+   "title": "Portal to the Underdark",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "wW3fM_xLPAs",
+   "ch": "a",
+   "title": "Dungeons in the Mines of Moria",
+   "min": 120,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "cave",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "a_pRaOqYCvw",
+   "ch": "a",
+   "title": "The Dungeon of the Cathedral",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "temple",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "W2NAblVD70Q",
+   "ch": "a",
+   "title": "The Dungeon of the Dark Pyramid",
+   "min": 240,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "Rc-cUSuvwAg",
+   "ch": "a",
+   "title": "The Sumerian Dungeon",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "Wc9SoZnbHBU",
+   "ch": "a",
+   "title": "Sanctum of the Forgotten Gods",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "temple",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "1CuhLJpb0LQ",
+   "ch": "a",
+   "title": "Dungeon’s Labyrinth",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "XIfAckRXyUs",
+   "ch": "a",
+   "title": "Deep Into the Forbidden Dungeons",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "lTW9r46NB_w",
+   "ch": "a",
+   "title": "Underneath the Citadel",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "castle",
+    "tense"
+   ]
+  },
+  {
+   "id": "uqt8TfhE6wU",
+   "ch": "a",
+   "title": "Down in the Cellar",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "PPq0fwspXPE",
+   "ch": "a",
+   "title": "The Dungeon of the Evil Alchemist",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "arcane",
+    "tense"
+   ]
+  },
+  {
+   "id": "tRKaD0aX1sk",
+   "ch": "a",
+   "title": "The Dungeon of the Necromancer",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "crypt",
+    "eerie"
+   ]
+  },
+  {
+   "id": "hwotMG8pdBo",
+   "ch": "a",
+   "title": "Venture into the Crypt",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "eerie"
+   ]
+  },
+  {
+   "id": "70xfQw5dswI",
+   "ch": "a",
+   "title": "Catacomb of the Forbidden Archives",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "library",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "IyazuBBUjng",
+   "ch": "a",
+   "title": "Crypts of the Shadowspell Cult",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "2NJTUA-Z_QM",
+   "ch": "a",
+   "title": "Cave of Cthulhu",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "dread"
    ]
   }
  ],
@@ -20405,6 +20731,1671 @@
   {
    "id": "hlbxUJ3Dgho",
    "ch": "s",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1Yu_Z6PpbPI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Gx7maWZkBKE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8ogusjHqyAQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UgySozXJRBY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "av-Mg-s0YrY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tQrW5FLVkOY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GqCK3q5_OBE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VewHV_nliHs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RhXfM_JXjQY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V3T4eCdi34g",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cCJbhfF4S0E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "384hhlUaGGw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "xRPIom95p-w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LwAdhtUHkm4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Zu87VeLy90o",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "zFlMnzGpLjU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AqkcAnjL08U",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ma_1NW8PeVk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9CfiLmrr8c4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "im1wObGVrGA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pVEaorWGy20",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L9xE5345a3s",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7LYSuvVW2wI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "R6884xOe9XQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "edHpVlEBBkQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DKLyxFBMpq8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-FXGQURU26I",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "saWKmKcmziU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Pgql7f6Qh8Y",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "iTTPGqND3oY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "R7rM4oZrIvg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kEPe0ZKKoxs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3ULjPa5jPwM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9mb_UIZBmuU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bzn9x2qqKfk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mj7zBsPz_44",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FaAMVjL9fOc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Fba9kezJLkQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AQCURrgXo-E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Fy8EOv8mLXQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "yICwYsQKa6M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PWwk4HKwsqQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "K3udZXFgLhk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ICOA95Z7ITo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZRTZ8s9_f9I",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SdmoKCUqimE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mW3cgUAz_WQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LRHIyEh1-uw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GJ5kQVdJ6WM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mkcTVV5q6uk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KAURzX4W_zs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8jzDyQOVbYI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZfEXrPCmfUY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "brCIGwTuwN4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SSzM4wg_A98",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ct6dgFkR2GY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "v-FYVc39zlc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LAqwDJY6aHc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PZrHaWd2oRA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Utt9zN6r4_g",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dMpOxTq0hDE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CvveWEagtAQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "htbgykR_EJw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vBEZycCvtZw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bQAvIdrK0Oo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eX9nJ7AooDg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Fa9JqluF7A8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NDCmHTkRtnU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qyMcpINp0V0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lBqpHeor21I",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Kg-m7mL4JS0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LOhEcA4JJPw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_vRdVZgKgwY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dTZcL-8DlX4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uL4vUOMBUVM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mJgIkZZFbcY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "xFRhoKjltco",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FvgJcrqJOI8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Cj-u98_uXHg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cAgXPqWalnU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NrzVJ7mLET4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Dp9XfnHprGk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kp4zZK61eSs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WmPqIM7iPYw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "0y8Xd_UkCk4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TMMNj5AYMOc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "g0nEKuG0O2w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TP-E6DzkMUc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9d6kR3d_IzQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nCOJvRI5QYI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wUphZEMNTPc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uO5GdcQHeE8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mtNAEOk4PGk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KVBCt5efJ7Y",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "k-HgWhnbBqo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ziATmq-7TU8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TqCHXF7i7pU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ey2DlusYmVw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RxL62v8qHng",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TTAS2IyNOoI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3BbOxLQ0SIY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KEES5FO9SWc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "g66JmdWH-3M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VcG0kK_uUrk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Y4a1hna_HRM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "r4HXLtWXAUQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mnqJu6kavys",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "taoe_2-uL_Y",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "E4JaOzarwjI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GXbyYfBkcPM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AEsg3gRLlEY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "xYYCT2ffB5A",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "63BMW-Jri7M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Sr-ZKd8LqcY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tnBhcSJq3wk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oDd3oQ2_xtY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6hR1U_dEbto",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "yAKWp4nmFF4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "APIGtoFCKmI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CGX-rIa2aH8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jYBhwm7uDVI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_6Gk-lxOrkY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "I9Wa8t9JSLc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nlJmM7Ey8_E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FTy4HjISDDk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "F1nzKGPXD_0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "X09Eq4Z_Bq0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9zywhfv4BHQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "S88nsaKAG5w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EnJIi-fcLgQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Yr7yN_g24Yw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rx40UVRlNgQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JSikW1zUxts",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "93VP9uFpVlY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1CIN9grApdA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uDfgta-nL0c",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oAY4pNiB5Vw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QouISs92C7c",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XCRBk1wh5Dw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mJnkn_pHvP0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FojJ-d_XXiY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "msIJgK-PpCs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "t-NoAzNSs14",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3r9NVTrpRZU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XJC7nTh-Sao",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IK61LbQjA_M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "M9wrD2w9AYU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vKhWMii8VkM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "i2Kr5aCdUUI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nA4sBovmnQY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QIYaDnDHCXw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "s42Y9T7H1b8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "azXRVnPD8nM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4SFrlJf3LpM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IqCHlW7kVEU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-OAcSMFXYZU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VSzHf6txRKI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "hB4FHgTKy04",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ET5Sqg5t-W8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bxR-goGnuXY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6ZJmtAu9cEg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2e_nbevEom0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WWswx5zE8Hg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BCfcAtfxf20",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "0p3vHb8fdKY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nZFDIgGfu08",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "o9YMqP6FDN8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gs__-mNRZyc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jmkUjPnLV4U",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nOHVRrrmX8Y",
+   "ch": "a",
+   "reason": "combat"
+  },
+  {
+   "id": "sQA4o7rP9Bc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "00migrUstlo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3XsAejnuya0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cCSCESaHic4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FO1SoUmcH7M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RD5Xppk1d6A",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1IcArtSjHog",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SuyY9KCwGiU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lCoksbLp9Nk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sxQzrAIS6W0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WIK6EIrrtsU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "5R19kYEoTiQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dknwGtRSkKI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vzwSaYvBrnw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Cts-nnT-2xQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AMWvtsNnj0w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pnf4G9NbFCg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DbsDnlPe96s",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FmcIbp9aYxk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tGurxgWx9h4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L4TvA6WFtaE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "l2_oH9PWooI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bpldNLzpIxg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dl2ovUIS_58",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jnog7sRKSpw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AIjrYG77Tjs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tNQsdYAehwg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "f3cybchAQ2k",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "J4x6CHUvIwU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AaUZ2pB9cew",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lIWUbZDJfK0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fiGa8LcUQAA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eFkah48qL6M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "b6Pi_6Yyiuc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2f3jL4Cjg0g",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EEsU_EFEKbY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vW-FMYQfqzE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "5rI-981ixYo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "48Qg6NDitIQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "5PTiH_UwUeA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AhpRooTEpQc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-D2StvhdSo4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eWoPzNW8oQE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kLVD1hTPqe8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rht-YAI2SOI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JDaxZ0xI77Y",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EJsdBQYgsC0",
+   "ch": "a",
+   "reason": "combat"
+  },
+  {
+   "id": "JEvneBeCvmI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dDeNggikI0k",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PPMnbGOTUms",
+   "ch": "a",
+   "reason": "combat"
+  },
+  {
+   "id": "XLxapj8Ht4w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6NrPySakVEM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "o9obSax2u2E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vvNE27oEutU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vSBPwJtdItw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Khhs9VnLf5E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cXoP1PJF0ak",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7-oPIBbPt2Y",
+   "ch": "a",
+   "reason": "combat"
+  },
+  {
+   "id": "WjG9R0DUmZo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "s4DS6u3Ylpo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JVZ_Vj2GTpc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Fd7QwZ8RPWI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3JOVmOlKmB4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "r0WS50GF42Q",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ErGjpy5TnOE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CndKCWktzO4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UOl3cMTjXLo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TgHW1j7igX0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SVXnxf258js",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DAnOfOaodsQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OaPCvThUqDk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Qpt-B4JgWhc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wBSZw88Xjtg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VPnvXN3lvYY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VUsVEwRNHD0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "I0n7DbaEMX0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gvwkv9Je-Ic",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XXJ35GGOJEY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "czUBpzNBOjA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bswAoI5GLxI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6qe6bjFiF_w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "upiRdLV_GOE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WvQePQy6M5g",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "y2EARiwH8L0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dpZ8C10RKLs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2WbNNLpzLHQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tpaMv2uV810",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VEhDQBzAUl0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wgJIym3uBI4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Fs9z6ciyUV4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GnJRHxGaPy8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "d9I5u-a5Iws",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-uGuJQCc0-E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KrIHxCUYSbs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lrP8_C5Qdr8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sTJuXNMiX1U",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jVrKhPwUd_4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "yaPafrqUvI8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UDN7dLO7Cu4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JKea4x-dxGU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UnvoaFNSdH8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FS5cUVqj19c",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PsRxJ3PI5YU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YJw9-rDG5tI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SkR220d9qZU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "0-V8MQQPcG8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "T5makayyo98",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "t0A0R9fNa80",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Efuz-_kohYU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lfHo8AxFs-M",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "txlV_NA0iFU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "96G6V_TJHrg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "03_FcIRuyx0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uxu-9nBZd78",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_GUG6XhHrW8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qtciHTQwXzI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V9BKDWaPi0A",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UMlOcpJzkmw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Wva6ZTAHB4E",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "zz2oHeoyNsA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_uU1mvp8ohc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1lXQ4ApOmUU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "o6vw3NQok_c",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "n8bEX_I0gHQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eWX03Kr9THk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "haehNqmhhjg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-DdFcD7NfdY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "c2erEI06hos",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "MV74DEphoXA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NgSGxiEdm5U",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rgawT5P0_-I",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L-1Wn_KT-Eo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cQNNvW0LjVs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "F3EfgdP2ls4",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eAhye5yNRN0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_6azr3XrzCk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "5OBEhXjvhJs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GYNz6rhX7F0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "K-FLeNokxxY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kz-0JCLGad8",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SXlgLr_LAJc",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3SudnKTGQ2w",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "43yaa7nsYjU",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9987fRmTwJE",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lLgQKm4T-Wk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Bwyl_97LSmA",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dNDuuGV5USY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "O3bWtSf73EI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Ii4q82v8TIQ",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lKxo3KpLAYs",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SsB4x1wqSYM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XlI3tTvXXU0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uL5R0rftDbg",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2062yKpYhwM",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EmCPyvtwskk",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ppnHFr5F7ss",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KIeizitFIWo",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XUr_zs19KHI",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YxGxGMbetag",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "hoS5alI1AI0",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "v4fx4pajooY",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Gfe4Ie9pMRw",
+   "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "K4WUYnZCutU",
+   "ch": "a",
    "reason": "out of scope"
   }
  ]

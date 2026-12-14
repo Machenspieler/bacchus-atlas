@@ -210,3 +210,17 @@ test('a plain storm opens on real thunder, never on a magical storm', () => {
   const magic = Ambience.candidates(data, envs.find(e => e.id === 'magical-storm'))[0];
   assert.ok(magic.tags.includes('arcane'), magic.title);
 });
+
+test('the cave channel lists only caves, dungeons and crypts; its horror pieces reach only dark places', () => {
+  assert.equal(data.channels.a.handle, '@soundscapesandambience');
+  assert.ok(!data.channels.a.dark);
+  const a = data.tracks.filter(t => t.ch === 'a');
+  assert.ok(a.length >= 20);
+  assert.ok(a.every(t => ['cave', 'dungeon', 'underdark', 'crypt'].includes(t.tags[0])), a.map(t => t.title).join(' | '));
+  const cthulhu = a.find(t => t.title === 'Cave of Cthulhu');
+  assert.ok(Ambience.isHorror(cthulhu, data));
+  const wonder = Ambience.candidates(data, envs.find(e => e.id === 'aetherstone-grove'));
+  assert.ok(wonder.slice(0, 3).every(t => !Ambience.isHorror(t, data)), wonder.map(t => t.title).join(' | '));
+  const lair = Ambience.candidates(data, envs.find(e => e.id === 'dripping-caverns'))[0];
+  assert.equal(lair.tags[0], 'cave');
+});
