@@ -7407,11 +7407,12 @@ function mountAmbience(host, env) {
           <span class="ambience-btn-label">${escapeHtml(t('ambience_best'))}</span><span class="ambience-best-title">${escapeHtml(best.title)}</span>${extIconHtml()}</a>
         <button type="button" class="btn btn-ghost btn-sm ambience-random" data-tip="${escapeAttr(t('ambience_open_tip'))}">
           <span class="ambience-btn-label">${escapeHtml(t('ambience_random'))}</span></button>
-        ${list.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm ambience-more" aria-expanded="false" aria-controls="ambience-list">
-          <span class="ambience-more-label">${escapeHtml(t('ambience_all').replace('{n}', String(list.length)))}</span></button>` : ''}
       </div>
       <p class="ambience-note" role="status" aria-live="polite"></p>
-      <ul class="ambience-list" id="ambience-list" hidden>${rows}</ul>`;
+      ${list.length > 1 ? `<details class="story-seeds ambience-all">
+        <summary class="story-seeds-summary section-label">${escapeHtml(t('ambience_all').replace('{n}', String(list.length)))}</summary>
+        <ul class="ambience-list">${rows}</ul>
+      </details>` : ''}`;
     host.hidden = false;
     const note = host.querySelector('.ambience-note');
     host.querySelector('.ambience-random').addEventListener('click', () => {
@@ -7421,25 +7422,28 @@ function mountAmbience(host, env) {
       window.open(Ambience.youtubeUrl(pick), '_blank', 'noopener,noreferrer');
       note.textContent = t('ambience_opened').replace('{title}', pick.title);
     });
-    const more = host.querySelector('.ambience-more');
-    if (more) more.addEventListener('click', () => {
-      const ul = host.querySelector('.ambience-list');
-      const open = ul.hidden;
-      ul.hidden = !open;
-      more.setAttribute('aria-expanded', String(open));
-      more.querySelector('.ambience-more-label').textContent = open ? t('ambience_all_hide') : t('ambience_all').replace('{n}', String(list.length));
-      if (!open) return;
+    const all = host.querySelector('.ambience-all');
+    if (all) all.addEventListener('toggle', () => {
+      if (!all.open) return;
       // Opening moves the reader into the list: focus its first link and bring the whole list into view (as much of it
-      // as fits, never past the button that opened it), so a button near the bottom of the screen never unfolds off-screen.
-      const first = ul.querySelector('a');
-      if (first) first.focus({ preventScroll: true });
-      const behavior = motionAllowed() ? 'smooth' : 'auto';
-      const scroller = more.closest('.modal-overlay') || document.scrollingElement;
-      const view = scroller.getBoundingClientRect();
-      const top = more.getBoundingClientRect().top;
-      const bottom = ul.getBoundingClientRect().bottom;
-      const overflow = bottom - Math.min(view.bottom, window.innerHeight);
-      if (overflow > 0) scroller.scrollBy({ top: Math.min(overflow + 16, top - Math.max(view.top, 0) - 16), behavior });
+      // as fits, never past the summary that opened it), so a disclosure near the bottom of the screen never unfolds off-screen.
+      // The content stays unfocusable until the opening transition has started, so focus is retried once after it.
+      requestAnimationFrame(() => {
+        const ul = all.querySelector('.ambience-list');
+        const first = ul.querySelector('a');
+        if (first) {
+          first.focus({ preventScroll: true });
+          if (document.activeElement !== first) setTimeout(() => { if (all.open) first.focus({ preventScroll: true }); }, 260);
+        }
+        const behavior = motionAllowed() ? 'smooth' : 'auto';
+        const summary = all.querySelector('summary');
+        const scroller = all.closest('.modal-overlay') || document.scrollingElement;
+        const view = scroller.getBoundingClientRect();
+        const top = summary.getBoundingClientRect().top;
+        const bottom = ul.getBoundingClientRect().bottom;
+        const overflow = bottom - Math.min(view.bottom, window.innerHeight);
+        if (overflow > 0) scroller.scrollBy({ top: Math.min(overflow + 16, top - Math.max(view.top, 0) - 16), behavior });
+      });
     });
   }).catch(err => { console.error('ambience:', err); });
 }

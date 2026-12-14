@@ -1288,7 +1288,7 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
  * classes on purpose, never every <details>. A card rebuilt in place (language switch) sets
  * `open` before its first style pass, so it never replays. */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-  .adversary-block, .story-seeds { interpolate-size: allow-keywords; }
+  .adversary-block, .story-seeds { interpolate-size: allow-keywords; } /* .ambience-all is a .story-seeds */
   .adversary-block::details-content, .story-seeds::details-content {
     block-size: 0; overflow: clip;
     transition: block-size var(--t-base) var(--ease-out), content-visibility var(--t-base) allow-discrete;
@@ -1564,8 +1564,11 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 }
 .ambience-note { margin: var(--s-2) 0 0; min-height: 1.2em; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
 .ambience-note:empty { display: none; }
+/* "All matches" is a disclosure, not an action, so it is the same component as Story seeds (▸ + label + count) and sits
+ * under the action row instead of in it. */
+.ambience-all { margin-top: var(--s-3); }
+.ambience-all > .story-seeds-summary { margin: 0; }
 .ambience-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; border-top: 1px solid var(--line); }
-.ambience-list[hidden] { display: none; }
 .ambience-list li { border-bottom: 1px solid var(--line); }
 /* The card footer's own top rule closes the list: no second line right above it. */
 .ambience-list li:last-child { border-bottom: 0; }

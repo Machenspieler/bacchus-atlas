@@ -23,8 +23,6 @@
 
     "ambience_all": "All matches ({n})",
 
-    "ambience_all_hide": "Hide matches",
-
     "ambience_opened": "Opened: {title}",
 
     "ambience_open_tip": "Opens YouTube in a new tab",
@@ -1315,8 +1313,6 @@
     "ambience_random": "Случайная",
 
     "ambience_all": "Все подходящие ({n})",
-
-    "ambience_all_hide": "Скрыть список",
 
     "ambience_opened": "Открыто: {title}",
 
