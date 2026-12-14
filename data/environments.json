@@ -39157,7 +39157,7 @@
       },
       "lore": {
         "en": "The roosting site of the Western Redback Wyvern colony; the outside of the mountain is scalable, but challenging in the best of circumstances.",
-        "ru": "Место гнездовья колонии Западных Краснспинных Виверн; на внешний склон горы можно взобраться, но даже в лучших условиях это нелегко."
+        "ru": "Место гнездовья колонии Западных Красноспинных Виверн; на внешний склон горы можно взобраться, но даже в лучших условиях это нелегко."
       },
       "impulses": {
         "en": [
@@ -39176,7 +39176,7 @@
           "Western Redback Wyverns"
         ],
         "ru": [
-          "Западные Краснспинные Виверны"
+          "Западные Красноспинные Виверны"
         ]
       },
       "features": [
@@ -39203,7 +39203,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Western Redback Wyvern at Far range. PCs must make an Instinct Reaction Roll to see it before it sees them. If half or more of the PCs succeed, they gain the spotlight. If less than half succeed, the Wyvern is spotlighted.",
-            "ru": "Потратьте Страх, чтобы призвать Западную Краснспинную Виверну на Далёкой дистанции. Персонажи должны совершить Бросок Реакции на Инстинкт, чтобы увидеть её раньше, чем она увидит их. Если половина персонажей или больше преуспели, они получают Активацию. Если преуспело меньше половины, Активацию получает Виверна."
+            "ru": "Потратьте Страх, чтобы призвать Западную Красноспинную Виверну на Далёкой дистанции. Персонажи должны совершить Бросок Реакции на Инстинкт, чтобы увидеть её раньше, чем она увидит их. Если половина персонажей или больше преуспели, они получают Активацию. Если преуспело меньше половины, Активацию получает Виверна."
           },
           "prompt": {
             "en": "Have you ever seen a Wyvern this close before? Are you afraid, resolute, or excited by the thought of a fight with it?",
@@ -39246,7 +39246,7 @@
           "Western Redbacks (Hatchlings, Wyverns)"
         ],
         "ru": [
-          "Западные Краснспинные (Птенцы, Виверны)"
+          "Западные Красноспинные (Птенцы, Виверны)"
         ]
       },
       "features": [
@@ -39273,7 +39273,7 @@
           },
           "description": {
             "en": "Enter the environment with a number of Redback Wyverns equal to the number of PCs minus 1 who are Sleeping and Hidden scattered in the scene. Sleeping Wyverns cannot be spotlighted. When a PC fails or rolls with Fear, the Sleeping condition is removed from one Wyvern closest to that PC.",
-            "ru": "Начните окружение с числом Краснспинных Виверн, равным числу персонажей минус 1, которые Спят и Скрыты и разбросаны по сцене. Спящие Виверны не могут получать Активацию. Когда персонаж проваливает бросок или выбрасывает результат со Страхом, состояние Сна снимается с одной Виверны, ближайшей к этому персонажу."
+            "ru": "Начните окружение с числом Красноспинных Виверн, равным числу персонажей минус 1, которые Спят и Скрыты и разбросаны по сцене. Спящие Виверны не могут получать Активацию. Когда персонаж проваливает бросок или выбрасывает результат со Страхом, состояние Сна снимается с одной Виверны, ближайшей к этому персонажу."
           },
           "prompt": {
             "en": "Do the Wyverns make any sounds or move while they slumber? What precautions can the PCs take to minimize the noise they make?",
@@ -39318,7 +39318,7 @@
           },
           "description": {
             "en": "When a PC gains five Target tokens, spend a Fear to introduce 1d4+1 Western Redback Hatchlings within Close range of the PC and spotlight one of them immediately. The PC clears their Target tokens. This feature can be used a number of times equal to the number of PCs.",
-            "ru": "Когда персонаж получает пять жетонов Цели, потратьте Страх, чтобы ввести 1d4+1 Западных Краснспинных Птенцов на Средней дистанции от персонажа и немедленно дайте Активацию одному из них. Персонаж сбрасывает свои жетоны Цели. Это свойство можно использовать число раз, равное числу персонажей."
+            "ru": "Когда персонаж получает пять жетонов Цели, потратьте Страх, чтобы ввести 1d4+1 Западных Красноспинных Птенцов на Средней дистанции от персонажа и немедленно дайте Активацию одному из них. Персонаж сбрасывает свои жетоны Цели. Это свойство можно использовать число раз, равное числу персонажей."
           },
           "prompt": {
             "en": "How do the hatchlings attack? Are they clumsy or natural predators?",
