@@ -313,6 +313,15 @@ beamed notes, "Go to ambience"), shown only once the card's Ambience block has
 recordings; it scrolls the Best / Random row into view (PD-124). It is a jump,
 not a state: no `aria-pressed`, never gold at rest.
 
+### Environment detail card text
+The lore is the card's only italic block; impulses are upright `--parchment-dim`,
+so the two never merge. A feature's name (Forum, no bold face) leads by being its
+brightest line: the description and its bullets are `--parchment-dim`. On a phone
+(<=640px, PD-080) a section label is `--fs-xs` and opens `--s-5` below the last
+section (`--fs-micro` and `--s-7` on a wider card), so the first screen reaches the
+features. The phone sheet's bar puts the × first, then Prep / bookmark / jump; the
+tier row carries a caption (its group's accessible name).
+
 ### Buttons (`.btn`)
 One base class, four modifiers: `.btn-primary` (gold fill, the only
 affirmative surface), `.btn-ghost` (transparent), `.btn-danger` (fear-red

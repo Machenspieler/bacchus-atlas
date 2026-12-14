@@ -1617,7 +1617,8 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   letter-spacing: var(--tracking-caps); text-transform: uppercase;
   color: var(--teal-soft); margin: var(--s-7) 0 var(--s-2); display: block;
 }
-.impulse-list { font-style: italic; color: var(--parchment-dim); }
+/* Upright: the lore just above is the card's one italic voice, and two italic blocks in a row read as one. */
+.impulse-list { color: var(--parchment-dim); }
 .adversary-list { color: var(--parchment-dim); font-size: var(--fs-base); }
 
 /* Sits between the label and the names themselves, small enough to stay out of
@@ -1717,7 +1718,9 @@ a:hover .ext-icon, a:focus-visible .ext-icon { opacity: 1; }
  * quiet neutral, Action the brighter neutral, Reaction the structural teal. */
 .feature-type.action { color: var(--parchment); border: 1px solid var(--type-chip-border); }
 .feature-type.reaction { color: var(--teal-soft); border: 1px solid var(--teal); }
-.feature-desc { margin: var(--s-2) 0 0; font-size: var(--fs-base); line-height: var(--lh-base); }
+/* Secondary text, like its own bullets: Forum has no bold, so the name leads by being the brightest
+ * line of the feature, not by weight — a full-parchment Spectral paragraph under it outweighed it. */
+.feature-desc { margin: var(--s-2) 0 0; font-size: var(--fs-base); line-height: var(--lh-base); color: var(--parchment-dim); }
 .feature-desc p { margin: 0 0 var(--s-2); }
 .feature-desc p:last-child { margin-bottom: 0; }
 .feature-bullets { --bullet-indent: 22px; margin: 0 0 var(--s-2); padding-left: var(--bullet-indent); list-style: disc; color: var(--parchment-dim); }
@@ -2525,6 +2528,11 @@ html[data-boot-route="lists"] #grid-wrap > .sk-card { display: none; }
     letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted);
   }
   #detail-modal .modal-body { grid-row: 4; grid-column: 1 / -1; }
+  /* The text is the content on a phone: a section opens 20px below the last one rather than 32px, and its
+   * label grows to 12px, the smallest text on the card being the one that names each part. */
+  #detail-modal .section-label { margin-top: var(--s-5); font-size: var(--fs-xs); }
+  #detail-modal .section-label-row { margin-top: var(--s-5); }
+  #detail-modal .section-label-row .section-label { margin: 0; }
 
   .list-cards-grid { grid-template-columns: 1fr; }
   /* Toasts go full width here, which would lay them straight over a countdown
