@@ -342,3 +342,18 @@ test('the planes channel lists only the heavens, the astral and Spelljammer; the
     assert.ok(!reach(id).some(x => x.ch === 'y' && heavens.includes(x.title)), id);
   });
 });
+
+test('the sci-fi channel lists only space scenes and one airship; alien planets stay in space', () => {
+  assert.equal(data.channels.l.handle, '@AmbienceLab');
+  const l = data.tracks.filter(x => x.ch === 'l');
+  assert.ok(l.length >= 15);
+  assert.ok(l.every(x => x.tags[0] === 'space' || x.title === 'Steampunk Airship'), l.map(x => x.title).join(' | '));
+  assert.ok(data.skipped.some(x => x.id === 'EqbufPdA5GI' && x.reason === 'combat'), 'Space Battle');
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  ['asteroid-chase', 'orbital-drop', 'capital-ship-assault', 'lunar-surface'].forEach(id => {
+    assert.ok(reach(id).filter(x => x.tags[0] === 'space').length >= 10, id);
+  });
+  assert.equal(reach('lunar-surface')[0].title, 'Desert Planet');
+  assert.equal(reach('the-skyship-windfall')[0].title, 'Steampunk Airship');
+  ['moonlight-temple', 'mountain-pass', 'beach-day'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'l'), id));
+});

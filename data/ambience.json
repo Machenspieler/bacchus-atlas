@@ -119,6 +119,10 @@
   "y": {
    "name": "hyper cardioide",
    "handle": "@hypercardioide"
+  },
+  "l": {
+   "name": "Ambience Lab",
+   "handle": "@AmbienceLab"
   }
  },
  "tracks": [
@@ -8174,6 +8178,241 @@
     "space",
     "planar",
     "tense"
+   ]
+  },
+  {
+   "id": "i6Yvk8eT2Ss",
+   "ch": "l",
+   "title": "Space Station",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space"
+   ]
+  },
+  {
+   "id": "GLL2-6XkSWk",
+   "ch": "l",
+   "title": "Research Station",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "2b0QACI-WOw",
+   "ch": "l",
+   "title": "Haunted Space Station",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "7BABfeQa83A",
+   "ch": "l",
+   "title": "Space Hangar — Port",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "market"
+   ]
+  },
+  {
+   "id": "2b_d1EylEvQ",
+   "ch": "l",
+   "title": "Space Ship Suite",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "8Rk2LKzyx80",
+   "ch": "l",
+   "title": "Spaceship Lounge — Bar",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "tavern"
+   ]
+  },
+  {
+   "id": "t2tsd6Sv0HE",
+   "ch": "l",
+   "title": "Sci-Fi Observation Deck",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "5cA9ZZAiP7U",
+   "ch": "l",
+   "title": "Space Settlement",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "town"
+   ]
+  },
+  {
+   "id": "2b11QtvpIVQ",
+   "ch": "l",
+   "title": "Space Train",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "road"
+   ]
+  },
+  {
+   "id": "mu1HEYOBar8",
+   "ch": "l",
+   "title": "Ring World",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "wonder"
+   ]
+  },
+  {
+   "id": "nNfQi65IEjE",
+   "ch": "l",
+   "title": "Sci-Fi Metropolis",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "city"
+   ]
+  },
+  {
+   "id": "qoSKJ1o4ggY",
+   "ch": "l",
+   "title": "Alien City Ruins",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "zDAQbMxurBo",
+   "ch": "l",
+   "title": "Desert Planet",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "desert",
+    "wasteland"
+   ]
+  },
+  {
+   "id": "k4vBi1ECMvU",
+   "ch": "l",
+   "title": "Frozen Planet — Icy Winds",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "frozen"
+   ]
+  },
+  {
+   "id": "lVWQRIzPV1k",
+   "ch": "l",
+   "title": "Lava Planet",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "volcano"
+   ]
+  },
+  {
+   "id": "ULzLXjyD-LQ",
+   "ch": "l",
+   "title": "Water Planet",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "sea"
+   ]
+  },
+  {
+   "id": "F11ke4Q9IQ4",
+   "ch": "l",
+   "title": "Wind Planet — Storm",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "storm"
+   ]
+  },
+  {
+   "id": "RH6pfzyrCZ0",
+   "ch": "l",
+   "title": "Thunder Planet",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "storm"
+   ]
+  },
+  {
+   "id": "rufWuHkmohY",
+   "ch": "l",
+   "title": "Alien Jungle",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "jungle"
+   ]
+  },
+  {
+   "id": "y8Qyq7wlhoI",
+   "ch": "l",
+   "title": "Sci-Fi Valley",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "tI_NfWgGXBQ",
+   "ch": "l",
+   "title": "Steampunk Airship",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sky"
    ]
   }
  ],
@@ -27934,6 +28173,276 @@
   {
    "id": "CUlZLA1YsOU",
    "ch": "y",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1fCI3LIlOEM",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jVJAVeELdXk",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "J9UM93RwN8k",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3D86iOzxQ3c",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4g0_qPTlppQ",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eQb-FQp7dLo",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wCEx7P8rDQw",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "r4k0qgcQPik",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-aOIoFg9Aw4",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "W5vuvmjVrn0",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QrByMTa_rjQ",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QETrcL2mInY",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BbZ0SMCMdOo",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1s8mz2Yiv1I",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "xyqfgBdNoUc",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bthbiJyCClc",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "f2y1T8LqS3c",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "5MBS6FQ4-qw",
+   "ch": "l",
+   "reason": "combat"
+  },
+  {
+   "id": "5tXeYhoa8uU",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tG-SRW0K2wc",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L5EzXN-hdo4",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EepE0FOsxi0",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "U2h7DlbM0AM",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mgqYItvpZlc",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vXVPXIRFaCE",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wapEL2kxJBw",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "m2pztXluWNM",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jDR7rUj2oD4",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lfQrDyqwRUQ",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rJZEGPhfAGk",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IA5RJ-4qnJU",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "51atevREizs",
+   "ch": "l",
+   "reason": "combat"
+  },
+  {
+   "id": "WtG8_CO2xxE",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "m-88WdRgk-U",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qcXrIZL6SXg",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1vBsBa9KS2c",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6U9ZeW94yKY",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-L8LTnkxXWU",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "o_stEIW-KaE",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SWX1FkkeXkw",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JbiF-SUHx28",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gYoAzaRCVwg",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1Mbn5GRYoRw",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "iQWnyYAoosM",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BZpEuXhnJgY",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TPs5PGBarIA",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EqbufPdA5GI",
+   "ch": "l",
+   "reason": "combat"
+  },
+  {
+   "id": "mjPranvybgk",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RQ0O4EJCRdc",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "i7A5RM3SnEY",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "yKAFQP0c_m0",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gwQZVtBFnkE",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HsD__RCMOXE",
+   "ch": "l",
+   "reason": "out of scope"
+  },
+  {
+   "id": "k9tm3WwSpM4",
+   "ch": "l",
    "reason": "out of scope"
   }
  ]
