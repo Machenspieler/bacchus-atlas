@@ -1865,8 +1865,8 @@ ol.feature-bullets { list-style: decimal; }
  * a teal ▸ at the start of the line that turns 90° when open. Menus and popovers that float over the page are not
  * disclosures and keep their own ▾. A new disclosure joins these two lists; it never draws its own arrow.
  * Shape, size, place and turn are shared; the colour follows the section labels of the surface it sits on
- * (--disclosure-color): teal on the Atlas card and in Darkheart, where teal is the structural colour; a surface whose
- * labels are not teal (Journey's panels) sets its own. */
+ * (--disclosure-color): teal on the Atlas card, whose section labels are teal; a surface whose labels are not teal
+ * (Darkheart, Journey, the phone Filters button) sets its own quiet ink. */
 .adversary-summary::before,
 .story-seeds-summary::before,
 .ambience-all-summary::before,
@@ -1893,6 +1893,9 @@ ol.feature-bullets { list-style: decimal; }
 .j2-insp-summary.has-more[open] > .j2-insp-line::before,
 .filter-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
 .filter-toggle::before { margin-right: var(--s-2); }
+/* On a button the ▸ is the button's own ink, like the carets of the filter dropdowns beside it, never teal. */
+.filter-toggle { --disclosure-color: var(--parchment-dim); }
+.filter-toggle:hover, .filter-toggle[aria-expanded="true"] { --disclosure-color: var(--parchment); }
 
 /* ---------- story seeds ---------- */
 .story-seeds { margin-top: var(--s-7); }
