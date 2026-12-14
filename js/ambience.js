@@ -20,6 +20,24 @@
   var MIN_SCORE = 4;      // two second-place tags, or a first-place tag against anything else shared
   var MAX_CANDIDATES = 12;
 
+  /* Moods that cannot share a scene. A recording whose mood clashes with one of the environment's
+   * moods is never offered, however well the place matches (a calm "Green Plains" for a tense duel):
+   * unless the environment carries that mood itself. */
+  var MOOD_CONFLICTS = {
+    peaceful: ['tense', 'dread', 'eerie'],
+    tense: ['peaceful'],
+    dread: ['peaceful', 'romantic'],
+    eerie: ['peaceful', 'romantic'],
+    romantic: ['dread', 'eerie'],
+  };
+
+  function clashes(trackTags, envT) {
+    return trackTags.some(function (m) {
+      var against = MOOD_CONFLICTS[m];
+      return against && envT.indexOf(m) < 0 && against.some(function (x) { return envT.indexOf(x) >= 0; });
+    });
+  }
+
   /* An environment the data does not list yet still gets a profile from its biomes and type. */
   var BIOME_TAGS = {
     drylands: ['desert'], aquatic: ['sea'], underground: ['underdark', 'cave'], tropical: ['jungle'],
@@ -69,7 +87,7 @@
     var rows = [];
     data.tracks.forEach(function (tr, index) {
       var shared = lead.some(function (t) { return tr.tags.indexOf(t) >= 0; });
-      if (!shared) return;
+      if (!shared || clashes(tr.tags, et)) return;
       var s = score(tr.tags, et);
       if (s < MIN_SCORE) return;
       rows.push({ track: tr, score: s, tie: jitter(env.id, tr.id), index: index });
@@ -97,5 +115,5 @@
   }
 
   return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
-    envTags: envTags, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl };
+    envTags: envTags, clashes: clashes, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl };
 });

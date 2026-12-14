@@ -90,3 +90,15 @@ test('the card opens links in a new tab without a player or embed', () => {
   assert.ok(!/<iframe|youtube-nocookie|\/embed\//.test(block));
   assert.ok(!/ambience\.json/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')), 'never fetched at startup');
 });
+
+test('a recording whose mood clashes with the environment is never offered (Quickdraw is not "Green Plains")', () => {
+  const quickdraw = envs.find(e => e.id === 'quickdraw');
+  assert.ok(!Ambience.candidates(data, quickdraw).some(t => t.tags.includes('peaceful')));
+  envs.forEach(env => {
+    const et = Ambience.envTags(data, env);
+    Ambience.candidates(data, env).forEach(t => assert.ok(!Ambience.clashes(t.tags, et), `${env.id} <- ${t.title}`));
+  });
+  // an environment that carries both moods itself may get either
+  assert.equal(Ambience.clashes(['frozen', 'peaceful'], ['frozen', 'tense', 'peaceful']), false);
+  assert.equal(Ambience.clashes(['plains', 'peaceful'], ['tense', 'plains']), true);
+});
