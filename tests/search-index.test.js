@@ -553,6 +553,50 @@ test('«тёмный лес»: the two environments «…в Тёмном Лес�
   assert.ok(head.every(name => /тёмном лесу/i.test(name)), head.join(' | '));
 });
 
+/* ---------------- biome hint (PD-129) ---------------- */
+
+const I18N = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/i18n.json'), 'utf8'));
+const BIOME_IDS = ['underground', 'aquatic', 'wetland', 'grassland', 'tropical', 'forest', 'drylands', 'rolling', 'mountain', 'frozen', 'badlands', 'settlement', 'universal'];
+const BIOME_LABELS = Object.fromEntries(BIOME_IDS.map(id => [id, [I18N.en['biome_' + id], I18N.ru['biome_' + id]]]));
+const hint = query => SearchIndex.biomeHintsFor(query, BIOME_IDS, BIOME_LABELS);
+
+test('biome hint: a terrain word or a biome label, in any form and either language, names its biome', () => {
+  const cases = {
+    лес: 'forest', леса: 'forest', Лесное: 'forest', forests: 'forest',
+    болота: 'wetland', swamp: 'wetland', горы: 'mountain', море: 'aquatic', sea: 'aquatic',
+    ice: 'frozen', лёд: 'frozen', пустыня: 'drylands', пустоши: 'badlands', пещеры: 'underground',
+    джунгли: 'tropical', 'rolling hills': 'rolling', деревня: 'settlement',
+  };
+  for (const [query, id] of Object.entries(cases)) assert.deepEqual(hint(query), [id], query);
+});
+
+test('biome hint: nothing for a query that is more than the terrain, or not a terrain at all', () => {
+  for (const query of ['', '   ', 'тёмный лес', 'лесной пожар', 'лестница', 'ле', 'season', 'храм', 'temple', 'market', 'water', 'другое', 'other']) {
+    assert.deepEqual(hint(query), [], query);
+  }
+});
+
+test('biome hint: every biome but universal has a vocabulary, and no word sits in two biomes', () => {
+  const words = SearchIndex.BIOME_WORDS;
+  assert.deepEqual(Object.keys(words).sort(), BIOME_IDS.filter(id => id !== 'universal').sort());
+  const seen = new Map();
+  for (const [id, list] of Object.entries(words)) {
+    for (const word of list) {
+      assert.ok(!seen.has(word), `${word} is in ${seen.get(word)} and ${id}`);
+      seen.set(word, id);
+      assert.deepEqual(hint(word), [id], `${word} names ${id} only`);
+    }
+  }
+});
+
+test('js/app.js offers the hint from the status bar and swaps the search for the filter', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
+  assert.ok(src.includes('SearchIndex.biomeHintsFor('), 'matching goes through SearchIndex');
+  const apply = src.match(/function applyBiomeHint\([\s\S]*?\r?\n}\r?\n/);
+  assert.ok(apply, 'applyBiomeHint() not found');
+  assert.ok(/state\.filters\.search = ''/.test(apply[0]) && /state\.filters\.biomes\.add\(id\)/.test(apply[0]));
+});
+
 /* ---------------- static regression assertions ---------------- */
 
 test('envMatchesFilters() in js/app.js no longer traverses features or joins search text', () => {

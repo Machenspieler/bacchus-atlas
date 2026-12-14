@@ -2514,9 +2514,11 @@ function renderGrid() {
    * Clear button), so bare text around the number would become three flex items
    * and each space would be swapped for a 12px gap. */
   countBar.innerHTML = `<span class="count-text">${t('count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}</span>` +
+    biomeHintButtonsHtml() +
     (hasActiveFilters() && list.length ? `<button id="clear-filters-btn">${t('clear_filters')}</button>` : '');
   const clearBtn = document.getElementById('clear-filters-btn');
   if (clearBtn) clearBtn.addEventListener('click', clearAllFilters);
+  countBar.querySelectorAll('[data-biome-hint]').forEach(btn => btn.addEventListener('click', () => applyBiomeHint(btn.dataset.biomeHint)));
   if (window.RibbonFlow) RibbonFlow.update(); // the status text changed width
 
   if (!list.length) {
@@ -2582,6 +2584,40 @@ function bindGridDelegation(el) {
     const clear = e.target.closest('[data-clear-filters]');
     if (clear) clearAllFilters();
   });
+}
+
+/* ---------------- biome hint (PD-129) ----------------
+ * When the whole search names a terrain ("лес", "swamp", "горы"), the status
+ * bar offers that biome's filter: "Show the Forest biome". Pressing it swaps
+ * the search for the filter — the reader meant the place, not the word. Never
+ * offered for a biome already selected; the matching is
+ * SearchIndex.biomeHintsFor(), this is only the button. */
+function biomeHintIds() {
+  const search = state.filters.search;
+  if (!search || !search.trim()) return [];
+  const labels = {};
+  for (const id of BIOMES) labels[id] = [state.i18n.en?.['biome_' + id], state.i18n.ru?.['biome_' + id]];
+  return SearchIndex.biomeHintsFor(search, BIOMES, labels).filter(id => !state.filters.biomes.has(id));
+}
+
+function biomeHintButtonsHtml() {
+  return biomeHintIds().map(id => {
+    const biome = t('biome_' + id);
+    const label = t('biome_hint_aria').replace('{biome}', biome).replace('{query}', state.filters.search.trim());
+    return `<button type="button" class="biome-hint-btn" data-biome-hint="${escapeAttr(id)}" aria-label="${escapeAttr(label)}">${escapeHtml(t('biome_hint').replace('{biome}', biome))}</button>`;
+  }).join('');
+}
+
+function applyBiomeHint(id) {
+  if (!BIOMES.includes(id)) return;
+  state.filters.search = '';
+  state.filters.biomes.add(id);
+  resetCatalogVisibility();
+  renderToolbar();
+  renderGrid();
+  // The button is gone with the search; the field is where the reader was.
+  const input = document.getElementById('f-search');
+  if (input) input.focus();
 }
 
 function clearAllFilters() {

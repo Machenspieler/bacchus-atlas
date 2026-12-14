@@ -334,6 +334,54 @@
     return score(record, preparedQuery) > 0;
   }
 
+  /* ============================================================
+     Biome hint (PD-129)
+     ============================================================
+   * When the whole query names a terrain, the catalogue offers the biome
+   * filter beside the results ("лес" → "Show the Forest biome"). A biome is
+   * named by its own label in either language (passed in from i18n) or by one
+   * of these place words — the terrains the biome table in
+   * docs/data-contracts/environments.md says it covers, nothing looser: no
+   * building or room ("temple", "market" are searches, not terrain), no word
+   * that names another biome's label (the heath is rolling land, but
+   * «пустошь» is the Badlands label in Russian), no word with a common other
+   * sense ("wood", "mine"). `universal` ("Other") is never offered. */
+  const BIOME_WORDS = {
+    underground: ['cave', 'cavern', 'подземелье', 'подземный', 'пещера', 'шахта', 'рудник'],
+    aquatic: ['lake', 'sea', 'ocean', 'reef', 'delta', 'озеро', 'море', 'океан', 'риф', 'дельта'],
+    wetland: ['swamp', 'marsh', 'bog', 'fen', 'болото', 'топь', 'трясина'],
+    grassland: ['plain', 'plains', 'veldt', 'savannah', 'steppe', 'meadow', 'равнина', 'степь', 'саванна', 'луг'],
+    tropical: ['jungle', 'rainforest', 'mangrove', 'джунгли', 'тропики', 'мангры'],
+    forest: ['forest', 'woods', 'grove', 'лес', 'роща', 'чаща', 'бор'],
+    drylands: ['desert', 'canyon', 'prairie', 'dune', 'пустыня', 'каньон', 'прерия', 'дюна'],
+    rolling: ['hill', 'moor', 'heath', 'chaparral', 'холм'],
+    mountain: ['mountain', 'peak', 'alpine', 'plateau', 'гора', 'плато'],
+    frozen: ['tundra', 'taiga', 'glacier', 'ice', 'snow', 'arctic', 'тундра', 'тайга', 'ледник', 'лед', 'снег'],
+    badlands: ['volcano', 'wasteland', 'barren', 'вулкан', 'пустошь'],
+    settlement: ['city', 'town', 'village', 'город', 'деревня', 'поселок', 'село'],
+  };
+  const BIOME_HINT_POINTS = { words: [1, 0, 0, 0] }; // whole words and their forms only
+  const MAX_BIOME_HINTS = 2;
+
+  /**
+   * The biomes a raw query names, in the order of `biomeIds`, at most
+   * MAX_BIOME_HINTS. Every word of the query must be a whole word (or a form
+   * of one) of that biome's vocabulary: "тёмный лес" offers nothing, "rolling
+   * hills" offers Rolling. `labels` is `{ id: [labelEn, labelRu] }`.
+   */
+  function biomeHintsFor(rawQuery, biomeIds, labels) {
+    const prepared = prepareQuery(rawQuery);
+    if (prepared.empty) return [];
+    const hits = [];
+    for (const id of biomeIds || []) {
+      if (!BIOME_WORDS[id]) continue;
+      const record = { words: joinField([id, ...((labels && labels[id]) || []), ...BIOME_WORDS[id]]) };
+      if (scoreRecord(record, prepared, BIOME_HINT_POINTS) > 0) hits.push(id);
+      if (hits.length === MAX_BIOME_HINTS) break;
+    }
+    return hits;
+  }
+
   return {
     // the core
     normalizeText: normalizeText,
@@ -354,5 +402,8 @@
     prepareSearchQuery: prepareSearchQuery,
     score: score,
     matches: matches,
+    // the biome hint
+    BIOME_WORDS: BIOME_WORDS,
+    biomeHintsFor: biomeHintsFor,
   };
 });

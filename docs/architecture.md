@@ -476,6 +476,12 @@ and with none by tier then name. Neither function may rebuild text haystacks
 or traverse `env.features` itself. The search field clears on Escape when it
 has text (an empty field lets Escape through).
 
+When the whole query names a terrain, `renderGrid()` adds a biome hint to the
+status bar (PD-129): `biomeHintIds()` asks `SearchIndex.biomeHintsFor()` (the
+biome's i18n labels plus `BIOME_WORDS`, whole words and forms only, at most
+two, never `universal`, never a biome already selected) and
+`applyBiomeHint()` swaps the search for that biome filter.
+
 ## Prep's compact "All Environments" toolbar
 
 The `#/prep` environment picker's search/Tier/counter row is a
