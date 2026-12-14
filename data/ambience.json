@@ -87,6 +87,10 @@
   "a": {
    "name": "Soundscapes & Ambience",
    "handle": "@soundscapesandambience"
+  },
+  "m": {
+   "name": "AMBIENT METHOD",
+   "handle": "@ambientmethod"
   }
  },
  "tracks": [
@@ -6391,6 +6395,155 @@
    "tags": [
     "cave",
     "dread"
+   ]
+  },
+  {
+   "id": "achtBG7PCwg",
+   "ch": "m",
+   "title": "Night Owl",
+   "min": 122,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "dxPgHs7CEQA",
+   "ch": "m",
+   "title": "Dark Spooky Forest at Night",
+   "min": 181,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "eerie"
+   ]
+  },
+  {
+   "id": "Ek-2vZVTHTc",
+   "ch": "m",
+   "title": "Wolves in a Dark Forest",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "tense"
+   ]
+  },
+  {
+   "id": "HF1R1sscn6E",
+   "ch": "m",
+   "title": "Spiders of Mirkwood",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "liRIR6W0-wM",
+   "ch": "m",
+   "title": "Forest Rain",
+   "min": 420,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "storm",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "_whuo9MgMxg",
+   "ch": "m",
+   "title": "Forest Stream",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "river",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "aCB92Ix6jQ4",
+   "ch": "m",
+   "title": "Hidden Forest Pond",
+   "min": 184,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "swamp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Ejwa-1Gu3K0",
+   "ch": "m",
+   "title": "Lantern Waste",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "forest",
+    "wonder"
+   ]
+  },
+  {
+   "id": "uwdzFa_ix2c",
+   "ch": "m",
+   "title": "Crystal Forest",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "forest",
+    "wonder"
+   ]
+  },
+  {
+   "id": "WmdmTPMOVlM",
+   "ch": "m",
+   "title": "Frogs at Night",
+   "min": 186,
+   "kind": "ambience",
+   "tags": [
+    "swamp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "5TtfzA1L2Qo",
+   "ch": "m",
+   "title": "Frogs in the Rain",
+   "min": 122,
+   "kind": "ambience",
+   "tags": [
+    "swamp",
+    "storm",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "b4Ukmju3qgc",
+   "ch": "m",
+   "title": "Dark Swamp",
+   "min": 183,
+   "kind": "ambience",
+   "tags": [
+    "swamp",
+    "eerie"
+   ]
+  },
+  {
+   "id": "5etBCW3EcoI",
+   "ch": "m",
+   "title": "The Swamps of Sadness",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "swamp",
+    "sorrowful"
    ]
   }
  ],
@@ -22396,6 +22549,196 @@
   {
    "id": "K4WUYnZCutU",
    "ch": "a",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bB5z7V7gkdA",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6lHpRpFZF_8",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AXX1mS2Od1M",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CiHn0Cw3ulw",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Z1guxLHgCUc",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "E65NvHjp7JQ",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "shmoEaxpgD8",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JRPUo6uWLSk",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_WWZIrpEzC8",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WMB-a3Mx08E",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kY8onjW4yw4",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WhA-P0EanHg",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SrTYa9KICts",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Q1A1kR05yXI",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "U1UaKqs1lPc",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CZg6U6hupWs",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1qtv9uF2kZc",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7yB8QTJIowQ",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wwYwMKufgCo",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "o-wOSF60pvU",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TedDU26pKyc",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NM4xaR678mM",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bxoRRobHtGM",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NX7Ybf5sg3Q",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "47Dssfjve0o",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "f5WlE-YfhFE",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "b0CXUqCf2Us",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uzi-M41-afY",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Qc_qVL9ukw8",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VxekRznPfTw",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ndSLkaHPN4Y",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KdWGoGoDZ5E",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mIPdDvRqs-8",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "aydYV2IYjuc",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YoOOzDca53w",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UD93NhQAJ_U",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "au9VZ2CaBYs",
+   "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BXEOjKPzj2c",
+   "ch": "m",
    "reason": "out of scope"
   }
  ]

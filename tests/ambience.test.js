@@ -224,3 +224,16 @@ test('the cave channel lists only caves, dungeons and crypts; its horror pieces 
   const lair = Ambience.candidates(data, envs.find(e => e.id === 'dripping-caverns'))[0];
   assert.equal(lair.tags[0], 'cave');
 });
+
+test('the forest channel lists only forests and swamps; its dark pieces reach only dark places', () => {
+  assert.equal(data.channels.m.handle, '@ambientmethod');
+  assert.ok(!data.channels.m.dark);
+  const m = data.tracks.filter(t => t.ch === 'm');
+  assert.ok(m.length >= 10);
+  assert.ok(m.every(t => ['forest', 'darkwood', 'swamp', 'fey'].some(x => t.tags.includes(x))), m.map(t => t.title).join(' | '));
+  assert.ok(Ambience.isHorror(m.find(t => t.title === 'Dark Swamp'), data));
+  const fey = Ambience.candidates(data, envs.find(e => e.id === 'court-of-cats'));
+  assert.ok(!fey.some(t => t.title === 'Dark Swamp' || t.title === 'Spiders of Mirkwood'));
+  const briar = Ambience.candidates(data, envs.find(e => e.id === 'briar-thicket'))[0];
+  assert.equal(briar.title, 'Wolves in a Dark Forest');
+});
