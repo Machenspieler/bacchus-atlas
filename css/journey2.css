@@ -1001,7 +1001,12 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
 .j2-overlay .j2-loc-star { fill: #f0cf8c; stroke: #5c3a06; stroke-width: calc(1.6px * var(--j2-inv, 1)); stroke-linejoin: round; }
 @keyframes j2-loc-pulse { 0%, 100% { fill-opacity: 0.22; } 50% { fill-opacity: 0.6; } }
 
-.j2-region-inspector.j2-locate { width: var(--j2-pop-w); outline: 0; animation: j2-locate-in 220ms var(--j2-ease, ease-out); }
+/* Every map panel opens the way Find Echo does (PD-126): a short fade and 4% grow, only when it goes from hidden to shown — switching hexes under an open
+ * inspector, or any re-render, replays nothing. `scale`, not `transform`: the placement code positions the panel with transform-free offsets and reads
+ * offsetWidth/Height, which a scale does not change. Closing stays instant. */
+.j2-region-inspector:not([hidden]) { animation: j2-locate-in 220ms var(--j2-ease, ease-out); }
+.j2[data-motion="static"] .j2-region-inspector { animation: none; }
+.j2-region-inspector.j2-locate { width: var(--j2-pop-w); outline: 0; }
 .j2-region-inspector.j2-locate:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 @keyframes j2-locate-in { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
 .j2-locate-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; justify-items: center; gap: var(--s-2); padding: var(--s-3); }
@@ -1055,7 +1060,7 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
   .j2:not([data-player]) .j2-region-inspector, .j2:not([data-player]) .j2-region-inspector.j2-sanctuary, .j2:not([data-player]) .j2-region-inspector.j2-locate { width: calc(100% - var(--j2-inset-left) - 2 * var(--s-3)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .j2-region-inspector.j2-locate { animation: none; }
+  .j2-region-inspector, .j2-region-inspector.j2-locate { animation: none; }
   .j2-overlay .j2-loc-origin.is-here, .j2-locate.is-done[data-kind="here"] .j2-cmp-core-glow { animation: none; }
   .j2-locate-out, .j2-cmp-core-glow, .j2-locate.is-done[data-kind="here"] .j2-cmp-needle { transition: none; }
 }
