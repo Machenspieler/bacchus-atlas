@@ -128,18 +128,33 @@ test('horror is opt-in: a dark recording or a dark channel only reaches a dark e
   assert.ok(Ambience.candidates(data, vampires).some(t => t.ch === 'w'), 'a dark place still gets dark ambient');
 });
 
-test('a river opens on a river recording of the nature channel, never on a haunted oil rig or a negotiation', () => {
+test('a raging river opens on rapids, never on a haunted oil rig or a negotiation', () => {
   const river = envs.find(e => e.id === 'raging-river');
   assert.equal(data.environments['raging-river'][0], 'river');
   const list = Ambience.candidates(data, river);
   assert.ok(list.length >= 3);
-  assert.equal(list[0].ch, 'g');
-  assert.ok(list[0].tags.includes('river'), list[0].title);
+  assert.equal(list[0].ch, 'n');
+  assert.match(list[0].title, /Rapids|Rushing/);
+  assert.ok(list.slice(0, 3).every(t => t.tags[0] === 'river' && t.tags.includes('tense')), list.map(t => t.title).join(' | '));
   ['orphanmaker-river', 'lucent-river-rapids', 'divert-the-river'].forEach(id => {
     const first = Ambience.candidates(data, envs.find(e => e.id === id))[0];
     assert.ok(first.tags.includes('river'), id + ': ' + first.title);
   });
   assert.ok(!list.some(t => /Oil Rig|Negotiations|Tavern|Styx/.test(t.title)));
+});
+
+test('the river channel lists only a few hand-picked rivers; a calm river scene never gets the roaring ones', () => {
+  assert.equal(data.channels.n.handle, '@RelaxingWhiteNoise');
+  assert.ok(!data.channels.n.dark);
+  const n = data.tracks.filter(t => t.ch === 'n');
+  assert.ok(n.length >= 10 && n.length <= 30);
+  assert.ok(n.every(t => t.kind === 'ambience' && t.tags.includes('river')));
+  assert.ok(data.skipped.filter(s => s.ch === 'n').every(s => s.reason === 'out of scope'));
+  const calm = { id: 'calm-test', biomes: [] };
+  const fake = Object.assign({}, data, { environments: Object.assign({}, data.environments, { 'calm-test': ['river', 'peaceful'] }) });
+  const list = Ambience.candidates(fake, calm);
+  assert.ok(list.length >= 3);
+  assert.ok(!list.some(t => t.tags.includes('tense')), list.map(t => t.title).join(' | '));
 });
 
 test('the nature channel lists only nature soundscapes; its horror is opt-in by tag, the channel is not dark', () => {
@@ -168,4 +183,11 @@ test('the place must agree: tracks of another place only top a thin list up to t
   assert.deepEqual(Ambience.candidates(fake, env).map(t => t.title), ['Waves', 'Tense Talks'], 'top-up keeps the right place first');
   for (let i = 0; i < 3; i++) tracks.push({ id: 'c' + i + 'cccccccccc'.slice(0, 9), ch: 'b', title: 'Sea ' + i, min: 60, kind: 'music', tags: ['sea'] });
   assert.ok(!Ambience.candidates(fake, env).some(t => t.title === 'Tense Talks'), 'with three of the right place, the wrong place is dropped');
+});
+
+test('a long recording shows whole hours, a short one minutes', () => {
+  const t = key => ({ ambience_hours: '{n} h', ambience_minutes: '{n} min' })[key];
+  assert.equal(Ambience.lengthLabel(60, t), '60 min');
+  assert.equal(Ambience.lengthLabel(175, t), '3 h');
+  assert.equal(Ambience.lengthLabel(601, t), '10 h');
 });

@@ -7393,7 +7393,7 @@ function mountAmbience(host, env) {
     if (!list.length) return;
     const best = list[0];
     const channelName = track => (data.channels[track.ch] || {}).name || '';
-    const trackMeta = track => [channelName(track), t('ambience_minutes').replace('{n}', track.min), t('ambience_kind_' + track.kind)].filter(Boolean).join(' · ');
+    const trackMeta = track => [channelName(track), Ambience.lengthLabel(track.min, t), t('ambience_kind_' + track.kind)].filter(Boolean).join(' · ');
     const openAttrs = 'target="_blank" rel="noopener noreferrer"';
     const rows = list.map(track => `
       <li><a class="ambience-item" href="${escapeAttr(Ambience.youtubeUrl(track))}" ${openAttrs}>

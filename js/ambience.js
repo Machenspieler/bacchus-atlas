@@ -146,10 +146,16 @@
     return pool[Math.min(pool.length - 1, Math.floor((rng || Math.random)() * pool.length))];
   }
 
+  /** A recording's length for the list: minutes up to an hour and a half, whole hours beyond ("175" -> "3 h", "601" -> "10 h"). */
+  function lengthLabel(min, t) {
+    if (min >= 90) return t('ambience_hours').replace('{n}', String(Math.round(min / 60)));
+    return t('ambience_minutes').replace('{n}', String(min));
+  }
+
   function youtubeUrl(track) {
     return 'https://www.youtube.com/watch?v=' + encodeURIComponent(track.id);
   }
 
   return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
-    envTags: envTags, clashes: clashes, isHorror: isHorror, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl };
+    envTags: envTags, clashes: clashes, isHorror: isHorror, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl, lengthLabel: lengthLabel };
 });

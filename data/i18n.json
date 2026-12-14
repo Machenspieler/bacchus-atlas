@@ -36,6 +36,7 @@
     "ambience_kind_song": "with vocals",
 
     "ambience_minutes": "{n} min",
+    "ambience_hours": "{n} h",
     "impulses_label": "Impulses",
     "adversaries_label": "Potential Adversaries",
     "adversaries_hint": "Adversary names open a prepared encounter",
@@ -1328,6 +1329,7 @@
     "ambience_kind_song": "с вокалом",
 
     "ambience_minutes": "{n} мин",
+    "ambience_hours": "{n} ч",
     "impulses_label": "Импульсы",
     "adversaries_label": "Потенциальные Противники",
     "adversaries_hint": "Имена противников открывают подготовленное столкновение",
