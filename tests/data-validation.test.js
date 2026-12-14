@@ -433,6 +433,21 @@ test('«Очень Близкая» in Russian environment text fails; «Бли�
   assert.deepEqual(paths, ['$.environments[0].features[0].description.ru', '$.environments[0].impulses.ru[0]']);
 });
 
+/* Far is «Далёкая дистанция»; «Дальняя дистанция» fails, «дальние атаки» / «Дальнобойный» are not ranges. */
+test('«Дальней дистанции» in Russian environment text fails; «Далёкой», ranged attacks and «дальнейший» pass', () => {
+  const result = validateRepositoryData(buildFixture({
+    environments: v => {
+      v.environments[0].features = [
+        { type: 'passive', name: bi('A', 'А'), description: bi('Within Far range.', 'В пределах Очень Дальней дистанции.') },
+        { type: 'passive', name: bi('B', 'Б'), description: bi('Ranged attacks within Far range.', 'Дальние атаки в пределах Далёкой дистанции; Дальнобойные бойцы; дальнейший путь.') },
+        { type: 'passive', name: bi('C', 'В'), description: bi('Pushed to Far range.', 'Отброшены на Дальнюю дистанцию.') },
+      ];
+    },
+  }));
+  const paths = errorsOf(result).filter(d => /Далёкая дистанция/.test(d.message)).map(d => d.path).sort();
+  assert.deepEqual(paths, ['$.environments[0].features[0].description.ru', '$.environments[0].features[2].description.ru']);
+});
+
 /* ---------------- 12: unknown featured adversary reference ---------------- */
 
 test('unknown featured adversary reference fails', () => {

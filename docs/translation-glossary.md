@@ -165,7 +165,7 @@ core-book (not homebrew).
 Environment text, settled by the 2026-10-27 proofreading pass:
 
 - **Range in a sentence** takes «на» or «в пределах»: «на Средней
-  дистанции», «в пределах Дальней дистанции»; never «в Средней дистанции».
+  дистанции», «в пределах Далёкой дистанции»; never «в Средней дистанции».
   (The range enums above — «Средне», «Далеко» — are the card labels, not
   sentence wording.)
 - **Very Close is «Близкая дистанция», never «Очень Близкая»** (owner
@@ -176,6 +176,14 @@ Environment text, settled by the 2026-10-27 proofreading pass:
   `scripts/validate-data.js` fails any Russian environment text with
   «Очень Близк…». The range name is capitalised, the noun is not
   («Близкой дистанции»).
+- **Far is «Далёкая дистанция», never «Дальняя»** (owner decision
+  2026-12-14, same source; the site writes «Далекой», we keep the «ё»):
+  «на Далёкой дистанции», «в пределах Очень Далёкой дистанции», «со Средней
+  до Далёкой», «(Близкое, Среднее или Далёкое)». 136 range uses changed in
+  environments and adversaries; `validate-data` fails «Дальн… дистанция» in
+  environment text.
+  Not ranges, left alone: «дальние атаки» (ranged attacks),
+  «Дальнобойный», «дальнейший», «Дальний берег», «на дальней стороне».
 - **Items named in an environment** use the Russian name and property
   wording from `data/items.json` («Ботинки Хождения по Воде», «Камень
   Облика»), not a fresh translation — see

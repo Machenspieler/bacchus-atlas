@@ -351,8 +351,12 @@ function warnStraightQuotes(node, jsonPath, reporter, idLabel) {
 
 /* Range names follow daggerheart.ru/rule/range (docs/translation-glossary.md): Very Close is «Близко» /
  * «Близкая дистанция», Close «Средне» / «Средняя». «Очень Близкая» is not a range; it reads one step too
- * close and was written 92 times before this check. Every *.ru string except the raw import text. */
-const RU_VERY_CLOSE_CALQUE = /[Оо]чень\s+[Бб]лизк/;
+ * close and was written 92 times before this check. Far is «Далёкая дистанция» (owner's ё; the site writes
+ * «Далекой»), never «Дальняя» (136 before the switch). Every *.ru string except the raw import text. */
+const RU_RANGE_SLIPS = [
+  [/[Оо]чень\s+[Бб]лизк/, '«Очень Близк…»; Very Close is «Близкая дистанция»'],
+  [/[Дд]альн(?:ей|юю|яя|ее)\s+дистанц/, '«Дальн… дистанция»; Far is «Далёкая дистанция»'],
+];
 function checkRuRangeNames(node, jsonPath, reporter, idLabel) {
   if (!isPlainObject(node) && !Array.isArray(node)) return;
   for (const [k, v] of Object.entries(node)) {
@@ -361,7 +365,10 @@ function checkRuRangeNames(node, jsonPath, reporter, idLabel) {
     if (k === 'ru' && !Array.isArray(node)) {
       const values = typeof v === 'string' ? [[p, v]] : Array.isArray(v) ? v.map((x, i) => [`${p}[${i}]`, x]) : [];
       for (const [vp, text] of values) {
-        if (typeof text === 'string' && RU_VERY_CLOSE_CALQUE.test(text)) reporter.error(vp, `Environment "${idLabel}" Russian text says «Очень Близк…»; Very Close is «Близкая дистанция» (daggerheart.ru/rule/range).`, idLabel);
+        if (typeof text !== 'string') continue;
+        for (const [re, what] of RU_RANGE_SLIPS) {
+          if (re.test(text)) reporter.error(vp, `Environment "${idLabel}" Russian text says ${what} (daggerheart.ru/rule/range).`, idLabel);
+        }
       }
     } else if (v && typeof v === 'object') checkRuRangeNames(v, p, reporter, idLabel);
   }

@@ -342,7 +342,7 @@
           },
           "description": {
             "en": "Countdown (4). When the party enters the scene at night time, the moon shines down on the temple and empowers 1d4 adversaries. While Empowered, these adversaries can disappear into a shadow and reappear in another one within Far range.",
-            "ru": "Отсчёт (4). Когда отряд входит в сцену ночью, луна освещает храм и усиливает 1d4 противников. Пока противники усилены, они могут исчезать в тени и появляться в другой тени на Дальней дистанции."
+            "ru": "Отсчёт (4). Когда отряд входит в сцену ночью, луна освещает храм и усиливает 1d4 противников. Пока противники усилены, они могут исчезать в тени и появляться в другой тени на Далёкой дистанции."
           },
           "prompt": {
             "en": "Is there a way to stop the moon from empowering these adversaries? Are they weakened during the day as a result?",
@@ -549,7 +549,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon an invisible listening device that appears in Far range of the party. It observes them for 10 minutes before disappearing. The information about their appearance, location and direction is relayed to a story NPC.",
-            "ru": "Потратьте Страх, чтобы призвать невидимое подслушивающее устройство, появляющееся на Дальней дистанции от отряда. Оно наблюдает за ними 10 минут, прежде чем исчезнуть. Информация об их внешности, местоположении и направлении передаётся сюжетному НИП."
+            "ru": "Потратьте Страх, чтобы призвать невидимое подслушивающее устройство, появляющееся на Далёкой дистанции от отряда. Оно наблюдает за ними 10 минут, прежде чем исчезнуть. Информация об их внешности, местоположении и направлении передаётся сюжетному НИП."
           },
           "prompt": {
             "en": "Who is spying on the party? What are their intentions?",
@@ -693,7 +693,7 @@
           },
           "description": {
             "en": "Spend a Fear to choose a group of Adversaries that appear at Far range to attack the party.",
-            "ru": "Потратьте Страх, чтобы выбрать группу противников, появляющихся на Дальней дистанции для атаки на отряд."
+            "ru": "Потратьте Страх, чтобы выбрать группу противников, появляющихся на Далёкой дистанции для атаки на отряд."
           },
           "prompt": {
             "en": "Are they animals that have made this place a home? Is something lurking in the dungeon, only just now let out?",
@@ -894,7 +894,7 @@
           },
           "description": {
             "en": "Pick two or more potential adversaries. They are fighting each other a Far or Very Far distance away. The victors might then turn on the PCs.",
-            "ru": "Выберите двух или более потенциальных противников. Они сражаются друг с другом на Дальней или Очень Дальней дистанции. Победители затем могут обратиться против персонажей."
+            "ru": "Выберите двух или более потенциальных противников. Они сражаются друг с другом на Далёкой или Очень Далёкой дистанции. Победители затем могут обратиться против персонажей."
           },
           "prompt": {
             "en": "What are they fighting over? Could the PCs appeal to any of them?",
@@ -909,7 +909,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Blighted Phantom Gorillapus drawn to the echoes of violence and discord. They appear within Far range of a chosen PC and immediately take the spotlight.",
-            "ru": "Потратьте Страх, чтобы призвать Порченого Призрачного Гориллапуса, привлечённого отголосками насилия и раздора. Он появляется в пределах Дальней дистанции от выбранного персонажа и немедленно получает Активацию."
+            "ru": "Потратьте Страх, чтобы призвать Порченого Призрачного Гориллапуса, привлечённого отголосками насилия и раздора. Он появляется в пределах Далёкой дистанции от выбранного персонажа и немедленно получает Активацию."
           },
           "prompt": {
             "en": "Does it approach, or move away? What does it want?",
@@ -2022,7 +2022,7 @@
           },
           "description": {
             "en": "Start a Dynamic Consequence Countdown (Loop d20) as soon as the players enter the realm. If the party has somehow found themselves on the good side of the Prince of Hounds, they are invited to take part in the hunt. If not, or if they refuse to join the hunt, they are the hunted. The hunt includes the Prince of Hounds, multiple Fey Hound Packs, and a group of Moon Knights riding spectral mounts. If the party is with the hunt, they find it a tough go, but stimulating. The Prince will loan them steeds to ride. Challenges include: Keeping up with the hounds (group Instinct or Presence Roll). Take flight! (chase a flying white stag; group Strength or Agility Roll 17 to hang on, ranged attackers get one shot at Far range with disadvantage). The End (the stag is cornered, Prince loans legendary spear, difficulty 18 throw to finish it). If the party is the quarry of the hunt, they are expected to flee and only stand and fight after a merry chase, facing the Prince, Moon Knights, Fey Hound Packs, Pixie Knights. Challenges include Strafing run, Look Up!, Not a Safe Place, Cornered!, and possible Death (resurrection with amnesia, rescuable).",
-            "ru": "Начните Динамический Отсчёт Последствий (Цикл d20), как только игроки войдут в это царство. Если группа каким-то образом оказалась на хорошей стороне у Принца Псов, их приглашают принять участие в охоте. Если нет, или если они отказываются присоединиться к охоте, они сами становятся дичью. В охоту входят Принц Псов, несколько Свор Фейских Гончих и группа Лунных Рыцарей, скачущих на призрачных скакунах. Если группа участвует в охоте вместе со всеми, она находит это трудным, но воодушевляющим занятием. Принц одолжит им скакунов. Испытания включают: Не отставать от гончих (групповой бросок Инстинкта или Влияния). В полёт! (погоня за летящим белым оленем; групповой бросок Силы или Проворности 17, чтобы удержаться, дальнобойные бойцы получают один выстрел на Дальней дистанции с помехой). Конец (олень загнан в угол, Принц одалживает легендарное копьё, бросок сложности 18, чтобы прикончить его). Если группа сама является дичью охоты, от неё ожидается, что она будет спасаться бегством и встанет на бой лишь после весёлой погони, столкнувшись с Принцем, Лунными Рыцарями, Сворами Фейских Гончих, Рыцарями Пикси. Испытания включают Обстрел с Флангов, Смотри Вверх!, Небезопасное Место, В Загоне! и возможную Смерть (воскрешение с амнезией, персонажа можно спасти)."
+            "ru": "Начните Динамический Отсчёт Последствий (Цикл d20), как только игроки войдут в это царство. Если группа каким-то образом оказалась на хорошей стороне у Принца Псов, их приглашают принять участие в охоте. Если нет, или если они отказываются присоединиться к охоте, они сами становятся дичью. В охоту входят Принц Псов, несколько Свор Фейских Гончих и группа Лунных Рыцарей, скачущих на призрачных скакунах. Если группа участвует в охоте вместе со всеми, она находит это трудным, но воодушевляющим занятием. Принц одолжит им скакунов. Испытания включают: Не отставать от гончих (групповой бросок Инстинкта или Влияния). В полёт! (погоня за летящим белым оленем; групповой бросок Силы или Проворности 17, чтобы удержаться, дальнобойные бойцы получают один выстрел на Далёкой дистанции с помехой). Конец (олень загнан в угол, Принц одалживает легендарное копьё, бросок сложности 18, чтобы прикончить его). Если группа сама является дичью охоты, от неё ожидается, что она будет спасаться бегством и встанет на бой лишь после весёлой погони, столкнувшись с Принцем, Лунными Рыцарями, Сворами Фейских Гончих, Рыцарями Пикси. Испытания включают Обстрел с Флангов, Смотри Вверх!, Небезопасное Место, В Загоне! и возможную Смерть (воскрешение с амнезией, персонажа можно спасти)."
           },
           "prompt": {
             "en": "What boon do you want of the Prince?",
@@ -2163,7 +2163,7 @@
           },
           "description": {
             "en": "Spectral forms float across the moor a far distance away. They ignore the PCs unless approached. If the PCs are respectful, the specters whisper a secret pertinent to their adventures. Very good roleplay nets the PCs a Hope apiece. Disrespect curses the PCs with a d8 for their Hope die until they succeed with Hope or take a rest. In either case the procession vanishes into the mist.",
-            "ru": "Призрачные фигуры плывут через пустошь на дальней дистанции. Они не обращают внимания на персонажей, пока к ним не приблизятся. Если персонажи проявляют уважение, призраки шепчут тайну, важную для их приключений. Очень хорошая ролевая игра приносит персонажам по одной Надежде каждому. Неуважение проклинает персонажей d8 вместо кости Надежды, пока они не преуспеют с Надеждой или не отдохнут. В любом случае шествие исчезает в тумане."
+            "ru": "Призрачные фигуры плывут через пустошь на Далёкой дистанции. Они не обращают внимания на персонажей, пока к ним не приблизятся. Если персонажи проявляют уважение, призраки шепчут тайну, важную для их приключений. Очень хорошая ролевая игра приносит персонажам по одной Надежде каждому. Неуважение проклинает персонажей d8 вместо кости Надежды, пока они не преуспеют с Надеждой или не отдохнут. В любом случае шествие исчезает в тумане."
           },
           "prompt": {
             "en": "What about a specter reminds you of yourself? Is this your doom?",
@@ -5447,7 +5447,7 @@
           },
           "description": {
             "en": "Countdown (Loop 2d8). When the alarm is raised, all PCs must mark a Stress. Activate the countdown, which ticks down each time a PC rolls with Fear. Each time it triggers, roll a d4 to determine what reinforcements arrive within Very Far range.\n1. A Vault Guardian Sentinel and Vault Guardian Gaoler\n2. Two Vault Guardian Turrets\n3. Two Watchers\n4. A Zaxian",
-            "ru": "Отсчёт (Цикл 2d8). Когда поднята тревога, все персонажи должны отметить Стресс. Активируйте отсчёт, который уменьшается каждый раз, когда персонаж выбрасывает результат со Страхом. Каждый раз, когда он срабатывает, бросьте d4, чтобы определить, какое подкрепление прибывает в пределах Очень Дальней дистанции.\n1. Страж Хранилища-Дозорный и Страж Хранилища-Тюремщик\n2. Два Стража Хранилища-Турели\n3. Два Наблюдателя\n4. Заксианец"
+            "ru": "Отсчёт (Цикл 2d8). Когда поднята тревога, все персонажи должны отметить Стресс. Активируйте отсчёт, который уменьшается каждый раз, когда персонаж выбрасывает результат со Страхом. Каждый раз, когда он срабатывает, бросьте d4, чтобы определить, какое подкрепление прибывает в пределах Очень Далёкой дистанции.\n1. Страж Хранилища-Дозорный и Страж Хранилища-Тюремщик\n2. Два Стража Хранилища-Турели\n3. Два Наблюдателя\n4. Заксианец"
           },
           "prompt": {
             "en": "Will the PCs fight or flee? Which witnesses can describe their appearances?",
@@ -5650,7 +5650,7 @@
           },
           "description": {
             "en": "Attack rolls made against targets at Far range or further have disadvantage.",
-            "ru": "Броски атаки по целям на Дальней дистанции и дальше совершаются с помехой."
+            "ru": "Броски атаки по целям на Далёкой дистанции и дальше совершаются с помехой."
           },
           "prompt": {
             "en": "Are there regions of solid cloud that provide cover?",
@@ -6373,7 +6373,7 @@
           },
           "description": {
             "en": "Gravity is weaker. PCs have advantage on Agility Rolls to jump and disadvantage on Agility Rolls to move to Far and Very Far range.",
-            "ru": "Гравитация здесь слабее. Персонажи получают преимущество на броски Проворности для прыжков и помеху на броски Проворности для перемещения на Дальнюю и Очень Дальнюю дистанцию."
+            "ru": "Гравитация здесь слабее. Персонажи получают преимущество на броски Проворности для прыжков и помеху на броски Проворности для перемещения на Далёкую и Очень Далёкую дистанцию."
           },
           "prompt": {
             "en": "How does this affect movement of animals, and growth of plants?",
@@ -6388,7 +6388,7 @@
           },
           "description": {
             "en": "Countdown (Loop 6). Spend a Fear to activate the countdown as a storm brews on the horizon. When it triggers, all PCs must make a Strength Reaction Roll. Targets who fail take 4d8+5 direct physical damage as they are carried into the air and flung to Very Far range.",
-            "ru": "Отсчёт (Цикл 6). Потратьте Страх, чтобы активировать отсчёт, пока на горизонте нарастает буря. Когда он срабатывает, все персонажи должны совершить Бросок Реакции на Силу. Провалившие получают 4d8+5 прямого физического урона, будучи поднятыми в воздух и отброшенными на Очень Дальнюю дистанцию."
+            "ru": "Отсчёт (Цикл 6). Потратьте Страх, чтобы активировать отсчёт, пока на горизонте нарастает буря. Когда он срабатывает, все персонажи должны совершить Бросок Реакции на Силу. Провалившие получают 4d8+5 прямого физического урона, будучи поднятыми в воздух и отброшенными на Очень Далёкую дистанцию."
           },
           "prompt": {
             "en": "What structures might locals use for shelter? How do dust storms affect plant life?",
@@ -6511,7 +6511,7 @@
           },
           "description": {
             "en": "Spend a Fear and choose three targets within Far range. Targets must succeed on an Agility Reaction Roll or take 2d8+12 magic damage.",
-            "ru": "Потратьте Страх и выберите три цели в пределах Дальней дистанции. Цели должны преуспеть в Броске Реакции на Проворность, иначе получают 2d8+12 магического урона."
+            "ru": "Потратьте Страх и выберите три цели в пределах Далёкой дистанции. Цели должны преуспеть в Броске Реакции на Проворность, иначе получают 2d8+12 магического урона."
           },
           "prompt": {
             "en": "What signs of damage does the ship show?",
@@ -6982,7 +6982,7 @@
           },
           "description": {
             "en": "Spend a Fear to dust an area within Far range in noxious pollen. Each target in that area must succeed on a Strength or Instinct Reaction Roll or take 1d6+3 magic damage and become Vulnerable until the end of the scene.",
-            "ru": "Потратьте Страх, чтобы осыпать область в пределах Дальней дистанции ядовитой пыльцой. Каждая цель в этой области должна преуспеть в Броске Реакции на Силу или Инстинкт, иначе получает 1d6+3 магического урона и становится Уязвимой до конца сцены."
+            "ru": "Потратьте Страх, чтобы осыпать область в пределах Далёкой дистанции ядовитой пыльцой. Каждая цель в этой области должна преуспеть в Броске Реакции на Силу или Инстинкт, иначе получает 1d6+3 магического урона и становится Уязвимой до конца сцены."
           },
           "prompt": {
             "en": "How can you tell the plants that emit this pollen are carnivorous? What nightmares or dreamscapes does the pollen’s scent conjure?",
@@ -7086,7 +7086,7 @@
           },
           "description": {
             "en": "Spend a Fear to fill an area within Far range with a low-lying ectoplasmic fog that seeps up through the soggy earth. When a PC rolls with Fear while in the miasma, they must mark a Stress.",
-            "ru": "Потратьте Страх, чтобы заполнить область в пределах Дальней дистанции низко стелющимся эктоплазменным туманом, поднимающимся сквозь влажную землю. Когда персонаж выбрасывает результат со Страхом, находясь в миазмах, он должен отметить Стресс."
+            "ru": "Потратьте Страх, чтобы заполнить область в пределах Далёкой дистанции низко стелющимся эктоплазменным туманом, поднимающимся сквозь влажную землю. Когда персонаж выбрасывает результат со Страхом, находясь в миазмах, он должен отметить Стресс."
           },
           "prompt": {
             "en": "What horrors do the PCs see in the fog? What disorienting smell does the miasma emit?",
@@ -7334,7 +7334,7 @@
           },
           "description": {
             "en": "When there are no adversaries in the scene, summon a wave of adversaries at Far range from the Charge. Each wave comprises two Tier 1 Minions for each PC in the scene.",
-            "ru": "Когда в сцене не остаётся противников, призовите волну противников на Дальней дистанции от Подопечного. Каждая волна состоит из двух Приспешников 1 ранга на каждого персонажа в сцене."
+            "ru": "Когда в сцене не остаётся противников, призовите волну противников на Далёкой дистанции от Подопечного. Каждая волна состоит из двух Приспешников 1 ранга на каждого персонажа в сцене."
           },
           "prompt": {
             "en": "Where do these adversaries come from? Who leads them from the shadows?",
@@ -7731,7 +7731,7 @@
           },
           "description": {
             "en": "When the party enters a new area of the dungeon, you can spend a Fear to summon 1d4 adversaries at or below the party’s tier within Far range and roll a d6. On a result of 1 or 2, the PCs notice warning signs and can prepare for the encounter; the first PC to make an action roll gains advantage on it. On a result of 3 or 4, the combat occurs as usual. On a result of 5 or 6, the adversaries get the drop on the PCs and immediately take the spotlight, and you gain a Fear.",
-            "ru": "Когда отряд входит в новую область подземелья, вы можете потратить Страх, чтобы призвать 1d4 противников ранга отряда или ниже в пределах Дальней дистанции, а затем бросьте d6. При результате 1 или 2 персонажи замечают предупреждающие знаки и могут подготовиться к встрече; первый персонаж, совершающий бросок действия, получает преимущество. При результате 3 или 4 бой проходит как обычно. При результате 5 или 6 противники застают персонажей врасплох и немедленно получают Активацию, а вы получаете Страх."
+            "ru": "Когда отряд входит в новую область подземелья, вы можете потратить Страх, чтобы призвать 1d4 противников ранга отряда или ниже в пределах Далёкой дистанции, а затем бросьте d6. При результате 1 или 2 персонажи замечают предупреждающие знаки и могут подготовиться к встрече; первый персонаж, совершающий бросок действия, получает преимущество. При результате 3 или 4 бой проходит как обычно. При результате 5 или 6 противники застают персонажей врасплох и немедленно получают Активацию, а вы получаете Страх."
           },
           "prompt": {
             "en": "How did these creatures come to be here? What were they doing when the PCs encountered them?",
@@ -8962,7 +8962,7 @@
           },
           "description": {
             "en": "Spend a Fear to reveal the living battery of the Megastorm. Summon a Storm Giant or Greater Water Elemental within Far range of a PC, then immediately spotlight them. Until this adversary is defeated, the “Stormfront” countdown doesn’t tick down. When this adversary is defeated, the Megastorm ends.",
-            "ru": "Потратьте Страх, чтобы раскрыть живую батарею Мегашторма. Призовите Штормового Великана или Великого Водного Элементаля в пределах Дальней дистанции от персонажа, затем немедленно дайте ему Активацию. Пока этот противник не побеждён, отсчёт «Фронт Бури» не уменьшается. Когда этот противник побеждён, Мегашторм заканчивается."
+            "ru": "Потратьте Страх, чтобы раскрыть живую батарею Мегашторма. Призовите Штормового Великана или Великого Водного Элементаля в пределах Далёкой дистанции от персонажа, затем немедленно дайте ему Активацию. Пока этот противник не побеждён, отсчёт «Фронт Бури» не уменьшается. Когда этот противник побеждён, Мегашторм заканчивается."
           },
           "prompt": {
             "en": "Did this creature conjure the storm for their own purposes, or do they serve an even greater entity? Why did they designate this place for destruction?",
@@ -9188,7 +9188,7 @@
           },
           "description": {
             "en": "When a PC attempts to cheat at a game in the casino and fails, they must mark a Stress as they activate the casino’s mechanical security detail. Gain a Fear and summon one Vault Guardian Gaoler and Turret for each PC, plus a Vault Guardian Sentinel. All adversaries appear within Far range of the PCs, and the Vault Guardian Sentinel immediately takes the spotlight.",
-            "ru": "Когда персонаж пытается смошенничать в игре в казино и терпит неудачу, он должен отметить Стресс, активируя механический отряд охраны казино. Получите Страх и призовите по одному Стражу Хранилища-Тюремщику и Стражу Хранилища-Турели на каждого персонажа, плюс одного Стража Хранилища-Дозорного. Все противники появляются в пределах Дальней дистанции от персонажей, и Страж Хранилища-Дозорный немедленно получает Активацию."
+            "ru": "Когда персонаж пытается смошенничать в игре в казино и терпит неудачу, он должен отметить Стресс, активируя механический отряд охраны казино. Получите Страх и призовите по одному Стражу Хранилища-Тюремщику и Стражу Хранилища-Турели на каждого персонажа, плюс одного Стража Хранилища-Дозорного. Все противники появляются в пределах Далёкой дистанции от персонажей, и Страж Хранилища-Дозорный немедленно получает Активацию."
           },
           "prompt": {
             "en": "Who built these machines? Why are they preferable to living beings?",
@@ -9281,7 +9281,7 @@
           },
           "description": {
             "en": "Spend a Fear to have the ground erupt at a point of your choice, spewing lava into the air and spreading it along the ground. All targets within Very Close range of that point lose a Hope and take 3d8+3 physical damage. The area within Very Close range of the eruption point becomes lava until the end of the scene. A creature who moves into or through the lava takes 3d8+3 physical damage. Until the end of the scene, you can spend a Fear to expand the lava area by one step (such as Very Close to Close or Close to Far).",
-            "ru": "Потратьте Страх, чтобы земля извергалась в выбранной вами точке, выбрасывая лаву в воздух и растекаясь по земле. Все цели в пределах Близкой дистанции от этой точки теряют Надежду и получают 3d8+3 физического урона. Область в пределах Близкой дистанции от точки извержения становится лавой до конца сцены. Существо, перемещающееся в лаву или через неё, получает 3d8+3 физического урона. До конца сцены вы можете потратить Страх, чтобы расширить область лавы на один шаг (например, с Близкой до Средней или со Средней до Дальней)."
+            "ru": "Потратьте Страх, чтобы земля извергалась в выбранной вами точке, выбрасывая лаву в воздух и растекаясь по земле. Все цели в пределах Близкой дистанции от этой точки теряют Надежду и получают 3d8+3 физического урона. Область в пределах Близкой дистанции от точки извержения становится лавой до конца сцены. Существо, перемещающееся в лаву или через неё, получает 3d8+3 физического урона. До конца сцены вы можете потратить Страх, чтобы расширить область лавы на один шаг (например, с Близкой до Средней или со Средней до Далёкой)."
           },
           "prompt": {
             "en": "What makes the lava seem alive? How can the PCs predict its behavior?",
@@ -9296,7 +9296,7 @@
           },
           "description": {
             "en": "Spend a Fear to open a fissure that belches out toxic gas at a point of your choice, creating a cloud that blankets everything within Far range. While inside the cloud, a PC must track their air supply with an Air Supply Countdown. Its starting value is equal to 3 + their tier, and it ticks down when they take an action. If a PC fails an action roll or rolls with Fear, you can use a GM move to tick down their countdown an additional time. If the roll is a failure with Fear, you can tick it down twice instead. Once the countdown ends, a PC must mark a Stress whenever they take an action within the gas until they escape the cloud.",
-            "ru": "Потратьте Страх, чтобы открыть трещину, извергающую токсичный газ в выбранной вами точке, создавая облако, накрывающее всё в пределах Дальней дистанции. Находясь внутри облака, персонаж должен отслеживать свой запас воздуха Отсчётом Запаса Воздуха. Его начальное значение равно 3 плюс его ранг, и оно уменьшается, когда персонаж совершает действие. Если персонаж проваливает бросок действия или выбрасывает результат со Страхом, вы можете использовать ход Мастера, чтобы дополнительно уменьшить его отсчёт. Если результат — неудача со Страхом, вы можете уменьшить его дважды. Как только отсчёт завершается, персонаж должен отмечать Стресс каждый раз, когда совершает действие внутри газа, пока не выберется из облака."
+            "ru": "Потратьте Страх, чтобы открыть трещину, извергающую токсичный газ в выбранной вами точке, создавая облако, накрывающее всё в пределах Далёкой дистанции. Находясь внутри облака, персонаж должен отслеживать свой запас воздуха Отсчётом Запаса Воздуха. Его начальное значение равно 3 плюс его ранг, и оно уменьшается, когда персонаж совершает действие. Если персонаж проваливает бросок действия или выбрасывает результат со Страхом, вы можете использовать ход Мастера, чтобы дополнительно уменьшить его отсчёт. Если результат — неудача со Страхом, вы можете уменьшить его дважды. Как только отсчёт завершается, персонаж должен отмечать Стресс каждый раз, когда совершает действие внутри газа, пока не выберется из облака."
           },
           "prompt": {
             "en": "What signs do you see to indicate the presence of toxic gas? What taste lingers in the mouths of the PCs who inhale the gas?",
@@ -10044,7 +10044,7 @@
           },
           "description": {
             "en": "Countdown (Loop 1d6). Activate the countdown when the PCs enter the Mound. When it triggers, one of the following effects takes place, affecting all creatures in the scene (adversaries make their standard reaction rolls). Howling Gale. All creatures must succeed on a Strength Reaction Roll or be pushed up to Far distance in a random direction. Divine Blessing. All creatures have a +1 bonus to action rolls until they mark a HP. Polymorph Burst. All creatures must succeed on a Presence Reaction Roll or be turned into a random animal until the scene ends. Universal Balance. Until the end of the scene, all attack rolls in the area deal the average amount of damage the die would roll. Time Warp. Roll a d6. On an even roll, each minute that passes in the Mound is 1 hour outside it. On an odd roll, each minute that passes is 1 second outside it.",
-            "ru": "Отсчёт (Цикл 1d6). Активируйте отсчёт, когда персонажи входят в Термитник. Когда он срабатывает, происходит один из следующих эффектов, затрагивающий всех существ в сцене (противники совершают свои стандартные броски реакции). Воющий шквал. Все существа должны преуспеть в Броске Реакции на Силу, иначе их отбросит на Дальнюю дистанцию в случайном направлении. Божественное благословение. Все существа получают бонус +1 к броскам действия, пока не отметят Рану. Всплеск полиморфа. Все существа должны преуспеть в Броске Реакции на Влияние, иначе превратятся в случайное животное до конца сцены. Вселенское равновесие. До конца сцены все броски атаки в этой области наносят средний урон, который мог бы выпасть на кубике. Искажение времени. Бросьте d6. При чётном результате каждая минута, проходящая в Термитнике, равна 1 часу снаружи. При нечётном каждая минута равна 1 секунде снаружи."
+            "ru": "Отсчёт (Цикл 1d6). Активируйте отсчёт, когда персонажи входят в Термитник. Когда он срабатывает, происходит один из следующих эффектов, затрагивающий всех существ в сцене (противники совершают свои стандартные броски реакции). Воющий шквал. Все существа должны преуспеть в Броске Реакции на Силу, иначе их отбросит на Далёкую дистанцию в случайном направлении. Божественное благословение. Все существа получают бонус +1 к броскам действия, пока не отметят Рану. Всплеск полиморфа. Все существа должны преуспеть в Броске Реакции на Влияние, иначе превратятся в случайное животное до конца сцены. Вселенское равновесие. До конца сцены все броски атаки в этой области наносят средний урон, который мог бы выпасть на кубике. Искажение времени. Бросьте d6. При чётном результате каждая минута, проходящая в Термитнике, равна 1 часу снаружи. При нечётном каждая минута равна 1 секунде снаружи."
           },
           "prompt": {
             "en": "What brief glimpse of other planes do you witness? How does the effect linger even after its power has waned?",
@@ -10059,7 +10059,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon 1d6 Astral Termites who appear at Far range, drawn to the actions of the party. Immediately spotlight one of these adversaries, and you can spend an additional Fear to automatically succeed on that adversary’s standard attack against a Marked creature.",
-            "ru": "Потратьте Страх, чтобы призвать 1d6 Астральных Термитов, появляющихся на Дальней дистанции, привлечённых действиями отряда. Немедленно дайте Активацию одному из этих противников, и вы можете потратить дополнительный Страх, чтобы автоматически преуспеть в его стандартной атаке против Отмеченного существа."
+            "ru": "Потратьте Страх, чтобы призвать 1d6 Астральных Термитов, появляющихся на Далёкой дистанции, привлечённых действиями отряда. Немедленно дайте Активацию одному из этих противников, и вы можете потратить дополнительный Страх, чтобы автоматически преуспеть в его стандартной атаке против Отмеченного существа."
           },
           "prompt": {
             "en": "Why are the termites angry? Where do they take slain prey?",
@@ -10182,7 +10182,7 @@
           },
           "description": {
             "en": "Spend a Fear to have 2d6 Demon Toads appear, drawn to the untainted presence of the PCs. They appear within Far range of a chosen PC and immediately take the spotlight.",
-            "ru": "Потратьте Страх, чтобы призвать 2d6 Демонических Жаб, привлечённых незапятнанным присутствием персонажей. Они появляются на Дальней дистанции от выбранного персонажа и немедленно получают Активацию."
+            "ru": "Потратьте Страх, чтобы призвать 2d6 Демонических Жаб, привлечённых незапятнанным присутствием персонажей. Они появляются на Далёкой дистанции от выбранного персонажа и немедленно получают Активацию."
           },
           "prompt": {
             "en": "What does the deafening chorus of the Toad sound like echoing through the trees? Why is the Toad drawn most to the PC it appears closest to?",
@@ -10395,7 +10395,7 @@
           },
           "description": {
             "en": "Countdown (4). Spend a Fear to activate the countdown and announce it with a whisper of “Bubbly bubbly bubbly”. The countdown ticks down when a PC rolls with Fear. When it triggers, summon Mr Bubbly within Far range of the party. If there is a child present, he appears in Benign form, otherwise in Enraged form.",
-            "ru": "Отсчёт (4). Потратьте Страх, чтобы активировать отсчёт, объявив об этом шёпотом «Пузырик, пузырик, пузырик». Отсчёт уменьшается, когда у персонажа выпадает бросок со Страхом. Когда он срабатывает, призовите Мистера Пузырика на Дальней дистанции от отряда. Если рядом присутствует ребёнок, он появляется в Безобидной форме, в противном случае — в Разъярённой форме."
+            "ru": "Отсчёт (4). Потратьте Страх, чтобы активировать отсчёт, объявив об этом шёпотом «Пузырик, пузырик, пузырик». Отсчёт уменьшается, когда у персонажа выпадает бросок со Страхом. Когда он срабатывает, призовите Мистера Пузырика на Далёкой дистанции от отряда. Если рядом присутствует ребёнок, он появляется в Безобидной форме, в противном случае — в Разъярённой форме."
           },
           "prompt": {
             "en": "Why is Mr Bubbly so furious to see adults in his home? What might they do to appease him?",
@@ -10589,7 +10589,7 @@
           },
           "description": {
             "en": "A Head Guard, two Bladed Guards, and two Archer Guards conducting a routine patrol arrive in the scene at Far range. The PCs must either convince the guards they are meant to be there with a successful Presence Roll, or attempt to hide. A PC who is suspected of trespassing is arrested and taken away to a jail cell.",
-            "ru": "Капитан Стражи, два Мечника и два Лучника, совершающие обычный патруль, прибывают в сцену на Дальней дистанции. Персонажи должны либо убедить стражников, что им положено здесь находиться, успешным Броском на Влияние, либо попытаться спрятаться. Персонаж, заподозренный в незаконном проникновении, арестовывается и уводится в тюремную камеру."
+            "ru": "Капитан Стражи, два Мечника и два Лучника, совершающие обычный патруль, прибывают в сцену на Далёкой дистанции. Персонажи должны либо убедить стражников, что им положено здесь находиться, успешным Броском на Влияние, либо попытаться спрятаться. Персонаж, заподозренный в незаконном проникновении, арестовывается и уводится в тюремную камеру."
           },
           "prompt": {
             "en": "How do the guards react to seeing people they don’t expect? What can the PCs see they might be able to hide in?",
@@ -10619,7 +10619,7 @@
           },
           "description": {
             "en": "Consequence Countdown (5). Start the countdown when a PC rolls a failure with Fear when trying to open a door, or otherwise interact with the security systems of the prison. When it triggers, the prison goes into lockdown, closing all ways in and out. Additionally a number of Wardstone Keepers equal to the number of PCs appear within Far range, and one of them takes the spotlight.",
-            "ru": "Отсчёт Последствий (5). Запустите отсчёт, когда у персонажа выпадает Неудача со Страхом при попытке открыть дверь или иначе взаимодействовать с системами безопасности тюрьмы. Когда он срабатывает, тюрьма переходит в режим блокировки, закрывая все входы и выходы. Кроме того, появляется число Хранителей Стражевого Камня, равное числу персонажей, на Дальней дистанции, и один из них получает Активацию."
+            "ru": "Отсчёт Последствий (5). Запустите отсчёт, когда у персонажа выпадает Неудача со Страхом при попытке открыть дверь или иначе взаимодействовать с системами безопасности тюрьмы. Когда он срабатывает, тюрьма переходит в режим блокировки, закрывая все входы и выходы. Кроме того, появляется число Хранителей Стражевого Камня, равное числу персонажей, на Далёкой дистанции, и один из них получает Активацию."
           },
           "prompt": {
             "en": "What alarm systems go off to warn the PCs of the danger they are in? What other security systems activate in response to the lockdown?",
@@ -10935,7 +10935,7 @@
           },
           "description": {
             "en": "A PC who looks into the impossibly shaped crystals that grow from the walls can make a Knowledge or Presence Roll to try to learn secrets of the universe.\n- **Critical Success:** The PC learns an unknowable secret of the universe. Additionally they have advantage on Instinct rolls until they take a short or long rest.\n- **Any Success:** The PC learns an unknowable secret of the universe.\n- **Any Failure:** The PC is given only visions they are unable to understand. They must mark a Stress. On a failure with Fear, a Chaos Skull manifests within Far range and immediately takes the spotlight.",
-            "ru": "Персонаж, всматривающийся в кристаллы немыслимой формы, растущие из стен, может сделать Бросок на Знание или Влияние, пытаясь постичь тайны вселенной.\n- **Критический успех:** персонаж узнаёт непостижимую тайну вселенной. Кроме того, он получает преимущество на броски Инстинкта до следующего короткого или продолжительного отдыха.\n- **Любой успех:** персонаж узнаёт непостижимую тайну вселенной.\n- **Любая неудача:** персонажу являются лишь видения, которые он не в силах понять. Он должен отметить Стресс. При неудаче со Страхом на Дальней дистанции проявляется Череп Хаоса и немедленно получает Активацию."
+            "ru": "Персонаж, всматривающийся в кристаллы немыслимой формы, растущие из стен, может сделать Бросок на Знание или Влияние, пытаясь постичь тайны вселенной.\n- **Критический успех:** персонаж узнаёт непостижимую тайну вселенной. Кроме того, он получает преимущество на броски Инстинкта до следующего короткого или продолжительного отдыха.\n- **Любой успех:** персонаж узнаёт непостижимую тайну вселенной.\n- **Любая неудача:** персонажу являются лишь видения, которые он не в силах понять. Он должен отметить Стресс. При неудаче со Страхом на Далёкой дистанции проявляется Череп Хаоса и немедленно получает Активацию."
           },
           "prompt": {
             "en": "What twisted version of reality do you see on the other side? How does learning this impossible knowledge change you?",
@@ -11487,7 +11487,7 @@
           },
           "description": {
             "en": "When one of the Countdowns triggers from “Hunting Monsters”, spend a Fear to have another group of hunters appear within Very Far range chasing the same quarry. The hunters claim rights to the creature and demand the PCs give up their chase.",
-            "ru": "Когда срабатывает один из отсчётов из «Охоты на чудовищ», потратьте Страх, чтобы на Очень Дальней дистанции появилась ещё одна группа охотников, преследующая ту же добычу. Эти охотники заявляют права на существо и требуют, чтобы персонажи прекратили погоню."
+            "ru": "Когда срабатывает один из отсчётов из «Охоты на чудовищ», потратьте Страх, чтобы на Очень Далёкой дистанции появилась ещё одна группа охотников, преследующая ту же добычу. Эти охотники заявляют права на существо и требуют, чтобы персонажи прекратили погоню."
           },
           "prompt": {
             "en": "Where did the hunters originally come from? How hostile are they?",
@@ -11824,7 +11824,7 @@
           },
           "description": {
             "en": "When a PC takes an action that is viewed as inappropriate, or inconsiderate to those buried here, you can spend a Fear to summon a Martyr’s Tortoise within Far range of the offending PC.",
-            "ru": "Когда персонаж совершает действие, которое считается неуместным или непочтительным по отношению к похороненным здесь, вы можете потратить Страх, чтобы призвать Черепаху Мученика в Дальней дистанции от провинившегося персонажа."
+            "ru": "Когда персонаж совершает действие, которое считается неуместным или непочтительным по отношению к похороненным здесь, вы можете потратить Страх, чтобы призвать Черепаху Мученика на Далёкой дистанции от провинившегося персонажа."
           },
           "prompt": {
             "en": "What markings does the tortoise have? How can the PCs make up for their actions?",
@@ -12339,7 +12339,7 @@
           },
           "description": {
             "en": "Spend a Fear to have a kaiju arrive at the boneyard and begin to wreak havoc. Start a Consequence Countdown (6) as the party prepares for the creature’s rampage. When a PC rolls with Fear, they and everyone within Close range of them must make an Agility Reaction Roll. On a failure they take 4d10+5 physical damage as the approaching monster causes the earth to rend asunder. When the countdown triggers, the titan appears at Very Far range and takes the spotlight.",
-            "ru": "Потратьте Страх, чтобы к кладбищу прибыл кайдзю и начал сеять разрушения. Запустите Отсчёт Последствий (6), пока группа готовится к неистовству существа. Когда персонаж выбрасывает результат со Страхом, он и все находящиеся в пределах Средней дистанции от него должны совершить Бросок Реакции на Проворность. При неудаче они получают 4d10+5 физического урона, поскольку приближающееся чудовище раскалывает землю надвое. Когда отсчёт срабатывает, титан появляется на Очень Дальней дистанции и получает Активацию."
+            "ru": "Потратьте Страх, чтобы к кладбищу прибыл кайдзю и начал сеять разрушения. Запустите Отсчёт Последствий (6), пока группа готовится к неистовству существа. Когда персонаж выбрасывает результат со Страхом, он и все находящиеся в пределах Средней дистанции от него должны совершить Бросок Реакции на Проворность. При неудаче они получают 4d10+5 физического урона, поскольку приближающееся чудовище раскалывает землю надвое. Когда отсчёт срабатывает, титан появляется на Очень Далёкой дистанции и получает Активацию."
           },
           "prompt": {
             "en": "What terrifying impossible form does the kaiju take on the horizon? How are the local scavengers responding to the approaching danger?",
@@ -12354,7 +12354,7 @@
           },
           "description": {
             "en": "When a PC makes a loud noise, or otherwise brings attention to themselves, you can spend a Fear to have 4d6 Giant Recruits, 2d6 Giant Brawlers, and 1d4 Giant Beastmasters appear within Very Far range and demand the PCs pay with treasure or blood.",
-            "ru": "Когда персонаж издаёт громкий шум или иным образом привлекает к себе внимание, вы можете потратить Страх, чтобы на Очень Дальней дистанции появились 4d6 Гигантов Новобранцев, 2d6 Великанов Бойцов и 1d4 Гигантов Укротителей и потребовали от персонажей платы сокровищами или кровью."
+            "ru": "Когда персонаж издаёт громкий шум или иным образом привлекает к себе внимание, вы можете потратить Страх, чтобы на Очень Далёкой дистанции появились 4d6 Гигантов Новобранцев, 2d6 Великанов Бойцов и 1d4 Гигантов Укротителей и потребовали от персонажей платы сокровищами или кровью."
           },
           "prompt": {
             "en": "What tribute does the gang demand from the PCs for trespassing? What unique item of clothing does the gang use to recognise each other?",
@@ -12431,7 +12431,7 @@
           },
           "description": {
             "en": "Huge gusts of winds slam into the PCs, attempting to scatter them. Each PC must make a Strength Reaction Roll. Each target that fails is moved up to Very Far in a direction of the GM’s choosing. If this movement causes them to hit a solid object, the PC stops there and takes 2d12+2 physical damage.",
-            "ru": "Мощные порывы ветра обрушиваются на персонажей, пытаясь их разметать. Каждый персонаж должен совершить Бросок Реакции на Силу. Каждая цель, потерпевшая неудачу, перемещается на расстояние вплоть до Очень Дальней дистанции в направлении, выбранном Мастером. Если это перемещение приводит к столкновению с твёрдым объектом, персонаж останавливается там и получает 2d12+2 физического урона."
+            "ru": "Мощные порывы ветра обрушиваются на персонажей, пытаясь их разметать. Каждый персонаж должен совершить Бросок Реакции на Силу. Каждая цель, потерпевшая неудачу, перемещается на расстояние вплоть до Очень Далёкой дистанции в направлении, выбранном Мастером. Если это перемещение приводит к столкновению с твёрдым объектом, персонаж останавливается там и получает 2d12+2 физического урона."
           },
           "prompt": {
             "en": "How do you anchor yourself as the hurricane winds hit? Where do the PCs end up, can they still see their allies?",
@@ -12446,7 +12446,7 @@
           },
           "description": {
             "en": "Spend a Fear to have 2d6+2 Tempest Rays appear within Far range of the PCs. Immediately spotlight the Tempest Rays to use their “Group Attack” action, prioritising the PC who last cast a spell.",
-            "ru": "Потратьте Страх, чтобы на Дальней дистанции от персонажей появились 2d6+2 Штормовых Луча. Немедленно дайте Активацию Штормовым Лучам, чтобы использовать их действие «Групповая атака», отдавая приоритет персонажу, последнему произнёсшему заклинание."
+            "ru": "Потратьте Страх, чтобы на Далёкой дистанции от персонажей появились 2d6+2 Штормовых Луча. Немедленно дайте Активацию Штормовым Лучам, чтобы использовать их действие «Групповая атака», отдавая приоритет персонажу, последнему произнёсшему заклинание."
           },
           "prompt": {
             "en": "Which form of magic do the Rays most desire to consume? What act of the PCs were they drawn to?",
@@ -12644,7 +12644,7 @@
           },
           "description": {
             "en": "Each time a PC takes the spotlight while in the waters they clear a HP and move Far toward the waterfall’s edge. If a creature has no marked HP they mark 2 Stress, and cross out one of their Hope slots. If they can’t mark a Stress, they mark a HP when they are spotlighted, and have disadvantage on rolls to get out of the water.",
-            "ru": "Каждый раз, когда персонаж получает Активацию, находясь в водах, он снимает одну Рану и перемещается на Дальнюю дистанцию к краю водопада. Если у существа нет отмеченных Ран, оно отмечает 2 Стресса и вычёркивает одну из своих ячеек Надежды. Если оно не может отметить Стресс, оно отмечает Рану при получении Активации и имеет помеху на броски, чтобы выбраться из воды."
+            "ru": "Каждый раз, когда персонаж получает Активацию, находясь в водах, он снимает одну Рану и перемещается на Далёкую дистанцию к краю водопада. Если у существа нет отмеченных Ран, оно отмечает 2 Стресса и вычёркивает одну из своих ячеек Надежды. Если оно не может отметить Стресс, оно отмечает Рану при получении Активации и имеет помеху на броски, чтобы выбраться из воды."
           },
           "prompt": {
             "en": "How does the sensation of infinite healing feel? What growths and exaggerations of life appear due to overexposure?",
@@ -12704,7 +12704,7 @@
           },
           "description": {
             "en": "When a PC causes a creature to mark 1 or more HP, 2d4 Blinding Spirits appear within Far range, drawn to the life-draining energy. They seek to reclaim the life that was taken and drag the PC into the river and over the waterfall.",
-            "ru": "Когда персонаж заставляет существо отметить 1 или более Ран, на Дальней дистанции появляются 2d4 Ослепляющих Духа, привлечённых иссушающей жизнь энергией. Они стремятся вернуть отнятую жизнь и утащить персонажа в реку и за водопад."
+            "ru": "Когда персонаж заставляет существо отметить 1 или более Ран, на Далёкой дистанции появляются 2d4 Ослепляющих Духа, привлечённых иссушающей жизнь энергией. Они стремятся вернуть отнятую жизнь и утащить персонажа в реку и за водопад."
           },
           "prompt": {
             "en": "What appearance do these spirits take, of people yet to exist? What futuristic or otherworldly items do they wield?",
@@ -13081,7 +13081,7 @@
           },
           "description": {
             "en": "The environment comes into being when the PCs begin a ritual to cleanse the land. Activate an Energy Dispersal Countdown (8). PCs can make a Knowledge or Instinct Roll to advance the ritual. If a PC has knowledge or items from the Ruined Mage Tower or Haunted Oratorium, they can expend it to gain advantage on a roll.\n- **Critical Success:** Tick down the countdown by 2, and the PC gains an additional Hope.\n- **Success with Hope:** Tick down the countdown by 1.\n- **Success with Fear:** Tick down the countdown by 1, and the PC marks a Stress.\nWhen the countdown triggers, remove all Elemental Sparks and Greater Earth Elementals within Very Far range of this location as the land consumes the energy generated by the ritual.",
-            "ru": "Эта сцена возникает, когда игровые персонажи начинают ритуал очищения земли. Запустите Отсчёт Рассеивания Энергии (8). Персонажи могут совершить Бросок на Знание или Инстинкт, чтобы продвинуть ритуал. Если у персонажа есть знания или предметы из Разрушенной Башни Мага или Призрачного Ораториума, он может потратить их, чтобы получить преимущество на броске.\n- **Критический успех:** уменьшите отсчёт на 2, и персонаж получает дополнительную Надежду.\n- **Успех с Надеждой:** уменьшите отсчёт на 1.\n- **Успех со Страхом:** уменьшите отсчёт на 1, и персонаж отмечает Стресс.\nКогда отсчёт срабатывает, уберите всех Стихийных Искр и Великих Земляных Элементалей на Очень Дальней дистанции от этого места, поскольку земля поглощает энергию, порождённую ритуалом."
+            "ru": "Эта сцена возникает, когда игровые персонажи начинают ритуал очищения земли. Запустите Отсчёт Рассеивания Энергии (8). Персонажи могут совершить Бросок на Знание или Инстинкт, чтобы продвинуть ритуал. Если у персонажа есть знания или предметы из Разрушенной Башни Мага или Призрачного Ораториума, он может потратить их, чтобы получить преимущество на броске.\n- **Критический успех:** уменьшите отсчёт на 2, и персонаж получает дополнительную Надежду.\n- **Успех с Надеждой:** уменьшите отсчёт на 1.\n- **Успех со Страхом:** уменьшите отсчёт на 1, и персонаж отмечает Стресс.\nКогда отсчёт срабатывает, уберите всех Стихийных Искр и Великих Земляных Элементалей на Очень Далёкой дистанции от этого места, поскольку земля поглощает энергию, порождённую ритуалом."
           },
           "prompt": {
             "en": "How does the land start to react when the ritual begins? What sounds or sights signal that danger is coming?",
@@ -13202,7 +13202,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon 1d4+1 Dire Wolves that appear within Far range of a PC. One is immediately spotlighted and uses its “Hobbling Strike” feature without marking a Stress.",
-            "ru": "Потратьте Страх, чтобы призвать 1d4+1 Лютоволков, которые появляются на Дальней дистанции от персонажа. Один из них немедленно получает Активацию и использует особенность «Хромающий Удар», не отмечая Стресс."
+            "ru": "Потратьте Страх, чтобы призвать 1d4+1 Лютоволков, которые появляются на Далёкой дистанции от персонажа. Один из них немедленно получает Активацию и использует особенность «Хромающий Удар», не отмечая Стресс."
           },
           "prompt": {
             "en": "Are the wolves just hungry? Or were they sent deliberately?",
@@ -13294,7 +13294,7 @@
           },
           "description": {
             "en": "Creatures that appear here seem to be out of their own time. Giant reptiles and insects abound. Some are telepathic and can mark a Stress to psychically attack a target within Far range, dealing the damage of their standard attack as direct magic damage.",
-            "ru": "Существа, появляющиеся здесь, кажутся выпавшими из своего времени. Здесь в изобилии водятся гигантские рептилии и насекомые. Некоторые из них телепатичны и могут отметить Стресс, чтобы психически атаковать цель на Дальней дистанции, нанося урон своей стандартной атаки как прямой магический урон."
+            "ru": "Существа, появляющиеся здесь, кажутся выпавшими из своего времени. Здесь в изобилии водятся гигантские рептилии и насекомые. Некоторые из них телепатичны и могут отметить Стресс, чтобы психически атаковать цель на Далёкой дистанции, нанося урон своей стандартной атаки как прямой магический урон."
           },
           "prompt": {
             "en": "To what extent can the psychic creatures be reasoned with? How might you shield your minds to escape them?",
@@ -13504,7 +13504,7 @@
           },
           "description": {
             "en": "When a PC rolls with Fear, you can summon 1d4+2 Time Frogs within Far range. One of them takes the spotlight to use its “Temporal Chorus” action.",
-            "ru": "Когда у персонажа выпадает бросок со Страхом, вы можете призвать 1d4+2 Хроножаб на Дальней дистанции. Одна из них получает Активацию, чтобы использовать действие «Хор Сквозь Время»."
+            "ru": "Когда у персонажа выпадает бросок со Страхом, вы можете призвать 1d4+2 Хроножаб на Далёкой дистанции. Одна из них получает Активацию, чтобы использовать действие «Хор Сквозь Время»."
           },
           "prompt": {
             "en": "What ghastly tune do the frogs warble out? How does time begin to fluctuate as their song opens?",
@@ -13610,7 +13610,7 @@
           },
           "description": {
             "en": "When a PC makes an attack roll with Fear, you can spend a Fear to have time skip in ways they struggle to perceive. Choose one of the following effects: Time freezes for them, and they become Vulnerable until they clear the condition with a successful Strength Roll. They move farther than intended. Move the PC to a space within Far range of their current location. They miss their target and hit a random PC within Close range.",
-            "ru": "Когда персонаж совершает Бросок атаки со Страхом, вы можете потратить Страх, чтобы время дало сбой так, что персонаж с трудом это осознаёт. Выберите один из следующих эффектов: время застывает для него, и он становится Уязвим(а), пока не снимет состояние успешным Броском на Силу. Он перемещается дальше, чем намеревался — переместите персонажа в точку на Дальней дистанции от его текущего местоположения. Он промахивается мимо цели и попадает по случайному персонажу на Средней дистанции."
+            "ru": "Когда персонаж совершает Бросок атаки со Страхом, вы можете потратить Страх, чтобы время дало сбой так, что персонаж с трудом это осознаёт. Выберите один из следующих эффектов: время застывает для него, и он становится Уязвим(а), пока не снимет состояние успешным Броском на Силу. Он перемещается дальше, чем намеревался — переместите персонажа в точку на Далёкой дистанции от его текущего местоположения. Он промахивается мимо цели и попадает по случайному персонажу на Средней дистанции."
           },
           "prompt": {
             "en": "What is your first thought when your intent does not match your action? How do you apologise for attacking your allies by mistake?",
@@ -13719,7 +13719,7 @@
           },
           "description": {
             "en": "When a PC makes a very loud noise or casts a powerful spell, a tower within Far range collapses, revealing a previously unseen part of the ruins, and releasing a Hydra. Spend Fear as usual to spotlight it.",
-            "ru": "Когда персонаж издаёт очень громкий звук или произносит мощное заклинание, башня на Дальней дистанции обрушивается, открывая ранее скрытую часть руин и высвобождая Гидру. Тратьте Страх как обычно, чтобы дать ей Активацию."
+            "ru": "Когда персонаж издаёт очень громкий звук или произносит мощное заклинание, башня на Далёкой дистанции обрушивается, открывая ранее скрытую часть руин и высвобождая Гидру. Тратьте Страх как обычно, чтобы дать ей Активацию."
           },
           "prompt": {
             "en": "What hidden part of the city has been exposed? What fine details have been preserved in the protected region?",
@@ -13929,7 +13929,7 @@
           },
           "description": {
             "en": "Choose a point in the scene. All PCs within Close range of this point must succeed on an Instinct Reaction Roll or move to Far range of it and become temporarily Frightened. While Frightened, they can’t move within Close range of the target spot.",
-            "ru": "Выберите точку в сцене. Все персонажи на Средней дистанции от этой точки должны преуспеть в Броске Реакции на Инстинкт, иначе перемещаются на Дальнюю дистанцию от неё и временно становятся Напуганы. Пока персонаж Напуган, он не может подойти ближе, чем на Среднюю дистанцию, к этой точке."
+            "ru": "Выберите точку в сцене. Все персонажи на Средней дистанции от этой точки должны преуспеть в Броске Реакции на Инстинкт, иначе перемещаются на Далёкую дистанцию от неё и временно становятся Напуганы. Пока персонаж Напуган, он не может подойти ближе, чем на Среднюю дистанцию, к этой точке."
           },
           "prompt": {
             "en": "How do the swarming insects cause this wave of fear? What do you do once you realize you have been separated from your allies?",
@@ -14302,7 +14302,7 @@
           },
           "description": {
             "en": "When the environment first takes the spotlight, start a Consequence Countdown (8) and spawn 4 Meteoric Shards Very Far from each other, and Far from the PCs (if possible). A PC can shatter a Meteoric Shard with a successful attack roll and damage of 30 or more. When the countdown triggers, reality warps and collapses and you gain 1d4 Fear. If the PCs destroy all of the Meteoric Shards, the countdown ends without triggering.",
-            "ru": "Когда это окружение впервые получает Активацию, запустите Отсчёт Последствий (8) и разместите 4 Метеоритных Осколка на Очень Дальней дистанции друг от друга и на Дальней дистанции от персонажей (если возможно). Персонаж может уничтожить Метеоритный Осколок успешным броском атаки с уроном 30 или более. Когда отсчёт срабатывает, реальность искажается и рушится, а вы получаете 1d4 Страха. Если персонажи уничтожат все Метеоритные Осколки, отсчёт завершается, так и не сработав."
+            "ru": "Когда это окружение впервые получает Активацию, запустите Отсчёт Последствий (8) и разместите 4 Метеоритных Осколка на Очень Далёкой дистанции друг от друга и на Далёкой дистанции от персонажей (если возможно). Персонаж может уничтожить Метеоритный Осколок успешным броском атаки с уроном 30 или более. Когда отсчёт срабатывает, реальность искажается и рушится, а вы получаете 1d4 Страха. Если персонажи уничтожат все Метеоритные Осколки, отсчёт завершается, так и не сработав."
           },
           "prompt": {
             "en": "How do the Shards visually appear to be bending and breaking reality around them? What voices from beyond do you hear as you approach?",
@@ -14332,7 +14332,7 @@
           },
           "description": {
             "en": "Spend a Fear to teleport a PC to a point within Far range, and at the same time summon a Twisted Doppelganger next to them, Shape-Shifted into their form.",
-            "ru": "Потратьте Страх, чтобы телепортировать персонажа в точку на Дальней дистанции и одновременно призвать рядом с ним Искажённого Двойника, Принявшего Облик персонажа."
+            "ru": "Потратьте Страх, чтобы телепортировать персонажа в точку на Далёкой дистанции и одновременно призвать рядом с ним Искажённого Двойника, Принявшего Облик персонажа."
           },
           "prompt": {
             "en": "What signals do you use to try to determine which copy is real and which is the Doppelganger? When the creature is revealed, how do you prevent it from sowing more chaos?",
@@ -14347,7 +14347,7 @@
           },
           "description": {
             "en": "Spend a Fear to create a point of gravity that draws in anything in the area. All PCs and creatures within Far range of the point must make a Strength Reaction Roll or be moved to Very Close range of the point. If two or more PCs fail the roll they collide and each take 4d8+4 physical damage.",
-            "ru": "Потратьте Страх, чтобы создать точку притяжения, засасывающую всё в этой местности. Все персонажи и существа в пределах Дальней дистанции от этой точки должны сделать Бросок Реакции на Силу, иначе их переместит на Близкую дистанцию к этой точке. Если два или более персонажей провалят бросок, они сталкиваются друг с другом, и каждый получает 4d8+4 физического урона."
+            "ru": "Потратьте Страх, чтобы создать точку притяжения, засасывающую всё в этой местности. Все персонажи и существа в пределах Далёкой дистанции от этой точки должны сделать Бросок Реакции на Силу, иначе их переместит на Близкую дистанцию к этой точке. Если два или более персонажей провалят бросок, они сталкиваются друг с другом, и каждый получает 4d8+4 физического урона."
           },
           "prompt": {
             "en": "How does the land around you react to a new direction for gravity? How does your stomach react to the sudden change in orientation?",
@@ -14362,7 +14362,7 @@
           },
           "description": {
             "en": "When a PC targets a Meteoric Shard with a melee attack, before they make the attack roll you can spend a Fear to have reality warp. The PC is teleported somewhere within Far range and must make a Strength Reaction Roll.\n- **On a failure** they take 4d10+2 physical damage and are Restrained within the rock.\n- **On a success** they mark a Stress as they are shunted out of the rock.",
-            "ru": "Когда персонаж атакует Метеоритный Осколок ближней атакой, прежде чем он сделает бросок атаки, вы можете потратить Страх, чтобы исказить реальность. Персонаж телепортируется куда-то в пределах Дальней дистанции и должен сделать Бросок Реакции на Силу.\n- **При неудаче** он получает 4d10+2 физического урона и оказывается Обездвижен внутри камня.\n- **При успехе** он отмечает Стресс, поскольку его выталкивает из камня."
+            "ru": "Когда персонаж атакует Метеоритный Осколок ближней атакой, прежде чем он сделает бросок атаки, вы можете потратить Страх, чтобы исказить реальность. Персонаж телепортируется куда-то в пределах Далёкой дистанции и должен сделать Бросок Реакции на Силу.\n- **При неудаче** он получает 4d10+2 физического урона и оказывается Обездвижен внутри камня.\n- **При успехе** он отмечает Стресс, поскольку его выталкивает из камня."
           },
           "prompt": {
             "en": "How do you react to teleporting across the battlefield against your will, in the blink of an eye? What is the sensation of your flesh melded with stone like?",
@@ -14648,7 +14648,7 @@
           },
           "description": {
             "en": "The heart lets out a deafening pulse. All PCs in the scene must make a Strength Reaction Roll. On a failure they take 3d8 physical damage. In addition, if they are within Close range of the Heart, they are moved to Far range and mark a Stress.",
-            "ru": "Сердце издаёт оглушительный импульс. Все персонажи на сцене должны сделать Бросок Реакции на Силу. При неудаче они получают 3d8 физического урона. Кроме того, если они находятся на Средней дистанции от Сердца, их отбрасывает на Дальнюю дистанцию, и они отмечают Стресс."
+            "ru": "Сердце издаёт оглушительный импульс. Все персонажи на сцене должны сделать Бросок Реакции на Силу. При неудаче они получают 3d8 физического урона. Кроме того, если они находятся на Средней дистанции от Сердца, их отбрасывает на Далёкую дистанцию, и они отмечают Стресс."
           },
           "prompt": {
             "en": "What damage does the pulse deal to objects around you and in your possession? How do you protect fragile bottles and flasks?",
@@ -15279,7 +15279,7 @@
           },
           "description": {
             "en": "The gas in the corridor is dangerously flammable. Whenever a PC creates a spark or fire, they must succeed on a Finesse Reaction Roll or ignite the gas in the area. All PCs and creatures within Close range of the trigger take 2d10+2 physical damage. You can also spend a Fear to move the PCs to Far range of each other.",
-            "ru": "Газ в коридоре опасно горюч. Каждый раз, когда персонаж создаёт искру или огонь, он должен преуспеть в Броске Реакции на Искусность, иначе воспламенит газ в округе. Все персонажи и существа на Средней дистанции от источника получают 2d10+2 физического урона. Вы также можете потратить Страх, чтобы переместить персонажей на Дальнюю дистанцию друг от друга."
+            "ru": "Газ в коридоре опасно горюч. Каждый раз, когда персонаж создаёт искру или огонь, он должен преуспеть в Броске Реакции на Искусность, иначе воспламенит газ в округе. Все персонажи и существа на Средней дистанции от источника получают 2d10+2 физического урона. Вы также можете потратить Страх, чтобы переместить персонажей на Далёкую дистанцию друг от друга."
           },
           "prompt": {
             "en": "What signs of the gases’ volatility are visible? What inquisitive creatures are drawn by the noise?",
@@ -15385,7 +15385,7 @@
           },
           "description": {
             "en": "When a PC fails an Instinct Roll, you can spend a Fear to summon a Shadowangler, which appears within Far range of the PC and is immediately spotlighted.",
-            "ru": "Когда персонаж терпит Неудачу в Броске на Инстинкт, вы можете потратить Страх, чтобы призвать Теневого Удильщика, который появляется на Дальней дистанции от персонажа и немедленно получает Активацию."
+            "ru": "Когда персонаж терпит Неудачу в Броске на Инстинкт, вы можете потратить Страх, чтобы призвать Теневого Удильщика, который появляется на Далёкой дистанции от персонажа и немедленно получает Активацию."
           },
           "prompt": {
             "en": "What form does the Shadowangler’s lure take? What figure from the PCs’ past does it evoke?",
@@ -15578,7 +15578,7 @@
           },
           "description": {
             "en": "When a PC makes a death move, all lights within Far range of them are extinguished and a ghostly wail rises from the darkness.",
-            "ru": "Когда персонаж совершает Предсмертный ход, все источники света на Дальней дистанции от него гаснут, и из тьмы поднимается призрачный вой."
+            "ru": "Когда персонаж совершает Предсмертный ход, все источники света на Далёкой дистанции от него гаснут, и из тьмы поднимается призрачный вой."
           },
           "prompt": {
             "en": "How does this affect your fading moments? How do the spirits react to the night’s call?",
@@ -15756,7 +15756,7 @@
           },
           "description": {
             "en": "PCs can only see within Very Close range, and must succeed on an Instinct Roll to perceive any farther. Anything further than Far range can’t be perceived at all. If a PC rolls with Fear on the Instinct Roll, they see something moving in the fog, and must mark a Stress or become Panicked until they roll with Hope. While Panicked they can’t spend Hope.",
-            "ru": "Персонажи видят только в пределах Близкой дистанции и должны преуспеть в Броске на Инстинкт, чтобы разглядеть что-либо дальше. Всё, что находится дальше Дальней дистанции, невозможно воспринять вовсе. Если персонаж совершает бросок со Страхом при Броске на Инстинкт, он видит, как что-то движется в тумане, и должен отметить Стресс или впасть в Панику, пока не совершит бросок с Надеждой. Пока персонаж в Панике, он не может тратить Надежду."
+            "ru": "Персонажи видят только в пределах Близкой дистанции и должны преуспеть в Броске на Инстинкт, чтобы разглядеть что-либо дальше. Всё, что находится дальше Далёкой дистанции, невозможно воспринять вовсе. Если персонаж совершает бросок со Страхом при Броске на Инстинкт, он видит, как что-то движется в тумане, и должен отметить Стресс или впасть в Панику, пока не совершит бросок с Надеждой. Пока персонаж в Панике, он не может тратить Надежду."
           },
           "prompt": {
             "en": "What emotions do you feel in the isolating fog? What tricks do your eyes play on you with the absence of visibility?",
@@ -15771,7 +15771,7 @@
           },
           "description": {
             "en": "The mists swirl and disorient the PCs. All PCs must succeed on an Instinct Reaction Roll or be moved to Far range from one another. If a PC fails with Fear, they become Forlorn. While Forlorn, PCs have disadvantage on all Presence Rolls. A PC’s ally can clear this condition by using a downtime move to make and succeed on a Presence Roll.",
-            "ru": "Туманы кружатся и дезориентируют персонажей. Все персонажи должны преуспеть в Броске Реакции на Инстинкт, иначе будут перемещены на Дальнюю дистанцию друг от друга. Если персонаж терпит Неудачу со Страхом, он получает состояние Покинутость. Пока персонаж в состоянии Покинутость, он совершает все Броски на Влияние с помехой. Союзник персонажа может снять это состояние, использовав Ход Отдыха, чтобы совершить и преуспеть в Броске на Влияние."
+            "ru": "Туманы кружатся и дезориентируют персонажей. Все персонажи должны преуспеть в Броске Реакции на Инстинкт, иначе будут перемещены на Далёкую дистанцию друг от друга. Если персонаж терпит Неудачу со Страхом, он получает состояние Покинутость. Пока персонаж в состоянии Покинутость, он совершает все Броски на Влияние с помехой. Союзник персонажа может снять это состояние, использовав Ход Отдыха, чтобы совершить и преуспеть в Броске на Влияние."
           },
           "prompt": {
             "en": "What causes you to become separated from your group? What crushing realizations do you come to in the isolation?",
@@ -16364,7 +16364,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Minor Chaos Elemental drawn to the echoes of violence and discord. They appear within Far range of a chosen PC and immediately take the spotlight.",
-            "ru": "Потратьте Страх, чтобы вызвать Малого Элементаля Хаоса, привлечённого эхом насилия и раздора. Он появляется в пределах Дальней дистанции от выбранного персонажа и немедленно активируется."
+            "ru": "Потратьте Страх, чтобы вызвать Малого Элементаля Хаоса, привлечённого эхом насилия и раздора. Он появляется в пределах Далёкой дистанции от выбранного персонажа и немедленно активируется."
           },
           "prompt": {
             "en": "What color does the grass turn as the elemental appears? How does the chaos warp insects and small wildlife within the grove?",
@@ -17011,7 +17011,7 @@
           },
           "description": {
             "en": "Spend a Fear to carve the mountain with an icy torrent, causing an avalanche. All PCs in its path must succeed on an Agility or Strength Reaction Roll or be bowled over and carried down the mountain. A PC using rope, pitons, or other climbing gear gains advantage on this roll. Targets who fail are knocked down the mountain to Far range, take 2d20 physical damage, and must mark a Stress. Targets who succeed must mark a Stress.",
-            "ru": "Потратьте Страх, чтобы вырезать в горе ледяной поток, вызвав лавину. Все персонажи на её пути должны успешно выполнить Бросок Реакции на Проворность или Силу, иначе они будут сбиты с ног и унесены вниз по горе. Персонаж, использующий веревку, крюки или другое альпинистское снаряжение, получает Преимущество на этом броске. Цели, провалившие бросок, сбиваются с горы на Дальнюю дистанцию, получают 2d20 физического урона и должны отметить Стресс. Цели, прошедшие бросок, должны отметить Стресс."
+            "ru": "Потратьте Страх, чтобы вырезать в горе ледяной поток, вызвав лавину. Все персонажи на её пути должны успешно выполнить Бросок Реакции на Проворность или Силу, иначе они будут сбиты с ног и унесены вниз по горе. Персонаж, использующий веревку, крюки или другое альпинистское снаряжение, получает Преимущество на этом броске. Цели, провалившие бросок, сбиваются с горы на Далёкую дистанцию, получают 2d20 физического урона и должны отметить Стресс. Цели, прошедшие бросок, должны отметить Стресс."
           },
           "prompt": {
             "en": "How do the PCs try to weather the avalanche? What approach do the characters take to find one another when their companions go hurtling down the mountainside?",
@@ -17026,7 +17026,7 @@
           },
           "description": {
             "en": "When the PCs enter the raptors’ hunting grounds, two Giant Eagles appear at Very Far range of a chosen PC, identifying the PCs as likely prey.",
-            "ru": "Когда персонажи входят на территорию охоты хищников, два Огромных Орла появляются на Очень Дальней дистанции от выбранного персонажа, признавая персонажей вероятной добычей."
+            "ru": "Когда персонажи входят на территорию охоты хищников, два Огромных Орла появляются на Очень Далёкой дистанции от выбранного персонажа, признавая персонажей вероятной добычей."
           },
           "prompt": {
             "en": "How long has it been since the eagles last found prey? Do they have eggs in their nest, or unfledged young?",
@@ -18008,7 +18008,7 @@
           },
           "description": {
             "en": "Once per scene, roll a d4. Each undead within Far range of the Necromancer can clear HP and Stress equal to the result rolled. The undead can choose how that number is divided between HP and Stress.",
-            "ru": "Один раз за сцену бросьте d4. Каждая нежить в пределах Дальней дистанции от Некроманта может снять с себя Раны и Стресс, равные выпавшему результату. Нежить может выбрать, как это число будет разделено между Ранами и Стрессом."
+            "ru": "Один раз за сцену бросьте d4. Каждая нежить в пределах Далёкой дистанции от Некроманта может снять с себя Раны и Стресс, равные выпавшему результату. Нежить может выбрать, как это число будет разделено между Ранами и Стрессом."
           },
           "prompt": {
             "en": "How does their renewed vigor manifest? Do they look more lifelike or, paradoxically, are they more decayed but vigorous?",
@@ -18580,7 +18580,7 @@
           },
           "description": {
             "en": "Spend a Fear to pick a point in the scene. All Merchants and Shoppers within Close range of that point move as a group up to Far range in a single direction. Any targets in their path must mark a Stress and make an Agility or Instinct Reaction Roll. Targets who fail take 1d6+4 physical damage. Targets who succeed take half damage.",
-            "ru": "Потратьте Страх, чтобы выбрать точку на сцене. Все Торговцы и Покупатели в пределах Средней дистанции от этой точки перемещаются группой на Дальнюю дистанцию в одном направлении. Любые цели на их пути должны отметить Стресс и совершить Бросок Реакции на Проворность или Инстинкт. Цели, провалившие бросок, получают 1d6+4 физического урона. Цели, прошедшие бросок, получают половину урона."
+            "ru": "Потратьте Страх, чтобы выбрать точку на сцене. Все Торговцы и Покупатели в пределах Средней дистанции от этой точки перемещаются группой на Далёкую дистанцию в одном направлении. Любые цели на их пути должны отметить Стресс и совершить Бросок Реакции на Проворность или Инстинкт. Цели, провалившие бросок, получают 1d6+4 физического урона. Цели, прошедшие бросок, получают половину урона."
           },
           "prompt": {
             "en": "Can the PCs do anything to calm the crowd? What obstacles might make things even more difficult to navigate through the area?",
@@ -18637,7 +18637,7 @@
           },
           "description": {
             "en": "The air within Far range of the Shadow Well is permeated with smoke and shadow, making it difficult to see and breathe. Anything within the area is too obscured to target for anyone outside. Once a PC enters the area, begin a Consequence Countdown (10). When the countdown ends, PCs within the area must mark a Stress each time they make an Action Roll.",
-            "ru": "Воздух в пределах Дальней дистанции от Теневого Колодца пропитан дымом и тенью, из-за чего трудно видеть и дышать. Всё в этой области слишком скрыто, чтобы стать целью для тех, кто находится снаружи. Как только персонаж входит в область, начните Отсчёт Последствий (10). Когда отсчёт заканчивается, персонажи в этой области должны отмечать Стресс каждый раз, когда совершают Бросок Действия."
+            "ru": "Воздух в пределах Далёкой дистанции от Теневого Колодца пропитан дымом и тенью, из-за чего трудно видеть и дышать. Всё в этой области слишком скрыто, чтобы стать целью для тех, кто находится снаружи. Как только персонаж входит в область, начните Отсчёт Последствий (10). Когда отсчёт заканчивается, персонажи в этой области должны отмечать Стресс каждый раз, когда совершают Бросок Действия."
           },
           "prompt": {
             "en": "Can the PCs take any precautions before entering to lengthen the Countdown? Does exiting the area reset or lengthen the Countdown?",
@@ -18667,7 +18667,7 @@
           },
           "description": {
             "en": "Spend 2 Fear to emanate a rolling wave of hopelessness from the Well. 2d4 Shadowspawn appear within Close range of the well and are immediately spotlighted. The Well’s “Mounting Fear” Reaction is also triggered and all non-magical light sources within Far range are extinguished.",
-            "ru": "Потратьте 2 Страха, чтобы от Колодца разошлась накатывающая волна безнадёжности. 2d4 Порождения Тени появляются в пределах Средней дистанции от колодца и немедленно получают Активацию. Реакция Колодца «Растущий Страх» также срабатывает, и все немагические источники света в пределах Дальней дистанции гаснут."
+            "ru": "Потратьте 2 Страха, чтобы от Колодца разошлась накатывающая волна безнадёжности. 2d4 Порождения Тени появляются в пределах Средней дистанции от колодца и немедленно получают Активацию. Реакция Колодца «Растущий Страх» также срабатывает, и все немагические источники света в пределах Далёкой дистанции гаснут."
           },
           "prompt": {
             "en": "What do the PCs think of as this moment of despair washes over them? How will this darkness spread if it isn’t quelled?",
@@ -18682,7 +18682,7 @@
           },
           "description": {
             "en": "When a PC enters Far range of the Shadow Well, they must succeed on a Strength or Instinct Reaction Roll. On a failure, their Fear die becomes a d20 and every time they succeed with Fear, they must mark a Stress. This lasts until their next rest or until the Shadow Well has been closed.",
-            "ru": "Когда персонаж входит в пределы Дальней дистанции от Теневого Колодца, он должен совершить успешный Бросок Реакции на Силу или Инстинкт. При неудаче его кость Страха становится d20, и каждый раз, когда он преуспевает со Страхом, он должен отметить Стресс. Это длится до его следующего отдыха или пока Теневой Колодец не будет закрыт."
+            "ru": "Когда персонаж входит в пределы Далёкой дистанции от Теневого Колодца, он должен совершить успешный Бросок Реакции на Силу или Инстинкт. При неудаче его кость Страха становится d20, и каждый раз, когда он преуспевает со Страхом, он должен отметить Стресс. Это длится до его следующего отдыха или пока Теневой Колодец не будет закрыт."
           },
           "prompt": {
             "en": "What do the PCs see as they enter the influence of the Shadow Well? How does the Mounting Fear manifest in their thoughts?",
@@ -18914,7 +18914,7 @@
           },
           "description": {
             "en": "Countdown (6). When the PCs enter the forest, activate the countdown, which ticks down on a failed action roll or a roll with Fear. When it triggers, a Grove Guardian appears at Very Far range from a chosen PC and is immediately spotlighted.",
-            "ru": "Отсчёт (6). Когда персонажи входят в лес, активируйте отсчёт, который уменьшается при провальном броске действия или результате со Страхом. Когда он срабатывает, Страж Рощи появляется на Очень Дальней дистанции от выбранного персонажа и немедленно получает Активацию."
+            "ru": "Отсчёт (6). Когда персонажи входят в лес, активируйте отсчёт, который уменьшается при провальном броске действия или результате со Страхом. Когда он срабатывает, Страж Рощи появляется на Очень Далёкой дистанции от выбранного персонажа и немедленно получает Активацию."
           },
           "prompt": {
             "en": "Who does the Guardian view as the most likely potential guilty party? What will convince them the PCs are innocent, if they are?",
@@ -18994,7 +18994,7 @@
           },
           "description": {
             "en": "The fire begins the event at Very Far range in a direction of the GM’s choosing. When the Grove Guardian begins the ritual, the party must complete a Progress Countdown (8), but only rolls within Close range of the Guardian count toward the progress. When the countdown triggers, heavy clouds roll in and begin to shower substantial rain in the area.",
-            "ru": "Пожар начинает событие на Очень Дальней дистанции в направлении, выбранном Мастером. Когда Страж Рощи начинает ритуал, группа должна завершить Отсчёт Прогресса (8), но только броски в пределах Средней дистанции от Стража засчитываются в прогресс. Когда отсчёт срабатывает, надвигаются тяжёлые тучи и начинают проливать в этой области обильный дождь."
+            "ru": "Пожар начинает событие на Очень Далёкой дистанции в направлении, выбранном Мастером. Когда Страж Рощи начинает ритуал, группа должна завершить Отсчёт Прогресса (8), но только броски в пределах Средней дистанции от Стража засчитываются в прогресс. Когда отсчёт срабатывает, надвигаются тяжёлые тучи и начинают проливать в этой области обильный дождь."
           },
           "prompt": {
             "en": "What does the Guardian say or do to encourage the PCs to remain close? How do the skies change while the ritual is being performed?",
@@ -19024,7 +19024,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon 2 Fae Flames within Far range and immediately spotlight one of them.",
-            "ru": "Потратьте Страх, чтобы призвать 2 Фейских Пламени в пределах Дальней дистанции, и немедленно дайте одному из них Активацию."
+            "ru": "Потратьте Страх, чтобы призвать 2 Фейских Пламени в пределах Далёкой дистанции, и немедленно дайте одному из них Активацию."
           },
           "prompt": {
             "en": "What color and form do the Fae Flames take? Do precautions such as closing your eyes give any benefit against the Flames’ lures?",
@@ -19361,7 +19361,7 @@
           },
           "description": {
             "en": "The hut has a magical item that the hag uses to craft powerful spells. For each hag it is different. It might be a bubbling cauldron or an enchanted crafting table. A PC that succeeds on a Knowledge Roll (16) can roll a d8 to create an item from the Consumables Table (SRD pg. 60). On a failure, all PCs within Far range mark a Stress.",
-            "ru": "В хижине есть магический предмет, который ведьма использует для создания могущественных заклинаний. У каждой ведьмы он свой. Это может быть булькающий котёл или зачарованный рабочий стол. Персонаж, преуспевший в броске Знания (16), может бросить d8, чтобы создать предмет из Таблицы Расходников (ОСБ, стр. 60). При неудаче все персонажи в пределах Дальней дистанции отмечают Стресс."
+            "ru": "В хижине есть магический предмет, который ведьма использует для создания могущественных заклинаний. У каждой ведьмы он свой. Это может быть булькающий котёл или зачарованный рабочий стол. Персонаж, преуспевший в броске Знания (16), может бросить d8, чтобы создать предмет из Таблицы Расходников (ОСБ, стр. 60). При неудаче все персонажи в пределах Далёкой дистанции отмечают Стресс."
           },
           "prompt": {
             "en": "What form does the hag’s focus take? What kind of items does it create?",
@@ -19984,7 +19984,7 @@
           },
           "description": {
             "en": "When a PC marks HP while in water, you can spend a Fear to summon one Corrupted Piranha School for each PC. They appear at Far range and are immediately spotlighted.",
-            "ru": "Когда персонаж отмечает Рану, находясь в воде, вы можете потратить Страх, чтобы призвать по одной Стае Порченых Пираний на каждого персонажа. Они появляются на Дальней дистанции и немедленно получают Активацию."
+            "ru": "Когда персонаж отмечает Рану, находясь в воде, вы можете потратить Страх, чтобы призвать по одной Стае Порченых Пираний на каждого персонажа. Они появляются на Далёкой дистанции и немедленно получают Активацию."
           },
           "prompt": {
             "en": "Are there places nearby to climb out of the water? Is the water deep enough to force some or all of the PCs to swim?",
@@ -20227,7 +20227,7 @@
           },
           "description": {
             "en": "When the PCs enter the domain of an Ignocerous, one appears at Very Far range of a PC it perceives as the biggest threat. Include 1d4+1 Flame Fanners along for the ride on its back.",
-            "ru": "Когда персонажи входят во владения Игноцеруса, один появляется на Очень Дальней дистанции от персонажа, которого он воспринимает как наибольшую угрозу. Вместе с ним на его спине едут 1d4+1 Раздувателей Пламени."
+            "ru": "Когда персонажи входят во владения Игноцеруса, один появляется на Очень Далёкой дистанции от персонажа, которого он воспринимает как наибольшую угрозу. Вместе с ним на его спине едут 1d4+1 Раздувателей Пламени."
           },
           "prompt": {
             "en": "How might the PCs deal with the threat outside of combat? How determined is the Ignocerous? Is it protecting something besides its territory—young perhaps?",
@@ -20348,7 +20348,7 @@
           },
           "description": {
             "en": "Spend a Fear to ambush the party. Two Scythicant Sentinels burst from the walls in Close range of the PCs and immediately take the spotlight. Start a Countdown (8). If the countdown reaches 0 before the scene ends, summon two Cilrathi Queensguard riding Waspwyrms who appear at Far range.",
-            "ru": "Потратьте Страх, чтобы устроить засаду на группу. Два Часовых-Косокрыла вырываются из стен в пределах Средней дистанции от персонажей и немедленно получают Активацию. Начните Отсчёт (8). Если отсчёт достигает 0 до конца сцены, призовите двух Стражниц Королевы Цилрати, скачущих на Осодраках, которые появляются на Дальней дистанции."
+            "ru": "Потратьте Страх, чтобы устроить засаду на группу. Два Часовых-Косокрыла вырываются из стен в пределах Средней дистанции от персонажей и немедленно получают Активацию. Начните Отсчёт (8). Если отсчёт достигает 0 до конца сцены, призовите двух Стражниц Королевы Цилрати, скачущих на Осодраках, которые появляются на Далёкой дистанции."
           },
           "prompt": {
             "en": "Where might this ambush take place? What environmental hazards might also be found?",
@@ -20435,7 +20435,7 @@
           },
           "description": {
             "en": "The area within Very Far range of the portal has less gravity. Strength rolls made to lift objects have advantage. Strength rolls made to avoid forced movement have disadvantage and falling damage is halved.",
-            "ru": "В области в пределах Очень Дальней дистанции от портала гравитация ослаблена. Броски Силы, совершаемые для поднятия предметов, совершаются с преимуществом. Броски Силы, совершаемые, чтобы избежать вынужденного перемещения, совершаются с помехой, а урон от падения уменьшается вдвое."
+            "ru": "В области в пределах Очень Далёкой дистанции от портала гравитация ослаблена. Броски Силы, совершаемые для поднятия предметов, совершаются с преимуществом. Броски Силы, совершаемые, чтобы избежать вынужденного перемещения, совершаются с помехой, а урон от падения уменьшается вдвое."
           },
           "prompt": {
             "en": "Can the PCs use this to their advantage? How does it affect them to know reality is already being altered near the portal?",
@@ -20450,7 +20450,7 @@
           },
           "description": {
             "en": "The area within Far range of the portal is fluctuating in time. When a PC takes the spotlight, they roll their duality dice. If their Hope die is higher, they can take two actions before passing the spotlight. If their Fear die is higher, they must mark a Stress before proceeding with their spotlight. If the numbers are equal, their spotlight proceeds as normal. No Hope or Fear are gained with this roll.",
-            "ru": "Область в пределах Дальней дистанции от портала колеблется во времени. Когда персонаж получает Активацию, он бросает свои Кости Дуальности. Если его Кость Надежды выше, он может совершить два действия, прежде чем передать Активацию. Если его Кость Страха выше, он должен отметить Стресс, прежде чем продолжить свою Активацию. Если числа равны, его Активация проходит как обычно. Надежда или Страх за этот бросок не начисляются."
+            "ru": "Область в пределах Далёкой дистанции от портала колеблется во времени. Когда персонаж получает Активацию, он бросает свои Кости Дуальности. Если его Кость Надежды выше, он может совершить два действия, прежде чем передать Активацию. Если его Кость Страха выше, он должен отметить Стресс, прежде чем продолжить свою Активацию. Если числа равны, его Активация проходит как обычно. Надежда или Страх за этот бросок не начисляются."
           },
           "prompt": {
             "en": "How does time warp around the PC after they make their roll?",
@@ -20465,7 +20465,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon 1d4 Xeralyth Dragoons who appear within Melee range of the portal. PCs within Far range either mark a Stress or lose a Hope.",
-            "ru": "Потратьте Страх, чтобы призвать 1d4 Драгунов Ксералитов, которые появляются Вплотную к порталу. Персонажи в пределах Дальней дистанции либо отмечают Стресс, либо теряют Надежду."
+            "ru": "Потратьте Страх, чтобы призвать 1d4 Драгунов Ксералитов, которые появляются Вплотную к порталу. Персонажи в пределах Далёкой дистанции либо отмечают Стресс, либо теряют Надежду."
           },
           "prompt": {
             "en": "How do the PCs feel upon seeing more adversaries appear on the battlefield?",
@@ -20657,7 +20657,7 @@
           },
           "description": {
             "en": "A demon sitting on the Throne can mark a Stress to choose a target within Far range to make a Presence Reaction Roll (18). On a failure, the target takes 4d8 magic damage and starts a Penance Countdown (4). It ticks down each time the target has the spotlight. While this countdown is active, the target is compelled to attack their allies. For each spotlight they take that does not follow this compulsion, they must mark 2 Stress. The countdown ends early if the target succeeds on a Presence Roll or if the Demon chooses another target. The demon sitting on the Throne can mark a Stress to force the target to take the spotlight.",
-            "ru": "Демон, восседающий на Троне, может отметить Стресс, чтобы выбрать цель в пределах Дальней дистанции для совершения Броска Реакции на Влияние (18). При неудаче цель получает 4d8 магического урона и запускает Отсчёт Покаяния (4). Он уменьшается каждый раз, когда цель получает Активацию. Пока этот отсчёт активен, цель вынуждена атаковать своих союзников. За каждую Активацию, во время которой она не следует этому принуждению, она должна отметить 2 Стресса. Отсчёт заканчивается досрочно, если цель преуспевает в броске Влияния, или если Демон выбирает другую цель. Демон, восседающий на Троне, может отметить Стресс, чтобы заставить цель получить Активацию."
+            "ru": "Демон, восседающий на Троне, может отметить Стресс, чтобы выбрать цель в пределах Далёкой дистанции для совершения Броска Реакции на Влияние (18). При неудаче цель получает 4d8 магического урона и запускает Отсчёт Покаяния (4). Он уменьшается каждый раз, когда цель получает Активацию. Пока этот отсчёт активен, цель вынуждена атаковать своих союзников. За каждую Активацию, во время которой она не следует этому принуждению, она должна отметить 2 Стресса. Отсчёт заканчивается досрочно, если цель преуспевает в броске Влияния, или если Демон выбирает другую цель. Демон, восседающий на Троне, может отметить Стресс, чтобы заставить цель получить Активацию."
           },
           "prompt": {
             "en": "What secret frustrations does the Throne play upon? What would happen if a PC were to sit on the Throne?",
@@ -20672,7 +20672,7 @@
           },
           "description": {
             "en": "Twice per scene, spend a Fear to summon a Greater Fire Demon that appears within Far range of the Throne and immediately takes the spotlight as if you had paid the cost of its “Ramp Up” feature.",
-            "ru": "Дважды за сцену потратьте Страх, чтобы призвать Великого Огненного Демона, который появляется на Дальней дистанции от Трона и немедленно получает Активацию, как если бы вы оплатили стоимость его свойства «Разгон»."
+            "ru": "Дважды за сцену потратьте Страх, чтобы призвать Великого Огненного Демона, который появляется на Далёкой дистанции от Трона и немедленно получает Активацию, как если бы вы оплатили стоимость его свойства «Разгон»."
           },
           "prompt": {
             "en": "What tells you that this creature’s loyalties can be bartered for?",
@@ -21170,7 +21170,7 @@
           },
           "description": {
             "en": "Start a Mounted Pursuit Countdown (6). This die ticks down whenever a PC succeeds on an action roll to catch the train. When the countdown is above 3, the PCs are considered to be at Very Far range for the purposes of attack and spellcast rolls. When the countdown is 3 or lower, the PCs can choose to be anywhere from Far to Close range of the train. If this countdown triggers before the Getaway Train Countdown, the PCs must succeed on a Strength Reaction Roll or they mark a Stress, as they leap onto the train… and likely into a gunfight with these outlaws.",
-            "ru": "Начните Отсчёт Погони Верхом (6). Эта кость уменьшается каждый раз, когда персонаж преуспевает в броске действия, чтобы догнать поезд. Пока отсчёт выше 3, персонажи считаются находящимися на Очень Дальней дистанции для целей бросков атаки и заклинания. Когда отсчёт равен 3 или ниже, персонажи могут выбрать любую дистанцию от Дальней до Средней от поезда. Если этот отсчёт срабатывает раньше Отсчёта Поезда Беглецов, персонажи должны совершить успешный Бросок Реакции на Силу или отметить Стресс, запрыгивая на поезд… и, вероятно, попадая в перестрелку с этими разбойниками."
+            "ru": "Начните Отсчёт Погони Верхом (6). Эта кость уменьшается каждый раз, когда персонаж преуспевает в броске действия, чтобы догнать поезд. Пока отсчёт выше 3, персонажи считаются находящимися на Очень Далёкой дистанции для целей бросков атаки и заклинания. Когда отсчёт равен 3 или ниже, персонажи могут выбрать любую дистанцию от Далёкой до Средней от поезда. Если этот отсчёт срабатывает раньше Отсчёта Поезда Беглецов, персонажи должны совершить успешный Бросок Реакции на Силу или отметить Стресс, запрыгивая на поезд… и, вероятно, попадая в перестрелку с этими разбойниками."
           },
           "prompt": {
             "en": "What landscape surrounds the train tracks? What environmental tools might the PCs employ along the way to get an edge on the outlaws?",
@@ -22020,7 +22020,7 @@
           },
           "description": {
             "en": "On a result with Fear while on the stairs, spend 2 Fear to have a section of the stairwell a Very Close range long collapse beneath a PC. They must make an Agility Reaction Roll to leap down or up to safety, or fall up to a Far range and suffer 1d20+5 physical damage. Traversing the gap or repairing it will likely require an action roll.",
-            "ru": "При результате со Страхом на лестнице потратьте 2 Страха, чтобы участок лестничного пролёта длиной в Близкую дистанцию обрушился под персонажем. Он должен совершить Бросок Реакции на Проворность, чтобы перепрыгнуть вниз или вверх в безопасное место, иначе упадёт на расстояние до Дальней дистанции и получит 1d20+5 физического урона. Преодоление провала или его починка, скорее всего, потребуют броска действия."
+            "ru": "При результате со Страхом на лестнице потратьте 2 Страха, чтобы участок лестничного пролёта длиной в Близкую дистанцию обрушился под персонажем. Он должен совершить Бросок Реакции на Проворность, чтобы перепрыгнуть вниз или вверх в безопасное место, иначе упадёт на расстояние до Далёкой дистанции и получит 1d20+5 физического урона. Преодоление провала или его починка, скорее всего, потребуют броска действия."
           },
           "prompt": {
             "en": "What terrifying sound does the stairwell make before it collapses? Who or what does the debris fall onto?",
@@ -22079,7 +22079,7 @@
           },
           "description": {
             "en": "If a PC is knocked off the side of the Rookery, they can make a Reaction Roll to grab hold of something. On a failure, they fall up to a Close range. The falling PC can mark 2 Stress to grab onto a rope, ledge, or convenient handhold. If they don’t, they instead fall a Very Far range and must make a death move. Alternatively, you might have a strike team from a friendly or rival faction save the PC (as a boon for a friend or to extort the PC if a rival).",
-            "ru": "Если персонажа сбрасывает с края Гнездовья, он может совершить Бросок Реакции, чтобы за что-нибудь ухватиться. При неудаче он падает на расстояние до Средней дистанции. Падающий персонаж может отметить 2 Стресса, чтобы ухватиться за верёвку, выступ или удобную опору. Если он этого не делает, то падает на Очень Дальнюю дистанцию и должен совершить предсмертный ход. Либо вы можете сделать так, чтобы персонажа спас ударный отряд дружественной или соперничающей фракции (как услугу другу или чтобы шантажировать персонажа, если это соперник)."
+            "ru": "Если персонажа сбрасывает с края Гнездовья, он может совершить Бросок Реакции, чтобы за что-нибудь ухватиться. При неудаче он падает на расстояние до Средней дистанции. Падающий персонаж может отметить 2 Стресса, чтобы ухватиться за верёвку, выступ или удобную опору. Если он этого не делает, то падает на Очень Далёкую дистанцию и должен совершить предсмертный ход. Либо вы можете сделать так, чтобы персонажа спас ударный отряд дружественной или соперничающей фракции (как услугу другу или чтобы шантажировать персонажа, если это соперник)."
           },
           "prompt": {
             "en": "What is available to grab onto? How long will it hold?",
@@ -22094,7 +22094,7 @@
           },
           "description": {
             "en": "Hundreds of feet above the market square, deadly winds whip about the Rookery, making flight and ranged attacks difficult for all not used to the mercurial currents. All PCs’ ranged attacks and Agility Rolls to maneuver within Far of the Rookery are made with Disadvantage.",
-            "ru": "Высоко над рыночной площадью, в десятках метров, смертоносные ветры хлещут вокруг Гнездовья, затрудняя полёт и дальние атаки для всех, кто не привык к переменчивым потокам. Все дальние атаки персонажей и Броски Проворности для манёвров на Дальней дистанции от Гнездовья совершаются с помехой."
+            "ru": "Высоко над рыночной площадью, в десятках метров, смертоносные ветры хлещут вокруг Гнездовья, затрудняя полёт и дальние атаки для всех, кто не привык к переменчивым потокам. Все дальние атаки персонажей и Броски Проворности для манёвров на Далёкой дистанции от Гнездовья совершаются с помехой."
           },
           "prompt": {
             "en": "How do you steady yourself? Have you ever experienced winds this intense?",
@@ -23933,7 +23933,7 @@
           },
           "description": {
             "en": "When a character (PC or adversary) makes a successful attack, they may Mark a Stress to force the target to make a Reaction Roll (14) or fall. Roll 1d3 to determine the result: the target suffers 2d8, 3d8, or 4d8 additional damage respectively, falling a corresponding distance (Very Close, Close, or Far).",
-            "ru": "Когда персонаж (игровой или противник) совершает успешную атаку, он может отметить Стресс, чтобы заставить цель совершить Бросок Реакции (14), иначе упасть. Бросьте 1d3, чтобы определить результат: цель получает дополнительно 2d8, 3d8 или 4d8 урона соответственно, падая на соответствующее расстояние (Близкое, Среднее или Дальнее)."
+            "ru": "Когда персонаж (игровой или противник) совершает успешную атаку, он может отметить Стресс, чтобы заставить цель совершить Бросок Реакции (14), иначе упасть. Бросьте 1d3, чтобы определить результат: цель получает дополнительно 2d8, 3d8 или 4d8 урона соответственно, падая на соответствующее расстояние (Близкое, Среднее или Далёкое)."
           },
           "prompt": {
             "en": "What stops their fall? Does the change in level help them—or put them in a compromised position?",
@@ -23963,7 +23963,7 @@
           },
           "description": {
             "en": "A PC may spend a Hope, or the GM may Spend a Fear, to have a character swing anywhere within Very Far range on the same or a lower canopy level. If used in response to an attack, the attack is made with disadvantage.",
-            "ru": "Персонаж может потратить Надежду, или Мастер может потратить Страх, чтобы существо перемахнуло куда угодно на Очень Дальней дистанции на том же или более низком ярусе полога. Если это используется в ответ на атаку, атака совершается с помехой."
+            "ru": "Персонаж может потратить Надежду, или Мастер может потратить Страх, чтобы существо перемахнуло куда угодно на Очень Далёкой дистанции на том же или более низком ярусе полога. Если это используется в ответ на атаку, атака совершается с помехой."
           },
           "prompt": {
             "en": "What features of the environment allow for this rapid movement? Are they swinging on vines, bouncing across elastic fungi, sliding down giant leaves, or something else entirely?",
@@ -24486,7 +24486,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Surge Commander, a Surge Trooper Squad, and two additional adversaries of the GM’s choice. They appear within Far range of a chosen PC. The Surge Commander immediately gains the spotlight.",
-            "ru": "Потратьте Страх, чтобы призвать Командира Прорыва, Отряд Штурмовиков Прорыва и двух дополнительных противников по выбору Мастера. Они появляются на Дальней дистанции от выбранного персонажа. Командир Прорыва немедленно получает Активацию."
+            "ru": "Потратьте Страх, чтобы призвать Командира Прорыва, Отряд Штурмовиков Прорыва и двух дополнительных противников по выбору Мастера. Они появляются на Далёкой дистанции от выбранного персонажа. Командир Прорыва немедленно получает Активацию."
           },
           "prompt": {
             "en": "What other forces are stationed aboard the ship? Are these reinforcements hunting the PCs—or simply converging by chance?",
@@ -24592,7 +24592,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Surge Commander, a Surge Trooper Squad, and two additional adversaries of the GM’s choice within Far range of a chosen PC. The Surge Commander immediately gains the spotlight.",
-            "ru": "Потратьте Страх, чтобы призвать Командира Прорыва, Отряд Штурмовиков Прорыва и двух дополнительных противников по выбору Мастера на Дальней дистанции от выбранного персонажа. Командир Прорыва немедленно получает Активацию."
+            "ru": "Потратьте Страх, чтобы призвать Командира Прорыва, Отряд Штурмовиков Прорыва и двух дополнительных противников по выбору Мастера на Далёкой дистанции от выбранного персонажа. Командир Прорыва немедленно получает Активацию."
           },
           "prompt": {
             "en": "What other adversaries are stationed aboard the ship? Are these reinforcements closing in on the PCs—or simply responding to chaos elsewhere?",
@@ -25174,7 +25174,7 @@
           },
           "description": {
             "en": "If the base is on High Alert, summon a Surge Commander, a Surge Trooper Squad, and two adversaries of your choice within Far range of a chosen PC as reinforcements. The Surge Commander immediately gains the spotlight.",
-            "ru": "Если база находится в состоянии Повышенной Готовности, призовите Командира Прорыва, Отряд Штурмовиков Прорыва и двух противников по вашему выбору на Дальней дистанции от выбранного персонажа в качестве подкрепления. Командир Прорыва немедленно получает Активацию."
+            "ru": "Если база находится в состоянии Повышенной Готовности, призовите Командира Прорыва, Отряд Штурмовиков Прорыва и двух противников по вашему выбору на Далёкой дистанции от выбранного персонажа в качестве подкрепления. Командир Прорыва немедленно получает Активацию."
           },
           "prompt": {
             "en": "Do these reinforcements know who the PCs are? Do the reinforcements intend to capture or kill the PCs?",
@@ -26106,7 +26106,7 @@
           },
           "description": {
             "en": "An adversary throws the tiara to an ally within Far range. Each PC the tiara passes within Very Close range of can make a Finesse Reaction Roll against the thrower to intercept it.",
-            "ru": "Противник бросает тиару союзнику на Дальней дистанции. Каждый персонаж, мимо которого пролетает тиара на Близкой дистанции, может совершить Бросок Реакции на Искусность против бросающего, чтобы перехватить её."
+            "ru": "Противник бросает тиару союзнику на Далёкой дистанции. Каждый персонаж, мимо которого пролетает тиара на Близкой дистанции, может совершить Бросок Реакции на Искусность против бросающего, чтобы перехватить её."
           },
           "prompt": {
             "en": "How do the adversaries communicate with one another without tipping off the PCs to their intentions? How do the adversaries use their skill in stealth and acrobatics to trade the tiara between themselves?",
@@ -29518,7 +29518,7 @@
           },
           "description": {
             "en": "Once each night at midnight, the barrier flares in a 30-foot radius. All enemies in Very Close range must succeed on a Strength Reaction roll or be pushed to Far range and gain 2 Fear as ghostly ward energy sweeps them back.",
-            "ru": "Раз за ночь, ровно в полночь, барьер вспыхивает в радиусе 9 м. Все враги в Близкой дистанции должны преуспеть в Броске Реакции на Силу, иначе призрачная энергия барьера отбрасывает их на Дальнюю дистанцию, а они получают 2 Страха."
+            "ru": "Раз за ночь, ровно в полночь, барьер вспыхивает в радиусе 9 м. Все враги в Близкой дистанции должны преуспеть в Броске Реакции на Силу, иначе призрачная энергия барьера отбрасывает их на Далёкую дистанцию, а они получают 2 Страха."
           },
           "prompt": {
             "en": "What vivid sensation strikes you as the barrier’s pulse radiates outward?",
@@ -30210,7 +30210,7 @@
           },
           "description": {
             "en": "An unnatural tide of mist covers an area with a width of Far range. Each creature within the mist gains the following penalties:\n- They can’t see beyond Close range.\n- They gain disadvantage on rolls against targets beyond Very Close range.",
-            "ru": "Неестественная волна тумана накрывает область шириной с Дальнюю дистанцию. Каждое существо в тумане получает следующие штрафы:\n- Оно не видит дальше Средней дистанции.\n- Оно совершает броски против целей за пределами Близкой дистанции с помехой."
+            "ru": "Неестественная волна тумана накрывает область шириной с Далёкую дистанцию. Каждое существо в тумане получает следующие штрафы:\n- Оно не видит дальше Средней дистанции.\n- Оно совершает броски против целей за пределами Близкой дистанции с помехой."
           },
           "prompt": {
             "en": "What feature of the mist is subtly wrong and unnerving? Does it block out light entirely rather than diffuse it? What disturbing smell and impossible whispers does it emit?",
@@ -30361,7 +30361,7 @@
           },
           "description": {
             "en": "Spend 2 Fear to introduce a group of three Bladed Guards and one Head Guard, who enter at Far range. The Head Guard immediately takes the spotlight. You can spend an additional Fear to add an Arcanist Guard or Archer Guard. If the PCs wish to escape without being noticed, they must succeed on a group action roll.",
-            "ru": "Потратьте 2 Страха, чтобы ввести группу из трёх Стражников-Мечников и одного Капитана Стражи, которые появляются на Дальней дистанции. Капитан Стражи немедленно получает Активацию. Вы можете потратить ещё один Страх, чтобы добавить Стражника-Чародея или Стражника-Лучника. Если персонажи хотят скрыться незамеченными, они должны преуспеть в Групповом броске."
+            "ru": "Потратьте 2 Страха, чтобы ввести группу из трёх Стражников-Мечников и одного Капитана Стражи, которые появляются на Далёкой дистанции. Капитан Стражи немедленно получает Активацию. Вы можете потратить ещё один Страх, чтобы добавить Стражника-Чародея или Стражника-Лучника. Если персонажи хотят скрыться незамеченными, они должны преуспеть в Групповом броске."
           },
           "prompt": {
             "en": "What do the guards think about this occupation? Which of them have made connections with locals? Can any of them be turned against the occupiers?",
@@ -30745,7 +30745,7 @@
           },
           "description": {
             "en": "When this environment first takes the spotlight, activate a d4 Countdown die set to 3 (Loop 3). When the countdown triggers, the fire spreads one range band and you gain a Fear. When the fire spreads beyond Far range, it becomes uncontrollable. Use the “Point of No Return” feature.",
-            "ru": "Когда это окружение впервые получает Активацию, активируйте Кость Отсчёта d4, выставленную на 3 (Цикл 3). Когда отсчёт срабатывает, огонь распространяется на одну дистанцию, и вы получаете Страх. Когда огонь распространяется за пределы Дальней дистанции, он выходит из-под контроля. Используйте особенность «Точка невозврата»."
+            "ru": "Когда это окружение впервые получает Активацию, активируйте Кость Отсчёта d4, выставленную на 3 (Цикл 3). Когда отсчёт срабатывает, огонь распространяется на одну дистанцию, и вы получаете Страх. Когда огонь распространяется за пределы Далёкой дистанции, он выходит из-под контроля. Используйте особенность «Точка невозврата»."
           },
           "prompt": {
             "en": "How does the sound of the fire change as it grows? How far away can the rising smoke be seen? What’s the next location this fire will consume?",
@@ -31515,7 +31515,7 @@
           },
           "description": {
             "en": "Spend 2 Fear to introduce a Zombie Pack, which appears at Far distance from a cloud of bone dust.",
-            "ru": "Потратьте 2 Страха, чтобы ввести Орду Зомби, которая появляется на Дальней дистанции из облака костяной пыли."
+            "ru": "Потратьте 2 Страха, чтобы ввести Орду Зомби, которая появляется на Далёкой дистанции из облака костяной пыли."
           },
           "prompt": {
             "en": "How can you tell these creatures used to be travelers and former adventurers? How long have they walked this valley seeking flesh?",
@@ -31633,7 +31633,7 @@
           },
           "description": {
             "en": "Spend a Fear to introduce a trap from the following options. If there is a PC within Very Close range of the trap, they must make an Instinct Reaction Roll. On a success, they notice the trap. Traps have a trigger or release that can be spotted and disarmed by completing a Progress Countdown (4).\n- **1. Pit Trap/Trap Door:** When a PC moves onto the trigger, they must make an Agility Reaction Roll to be able to jump back in time or fall into the pit and take 2d12 physical damage. The gap can be overcome with a successful Agility Roll. A PC can escape the pit with a successful Finesse Roll. A PC at the top of the pit can grant advantage on the roll.\n- **2. Swinging Scythes/Hall of Slashing Obstacles:** Scythes swing through the hallway in a particular rhythm. Moving through the hallway requires a successful Finesse Roll, and a PC can gain advantage on that roll by inspecting the scythes to learn the pattern (Knowledge). A PC who fails the Finesse Roll takes 2d20 physical damage.\n- **3. Crushing Walls or Flooded Room:** All the doors to the room close and lock shut. Activate a Consequence Countdown (8). Finding and triggering the release requires the PCs to complete a Progress Countdown (8) before the Consequence Countdown triggers. If they fail to do so, each PC must make a death move.\n- **4. Hidden Fusillade:** Arrows or magic bolts shoot from hidden holes in the wall. Each PC up to Far range must succeed on an Agility Reaction Roll or take 2d12 physical or magic damage. When triggered, set a Countdown (Loop 3) until the trap activates again.",
-            "ru": "Потратьте Страх, чтобы ввести ловушку из следующих вариантов. Если персонаж находится на Близкой дистанции от ловушки, он должен совершить Бросок Реакции на Инстинкт. При успехе он замечает ловушку. У ловушек есть спусковой механизм или рычаг, который можно заметить и обезвредить, завершив Отсчёт Прогресса (4).\n- **1. Ловушка-яма/люк:** Когда персонаж наступает на спусковой механизм, он должен совершить Бросок Реакции на Проворность, чтобы успеть отпрыгнуть, иначе упадёт в яму и получит 2d12 физического урона. Провал можно преодолеть успешным Броском Проворности. Выбраться из ямы можно успешным Броском Искусности. Персонаж наверху ямы может дать преимущество на этот бросок.\n- **2. Качающиеся косы/коридор режущих препятствий:** Косы раскачиваются по коридору в определённом ритме. Чтобы пройти по коридору, нужен успешный Бросок Искусности, а персонаж может получить преимущество на этот бросок, изучив косы и разгадав ритм (Знание). Персонаж, проваливший Бросок Искусности, получает 2d20 физического урона.\n- **3. Сдвигающиеся стены или затопляемая комната:** Все двери в комнату закрываются и запираются. Запустите Отсчёт Последствий (8). Чтобы найти и задействовать механизм освобождения, персонажам нужно завершить Отсчёт Прогресса (8) раньше, чем сработает Отсчёт Последствий. Если им это не удастся, каждый персонаж должен совершить предсмертный ход.\n- **4. Скрытый шквал:** Стрелы или магические болты вылетают из скрытых отверстий в стене. Каждый персонаж на дистанции вплоть до Дальней должен преуспеть в Броске Реакции на Проворность, иначе получит 2d12 физического или магического урона. После срабатывания установите Отсчёт (Цикл 3) до повторной активации ловушки."
+            "ru": "Потратьте Страх, чтобы ввести ловушку из следующих вариантов. Если персонаж находится на Близкой дистанции от ловушки, он должен совершить Бросок Реакции на Инстинкт. При успехе он замечает ловушку. У ловушек есть спусковой механизм или рычаг, который можно заметить и обезвредить, завершив Отсчёт Прогресса (4).\n- **1. Ловушка-яма/люк:** Когда персонаж наступает на спусковой механизм, он должен совершить Бросок Реакции на Проворность, чтобы успеть отпрыгнуть, иначе упадёт в яму и получит 2d12 физического урона. Провал можно преодолеть успешным Броском Проворности. Выбраться из ямы можно успешным Броском Искусности. Персонаж наверху ямы может дать преимущество на этот бросок.\n- **2. Качающиеся косы/коридор режущих препятствий:** Косы раскачиваются по коридору в определённом ритме. Чтобы пройти по коридору, нужен успешный Бросок Искусности, а персонаж может получить преимущество на этот бросок, изучив косы и разгадав ритм (Знание). Персонаж, проваливший Бросок Искусности, получает 2d20 физического урона.\n- **3. Сдвигающиеся стены или затопляемая комната:** Все двери в комнату закрываются и запираются. Запустите Отсчёт Последствий (8). Чтобы найти и задействовать механизм освобождения, персонажам нужно завершить Отсчёт Прогресса (8) раньше, чем сработает Отсчёт Последствий. Если им это не удастся, каждый персонаж должен совершить предсмертный ход.\n- **4. Скрытый шквал:** Стрелы или магические болты вылетают из скрытых отверстий в стене. Каждый персонаж на дистанции вплоть до Далёкой должен преуспеть в Броске Реакции на Проворность, иначе получит 2d12 физического или магического урона. После срабатывания установите Отсчёт (Цикл 3) до повторной активации ловушки."
           },
           "prompt": {
             "en": "If the walls close in or water fills the room, do the PCs die, or does the ruler of the dungeon have another plan for them?",
@@ -33051,7 +33051,7 @@
           },
           "description": {
             "en": "The tornado’s winds grant disadvantage on rolls to maneuver within Far range of the tornado.",
-            "ru": "Ветра торнадо дают помеху на броски для манёвров в пределах Дальней дистанции от торнадо."
+            "ru": "Ветра торнадо дают помеху на броски для манёвров в пределах Далёкой дистанции от торнадо."
           },
           "prompt": {
             "en": "Which objects get swallowed up by the tornado and which are flung at deadly speed in another direction? How do you try to move without getting carried away?",
@@ -33081,7 +33081,7 @@
           },
           "description": {
             "en": "The tornado hurls a target object within its eye at a point within Far range. All targets along the path of the object’s travel must succeed on an Agility Reaction Roll or take 3d20 physical damage.",
-            "ru": "Торнадо швыряет выбранный объект из своего глаза в точку в пределах Дальней дистанции. Все цели на пути полёта объекта должны преуспеть в Броске Реакции на Проворность, иначе получат 3d20 физического урона."
+            "ru": "Торнадо швыряет выбранный объект из своего глаза в точку в пределах Далёкой дистанции. Все цели на пути полёта объекта должны преуспеть в Броске Реакции на Проворность, иначе получат 3d20 физического урона."
           },
           "prompt": {
             "en": "What is being flung? How do you get out of the way? What unlikely object has been stabbed through something else like a spear?",
@@ -33096,7 +33096,7 @@
           },
           "description": {
             "en": "When a flying creature, a creature not connected to the ground, or a creature without something to hold on to attempts to move within Far range of the tornado, they must succeed on a Strength or Agility Reaction Roll or be pulled a Close range toward the tornado.",
-            "ru": "Когда летающее существо, существо, не связанное с землёй, или существо, которому не за что держаться, пытается двигаться в пределах Дальней дистанции от торнадо, оно должно преуспеть в Броске Реакции на Силу или Проворность, иначе его притянет на Среднюю дистанцию к торнадо."
+            "ru": "Когда летающее существо, существо, не связанное с землёй, или существо, которому не за что держаться, пытается двигаться в пределах Далёкой дистанции от торнадо, оно должно преуспеть в Броске Реакции на Силу или Проворность, иначе его притянет на Среднюю дистанцию к торнадо."
           },
           "prompt": {
             "en": "How strong of a flier do you have to be to escape the tornado? Have you heard of anyone doing it before, or is this pure hubris?",
@@ -33304,7 +33304,7 @@
           },
           "description": {
             "en": "Centuries of layered wards and protections impose disadvantage on rolls to hide or move unseen within Far range of the citadel.",
-            "ru": "Многовековые слои оберегов и защит накладывают помеху на броски, чтобы скрыться или двигаться незамеченным в пределах Дальней дистанции от цитадели."
+            "ru": "Многовековые слои оберегов и защит накладывают помеху на броски, чтобы скрыться или двигаться незамеченным в пределах Далёкой дистанции от цитадели."
           },
           "prompt": {
             "en": "Who is monitoring these magical defenses? How quickly can they respond when an intruder is noticed?",
@@ -33349,7 +33349,7 @@
           },
           "description": {
             "en": "Spend 2 Fear to introduce a Fallen Warlord: Realm-Breaker, who appears at Close range and immediately takes the spotlight. You can spend an additional Fear to also introduce four Fallen Shock Troops per PC, appearing at a Far range.",
-            "ru": "Потратьте 2 Страха, чтобы ввести Полководца Падших: Губителя Миров, который появляется на Средней дистанции и немедленно получает Активацию. Вы можете потратить дополнительный Страх, чтобы также ввести по четыре Падших Пехотинца на каждого персонажа, появляющихся на Дальней дистанции."
+            "ru": "Потратьте 2 Страха, чтобы ввести Полководца Падших: Губителя Миров, который появляется на Средней дистанции и немедленно получает Активацию. Вы можете потратить дополнительный Страх, чтобы также ввести по четыре Падших Пехотинца на каждого персонажа, появляющихся на Далёкой дистанции."
           },
           "prompt": {
             "en": "Why is the Warlord appearing now? When was the last time they faced a foe worth fighting directly? What fears does the Warlord exemplify, and what do they know of the PCs’ fears?",
@@ -33364,7 +33364,7 @@
           },
           "description": {
             "en": "Up to twice on your turn, make an attack roll with a +5 bonus against a target within Far range of the battlements. On a success, the target takes 4d10+8 magic damage and you gain a Fear.",
-            "ru": "До двух раз за свой ход совершите бросок атаки с бонусом +5 по цели в пределах Дальней дистанции от бастионов. При успехе цель получает 4d10+8 магического урона, а вы получаете Страх."
+            "ru": "До двух раз за свой ход совершите бросок атаки с бонусом +5 по цели в пределах Далёкой дистанции от бастионов. При успехе цель получает 4d10+8 магического урона, а вы получаете Страх."
           },
           "prompt": {
             "en": "What form do these weapons take? How many beings does it take to crew each of them? How hard are they to destroy?",
@@ -33450,7 +33450,7 @@
           },
           "description": {
             "en": "This vortex churns and roils as two dimensions try to occupy the same space. All Spellcast Rolls within Very Far range of the vortex are made with a d20 Fear die.",
-            "ru": "Эта воронка бурлит и вздымается, пока два измерения пытаются занять одно и то же место. Все Броски Заклинаний в пределах Очень Дальней дистанции от воронки совершаются с Костью Страха d20."
+            "ru": "Эта воронка бурлит и вздымается, пока два измерения пытаются занять одно и то же место. Все Броски Заклинаний в пределах Очень Далёкой дистанции от воронки совершаются с Костью Страха d20."
           },
           "prompt": {
             "en": "What does the extradimensional disturbance feel like for spellcasters in the vortex’s vicinity? What sensory experiences does this manifestation unleash?",
@@ -34554,7 +34554,7 @@
           },
           "description": {
             "en": "Countdown (6): When any PC first moves within Far range of the Tree, summon 6 Fatechaser Elves guarding the ritual locations and activate the countdown. It ticks down when a ritual location is disrupted. When the countdown reaches 3, summon The Unfinished One within Close range of the Tree and immediately spotlight them. When the countdown reaches 0, Seanachas is reawakened and removes any remaining adversaries from this scene. All PCs gain a Confidant Token.",
-            "ru": "Отсчёт (6): Когда любой персонаж впервые приближается к Древу на расстояние в пределах Дальней дистанции, призовите 6 Эльфов Преследователей Судьбы, охраняющих ритуальные места, и запустите отсчёт. Он уменьшается, когда нарушено одно из ритуальных мест. Когда отсчёт достигает 3, призовите Незавершённого в пределах Средней дистанции от Древа и немедленно дайте ему Активацию. Когда отсчёт достигает 0, Сеанахас пробуждается и убирает из этой сцены всех оставшихся противников. Все персонажи получают жетон Наперсника."
+            "ru": "Отсчёт (6): Когда любой персонаж впервые приближается к Древу на расстояние в пределах Далёкой дистанции, призовите 6 Эльфов Преследователей Судьбы, охраняющих ритуальные места, и запустите отсчёт. Он уменьшается, когда нарушено одно из ритуальных мест. Когда отсчёт достигает 3, призовите Незавершённого в пределах Средней дистанции от Древа и немедленно дайте ему Активацию. Когда отсчёт достигает 0, Сеанахас пробуждается и убирает из этой сцены всех оставшихся противников. Все персонажи получают жетон Наперсника."
           },
           "prompt": {
             "en": "How does The Unfinished One make their entrance? How does the Tree remove the remaining adversaries? How do the Folk show appreciation for the PCs’ help? Do any of the spirits remain disturbed?",
@@ -35125,7 +35125,7 @@
           },
           "description": {
             "en": "The PCs’ foes have surrounded them, preventing their escape. Create a Far range circle around the PCs that blocks all foot travel.",
-            "ru": "Враги персонажей окружили их, не давая им сбежать. Создайте круг радиусом в Дальнюю дистанцию вокруг персонажей, который блокирует любое передвижение пешком."
+            "ru": "Враги персонажей окружили их, не давая им сбежать. Создайте круг радиусом в Далёкую дистанцию вокруг персонажей, который блокирует любое передвижение пешком."
           },
           "prompt": {
             "en": "How are the PCs’ foes cutting off any means of escape? What do these adversaries want from the heroes?",
@@ -35527,7 +35527,7 @@
           },
           "description": {
             "en": "Start a Pursuit Countdown (6) that ticks down whenever a PC succeeds on an action roll to close the gap in the chase. Until this countdown triggers, the PCs are considered to be beyond Very Far range. If this countdown triggers before the Getaway Countdown, the PCs catch up to their targets, moving into Far range.",
-            "ru": "Начните Отсчёт Погони (6), который уменьшается всякий раз, когда персонаж преуспевает в броске действия, чтобы сократить отрыв. Пока этот Отсчёт не сработал, считается, что персонажи находятся за пределами Очень Дальней дистанции. Если этот Отсчёт срабатывает раньше Отсчёта Побега, персонажи настигают свои цели и переходят на Дальнюю дистанцию."
+            "ru": "Начните Отсчёт Погони (6), который уменьшается всякий раз, когда персонаж преуспевает в броске действия, чтобы сократить отрыв. Пока этот Отсчёт не сработал, считается, что персонажи находятся за пределами Очень Далёкой дистанции. Если этот Отсчёт срабатывает раньше Отсчёта Побега, персонажи настигают свои цели и переходят на Далёкую дистанцию."
           },
           "prompt": {
             "en": "How big a lead do the riders have on the PCs? How can this pursuit highlight how the PCs work together?",
@@ -36758,7 +36758,7 @@
           },
           "description": {
             "en": "Although it has been hidden for a long time, Opartabá is still alive, in a way, and does not like to be disturbed. If the characters do something disrespectful to the city, its culture, or its religion, summon an Oracle of Doom at Far range from the party and immediately put it in the spotlight.",
-            "ru": "Хотя Опартаба долго была сокрыта, она по-своему всё ещё жива и не любит, когда её тревожат. Если персонажи совершают что-либо непочтительное по отношению к городу, его культуре или религии, призовите Оракула Погибели на Дальней дистанции от отряда и немедленно передайте ему фокус."
+            "ru": "Хотя Опартаба долго была сокрыта, она по-своему всё ещё жива и не любит, когда её тревожат. Если персонажи совершают что-либо непочтительное по отношению к городу, его культуре или религии, призовите Оракула Погибели на Далёкой дистанции от отряда и немедленно передайте ему фокус."
           }
         },
         {
@@ -37486,7 +37486,7 @@
           },
           "description": {
             "en": "The strong winds make it nearly impossible to fly in the storm. Flying PCs must succeed on a Strength Roll with disadvantage to move any distance. PCs who fail are flung randomly to Far range and are Disoriented as they spin helplessly in the air. Disoriented PCs are Vulnerable and must reach the ground or some other stable platform and mark 2 Stress to clear the condition.",
-            "ru": "Сильные ветры делают полёт в бурю почти невозможным. Летающие персонажи должны преуспеть в Броске Силы с помехой, чтобы переместиться хоть на какое-то расстояние. Потерпевших неудачу беспорядочно относит на Дальнюю дистанцию, и они Дезориентированы, беспомощно кружась в воздухе. Дезориентированные персонажи Уязвимы и должны добраться до земли или другой устойчивой опоры и отметить 2 Стресса, чтобы снять это состояние."
+            "ru": "Сильные ветры делают полёт в бурю почти невозможным. Летающие персонажи должны преуспеть в Броске Силы с помехой, чтобы переместиться хоть на какое-то расстояние. Потерпевших неудачу беспорядочно относит на Далёкую дистанцию, и они Дезориентированы, беспомощно кружась в воздухе. Дезориентированные персонажи Уязвимы и должны добраться до земли или другой устойчивой опоры и отметить 2 Стресса, чтобы снять это состояние."
           },
           "prompt": {
             "en": "Is the PC slammed to the ground or do they sail even higher in the air? Can another PC try to catch them?",
@@ -37501,7 +37501,7 @@
           },
           "description": {
             "en": "Spend 2 Fear to introduce a funnel cloud at a point in the scene. Creatures within Far range are swept up in the twister, take Td10 physical damage and are Disoriented unless they have something solid to hold on to. PCs who are holding on to something must succeed on a Strength Reaction Roll or succumb to the twister as above.",
-            "ru": "Потратьте 2 Страха, чтобы в выбранной точке сцены появилась воронка смерча. Существа на Дальней дистанции подхватываются торнадо, получают Td10 физического урона и Дезориентированы, если им не за что крепко держаться. Персонажи, которые за что-то держатся, должны преуспеть в Броске Реакции на Силу, иначе их постигнет та же участь."
+            "ru": "Потратьте 2 Страха, чтобы в выбранной точке сцены появилась воронка смерча. Существа на Далёкой дистанции подхватываются торнадо, получают Td10 физического урона и Дезориентированы, если им не за что крепко держаться. Персонажи, которые за что-то держатся, должны преуспеть в Броске Реакции на Силу, иначе их постигнет та же участь."
           },
           "prompt": {
             "en": "What objects or other creatures has the funnel cloud gathered in its wake? How can Disoriented PCs who can’t fly reach the ground or some other stable platform?",
@@ -37932,7 +37932,7 @@
           },
           "description": {
             "en": "Spend a Fear and choose a point in the scene where a corrosive rain begins to fall. All creatures within Far range must mark an Armor Slot without receiving its benefits and succeed on an Agility Reaction Roll or take Td6+4 physical damage. PCs who succeed take half damage.",
-            "ru": "Потратьте Страх и выберите точку в сцене, где начинает падать едкий дождь. Все существа на Дальней дистанции должны отметить Ячейку Брони, не получая её преимуществ, и преуспеть в Броске Реакции на Проворность, иначе получат Td6+4 физического урона. Преуспевшие персонажи получают половину урона."
+            "ru": "Потратьте Страх и выберите точку в сцене, где начинает падать едкий дождь. Все существа на Далёкой дистанции должны отметить Ячейку Брони, не получая её преимуществ, и преуспеть в Броске Реакции на Проворность, иначе получат Td6+4 физического урона. Преуспевшие персонажи получают половину урона."
           },
           "prompt": {
             "en": "What does it look like as the rain eats away at armor and clothing? Does it weaken any shelter the PCs might employ?",
@@ -38223,7 +38223,7 @@
           },
           "description": {
             "en": "When a creature takes the spotlight, they must roll a d8 and are teleported at random based on the following criteria. On a 1-2 they remain in place; 3-4 they are moved a Very Close distance; 5-6 a Close distance; 7-8 a Far distance. If they were moved, they must mark a Stress to move normally or may remain in place.",
-            "ru": "Когда существо получает Активацию, оно должно бросить d8 и случайным образом телепортируется по следующим критериям. При 1-2 оно остаётся на месте; при 3-4 перемещается на Близкую дистанцию; при 5-6 — на Среднюю; при 7-8 — на Дальнюю. Если существо было перемещено, оно должно отметить Стресс, чтобы двигаться как обычно, либо может остаться на месте."
+            "ru": "Когда существо получает Активацию, оно должно бросить d8 и случайным образом телепортируется по следующим критериям. При 1-2 оно остаётся на месте; при 3-4 перемещается на Близкую дистанцию; при 5-6 — на Среднюю; при 7-8 — на Далёкую. Если существо было перемещено, оно должно отметить Стресс, чтобы двигаться как обычно, либо может остаться на месте."
           },
           "prompt": {
             "en": "Do movement restrictions, like being Restrained, affect this feature? Can creatures control their direction?",
@@ -38372,7 +38372,7 @@
           },
           "description": {
             "en": "Once per scene, spend 3 Fear and select an adversary, or group of adversaries, that the PCs fought before during this Tier of play which was especially challenging (or choose from a previous Tier and upgrade as necessary). They appear within Far range and one immediately takes the spotlight.",
-            "ru": "Один раз за сцену потратьте 3 Страха и выберите противника или группу противников, с которыми персонажи уже сражались в этом Ранге игры и которые были особенно сложными (или выберите из предыдущего Ранга и усильте по необходимости). Они появляются на Дальней дистанции, и один из них немедленно получает Активацию."
+            "ru": "Один раз за сцену потратьте 3 Страха и выберите противника или группу противников, с которыми персонажи уже сражались в этом Ранге игры и которые были особенно сложными (или выберите из предыдущего Ранга и усильте по необходимости). Они появляются на Далёкой дистанции, и один из них немедленно получает Активацию."
           },
           "prompt": {
             "en": "What goes through the PCs’ thoughts as they see their old foes reappear? What knowledge of these adversaries can they use to their advantage this time around?",
@@ -39203,7 +39203,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Western Redback Wyvern at Far range. PCs must make an Instinct Reaction Roll to see it before it sees them. If half or more of the PCs succeed, they gain the spotlight. If less than half succeed, the Wyvern is spotlighted.",
-            "ru": "Потратьте Страх, чтобы призвать Западную Краснспинную Виверну на Дальней дистанции. Персонажи должны совершить Бросок Реакции на Инстинкт, чтобы увидеть её раньше, чем она увидит их. Если половина персонажей или больше преуспели, они получают Активацию. Если преуспело меньше половины, Активацию получает Виверна."
+            "ru": "Потратьте Страх, чтобы призвать Западную Краснспинную Виверну на Далёкой дистанции. Персонажи должны совершить Бросок Реакции на Инстинкт, чтобы увидеть её раньше, чем она увидит их. Если половина персонажей или больше преуспели, они получают Активацию. Если преуспело меньше половины, Активацию получает Виверна."
           },
           "prompt": {
             "en": "Have you ever seen a Wyvern this close before? Are you afraid, resolute, or excited by the thought of a fight with it?",
@@ -39593,7 +39593,7 @@
           },
           "description": {
             "en": "Spend a Fear to move a piece of the landscape a Far distance. All PCs caught in its path must succeed on a Strength or Agility Reaction Roll or be moved with it. A target that fails by 5 or more takes 3d10+10 physical damage.",
-            "ru": "Потратьте Страх, чтобы сместить участок ландшафта на Дальнюю дистанцию. Все персонажи, оказавшиеся на его пути, должны преуспеть в Броске Реакции на Силу или Проворность, иначе будут перемещены вместе с ним. Цель, провалившая бросок на 5 или больше, получает 3d10+10 физического урона."
+            "ru": "Потратьте Страх, чтобы сместить участок ландшафта на Далёкую дистанцию. Все персонажи, оказавшиеся на его пути, должны преуспеть в Броске Реакции на Силу или Проворность, иначе будут перемещены вместе с ним. Цель, провалившая бросок на 5 или больше, получает 3d10+10 физического урона."
           },
           "prompt": {
             "en": "What pieces of the area move? How large is the landscape that shifts? Does it uncover something ancient?",
@@ -39877,7 +39877,7 @@
           },
           "description": {
             "en": "Any creature attempting to fly over Tanglemist is subject to waves of Boom Bloom attacks. Roll 1d4 for each flying PC in the scene every time the GM receives the spotlight. Roll that number of Boom Bloom attacks coming from a mixture of Far and Very Far ranges.",
-            "ru": "Любое существо, пытающееся пролететь над Спутанной Мглой, подвергается волнам атак Цветков-Бомб. Каждый раз, когда Мастер получает Активацию, бросайте 1d4 за каждого летящего персонажа в сцене. Бросьте столько атак Цветков-Бомб, приходящих с Дальней и Очень Дальней дистанции."
+            "ru": "Любое существо, пытающееся пролететь над Спутанной Мглой, подвергается волнам атак Цветков-Бомб. Каждый раз, когда Мастер получает Активацию, бросайте 1d4 за каждого летящего персонажа в сцене. Бросьте столько атак Цветков-Бомб, приходящих с Далёкой и Очень Далёкой дистанции."
           },
           "prompt": {
             "en": "Have the PCs heard tales of Tanglemist’s aerial defenses? How does it feel when a glob of sticky eldritch energy hits?",
@@ -39922,7 +39922,7 @@
           },
           "description": {
             "en": "Choose a point in the scene and spend a Fear to have the mists within Very Far range swirl and thicken. All PCs within the area lose a Hope (or mark a Stress if they have no Hope) and must succeed on a Presence Reaction Roll or reduce their Hope die by one step (e.g., d12 becomes d10) until they roll with Hope.",
-            "ru": "Выберите точку в сцене и потратьте Страх, чтобы туманы в пределах Очень Дальней дистанции закружились и сгустились. Все персонажи в этой области теряют Надежду (или отмечают Стресс, если у них нет Надежды) и должны преуспеть в Броске Реакции на Влияние, иначе уменьшают свою Кость Надежды на одну ступень (например, d12 становится d10), пока не выбросят результат с Надеждой."
+            "ru": "Выберите точку в сцене и потратьте Страх, чтобы туманы в пределах Очень Далёкой дистанции закружились и сгустились. Все персонажи в этой области теряют Надежду (или отмечают Стресс, если у них нет Надежды) и должны преуспеть в Броске Реакции на Влияние, иначе уменьшают свою Кость Надежды на одну ступень (например, d12 становится d10), пока не выбросят результат с Надеждой."
           },
           "prompt": {
             "en": "What other sensations, like sounds or temperature changes, accompany the thickening mist? What thoughts or memories enter the PCs’ minds as they lose Hope?",
@@ -40001,7 +40001,7 @@
           },
           "description": {
             "en": "Any creature attempting to fly over Tanglemist is subject to waves of Boom Bloom attacks. Roll 1d4 for each flying PC in the scene every time the GM receives the spotlight. Roll that number of Boom Bloom attacks coming from a mixture of Far and Very Far ranges.",
-            "ru": "Любое существо, пытающееся пролететь над Спутанной Мглой, подвергается волнам атак Цветков-Бомб. Каждый раз, когда Мастер получает Активацию, бросайте 1d4 за каждого летящего персонажа в сцене. Бросьте столько атак Цветков-Бомб, приходящих с Дальней и Очень Дальней дистанции."
+            "ru": "Любое существо, пытающееся пролететь над Спутанной Мглой, подвергается волнам атак Цветков-Бомб. Каждый раз, когда Мастер получает Активацию, бросайте 1d4 за каждого летящего персонажа в сцене. Бросьте столько атак Цветков-Бомб, приходящих с Далёкой и Очень Далёкой дистанции."
           },
           "prompt": {
             "en": "Did the PCs encounter this previously? Can the attacks be anticipated or avoided?",
@@ -40396,7 +40396,7 @@
           },
           "description": {
             "en": "When a PC enters Far range of the Shadow Rift, they must succeed on a Strength or Presence Reaction Roll. On a failure, their Fear die becomes a d20 and every time they succeed with Fear, they must mark a Stress. This lasts until their next rest or until the Shadow Rift has been closed.",
-            "ru": "Когда персонаж входит в пределы Дальней дистанции от Теневого Разлома, он должен преуспеть в Броске Реакции на Силу или Влияние. При провале его Кость Страха становится d20, и каждый раз, когда он добивается успеха со Страхом, он должен отметить Стресс. Это длится до его следующего отдыха или пока Теневой Разлом не будет закрыт."
+            "ru": "Когда персонаж входит в пределы Далёкой дистанции от Теневого Разлома, он должен преуспеть в Броске Реакции на Силу или Влияние. При провале его Кость Страха становится d20, и каждый раз, когда он добивается успеха со Страхом, он должен отметить Стресс. Это длится до его следующего отдыха или пока Теневой Разлом не будет закрыт."
           },
           "prompt": {
             "en": "What do the PCs see as they enter the influence of the Shadow Rift? Does the rift make any sound?",
@@ -40508,7 +40508,7 @@
           },
           "description": {
             "en": "When a PC marks HP while in water, you can spend a Fear to summon one Corrupted Piranha School for each PC. They appear at Far range and one is immediately spotlighted.",
-            "ru": "Когда персонаж отмечает Рану, находясь в воде, вы можете потратить Страх, чтобы призвать по одной Стае Порченых Пираний на каждого персонажа. Они появляются на Дальней дистанции, и одна из них немедленно получает Активацию."
+            "ru": "Когда персонаж отмечает Рану, находясь в воде, вы можете потратить Страх, чтобы призвать по одной Стае Порченых Пираний на каждого персонажа. Они появляются на Далёкой дистанции, и одна из них немедленно получает Активацию."
           },
           "prompt": {
             "en": "Are there places nearby to climb out of the water? Is the water deep enough to force some or all of the PCs to swim?",
@@ -40803,7 +40803,7 @@
           },
           "description": {
             "en": "Choose a point in the scene and spend a Fear to summon a number of Minor Water Elementals equal to the number of PCs. All PCs within Far range must mark a Stress as the Elementals spend a spotlight circling the area—only visible by the disturbances they create while moving quickly through the water.",
-            "ru": "Выберите точку в сцене и потратьте Страх, чтобы призвать число Малых Водных Элементалей, равное числу персонажей. Все персонажи на Дальней дистанции должны отметить Стресс, пока Элементали тратят Активацию, кружа вокруг, и заметны лишь по волнам, которые создают, быстро двигаясь в воде."
+            "ru": "Выберите точку в сцене и потратьте Страх, чтобы призвать число Малых Водных Элементалей, равное числу персонажей. Все персонажи на Далёкой дистанции должны отметить Стресс, пока Элементали тратят Активацию, кружа вокруг, и заметны лишь по волнам, которые создают, быстро двигаясь в воде."
           },
           "prompt": {
             "en": "What form do the elementals take as they glide through the water? Does their curious nature overcome the orders they’ve been given regarding intruders?",
@@ -41120,7 +41120,7 @@
           },
           "description": {
             "en": "Speaker has seen enough and is confident in his people’s ability to wipe out the humans. Any PC within Far range of Speaker sees the elemental change shape into a large, crystalline spider and scurry off to the south. PCs who see this mark a Stress.",
-            "ru": "Оратор увидел достаточно и уверен в способности своего народа истребить людей. Любой персонаж на Дальней дистанции от Оратора видит, как элементаль меняет форму, превращаясь в большого кристаллического паука, и убегает на юг. Персонажи, увидевшие это, отмечают Стресс."
+            "ru": "Оратор увидел достаточно и уверен в способности своего народа истребить людей. Любой персонаж на Далёкой дистанции от Оратора видит, как элементаль меняет форму, превращаясь в большого кристаллического паука, и убегает на юг. Персонажи, увидевшие это, отмечают Стресс."
           },
           "prompt": {
             "en": "Are the PCs foolish enough to give chase? How do other humans nearby react to this unexpected event?",
@@ -41222,7 +41222,7 @@
           },
           "description": {
             "en": "Once per scene, spend a Fear to introduce a Dire Wolf Alpha at Far range from the cave entrance and immediately spotlight it to use its Terrifying Howl feature.",
-            "ru": "Один раз за сцену потратьте Страх, чтобы ввести Альфа-Лютоволка на Дальней дистанции от входа в пещеру и немедленно дать ему Активацию, чтобы он использовал своё свойство «Жуткий вой»."
+            "ru": "Один раз за сцену потратьте Страх, чтобы ввести Альфа-Лютоволка на Далёкой дистанции от входа в пещеру и немедленно дать ему Активацию, чтобы он использовал своё свойство «Жуткий вой»."
           },
           "prompt": {
             "en": "When can this feature be used to make the biggest impact in the scene? How much larger and ferocious looking is the Alpha?",
@@ -41426,7 +41426,7 @@
           },
           "description": {
             "en": "Spend 2 Fear to summon a Tormented Wraith for each PC. They appear within Far range and one is spotlighted immediately.",
-            "ru": "Потратьте 2 Страха, чтобы призвать по одному Измученному Призраку на каждого персонажа. Они появляются на Дальней дистанции, и один из них немедленно получает Активацию."
+            "ru": "Потратьте 2 Страха, чтобы призвать по одному Измученному Призраку на каждого персонажа. Они появляются на Далёкой дистанции, и один из них немедленно получает Активацию."
           },
           "prompt": {
             "en": "Who do the wraiths bear resemblance to? Is their main purpose to torment or beguile?",
@@ -41441,7 +41441,7 @@
           },
           "description": {
             "en": "When the door to the well room is opened, all PCs within Far range of the well are mentally asked a question: “If offered the chance to change a moment in the past and prevent the tragedy of a loved one, would you take it?” PCs who answer, “Yes,” gain a Hope and are mentally invited to enter the well. PCs who answer, “No,” are shown an image of someone they have wronged, must mark 2 Stress, and are Vulnerable until they gain Hope.",
-            "ru": "Когда открывается дверь в комнату колодца, всем персонажам на Дальней дистанции от колодца мысленно задаётся вопрос: «Если бы вам предложили изменить один момент в прошлом и предотвратить трагедию близкого человека, вы бы согласились?» Персонажи, ответившие «Да», получают Надежду, и им мысленно предлагают войти в колодец. Персонажам, ответившим «Нет», показывают образ того, кого они обидели; они должны отметить 2 Стресса и Уязвимы, пока не получат Надежду."
+            "ru": "Когда открывается дверь в комнату колодца, всем персонажам на Далёкой дистанции от колодца мысленно задаётся вопрос: «Если бы вам предложили изменить один момент в прошлом и предотвратить трагедию близкого человека, вы бы согласились?» Персонажи, ответившие «Да», получают Надежду, и им мысленно предлагают войти в колодец. Персонажам, ответившим «Нет», показывают образ того, кого они обидели; они должны отметить 2 Стресса и Уязвимы, пока не получат Надежду."
           },
           "prompt": {
             "en": "Are any of the PCs willing to risk everything for a second chance to right a wrong? Who do PCs who answer, “No,” see and how do they react to that image?",
@@ -43333,7 +43333,7 @@
           },
           "description": {
             "en": "Consequence Countdown (6). Once per scene, when a PC fails a physical Action roll, spend a Fear to activate the Countdown. They loudly alert something to the Party’s location. When it triggers, summon a Tier appropriate Adversary within Far range that takes the spotlight upon arrival.",
-            "ru": "Отсчёт Последствий (6). Раз за сцену, когда персонаж проваливает физический бросок действия, потратьте Страх, чтобы запустить Отсчёт. Шумом он выдаёт что-то местонахождение отряда. Когда Отсчёт срабатывает, призовите подходящего по Рангу противника на Дальней дистанции, который получает Активацию по прибытии."
+            "ru": "Отсчёт Последствий (6). Раз за сцену, когда персонаж проваливает физический бросок действия, потратьте Страх, чтобы запустить Отсчёт. Шумом он выдаёт что-то местонахождение отряда. Когда Отсчёт срабатывает, призовите подходящего по Рангу противника на Далёкой дистанции, который получает Активацию по прибытии."
           },
           "prompt": {
             "en": "What local has been alerted? Have they found their target or are they now the prey?",
@@ -43545,7 +43545,7 @@
           },
           "description": {
             "en": "Any target starting their turn in the Stampede can mark a Stress to act normally. If they choose not to, they must succeed on an Agility or Strength Reaction Roll or are moved up to Far range in the Stampede’s direction. Anything moving in the direction of the Stampede can move up to Far range instead of Close range before taking an Action.",
-            "ru": "Любая цель, начинающая свой ход в Стаде, может отметить Стресс, чтобы действовать как обычно. Если она решает этого не делать, она должна преуспеть в Броске Реакции на Проворность или Силу, иначе её перемещает на расстояние до Дальней дистанции в направлении движения Стада. Всё, что движется в направлении Стада, может переместиться на расстояние до Дальней дистанции вместо Средней перед совершением действия."
+            "ru": "Любая цель, начинающая свой ход в Стаде, может отметить Стресс, чтобы действовать как обычно. Если она решает этого не делать, она должна преуспеть в Броске Реакции на Проворность или Силу, иначе её перемещает на расстояние до Далёкой дистанции в направлении движения Стада. Всё, что движется в направлении Стада, может переместиться на расстояние до Далёкой дистанции вместо Средней перед совершением действия."
           },
           "prompt": {
             "en": "What is the source of the panic? Does the Stampede roar with anger or scream in terror?",
@@ -43799,7 +43799,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Tier appropriate Adversary who appears at Far range of a target to stalk or scout the Party.",
-            "ru": "Потратьте Страх, чтобы призвать подходящего по Рангу противника, который появляется на Дальней дистанции от цели, чтобы выслеживать отряд или вести разведку."
+            "ru": "Потратьте Страх, чтобы призвать подходящего по Рангу противника, который появляется на Далёкой дистанции от цели, чтобы выслеживать отряд или вести разведку."
           },
           "prompt": {
             "en": "Did you see the eyes reflecting the light, or just the grass parting against the wind?",
@@ -44021,7 +44021,7 @@
           },
           "description": {
             "en": "Spend a Fear to have the Caravan unleash a hail of arrows or alchemical fire. All PCs behind the Caravan and within Far range of it must succeed on an Agility or Instinct Reaction Roll. On a failure, they take 2d20 physical damage and must mark a Stress.",
-            "ru": "Потратьте Страх, чтобы Караван обрушил град стрел или алхимический огонь. Все персонажи позади Каравана и на Дальней дистанции от него должны преуспеть в Броске Реакции на Проворность или Инстинкт. При провале они получают 2d20 физического урона и должны отметить Стресс."
+            "ru": "Потратьте Страх, чтобы Караван обрушил град стрел или алхимический огонь. Все персонажи позади Каравана и на Далёкой дистанции от него должны преуспеть в Броске Реакции на Проворность или Инстинкт. При провале они получают 2d20 физического урона и должны отметить Стресс."
           },
           "prompt": {
             "en": "What sort of security is protecting the Caravan? How do you shield yourself without slowing down?",
@@ -44036,7 +44036,7 @@
           },
           "description": {
             "en": "Whenever a PC rolls a success to stop the Caravan, you can spend a Fear and have the Caravan’s security attack that target. The target must succeed on an Agility or Strength Reaction Roll or they take 3d8+4 physical damage and get pushed back to Far range. On a success, they take half damage.",
-            "ru": "Каждый раз, когда персонаж выбрасывает успех, чтобы остановить Караван, вы можете потратить Страх, и охрана Каравана атакует эту цель. Цель должна преуспеть в Броске Реакции на Проворность или Силу, иначе получает 3d8+4 физического урона и отбрасывается на Дальнюю дистанцию. При успехе она получает половину урона."
+            "ru": "Каждый раз, когда персонаж выбрасывает успех, чтобы остановить Караван, вы можете потратить Страх, и охрана Каравана атакует эту цель. Цель должна преуспеть в Броске Реакции на Проворность или Силу, иначе получает 3d8+4 физического урона и отбрасывается на Далёкую дистанцию. При успехе она получает половину урона."
           },
           "prompt": {
             "en": "Who’s running security for the Caravan? Are they destroying evidence or using it?",
@@ -45135,7 +45135,7 @@
           },
           "description": {
             "en": "Spend a Fear for the cosmos to come crashing to earth at a point of your choice. All targets within Far range of that point must make a Reaction Roll of their choice or mark 1d4 Armor Slots. If they can’t mark an Armor Slot, they must mark an HP.",
-            "ru": "Потратьте Страх, чтобы космос обрушился на землю в выбранной вами точке. Все цели на Дальней дистанции от этой точки должны сделать Бросок Реакции по своему выбору или отметить 1d4 Ячеек Брони. Если они не могут отметить Ячейку Брони, они должны отметить 1 Рану."
+            "ru": "Потратьте Страх, чтобы космос обрушился на землю в выбранной вами точке. Все цели на Далёкой дистанции от этой точки должны сделать Бросок Реакции по своему выбору или отметить 1d4 Ячеек Брони. Если они не могут отметить Ячейку Брони, они должны отметить 1 Рану."
           },
           "prompt": {
             "en": "What form does this debris take? Whose attention does it bring to the site? Does it hold secrets?",
@@ -45226,7 +45226,7 @@
           },
           "description": {
             "en": "In a hot drop each PC will launch and steer their pod to evade enemy shots and land near the combat zone. Each PC makes a Finesse Reaction Roll:\n- **On a Success:** You evade all attacks and land in the combat zone. You gain a Hope and you may use a d20 for your Hope Die on the next action roll in this scene.\n- **On a Failure:** Your pod veers off course and takes damage in the drop. Mark an HP and land Far from the target spot. You are Restrained until you spend a Hope.",
-            "ru": "При горячем десанте каждый персонаж запускает и направляет свою капсулу, уклоняясь от вражеского огня и приземляясь рядом с зоной боя. Каждый персонаж совершает Бросок Реакции на Искусность:\n- **При успехе:** Вы уклоняетесь от всех атак и приземляетесь в зоне боя. Вы получаете Надежду и можете использовать d20 в качестве Кости Надежды при следующем броске действия в этой сцене.\n- **При провале:** Ваша капсула сходит с курса и получает повреждения при десанте. Отметьте Рану и приземлитесь на Дальней дистанции от намеченной точки. Вы Обездвижены, пока не потратите Надежду."
+            "ru": "При горячем десанте каждый персонаж запускает и направляет свою капсулу, уклоняясь от вражеского огня и приземляясь рядом с зоной боя. Каждый персонаж совершает Бросок Реакции на Искусность:\n- **При успехе:** Вы уклоняетесь от всех атак и приземляетесь в зоне боя. Вы получаете Надежду и можете использовать d20 в качестве Кости Надежды при следующем броске действия в этой сцене.\n- **При провале:** Ваша капсула сходит с курса и получает повреждения при десанте. Отметьте Рану и приземлитесь на Далёкой дистанции от намеченной точки. Вы Обездвижены, пока не потратите Надежду."
           },
           "prompt": {
             "en": "Why did they need to perform such a dangerous drop? Who is trying to shoot them down?",
@@ -45349,7 +45349,7 @@
           },
           "description": {
             "en": "A PC can make an Instinct Roll to try and spot the high ground or a choke point within Far range. If it is found, once during this scene they can use it to initiate one extra Tag Team attack with another ally from there without spending Hope.",
-            "ru": "Персонаж может совершить Бросок Инстинкта, чтобы попытаться высмотреть господствующую высоту или узкий проход в пределах Дальней дистанции. Если такое место найдено, один раз за эту сцену персонаж может использовать его, чтобы начать одну дополнительную Совместную атаку с другим союзником оттуда, не тратя Надежду."
+            "ru": "Персонаж может совершить Бросок Инстинкта, чтобы попытаться высмотреть господствующую высоту или узкий проход в пределах Далёкой дистанции. Если такое место найдено, один раз за эту сцену персонаж может использовать его, чтобы начать одну дополнительную Совместную атаку с другим союзником оттуда, не тратя Надежду."
           },
           "prompt": {
             "en": "What terrain is affording them this advantage? Will it last?",
@@ -45364,7 +45364,7 @@
           },
           "description": {
             "en": "Spend a Fear to summon a Bruiser. They appear within Far range of a chosen PC and immediately take the spotlight.",
-            "ru": "Потратьте Страх, чтобы призвать Громилу. Он появляется в пределах Дальней дистанции от выбранного персонажа и немедленно получает Активацию."
+            "ru": "Потратьте Страх, чтобы призвать Громилу. Он появляется в пределах Далёкой дистанции от выбранного персонажа и немедленно получает Активацию."
           },
           "prompt": {
             "en": "Why are they increasing the pressure? Who or what is trying to stop them?",
@@ -46391,7 +46391,7 @@
           },
           "description": {
             "en": "PCs on the ground who move within Very Far range of Puralu mark a HP every time the GM takes the spotlight.",
-            "ru": "Персонажи на земле, оказавшиеся в пределах Очень Дальней дистанции от Пуралу, отмечают Рану каждый раз, когда Мастер получает Активацию."
+            "ru": "Персонажи на земле, оказавшиеся в пределах Очень Далёкой дистанции от Пуралу, отмечают Рану каждый раз, когда Мастер получает Активацию."
           },
           "prompt": {
             "en": "What happens to creatures or structures caught in the path of the migration?",
