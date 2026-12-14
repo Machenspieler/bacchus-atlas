@@ -63,6 +63,29 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
    fallbacks only; judge where the place lies and how a party reaches it,
    not just literal terrain words; never invent a new biome id. Don't ask
    the owner — state the choice in the report.
+9a. **Give it an ambience profile** (PD-124) — a line in `environments` of
+    `data/ambience.json`, kept in the file's order (append a new id at the
+    end; a correction keeps its line). 1–4 tags from the file's
+    `vocabulary`, places first, then moods; the first two count most and a
+    recording must share one of them. Judge by the character of the whole
+    place — description, impulses and feature names, not the name or a
+    stray word (the second pass of PD-124 corrected 49 profiles tagged from
+    the name alone). Rules that follow from the matcher (`js/ambience.js`):
+    - **Mood decides what never plays.** Add `tense` / `dread` / `eerie` to
+      a dangerous or creepy place, `peaceful` to a calm one — clashing moods
+      never match (`MOOD_CONFLICTS`), so a calm recording can't open a duel.
+    - **Horror is opt-in.** Only an environment carrying `dread`, `eerie`,
+      `haunted`, `crypt` or `infernal` ever gets a horror recording; use
+      them only when the place really is one.
+    - **Never invent a tag** — a word outside `vocabulary` fails
+      `validate-data`; pick the nearest existing one.
+    Without a line the card falls back to biome + type tags (no mood), so
+    the step is not optional. Check the result (portable Node on Windows):
+    `node -e "const A=require('./js/ambience.js'),d=require('./data/ambience.json'),e=require('./data/environments.json').environments.find(x=>x.id==='<id>');A.candidates(d,e).forEach(t=>console.log(t.tags.join(','),'|',t.title))"`
+    — at least three suitable recordings whose titles fit the place; if
+    fewer, or one plainly wrong, adjust the tags (never the matcher or a
+    recording's tags just for this environment). A correction that changes
+    the place's character re-checks its existing profile too.
 10. **Don't add the environment to a region** (`data/regions.json`) and
     don't ask about it, unless the owner supplies the membership.
 11. **Don't reorder unrelated environment records** in the JSON file.
@@ -100,7 +123,7 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
     has failed to listen), serve the repo with a tiny Node static server
     on `127.0.0.1` instead, and stop it afterwards.
 14. **Report**: files changed; the environment `id`; validation results; the Darkheart review-queue result;
-    the chosen biome and why; every author error fixed; which optional
+    the chosen biome and why; the ambience tags and the best match they give; every author error fixed; which optional
     fields are intentionally absent and why; any source ambiguity left
     unresolved (an odd phrasing, an uncertain translation choice) rather
     than silently picked.

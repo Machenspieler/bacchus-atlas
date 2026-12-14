@@ -166,5 +166,13 @@ for the environment schema in full before editing `data/environments.json`.
   case and Russian-only fixes never do. Never edit the manifest's pins
   automatically and never rename a feature without checking it (PD-097,
   [docs/data-contracts/darkheart-scenes.md](../../docs/data-contracts/darkheart-scenes.md)).
+- **New environments get an ambience profile.** Every new environment gets a
+  line in `environments` of `data/ambience.json`: 1–4 tags from its
+  `vocabulary` (places first, then moods), judged by the character of the
+  whole place, with a mood that rules out the wrong recordings (`tense` /
+  `dread` / `eerie` / `peaceful`) and horror tags only for a truly dark place.
+  The biome + type fallback is a safety net, not a profile. Check that
+  `Ambience.candidates()` gives at least three fitting recordings; fix the
+  profile, never the matcher (PD-124, `/add-environment` step 9a).
 - **Run `node scripts/validate-data.js`** after any change under `data/`;
   it's the same check CI runs before every deploy.
