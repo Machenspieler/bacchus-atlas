@@ -1,0 +1,92 @@
+'use strict';
+/* Ambience links (PD-124): the data's own contract and the matcher's rules. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const Ambience = require('../js/ambience.js');
+const { validateAmbience } = require('../scripts/validate-data.js');
+
+const ROOT = path.join(__dirname, '..');
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ambience.json'), 'utf8'));
+const envs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/environments.json'), 'utf8')).environments;
+const envIds = new Set(envs.map(e => e.id));
+
+test('the production ambience list validates with no errors and profiles every environment', () => {
+  const diagnostics = [];
+  const summary = validateAmbience(data, 'data/ambience.json', diagnostics, envIds);
+  assert.deepEqual(diagnostics.filter(d => d.severity === 'error'), []);
+  assert.equal(summary.unlisted, 0);
+});
+
+test('the validator rejects an unknown tag, a duplicate recording and a recording that is also skipped', () => {
+  const bad = JSON.parse(JSON.stringify(data));
+  bad.tracks[0].tags = ['not-a-tag'];
+  bad.tracks[1].id = bad.tracks[2].id;
+  bad.skipped.push({ id: bad.tracks[3].id, ch: 'b', reason: 'combat' });
+  const diagnostics = [];
+  validateAmbience(bad, 'x', diagnostics, envIds);
+  const messages = diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('\n');
+  assert.match(messages, /Unknown tag "not-a-tag"/);
+  assert.match(messages, /listed twice/);
+  assert.match(messages, /both listed and skipped/);
+});
+
+test('combat music is never listed: no recording whose title says fight, battle, combat or duel', () => {
+  const combat = /\b(fight|battle|combat|duel|brawl|assault|boss)\b/i;
+  assert.deepEqual(data.tracks.filter(t => combat.test(t.title)).map(t => t.title), []);
+  assert.ok(data.skipped.some(s => s.reason === 'combat'));
+});
+
+test('every environment has at least three suitable recordings, best first, no repeats', () => {
+  envs.forEach(env => {
+    const list = Ambience.candidates(data, env);
+    assert.ok(list.length >= 3, `${env.id} has only ${list.length}`);
+    assert.ok(list.length <= Ambience.MAX_CANDIDATES);
+    assert.equal(new Set(list.map(t => t.id)).size, list.length, env.id);
+  });
+});
+
+test('matches are deterministic, and the best one fits the place', () => {
+  const tavern = envs.find(e => e.id === 'local-tavern');
+  const a = Ambience.candidates(data, tavern).map(t => t.id);
+  const b = Ambience.candidates(data, tavern).map(t => t.id);
+  assert.deepEqual(a, b);
+  assert.ok(Ambience.best(data, tavern).tags.includes('tavern'));
+  const tomb = envs.find(e => e.id === 'ancient-tomb');
+  assert.ok(Ambience.candidates(data, tomb).slice(0, 3).every(t => t.tags.includes('crypt') || t.tags.includes('desert')));
+});
+
+test('a track must share one of the environment\'s first two tags', () => {
+  const env = { id: 'x', type: 'event', biomes: [] };
+  const fake = { tracks: [{ id: 'aaaaaaaaaaa', ch: 'b', title: 'T', min: 60, kind: 'music', tags: ['sea', 'peaceful', 'tavern', 'city'] }], environments: { x: ['tavern', 'peaceful', 'city'] } };
+  assert.equal(Ambience.candidates(fake, env).length, 1);
+  fake.environments.x = ['forest', 'jungle', 'sea', 'tavern'];
+  assert.equal(Ambience.candidates(fake, env).length, 0, 'a match on tags three and four alone never qualifies');
+});
+
+test('an environment the data does not list falls back to its biomes and type', () => {
+  assert.deepEqual(Ambience.fallbackTags({ biomes: ['aquatic'], type: 'traversal' }), ['sea', 'road']);
+  const env = { id: 'brand-new-swamp', biomes: ['wetland'], type: 'exploration' };
+  assert.ok(Ambience.candidates(data, env).length >= 1);
+});
+
+test('pickRandom avoids the last pick when it can and handles tiny lists', () => {
+  const list = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  for (let i = 0; i < 20; i++) assert.notEqual(Ambience.pickRandom(list, list[0], () => i / 20).id, 'a');
+  assert.equal(Ambience.pickRandom([list[0]], list[0], () => 0.5).id, 'a');
+  assert.equal(Ambience.pickRandom([], null, () => 0.5), null);
+});
+
+test('links point to YouTube watch pages only', () => {
+  assert.equal(Ambience.youtubeUrl({ id: 'dQw4w9WgXcQ' }), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  data.tracks.forEach(t => assert.match(Ambience.youtubeUrl(t), /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/));
+});
+
+test('the card opens links in a new tab without a player or embed', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+  const block = app.slice(app.indexOf('function mountAmbience'), app.indexOf('function openDetailOverlay'));
+  assert.ok(block.includes('noopener'));
+  assert.ok(!/<iframe|youtube-nocookie|\/embed\//.test(block));
+  assert.ok(!/ambience\.json/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')), 'never fetched at startup');
+});

@@ -14,6 +14,28 @@
     "tier_label": "Tier",
     "difficulty_label": "Difficulty",
     "source_label": "Source:",
+
+    "ambience_label": "Ambience",
+
+    "ambience_best": "Best match",
+
+    "ambience_random": "Random",
+
+    "ambience_all": "All matches ({n})",
+
+    "ambience_all_hide": "Hide matches",
+
+    "ambience_opened": "Opened: {title}",
+
+    "ambience_open_tip": "Opens YouTube in a new tab",
+
+    "ambience_kind_ambience": "ambience",
+
+    "ambience_kind_music": "music",
+
+    "ambience_kind_song": "with vocals",
+
+    "ambience_minutes": "{n} min",
     "impulses_label": "Impulses",
     "adversaries_label": "Potential Adversaries",
     "adversaries_hint": "Adversary names open a prepared encounter",
@@ -1284,6 +1306,28 @@
     "tier_label": "Ранг",
     "difficulty_label": "Сложность",
     "source_label": "Источник:",
+
+    "ambience_label": "Атмосфера",
+
+    "ambience_best": "Лучший вариант",
+
+    "ambience_random": "Случайная",
+
+    "ambience_all": "Все подходящие ({n})",
+
+    "ambience_all_hide": "Скрыть список",
+
+    "ambience_opened": "Открыто: {title}",
+
+    "ambience_open_tip": "Откроется YouTube в новой вкладке",
+
+    "ambience_kind_ambience": "эмбиент",
+
+    "ambience_kind_music": "музыка",
+
+    "ambience_kind_song": "с вокалом",
+
+    "ambience_minutes": "{n} мин",
     "impulses_label": "Импульсы",
     "adversaries_label": "Потенциальные Противники",
     "adversaries_hint": "Имена противников открывают подготовленное столкновение",

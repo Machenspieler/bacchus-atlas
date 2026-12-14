@@ -22,6 +22,7 @@ const DarkheartScenes = require('./lib/darkheart-scenes.js');
 const DarkheartSuitability = require('./lib/darkheart-suitability.js');
 const ListCoverArt = require('../js/list-cover-art.js');
 const CatalogArt = require('../js/catalog-art.js');
+const Ambience = require('../js/ambience.js');
 
 /* ---------------- generic helpers ---------------- */
 
@@ -1620,6 +1621,21 @@ function validateRepositoryData(rootPath) {
     }
   }
 
+  // Ambience list (optional file, PD-124): references environment ids only
+  let ambienceSummary = null;
+  if (fs.existsSync(path.join(rootPath, AMBIENCE_FILE))) {
+    const ambience = readJsonFile(path.join(rootPath, AMBIENCE_FILE), AMBIENCE_FILE, diagnostics);
+    if (ambience !== null) {
+      ambienceSummary = validateAmbience(ambience, AMBIENCE_FILE, diagnostics, envFacts.ids);
+      const envList = loaded.environments && Array.isArray(loaded.environments.environments) ? loaded.environments.environments : [];
+      envList.forEach(env => {
+        if (isPlainObject(env) && typeof env.id === 'string' && Array.isArray(ambience.tracks) && Ambience.candidates(ambience, env).length < 3) {
+          diagnostics.push({ severity: 'warning', file: AMBIENCE_FILE, path: '$.environments.' + env.id, message: 'Environment "' + env.id + '" has fewer than three suitable recordings.', id: env.id });
+        }
+      });
+    }
+  }
+
   // cross-file: featured adversary references
   envFacts.featuredAdversaryRefs.forEach(ref => {
     if (!advFacts.ids.has(ref.advId)) {
@@ -1661,7 +1677,81 @@ function validateRepositoryData(rootPath) {
   sortDiagnostics(diagnostics);
   const errorCount = diagnostics.filter(d => d.severity === 'error').length;
   const warningCount = diagnostics.filter(d => d.severity === 'warning').length;
-  return { diagnostics, errorCount, warningCount, darkheartCoverage, darkheartSuitability };
+  return { diagnostics, errorCount, warningCount, darkheartCoverage, darkheartSuitability, ambience: ambienceSummary };
+}
+
+
+/* ---------------- data/ambience.json ---------------- */
+
+const AMBIENCE_FILE = 'data/ambience.json';
+const AMBIENCE_KINDS = ['ambience', 'music', 'song'];
+const AMBIENCE_SKIP_REASONS = ['combat', 'off-theme', 'not a track'];
+
+/** The ambience list (PD-124): tracks and environment profiles share one fixed tag vocabulary; every id is real, no
+ * recording is listed twice, and an environment with no listed profile is only a warning (the matcher derives one). */
+function validateAmbience(data, file, diagnostics, envIds) {
+  const err = (p, message, id) => diagnostics.push({ severity: 'error', file, path: p, message, id });
+  const warn = (p, message, id) => diagnostics.push({ severity: 'warning', file, path: p, message, id });
+  if (!isPlainObject(data)) { err('$', 'Must be an object.'); return null; }
+  if (data.version !== 1) err('$.version', 'Must be 1.');
+  const voc = isPlainObject(data.vocabulary) ? data.vocabulary : {};
+  const vocab = new Set();
+  ['places', 'moods'].forEach(group => {
+    if (!Array.isArray(voc[group]) || !voc[group].length) { err('$.vocabulary.' + group, 'Must be a non-empty array.'); return; }
+    voc[group].forEach((t, i) => {
+      if (!isSlug(t)) err('$.vocabulary.' + group + '[' + i + ']', 'Tag "' + t + '" must be a lowercase slug.');
+      else if (vocab.has(t)) err('$.vocabulary.' + group + '[' + i + ']', 'Tag "' + t + '" is listed twice.');
+      else vocab.add(t);
+    });
+  });
+  const channels = isPlainObject(data.channels) ? data.channels : {};
+  if (!Object.keys(channels).length) err('$.channels', 'Must list at least one channel.');
+  Object.entries(channels).forEach(([k, c]) => {
+    if (!isPlainObject(c) || !isNonEmptyString(c.name) || !isNonEmptyString(c.handle)) err('$.channels.' + k, 'Needs a name and a handle.');
+  });
+  const checkTags = (p, tags, max) => {
+    if (!Array.isArray(tags) || tags.length < 1 || tags.length > max) { err(p, 'Must hold 1 to ' + max + ' tags.'); return; }
+    const seen = new Set();
+    tags.forEach((t, i) => {
+      if (!vocab.has(t)) err(p + '[' + i + ']', 'Unknown tag "' + t + '" (not in the vocabulary).');
+      if (seen.has(t)) err(p + '[' + i + ']', 'Tag "' + t + '" repeats.');
+      seen.add(t);
+    });
+  };
+  const trackIds = new Set();
+  if (!Array.isArray(data.tracks) || !data.tracks.length) err('$.tracks', 'Must be a non-empty array.');
+  (Array.isArray(data.tracks) ? data.tracks : []).forEach((t, i) => {
+    const p = '$.tracks[' + i + ']';
+    if (!isPlainObject(t)) { err(p, 'Must be an object.'); return; }
+    if (typeof t.id !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(t.id)) err(p + '.id', 'Must be an 11-character YouTube video id.', t.id);
+    else if (trackIds.has(t.id)) err(p + '.id', 'Recording "' + t.id + '" is listed twice.', t.id);
+    else trackIds.add(t.id);
+    if (!channels[t.ch]) err(p + '.ch', 'Unknown channel "' + t.ch + '".', t.id);
+    if (!isNonEmptyString(t.title)) err(p + '.title', 'Must be a non-empty string.', t.id);
+    if (!isFiniteInteger(t.min) || t.min < 1) err(p + '.min', 'Must be a positive whole number of minutes.', t.id);
+    if (!AMBIENCE_KINDS.includes(t.kind)) err(p + '.kind', 'Must be one of ' + AMBIENCE_KINDS.join(', ') + '.', t.id);
+    checkTags(p + '.tags', t.tags, 4);
+  });
+  const profiles = isPlainObject(data.environments) ? data.environments : {};
+  Object.entries(profiles).forEach(([id, tags]) => {
+    if (envIds.size && !envIds.has(id)) err('$.environments.' + id, 'Unknown environment id "' + id + '".', id);
+    checkTags('$.environments.' + id, tags, 4);
+  });
+  const skippedIds = new Set();
+  (Array.isArray(data.skipped) ? data.skipped : []).forEach((s, i) => {
+    const p = '$.skipped[' + i + ']';
+    if (!isPlainObject(s) || typeof s.id !== 'string') { err(p, 'Needs an id.'); return; }
+    if (trackIds.has(s.id)) err(p + '.id', 'Recording "' + s.id + '" is both listed and skipped.', s.id);
+    if (skippedIds.has(s.id)) err(p + '.id', 'Recording "' + s.id + '" is skipped twice.', s.id);
+    skippedIds.add(s.id);
+    if (!channels[s.ch]) err(p + '.ch', 'Unknown channel "' + s.ch + '".', s.id);
+    if (!AMBIENCE_SKIP_REASONS.includes(s.reason)) err(p + '.reason', 'Must be one of ' + AMBIENCE_SKIP_REASONS.join(', ') + '.', s.id);
+  });
+  let unlisted = 0;
+  envIds.forEach(id => {
+    if (!profiles[id]) { unlisted++; warn('$.environments', 'Environment "' + id + '" has no ambience profile yet (a profile is derived from its biomes and type).', id); }
+  });
+  return { tracks: trackIds.size, profiles: Object.keys(profiles).length, skipped: skippedIds.size, unlisted };
 }
 
 /* ---------------- CLI ---------------- */
@@ -1685,6 +1775,7 @@ function main() {
   if (su) {
     console.log(`Darkheart suitability: ${su.profiles} profiled environments, ${su.exclusions} excluded, ${su.overrides} overrides; environments per outcome: ${Object.entries(su.byOutcome).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
   }
+  if (result.ambience) console.log(`Ambience: ${result.ambience.tracks} recordings, ${result.ambience.profiles} environment profiles, ${result.ambience.skipped} skipped (combat and off-theme), ${result.ambience.unlisted} environments without a profile.`);
   console.log(`Data validation complete: ${result.errorCount} errors, ${result.warningCount} warnings.`);
   process.exitCode = result.errorCount > 0 ? 1 : 0;
 }
@@ -1703,6 +1794,7 @@ module.exports = {
   validateDarkheartScenes,
   validateDarkheartAffinity,
   validateDarkheartSuitability,
+  validateAmbience,
   readJsonFile,
   normalizeItemKey,
   normalizeDisplayName,

@@ -1,0 +1,101 @@
+/* ============================================================
+   Bacchus's Atlas — ambience.js
+   Which ambience recordings suit an environment (PD-124). Pure and DOM-free so a Node
+   test and the build's validator can require() it.
+
+   data/ambience.json holds a hand-curated list of hour-long YouTube recordings and, per
+   environment, up to four SCENE TAGS drawn from one fixed vocabulary (places first, then moods).
+   Tracks carry tags from the same vocabulary. A track suits an environment when they share
+   tags, weighted by position (first tag counts most) — never by what a title or the
+   environment's text mentions. Nothing is played or embedded here: the card only links out.
+   Combat music is deliberately not in the list (`skipped`).
+   ============================================================ */
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory();
+  else root.Ambience = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var WEIGHTS = [3, 2, 1, 1];
+  var MIN_SCORE = 4;      // two second-place tags, or a first-place tag against anything else shared
+  var MAX_CANDIDATES = 12;
+
+  /* An environment the data does not list yet still gets a profile from its biomes and type. */
+  var BIOME_TAGS = {
+    drylands: ['desert'], aquatic: ['sea'], underground: ['underdark', 'cave'], tropical: ['jungle'],
+    wetland: ['swamp'], forest: ['forest'], rolling: ['plains'], mountain: ['mountain'],
+    badlands: ['wasteland'], grassland: ['plains'], frozen: ['frozen'], settlement: ['town'],
+    universal: ['mysterious'],
+  };
+  var TYPE_TAGS = { social: ['peaceful'], exploration: ['mysterious'], event: ['tense'], traversal: ['road'] };
+
+  function fallbackTags(env) {
+    var out = [];
+    (env.biomes || []).forEach(function (b) { (BIOME_TAGS[b] || []).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); }); });
+    (TYPE_TAGS[env.type] || []).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); });
+    return out.slice(0, 4);
+  }
+
+  function envTags(data, env) {
+    var listed = data && data.environments && data.environments[env.id];
+    return listed && listed.length ? listed : fallbackTags(env);
+  }
+
+  function score(tracks, envT) {
+    var s = 0;
+    for (var i = 0; i < envT.length; i++) {
+      var j = tracks.indexOf(envT[i]);
+      if (j >= 0) s += WEIGHTS[Math.min(i, 3)] * WEIGHTS[Math.min(j, 3)];
+    }
+    return s;
+  }
+
+  /* A stable pseudo-random number per (environment, track): equal scores are ordered by it, so two
+   * environments with the same tags do not all open on the very same recording. */
+  function jitter(a, b) {
+    var h = 2166136261;
+    var s = a + '|' + b;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0) / 4294967296;
+  }
+
+  /** Every track that suits the environment, best first, at most MAX_CANDIDATES.
+   * A track must share one of the environment's first two tags: a place or mood that is
+   * not the environment's own never qualifies on a stray third tag. */
+  function candidates(data, env) {
+    if (!data || !Array.isArray(data.tracks)) return [];
+    var et = envTags(data, env);
+    var lead = et.slice(0, 2);
+    var rows = [];
+    data.tracks.forEach(function (tr, index) {
+      var shared = lead.some(function (t) { return tr.tags.indexOf(t) >= 0; });
+      if (!shared) return;
+      var s = score(tr.tags, et);
+      if (s < MIN_SCORE) return;
+      rows.push({ track: tr, score: s, tie: jitter(env.id, tr.id), index: index });
+    });
+    rows.sort(function (a, b) { return b.score - a.score || a.tie - b.tie || a.index - b.index; });
+    return rows.slice(0, MAX_CANDIDATES).map(function (r) { return r.track; });
+  }
+
+  /** The best match, or null. */
+  function best(data, env) {
+    var list = candidates(data, env);
+    return list.length ? list[0] : null;
+  }
+
+  /** A random match other than `not` (when there is another one). `rng` returns [0, 1). */
+  function pickRandom(list, not, rng) {
+    var pool = list.filter(function (t) { return !not || t.id !== not.id; });
+    if (!pool.length) pool = list;
+    if (!pool.length) return null;
+    return pool[Math.min(pool.length - 1, Math.floor((rng || Math.random)() * pool.length))];
+  }
+
+  function youtubeUrl(track) {
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(track.id);
+  }
+
+  return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
+    envTags: envTags, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl };
+});

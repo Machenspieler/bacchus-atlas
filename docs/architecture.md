@@ -943,6 +943,10 @@ helpers (`envName()`, `envField()`, `bilingual()`, `itemField()`,
 `adversaryName()`) rather than inline property access, so the EN-fallback
 rule stays in one place.
 
+## Ambience links
+
+`js/ambience.js` (pure, loaded by `index.html`, required by `scripts/validate-data.js` and tests) ranks the recordings in `data/ambience.json` for an environment: shared scene tags weighted by position (3/2/1/1, products summed), a track must share one of the environment's first two tags and score >= 4, ties broken by a stable hash of (environment id, video id), at most 12 returned. `mountAmbience()` in `js/app.js` fills the card's `[data-ambience]` host after `ambienceData()` (lazy, cached promise, failure cleared) resolves; the host stays `hidden` when nothing matches or the fetch fails. Only links: `https://www.youtube.com/watch?v=<id>`, `target="_blank" rel="noopener noreferrer"`; no iframe, no embed script. `validateAmbience()` checks vocabulary, ids, duplicates, `skipped` and profile ids; `scripts/ambience-report.js` (local yt-dlp, not CI) lists new and vanished channel videos. Decision: PD-124.
+
 ## Global soundboard
 
 A compact, non-modal panel of twelve one-shot sound effects, available on every

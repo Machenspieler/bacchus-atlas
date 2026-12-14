@@ -2056,3 +2056,17 @@ Amends PD-117 (which wrote it for the catalogue only). The control the reader pr
 ## PD-123: A standing light over the catalogue's tier buttons — tried, removed
 
 Prototyped on 2026-12-10 (commit `c3ce33a`) and removed the same day at the owner's decision: a slow gold light drawing a figure eight over the four tier pentagons of the catalogue toolbar, reflected by them through a pentagon mask (one layer, `transform` animations only, clock-synced phase, off under reduced motion / "Static effects"). It worked and was cheap, but it would have been the site's first standing decorative animation — every other motion is one-shot and answers an action. Do not re-propose without a new reason; the code is in `c3ce33a` if it is ever wanted back.
+
+## PD-124: Ambience links on the environment card
+
+Decided 2026-12-14 (owner brainstorm). Each environment card offers three plain links to hour-long ambience recordings on YouTube; the site plays and embeds nothing.
+
+1. **Links only.** No player, no iframe, no `youtube-nocookie` embed: every control opens `https://www.youtube.com/watch?v=<id>` in a new tab (`noopener`). Nothing is requested from YouTube until the reader clicks. `data/ambience.json` is fetched lazily, the first time a card opens (never at startup, never referenced from `index.html`).
+2. **Three controls** in the card's Ambience block, above the footer: **Best match** (the first suitable recording), **Random** (another suitable one, never the previous random pick while there is a choice) and **All matches (N)** (a disclosure listing up to twelve, each with channel, length and kind). Ordinary `.btn-ghost` buttons; no new colour role.
+3. **Sources:** three channels the owner already uses — Rest for the Wicked (dark ambient), RPG Soundtracks, Bardify. Ambience and music both count, vocals are allowed when they fit (`kind`: `ambience` / `music` / `song`).
+4. **No combat music, ever.** Fight/battle/combat/duel/boss/ambush recordings are not listed; they sit in `skipped` (reason `combat`) so a refresh of the channels does not flag them as new. Chase and tension pieces without a fight are listed.
+5. **Matching is by the character of the place**, never by words in a title or in the environment's text: one fixed vocabulary of 51 tags (41 places, 10 moods). A track and an environment each carry 1–4 tags, first tag counting most (weights 3/2/1/1, products summed); a track must share one of the environment's first two tags and score at least 4. Ties are broken by a stable hash of (environment, track) so sibling environments do not all open on the same recording. An environment missing from the data derives its profile from its biomes and type (`Ambience.fallbackTags`).
+6. **Hand-classified, not scored by audio.** The owner does not review each match; the classification was done from titles by the assistant. A recording that sounds wrong is fixed by editing its tags in `data/ambience.json`, not by adding code.
+7. **Maintenance:** a new environment gets a line in `environments` (the validator warns, never fails, when it is missing). `node scripts/ambience-report.js` lists channel videos that are neither listed nor skipped (needs a local `yt-dlp`; it is not a CI step). Recordings can disappear from YouTube; the report also lists listed ids a channel no longer has.
+
+Where: `data/ambience.json`, `js/ambience.js` (pure matcher), `js/app.js` (`mountAmbience`), `css/styles.css` (`.ambience-*`), `scripts/validate-data.js` (`validateAmbience`), `scripts/ambience-report.js`, `tests/ambience.test.js`.

@@ -7372,6 +7372,66 @@ function replaceEnv(envId) {
   document.title = routeTitle();
 }
 
+/* ---------------- Ambience links (PD-124) ---------------- */
+
+/** The ambience list, fetched once the first time a card opens (never at startup) and cached as a promise;
+ * a failure is cleared so the next card retries. */
+function ambienceData() {
+  if (!state.ambienceLoad) {
+    state.ambienceLoad = getJSON(versionedDataUrl('data/ambience.json')).catch(err => { state.ambienceLoad = null; throw err; });
+  }
+  return state.ambienceLoad;
+}
+
+/** Fills an environment card's Ambience block: the best recording, a random one and the full list of matches, all plain
+ * links that open YouTube in a new tab — no player, no embed, nothing loaded from YouTube until the reader clicks. */
+function mountAmbience(host, env) {
+  if (!host) return;
+  ambienceData().then(data => {
+    if (!host.isConnected) return;
+    const list = Ambience.candidates(data, env);
+    if (!list.length) return;
+    const best = list[0];
+    const channelName = track => (data.channels[track.ch] || {}).name || '';
+    const trackMeta = track => [channelName(track), t('ambience_minutes').replace('{n}', track.min), t('ambience_kind_' + track.kind)].filter(Boolean).join(' · ');
+    const openAttrs = 'target="_blank" rel="noopener noreferrer"';
+    const rows = list.map(track => `
+      <li><a class="ambience-item" href="${escapeAttr(Ambience.youtubeUrl(track))}" ${openAttrs}>
+        <span class="ambience-item-title">${escapeHtml(track.title)}</span>
+        <span class="ambience-item-meta">${escapeHtml(trackMeta(track))}</span>${extIconHtml()}</a></li>`).join('');
+    host.innerHTML = `
+      <span class="section-label">${escapeHtml(t('ambience_label'))}</span>
+      <div class="ambience-row">
+        <a class="btn btn-ghost btn-sm ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs}
+           data-tip="${escapeAttr(t('ambience_open_tip'))}" aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title)}">
+          <span class="ambience-btn-label">${escapeHtml(t('ambience_best'))}</span><span class="ambience-best-title">${escapeHtml(best.title)}</span>${extIconHtml()}</a>
+        <button type="button" class="btn btn-ghost btn-sm ambience-random" data-tip="${escapeAttr(t('ambience_open_tip'))}">
+          <span class="ambience-btn-label">${escapeHtml(t('ambience_random'))}</span></button>
+        ${list.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm ambience-more" aria-expanded="false" aria-controls="ambience-list">
+          <span class="ambience-more-label">${escapeHtml(t('ambience_all').replace('{n}', String(list.length)))}</span></button>` : ''}
+      </div>
+      <p class="ambience-note" role="status" aria-live="polite"></p>
+      <ul class="ambience-list" id="ambience-list" hidden>${rows}</ul>`;
+    host.hidden = false;
+    const note = host.querySelector('.ambience-note');
+    host.querySelector('.ambience-random').addEventListener('click', () => {
+      const pick = Ambience.pickRandom(list, state.ambienceLast && state.ambienceLast[env.id], Math.random);
+      if (!pick) return;
+      state.ambienceLast = Object.assign(state.ambienceLast || {}, { [env.id]: pick });
+      window.open(Ambience.youtubeUrl(pick), '_blank', 'noopener,noreferrer');
+      note.textContent = t('ambience_opened').replace('{title}', pick.title);
+    });
+    const more = host.querySelector('.ambience-more');
+    if (more) more.addEventListener('click', () => {
+      const ul = host.querySelector('.ambience-list');
+      const open = ul.hidden;
+      ul.hidden = !open;
+      more.setAttribute('aria-expanded', String(open));
+      more.querySelector('.ambience-more-label').textContent = open ? t('ambience_all_hide') : t('ambience_all').replace('{n}', String(list.length));
+    });
+  }).catch(err => { console.error('ambience:', err); });
+}
+
 function openDetailOverlay(envId, carry = null) {
   const env = allEnvs().find(e => e.id === envId);
   if (!env) return;
@@ -7630,6 +7690,8 @@ function openDetailOverlay(envId, carry = null) {
         ${regionHtml}
         ${traversalHtml}
 
+        <div class="detail-ambience" data-ambience hidden></div>
+
         <div class="detail-footer">
           ${biomesHtml}
           ${sourceHtml}
@@ -7654,6 +7716,8 @@ function openDetailOverlay(envId, carry = null) {
     block.scrollIntoView({ block: 'center', behavior: 'smooth' });
     block.querySelector('.adversary-summary')?.focus();
   }));
+
+  mountAmbience(overlay.querySelector('[data-ambience]'), env);
 
   const modalEl = overlay.querySelector('#detail-modal');
   const difficultyValueEl = overlay.querySelector('#detail-difficulty-value');

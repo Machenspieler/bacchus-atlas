@@ -1552,6 +1552,33 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   .detail-footer-source { margin-left: 0; text-align: left; }
 }
 
+/* ---------- ambience links (PD-124) ---------- */
+/* Three ordinary ghost buttons that open YouTube in a new tab. Nothing here plays: no player, no embed. */
+.detail-ambience[hidden] { display: none; }
+.ambience-row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.ambience-row .btn { gap: var(--inline-control-gap); text-decoration: none; max-width: 100%; }
+.ambience-row .ext-icon { margin-left: 0; vertical-align: 0; --ext-icon-size: var(--icon-sm); }
+.ambience-best-title {
+  min-width: 0; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--parchment-dim); font-weight: 400;
+}
+.ambience-note { margin: var(--s-2) 0 0; min-height: 1.2em; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
+.ambience-note:empty { display: none; }
+.ambience-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ambience-list[hidden] { display: none; }
+.ambience-list li { border-bottom: 1px solid var(--line); }
+.ambience-item {
+  display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-2) 0;
+  color: var(--parchment); text-decoration: none; --ext-icon-size: var(--icon-sm);
+}
+.ambience-item:hover .ambience-item-title, .ambience-item:focus-visible .ambience-item-title { color: var(--hope-soft); }
+.ambience-item-title { flex: 1 1 14ch; min-width: 0; overflow-wrap: anywhere; }
+.ambience-item-meta { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); }
+.ambience-item .ext-icon { margin-left: 0; vertical-align: 0; }
+@media (max-width: 480px) {
+  .ambience-best-title { max-width: 16ch; }
+}
+
 /* No rule under the label: the teal uppercase and the space above it already
  * mark the section, the same way the feature groups are told apart by the gap. */
 .section-label {

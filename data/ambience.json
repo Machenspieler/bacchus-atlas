@@ -1,0 +1,6286 @@
+{
+ "version": 1,
+ "vocabulary": {
+  "places": [
+   "tavern",
+   "village",
+   "town",
+   "city",
+   "market",
+   "festival",
+   "castle",
+   "temple",
+   "library",
+   "arcane",
+   "crypt",
+   "ruins",
+   "haunted",
+   "dungeon",
+   "cave",
+   "underdark",
+   "sewer",
+   "camp",
+   "road",
+   "forest",
+   "darkwood",
+   "fey",
+   "swamp",
+   "jungle",
+   "desert",
+   "mountain",
+   "frozen",
+   "volcano",
+   "plains",
+   "coast",
+   "sea",
+   "ship",
+   "underwater",
+   "storm",
+   "sky",
+   "wasteland",
+   "planar",
+   "infernal",
+   "cosmic",
+   "space",
+   "intrigue"
+  ],
+  "moods": [
+   "peaceful",
+   "tense",
+   "sorrowful",
+   "mysterious",
+   "eerie",
+   "dread",
+   "wonder",
+   "ritual",
+   "romantic",
+   "heroic"
+  ]
+ },
+ "channels": {
+  "w": {
+   "name": "Rest for the Wicked",
+   "handle": "@restforthewicked6842"
+  },
+  "r": {
+   "name": "RPG Soundtracks",
+   "handle": "@RPGSoundtracks"
+  },
+  "b": {
+   "name": "Bardify",
+   "handle": "@bardify"
+  }
+ },
+ "tracks": [
+  {
+   "id": "ewceCUF4qtU",
+   "ch": "b",
+   "title": "Floating Peace",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "peaceful",
+    "sky",
+    "wonder"
+   ]
+  },
+  {
+   "id": "7-pWjbIxaUU",
+   "ch": "b",
+   "title": "The Abyss",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "dread",
+    "infernal"
+   ]
+  },
+  {
+   "id": "5Y7oXb_Vmsc",
+   "ch": "b",
+   "title": "Dark Ritual",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "ritual",
+    "dread",
+    "eerie"
+   ]
+  },
+  {
+   "id": "FT4QX_9NhAY",
+   "ch": "b",
+   "title": "A New Dawn",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "2m5QCnQV70k",
+   "ch": "b",
+   "title": "Midnight Library",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "library",
+    "mysterious",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "K1BtuIFB-1c",
+   "ch": "b",
+   "title": "Ashen Trails",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "wasteland",
+    "sorrowful",
+    "road"
+   ]
+  },
+  {
+   "id": "pbNwQhKT3HY",
+   "ch": "b",
+   "title": "Snowy City",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "city",
+    "frozen",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "ofRMvTxQCHI",
+   "ch": "b",
+   "title": "Farewell",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "sorrowful",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "R602-QupieM",
+   "ch": "b",
+   "title": "Forsaken Town",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "sorrowful",
+    "eerie"
+   ]
+  },
+  {
+   "id": "JL3DTrP_tUI",
+   "ch": "b",
+   "title": "Village Feast",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "eNDr0IAw2po",
+   "ch": "b",
+   "title": "Desolate Frostlands",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "wasteland",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "5Y-PFMU_NiM",
+   "ch": "b",
+   "title": "Lost Technologies",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "mysterious",
+    "cosmic"
+   ]
+  },
+  {
+   "id": "q9yaKpYS9qc",
+   "ch": "b",
+   "title": "Village",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "fXA8zHLdYF0",
+   "ch": "b",
+   "title": "A City in Sorrow",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "city",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "3NUDlaEIawQ",
+   "ch": "b",
+   "title": "Elven Garden",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "S9FsrV72wGY",
+   "ch": "b",
+   "title": "The Adventure Ends",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "mq-tLRDdKjQ",
+   "ch": "b",
+   "title": "Nautical Wonders",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "wonder"
+   ]
+  },
+  {
+   "id": "ww8E0MR6AjQ",
+   "ch": "b",
+   "title": "Campfire",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "yKdHus_8pqI",
+   "ch": "b",
+   "title": "Vampire Castle",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "ONkPzf5EdSQ",
+   "ch": "b",
+   "title": "Wasteland",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "wasteland",
+    "tense"
+   ]
+  },
+  {
+   "id": "lFBS_dMtoO4",
+   "ch": "b",
+   "title": "Small City",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "town",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "orgikrTCKTc",
+   "ch": "b",
+   "title": "Cozy Tavern",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "EApZmmYg_oQ",
+   "ch": "b",
+   "title": "Suspense",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "-r9cvBWjGKM",
+   "ch": "b",
+   "title": "Marketplace",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "market",
+    "city"
+   ]
+  },
+  {
+   "id": "HCN51NOW5IE",
+   "ch": "b",
+   "title": "Journey's End",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "road",
+    "heroic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "NvBS6NWewxU",
+   "ch": "b",
+   "title": "Forest (Night)",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "eerie"
+   ]
+  },
+  {
+   "id": "tCRlgnuVB0c",
+   "ch": "b",
+   "title": "Jungle Village",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "village"
+   ]
+  },
+  {
+   "id": "33iGWNJg73U",
+   "ch": "b",
+   "title": "The Party Reunites",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "festival",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "w7_7pz5-Jk0",
+   "ch": "b",
+   "title": "Thunderstorm",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "storm"
+   ]
+  },
+  {
+   "id": "iQiUgrHqB9w",
+   "ch": "b",
+   "title": "Shady Tavern",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "intrigue",
+    "tense"
+   ]
+  },
+  {
+   "id": "-cTt2jCUBwA",
+   "ch": "b",
+   "title": "Mount Celestia",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "sky",
+    "wonder"
+   ]
+  },
+  {
+   "id": "tor8d3IgZ1w",
+   "ch": "b",
+   "title": "Volcano",
+   "min": 65,
+   "kind": "ambience",
+   "tags": [
+    "volcano",
+    "tense"
+   ]
+  },
+  {
+   "id": "pbvjEHbjohI",
+   "ch": "b",
+   "title": "Dwarven City",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "city",
+    "mountain",
+    "heroic"
+   ]
+  },
+  {
+   "id": "RdiFAIYjXw0",
+   "ch": "b",
+   "title": "Goblin Village",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "village",
+    "camp",
+    "tense"
+   ]
+  },
+  {
+   "id": "-8isoOq0Ajk",
+   "ch": "b",
+   "title": "Far Realm",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "dread",
+    "planar"
+   ]
+  },
+  {
+   "id": "YT2D1-bDMq8",
+   "ch": "b",
+   "title": "Swamp",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "swamp",
+    "eerie"
+   ]
+  },
+  {
+   "id": "uPAfgWAb6Qo",
+   "ch": "b",
+   "title": "Ship",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea"
+   ]
+  },
+  {
+   "id": "HNd7P7C-lWg",
+   "ch": "b",
+   "title": "Tragic Betrayal",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "sorrowful",
+    "tense"
+   ]
+  },
+  {
+   "id": "MIpJBOD8-yw",
+   "ch": "b",
+   "title": "City of Towers",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "city",
+    "arcane",
+    "wonder"
+   ]
+  },
+  {
+   "id": "Q1Vh3MiwSUc",
+   "ch": "b",
+   "title": "Sewers",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "sewer",
+    "dread"
+   ]
+  },
+  {
+   "id": "nIwbZhrriq4",
+   "ch": "b",
+   "title": "Eastern Village",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Q5LOZTMcHNI",
+   "ch": "b",
+   "title": "Grand Romance",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "romantic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "4djOiCdkLsg",
+   "ch": "b",
+   "title": "Beach",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "coast",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "VMFg4jWGYPc",
+   "ch": "b",
+   "title": "Ethereal Plane",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "mysterious",
+    "wonder"
+   ]
+  },
+  {
+   "id": "lBsf6-HWs2U",
+   "ch": "b",
+   "title": "Shadowfell",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "dread",
+    "eerie"
+   ]
+  },
+  {
+   "id": "F8bYaMoQ2sM",
+   "ch": "b",
+   "title": "Forest",
+   "min": 66,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "82Qm3a3ngug",
+   "ch": "b",
+   "title": "City",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "market"
+   ]
+  },
+  {
+   "id": "eZgPLvQn1Fo",
+   "ch": "b",
+   "title": "Blizzard",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "storm"
+   ]
+  },
+  {
+   "id": "OtfgXgclSxU",
+   "ch": "b",
+   "title": "Cave",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "cave",
+    "eerie"
+   ]
+  },
+  {
+   "id": "hzJTZgGtAVU",
+   "ch": "b",
+   "title": "Rain",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "storm",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "WOtNqISrpyY",
+   "ch": "b",
+   "title": "Tavern",
+   "min": 67,
+   "kind": "ambience",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "9xeWvFntMcc",
+   "ch": "b",
+   "title": "Island Village",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "9GfNlO0tBXk",
+   "ch": "b",
+   "title": "The End of the Quest",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "c6DRLNWKiJo",
+   "ch": "b",
+   "title": "Shady Alley",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "city",
+    "tense"
+   ]
+  },
+  {
+   "id": "205meIww0zg",
+   "ch": "b",
+   "title": "Abandoned Ruins",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "eerie"
+   ]
+  },
+  {
+   "id": "tpi5qsXm_cM",
+   "ch": "b",
+   "title": "Magic Item Shop",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "market",
+    "arcane",
+    "wonder"
+   ]
+  },
+  {
+   "id": "KU5EzBErrZ4",
+   "ch": "b",
+   "title": "Ancient Evil Awakens",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "dread",
+    "ritual"
+   ]
+  },
+  {
+   "id": "7wBzL62Va1k",
+   "ch": "b",
+   "title": "Investigating a Mystery",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "mysterious",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "u_Egrjv-TYI",
+   "ch": "b",
+   "title": "Mythic Encounter",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "wonder"
+   ]
+  },
+  {
+   "id": "dxwJuo_KejY",
+   "ch": "b",
+   "title": "Session Zero",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "7T3SU4Ht1Yw",
+   "ch": "b",
+   "title": "Long Rest",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "eb73_mE0S-k",
+   "ch": "b",
+   "title": "Nordic City",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "city",
+    "frozen"
+   ]
+  },
+  {
+   "id": "ahL4VXohPdU",
+   "ch": "b",
+   "title": "Orc War Camp",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "tense"
+   ]
+  },
+  {
+   "id": "mFsQpCjRyvY",
+   "ch": "b",
+   "title": "Last Goodbye",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "ulplqXTp4R0",
+   "ch": "b",
+   "title": "Gala Night",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "romantic",
+    "city"
+   ]
+  },
+  {
+   "id": "RPkHu8M_U4c",
+   "ch": "b",
+   "title": "Tense Negotiations",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "FGs_8W839kI",
+   "ch": "b",
+   "title": "Feywild",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "wonder"
+   ]
+  },
+  {
+   "id": "WW4bdFhcZgw",
+   "ch": "b",
+   "title": "Heist",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "tense"
+   ]
+  },
+  {
+   "id": "gT_Hc9qW0Y0",
+   "ch": "b",
+   "title": "Lost City",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "bFIee-C1KoA",
+   "ch": "b",
+   "title": "Orc City",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "city",
+    "tense"
+   ]
+  },
+  {
+   "id": "MhiSjz0c7MI",
+   "ch": "b",
+   "title": "Deep Waters",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "sea",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "_8A8N9BI6T4",
+   "ch": "b",
+   "title": "Underdark",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "dread"
+   ]
+  },
+  {
+   "id": "XO1MC0BS3K4",
+   "ch": "b",
+   "title": "Seaside Town",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "town",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "dyWO9NEEL9o",
+   "ch": "b",
+   "title": "Green Plains",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "T3gVt9a4qGs",
+   "ch": "b",
+   "title": "Hag's Hut",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "eerie",
+    "ritual"
+   ]
+  },
+  {
+   "id": "2vjrhUcNy8k",
+   "ch": "b",
+   "title": "Wizard Tower",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "dhA8BtU8MaI",
+   "ch": "b",
+   "title": "Tavern in a Desert",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "desert"
+   ]
+  },
+  {
+   "id": "pk5IwDX2p-o",
+   "ch": "b",
+   "title": "Sailing the Astral Sea",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "ship",
+    "planar",
+    "wonder"
+   ]
+  },
+  {
+   "id": "H14z_OGKPwM",
+   "ch": "b",
+   "title": "Cemetery",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "6H2JbT4BRDU",
+   "ch": "b",
+   "title": "City Temple",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "city",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "LAO0LoXDQLs",
+   "ch": "b",
+   "title": "Spooky Cave",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "eerie"
+   ]
+  },
+  {
+   "id": "aspw9d8Qw2s",
+   "ch": "b",
+   "title": "Travellers Rest",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "road",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "46w8MRZKj64",
+   "ch": "b",
+   "title": "Desert Ruins",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "ruins"
+   ]
+  },
+  {
+   "id": "fv_7EurNAss",
+   "ch": "b",
+   "title": "Tense Path",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "road"
+   ]
+  },
+  {
+   "id": "ddMSMwKQkKI",
+   "ch": "b",
+   "title": "Large City",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "city"
+   ]
+  },
+  {
+   "id": "8u9ZC8WLIiU",
+   "ch": "b",
+   "title": "Festival Town",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "town"
+   ]
+  },
+  {
+   "id": "_e_lnbX8JY0",
+   "ch": "b",
+   "title": "Stonehill Inn",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "3nsyBktjdYs",
+   "ch": "b",
+   "title": "Melancholic Journey",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "road",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "rBlzzgk2AV4",
+   "ch": "b",
+   "title": "Haunted Crypt",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "_38NQhaqs6g",
+   "ch": "b",
+   "title": "Arabian Nights",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "city",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "x4CsuykET70",
+   "ch": "b",
+   "title": "Monster Lair",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "dread"
+   ]
+  },
+  {
+   "id": "5IjJW3RY1aQ",
+   "ch": "b",
+   "title": "Underwater City",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "city",
+    "wonder"
+   ]
+  },
+  {
+   "id": "uJzXB9TLvGc",
+   "ch": "b",
+   "title": "Elven Sanctuary",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "temple",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "fHnpVIW7Qx0",
+   "ch": "b",
+   "title": "Dark Castle",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "dread"
+   ]
+  },
+  {
+   "id": "Jikm8CCRbdM",
+   "ch": "b",
+   "title": "The Adventure Begins",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "road",
+    "wonder"
+   ]
+  },
+  {
+   "id": "_RsnVOK6Fdg",
+   "ch": "b",
+   "title": "City of Thieves",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "city",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "jbDXwUD6CyQ",
+   "ch": "b",
+   "title": "The Abyssal Passage",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "dread",
+    "infernal"
+   ]
+  },
+  {
+   "id": "x3M-5jMFPMY",
+   "ch": "b",
+   "title": "Pirate Tavern",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "sea"
+   ]
+  },
+  {
+   "id": "ZPZiC-TJYI4",
+   "ch": "b",
+   "title": "Elven City",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "city",
+    "fey",
+    "wonder"
+   ]
+  },
+  {
+   "id": "izLY7u-Q5yA",
+   "ch": "b",
+   "title": "Cosmic Horror",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "AEjxELKGba4",
+   "ch": "b",
+   "title": "Catacomb",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "dread"
+   ]
+  },
+  {
+   "id": "qD2ahwiPRBk",
+   "ch": "b",
+   "title": "Arctic Wilderness",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "frozen"
+   ]
+  },
+  {
+   "id": "v9-3plVcWwg",
+   "ch": "b",
+   "title": "Peaceful Woods",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Wb37MB07xyc",
+   "ch": "b",
+   "title": "Peaceful Town",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "town",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "maYRisfQQvc",
+   "ch": "b",
+   "title": "Desert Excursion",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "road"
+   ]
+  },
+  {
+   "id": "dHRcgk7MBHw",
+   "ch": "b",
+   "title": "Wild Wonders",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "wonder",
+    "jungle"
+   ]
+  },
+  {
+   "id": "cr7MHs7DyXA",
+   "ch": "b",
+   "title": "Lost Temple Ruins",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "temple",
+    "jungle"
+   ]
+  },
+  {
+   "id": "bLZApMsorjA",
+   "ch": "b",
+   "title": "Wilderness Travel",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "road",
+    "forest"
+   ]
+  },
+  {
+   "id": "jq25tr26xnA",
+   "ch": "b",
+   "title": "Haunted Mansion",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "GmqYX67OfdY",
+   "ch": "b",
+   "title": "Mystic Forest",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "fey",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "w54512C_A2k",
+   "ch": "b",
+   "title": "Struggle in the Jungle",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "tense"
+   ]
+  },
+  {
+   "id": "_rj_7rrgq9s",
+   "ch": "b",
+   "title": "Running From Guards",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "city",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "JyyQlYRqvRs",
+   "ch": "b",
+   "title": "Tavern Dance",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "TZSA5HbOIEA",
+   "ch": "b",
+   "title": "Peaceful Travel",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "road",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "5fnDRTvepi8",
+   "ch": "b",
+   "title": "The Tall Tales Tavern",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "4Y6n-1XQSfE",
+   "ch": "b",
+   "title": "Mysterious Forest",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "KZNoPUbaVnk",
+   "ch": "b",
+   "title": "Creepy Dungeon",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "eerie"
+   ]
+  },
+  {
+   "id": "jyYnGLh5vL0",
+   "ch": "b",
+   "title": "Peaceful Village",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "HH8pp-RifzY",
+   "ch": "b",
+   "title": "The Wandering Bard Tavern",
+   "min": 60,
+   "kind": "song",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "JvAAj5vFMwY",
+   "ch": "b",
+   "title": "Tavern Concert",
+   "min": 59,
+   "kind": "song",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "Y4vSLXjxImY",
+   "ch": "b",
+   "title": "Sea Adventure",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "heroic"
+   ]
+  },
+  {
+   "id": "EmDrvLHbVX8",
+   "ch": "b",
+   "title": "Cloud City",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "sky",
+    "city",
+    "wonder"
+   ]
+  },
+  {
+   "id": "hC6xVASVoO0",
+   "ch": "b",
+   "title": "Elven Tavern",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "fey"
+   ]
+  },
+  {
+   "id": "xvR8LRha7Uk",
+   "ch": "b",
+   "title": "Ancient Tomb",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "ruins"
+   ]
+  },
+  {
+   "id": "fq8OSrIUST4",
+   "ch": "b",
+   "title": "Chase",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "road"
+   ]
+  },
+  {
+   "id": "AOxFRczuTno",
+   "ch": "b",
+   "title": "One Bard Band",
+   "min": 60,
+   "kind": "song",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "r-NDPBWqixs",
+   "ch": "b",
+   "title": "City in the Desert",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "city",
+    "desert"
+   ]
+  },
+  {
+   "id": "u2jLHdpo2AQ",
+   "ch": "b",
+   "title": "Ale and Anecdotes",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "cMU2qd2pIqg",
+   "ch": "b",
+   "title": "A Bard's Tale",
+   "min": 60,
+   "kind": "song",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "RRXVLosHQtY",
+   "ch": "r",
+   "title": "Aarakocra Ambience",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sky",
+    "mountain",
+    "wonder"
+   ]
+  },
+  {
+   "id": "NTNJD1ziYQU",
+   "ch": "r",
+   "title": "Zombie Ambience",
+   "min": 54,
+   "kind": "ambience",
+   "tags": [
+    "dread",
+    "haunted",
+    "tense"
+   ]
+  },
+  {
+   "id": "Z2BEqBS4EJo",
+   "ch": "r",
+   "title": "Desert Market and Bazaar",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "market",
+    "desert"
+   ]
+  },
+  {
+   "id": "K8qaBSTMU44",
+   "ch": "r",
+   "title": "A Warmful Day",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "peaceful",
+    "village"
+   ]
+  },
+  {
+   "id": "9lxO2F-oDu8",
+   "ch": "r",
+   "title": "Dark Secrets",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "mysterious",
+    "intrigue",
+    "dread"
+   ]
+  },
+  {
+   "id": "4t1GZpygI1s",
+   "ch": "r",
+   "title": "Tavern Dance",
+   "min": 68,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "EMnttBDaUDE",
+   "ch": "r",
+   "title": "Fungus Abyss",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "underdark",
+    "cave",
+    "eerie"
+   ]
+  },
+  {
+   "id": "6kMMJON1blk",
+   "ch": "r",
+   "title": "Dungeon Synth",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "dungeon",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "D1Hsk1keqtA",
+   "ch": "r",
+   "title": "Desert Sands – Epic Desert Ambience for D&D & RPG",
+   "min": 66,
+   "kind": "ambience",
+   "tags": [
+    "desert",
+    "wonder"
+   ]
+  },
+  {
+   "id": "5C6zJrpEboc",
+   "ch": "r",
+   "title": "The Dead are Coming",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "dread",
+    "haunted",
+    "tense"
+   ]
+  },
+  {
+   "id": "AGgE5GtSRK8",
+   "ch": "r",
+   "title": "Forest",
+   "min": 67,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "d6ZSXv2mne8",
+   "ch": "r",
+   "title": "Session Zero — Preparation 1 Hour",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "Lu-cJDa6zCo",
+   "ch": "r",
+   "title": "Cursed Crypt",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "dread"
+   ]
+  },
+  {
+   "id": "5jXiofvTLng",
+   "ch": "r",
+   "title": "Adventure Calls",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "road",
+    "wonder"
+   ]
+  },
+  {
+   "id": "ewTVCui3o1k",
+   "ch": "r",
+   "title": "Vistani Camp",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "camp",
+    "mysterious",
+    "eerie"
+   ]
+  },
+  {
+   "id": "01XXbarqYuM",
+   "ch": "r",
+   "title": "The Mice's Journey — Mausrítter RPG ana Mouse Guard - Ambience Music",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "_HkFZpWyRfM",
+   "ch": "r",
+   "title": "Rest for a moment.",
+   "min": 206,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "T868Aq5y7Es",
+   "ch": "r",
+   "title": "Tavern Song",
+   "min": 62,
+   "kind": "song",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "UBcqZ_HvsB0",
+   "ch": "r",
+   "title": "Sorrow Viking Song",
+   "min": 62,
+   "kind": "song",
+   "tags": [
+    "sorrowful",
+    "frozen"
+   ]
+  },
+  {
+   "id": "bZcpar_d-b4",
+   "ch": "r",
+   "title": "Ancient Temple",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "jQXmkqhkhE4",
+   "ch": "r",
+   "title": "Creepy Music Box",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "eerie",
+    "haunted"
+   ]
+  },
+  {
+   "id": "jQuGyX3sSNU",
+   "ch": "r",
+   "title": "Daughter's of Storm - Nordic Female Vocals Studying & Working Music Almost 2 Hours",
+   "min": 113,
+   "kind": "song",
+   "tags": [
+    "frozen",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "VNG1k0djyos",
+   "ch": "r",
+   "title": "Into Avernus",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "dB2omtw-PUc",
+   "ch": "r",
+   "title": "Harvest Festival — Medieval Village Celebration/D&D TTRPG Music",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "village"
+   ]
+  },
+  {
+   "id": "K6YvMhK7b5M",
+   "ch": "r",
+   "title": "Shaman Meditation — Nature Music",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "peaceful",
+    "ritual"
+   ]
+  },
+  {
+   "id": "DjE4p4UQf7M",
+   "ch": "r",
+   "title": "Eastern Lands Travel — Oriental Music",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "road",
+    "peaceful",
+    "village"
+   ]
+  },
+  {
+   "id": "nd6ZI5uS-2E",
+   "ch": "r",
+   "title": "Medieval Wedding — Melancolic Music",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "romantic",
+    "festival"
+   ]
+  },
+  {
+   "id": "8gW4IIMtEG4",
+   "ch": "r",
+   "title": "Pirate Tavern — Music Tavern",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "sea"
+   ]
+  },
+  {
+   "id": "8SVNydnKkhI",
+   "ch": "r",
+   "title": "Haunted Crypt",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "haunted"
+   ]
+  },
+  {
+   "id": "Es9RMXeFWgo",
+   "ch": "r",
+   "title": "Jungles of Chult",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "jungle"
+   ]
+  },
+  {
+   "id": "a6xAMHHZvwg",
+   "ch": "r",
+   "title": "Divine Intervention",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "heroic",
+    "wonder"
+   ]
+  },
+  {
+   "id": "bOqcDwloPnY",
+   "ch": "r",
+   "title": "Celestial Redemption",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "sky",
+    "heroic"
+   ]
+  },
+  {
+   "id": "gjBQuHedxhQ",
+   "ch": "r",
+   "title": "Sea Exploration",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "nT3mGZ4IJZ0",
+   "ch": "r",
+   "title": "Library Ambience — Study D&D/TTRPG Music",
+   "min": 71,
+   "kind": "ambience",
+   "tags": [
+    "library",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "qrPgeKOjL58",
+   "ch": "r",
+   "title": "Heroes Return",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "fEtLZumJg64",
+   "ch": "r",
+   "title": "Cosmic Horror",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "tEDlLpOB7kU",
+   "ch": "r",
+   "title": "Enchanted Forest Ambience",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "fey",
+    "forest",
+    "wonder"
+   ]
+  },
+  {
+   "id": "PEBOV_IXOFM",
+   "ch": "r",
+   "title": "Dark Ritual",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "Iso1YWyJQuw",
+   "ch": "r",
+   "title": "The Last Goodbye",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "leFKRF_AbxI",
+   "ch": "r",
+   "title": "Barovia Cathedral",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "HFOHjC-1kRc",
+   "ch": "r",
+   "title": "Descent Into Avernus",
+   "min": 70,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "SCedYysK5fc",
+   "ch": "r",
+   "title": "Eye of Madness",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "cosmic",
+    "dread",
+    "eerie"
+   ]
+  },
+  {
+   "id": "jFa4QL3w4rU",
+   "ch": "r",
+   "title": "Final Sacrifice",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "ritual",
+    "sorrowful",
+    "dread"
+   ]
+  },
+  {
+   "id": "TXpg3W2FCSo",
+   "ch": "r",
+   "title": "Vampire Castle",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "haunted"
+   ]
+  },
+  {
+   "id": "Qs3rMtyFbJI",
+   "ch": "r",
+   "title": "Death House",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "ivo9CxWNl0E",
+   "ch": "r",
+   "title": "Tense Negotiations",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "r41Me0Jbm8U",
+   "ch": "r",
+   "title": "Tavern Tales",
+   "min": 38,
+   "kind": "music",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "36XSOat4RJ8",
+   "ch": "r",
+   "title": "Elven Village",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "fey",
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "bxaPsiNFY8E",
+   "ch": "r",
+   "title": "Campfire Stories",
+   "min": 68,
+   "kind": "ambience",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Ud4gFA-EIWM",
+   "ch": "r",
+   "title": "Winter Expedition",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "road"
+   ]
+  },
+  {
+   "id": "0nAKnzgHS5w",
+   "ch": "r",
+   "title": "Tense Path",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "road"
+   ]
+  },
+  {
+   "id": "tq-jNKZwLxA",
+   "ch": "r",
+   "title": "Underdark Chase",
+   "min": 68,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "tense"
+   ]
+  },
+  {
+   "id": "sXDa5h4LgWM",
+   "ch": "r",
+   "title": "Dungeon Exploration",
+   "min": 70,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "M-ELOY-tGBo",
+   "ch": "r",
+   "title": "The Adventure Ends",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "zNRFc25MjcY",
+   "ch": "r",
+   "title": "Arabian Nights",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "city"
+   ]
+  },
+  {
+   "id": "G03nATvBFkU",
+   "ch": "r",
+   "title": "The Adventure Begins",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "road"
+   ]
+  },
+  {
+   "id": "TeHdDJ7TSTk",
+   "ch": "r",
+   "title": "Rainy Night Investigation — Call of Cthulhu/TTRPG Music",
+   "min": 57,
+   "kind": "music",
+   "tags": [
+    "storm",
+    "intrigue",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "LTEewKLkKqo",
+   "ch": "r",
+   "title": "Cozy Tavern",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "_nc69jPVzbw",
+   "ch": "r",
+   "title": "Tragic Ending",
+   "min": 56,
+   "kind": "music",
+   "tags": [
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "N6Fru8GZ1oQ",
+   "ch": "w",
+   "title": "When the Beast Hunts: Gévaudan Folklore Horror Ambience",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "4fMYZJ0q7dc",
+   "ch": "w",
+   "title": "BEWARE THE BUNNYMAN – Halloween Dark Ambient Special",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "dread",
+    "eerie"
+   ]
+  },
+  {
+   "id": "xJINjfoz2ME",
+   "ch": "w",
+   "title": "Midgard Serpent: The Shadow of Ragnarök",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "storm",
+    "dread"
+   ]
+  },
+  {
+   "id": "Ew-4Zyeykg4",
+   "ch": "w",
+   "title": "Abhartach – The Irish Vampire’s Blood Curse",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "ZSTwuJRjlVU",
+   "ch": "w",
+   "title": "Night of the Chupacabra: A Dark Folklore Ambient Experience",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "desert",
+    "dread"
+   ]
+  },
+  {
+   "id": "KefFdF3K5aI",
+   "ch": "w",
+   "title": "Escape the Cyclops: A Dark Odyssey Ambient Journey",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "cave",
+    "dread",
+    "tense"
+   ]
+  },
+  {
+   "id": "2NSah7h6Ypc",
+   "ch": "w",
+   "title": "Pestilence Arrives",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "dread",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "OAupQDsHY-M",
+   "ch": "w",
+   "title": "OSIRIS: Dark Ambient Journey Through the Egyptian Underworld",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "temple",
+    "desert"
+   ]
+  },
+  {
+   "id": "8nHB52kkj7w",
+   "ch": "w",
+   "title": "Lured by the Nøkken — Mythic Dark Ambient Music & Nordic Soundscape",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "fey",
+    "eerie"
+   ]
+  },
+  {
+   "id": "l9raH3ZiZD8",
+   "ch": "w",
+   "title": "Borley Rectory: Dark Ambient Music for England’s Most Haunted House",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "4vjHcnbgOjA",
+   "ch": "w",
+   "title": "Farm of Death: The Hinterkaifeck Murders",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "village",
+    "dread"
+   ]
+  },
+  {
+   "id": "m1dl-sJVbGc",
+   "ch": "w",
+   "title": "Lord of the Flies Inspired Dark Ambient Music — Tribal Horror Atmosphere",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "jungle",
+    "coast",
+    "dread"
+   ]
+  },
+  {
+   "id": "T_jCpIhT8ic",
+   "ch": "w",
+   "title": "The HMS Terror Mystery",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "3c0rrkzgnKQ",
+   "ch": "w",
+   "title": "The Altar of Lilith",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "infernal",
+    "temple"
+   ]
+  },
+  {
+   "id": "7CwIm2Denx0",
+   "ch": "w",
+   "title": "Home of Cthulhu – The Sunken City of R’lyeh",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "underwater",
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "IK1TCTkWWSI",
+   "ch": "w",
+   "title": "Curse of the Wicked Fairy",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "fey",
+    "dread"
+   ]
+  },
+  {
+   "id": "xCb34E48p5o",
+   "ch": "w",
+   "title": "Yule Cat: Iceland's Child-Eating Christmas Beast",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "village",
+    "eerie"
+   ]
+  },
+  {
+   "id": "NvqZxIes6yM",
+   "ch": "w",
+   "title": "Dark Ambient Ritual Music: Summoning the Tokoloshe",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "ePi_RC3ymSk",
+   "ch": "w",
+   "title": "The Forgotten Orphan",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "k9ruPPrlpbA",
+   "ch": "w",
+   "title": "Deus Ex Machina – Abandoned Theater Atmosphere",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "ruins"
+   ]
+  },
+  {
+   "id": "1-FSmpxunaY",
+   "ch": "w",
+   "title": "Inspired by The Raven – Edgar Allan Poe’s Haunting Poem",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "uBAl5zLBfQY",
+   "ch": "w",
+   "title": "Garmr: The Gatekeeper of the Norse Underworld",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "czHEPxnJHew",
+   "ch": "w",
+   "title": "The Haunting of Lady MacBeth",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "haunted"
+   ]
+  },
+  {
+   "id": "KedoZpP7lkk",
+   "ch": "w",
+   "title": "Dagon by H.P. Lovecraft",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "underwater",
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "BCx2WSOYk1k",
+   "ch": "w",
+   "title": "The Hound of the Baskervilles",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "swamp",
+    "dread"
+   ]
+  },
+  {
+   "id": "fHnFK8wUTCQ",
+   "ch": "w",
+   "title": "Dante's Inferno: The Ninth Circle of Hell",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "laqktAxE_nk",
+   "ch": "w",
+   "title": "Hansel and Gretel - Chapter 1: The Girl",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "fey",
+    "eerie"
+   ]
+  },
+  {
+   "id": "oq-J6S4P4LM",
+   "ch": "w",
+   "title": "The Morrigan: Goddess of War and Fate in Celtic Mythology",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "nk8bMpD1uVo",
+   "ch": "w",
+   "title": "The Kraken’s Lair: A Journey to the Abyss",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "underwater",
+    "sea",
+    "dread"
+   ]
+  },
+  {
+   "id": "p_BiY3BpF1c",
+   "ch": "w",
+   "title": "Lost in the Wendigo Forest",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "tTthNhKSovE",
+   "ch": "w",
+   "title": "The Tell-Tale Heart by Edgar Allan Poe",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "h3LrdTX9_CE",
+   "ch": "w",
+   "title": "The Nuckelavee: A Nightmare Born of Myth and Sea",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "coast",
+    "dread"
+   ]
+  },
+  {
+   "id": "g-PkeyLInaA",
+   "ch": "w",
+   "title": "Inside the Dragon's Lair",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "cave",
+    "volcano",
+    "dread"
+   ]
+  },
+  {
+   "id": "9G5OYBsxDss",
+   "ch": "w",
+   "title": "Inside Baba Yaga's Hut",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "eerie",
+    "ritual"
+   ]
+  },
+  {
+   "id": "KRtUCqYqGQI",
+   "ch": "w",
+   "title": "Dante's Inferno - Step into the Circles of Hell",
+   "min": 37,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "DuyZx4ykF6E",
+   "ch": "w",
+   "title": "Gargoyle Awakens",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "temple",
+    "dread"
+   ]
+  },
+  {
+   "id": "NsS1LsCxp7A",
+   "ch": "w",
+   "title": "The Cursed Oni Mask",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "eerie"
+   ]
+  },
+  {
+   "id": "KzDcs90f8PM",
+   "ch": "w",
+   "title": "Krabat and the Secret of the Black Mill",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "arcane",
+    "eerie",
+    "village"
+   ]
+  },
+  {
+   "id": "S1RnZd3YV5I",
+   "ch": "w",
+   "title": "Visit from Krampus - Dark Christmas Vibes",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "eerie"
+   ]
+  },
+  {
+   "id": "NPYwJaQTX7o",
+   "ch": "w",
+   "title": "Temple of Kali",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "ritual"
+   ]
+  },
+  {
+   "id": "vs2lnnZYJdk",
+   "ch": "w",
+   "title": "Hoia Baciu - The World's most Haunted Forest",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "eerie",
+    "dread"
+   ]
+  },
+  {
+   "id": "34A-OLHqffM",
+   "ch": "w",
+   "title": "Johann Konrad Dippel - The real Frankenstein",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "arcane",
+    "eerie"
+   ]
+  },
+  {
+   "id": "B1DbL8AlzI0",
+   "ch": "w",
+   "title": "Set - God of Chaos & Storms",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "desert",
+    "storm",
+    "dread"
+   ]
+  },
+  {
+   "id": "HtJouKpB0_s",
+   "ch": "w",
+   "title": "Dark Desires - The Brides of Dracula",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "hlU-EcrXUMA",
+   "ch": "w",
+   "title": "Halloween Special - Night of the Scarecrow",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "plains",
+    "haunted"
+   ]
+  },
+  {
+   "id": "KQUr2LrCGoM",
+   "ch": "w",
+   "title": "At the Mountains of Madness - inspired by H. P. Lovecraft",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "pNa_Gr-WKSc",
+   "ch": "w",
+   "title": "Naamah - Mother of all Demons",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "ritual"
+   ]
+  },
+  {
+   "id": "LiryT4j4msg",
+   "ch": "w",
+   "title": "Isla de las Muñecas - Island of creepy Dolls",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "jungle",
+    "eerie"
+   ]
+  },
+  {
+   "id": "_HIpqD5QP-A",
+   "ch": "w",
+   "title": "Surtr - Norse Fire Giant",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "volcano",
+    "infernal"
+   ]
+  },
+  {
+   "id": "1ziYIyf3aIk",
+   "ch": "w",
+   "title": "The Masque of the Red Death - inspired by Edgar Allan Poe",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "festival",
+    "dread"
+   ]
+  },
+  {
+   "id": "J7l3UtKenN4",
+   "ch": "w",
+   "title": "Wrath of the Goatman",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "3OQVYkvH6UU",
+   "ch": "w",
+   "title": "Mictecacihuatl - Aztec Lady of Death",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "ritual"
+   ]
+  },
+  {
+   "id": "s3Zx9U_FTe8",
+   "ch": "w",
+   "title": "The Voynich Manuscript - The most mysterious Book in the World",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "library",
+    "mysterious",
+    "arcane"
+   ]
+  },
+  {
+   "id": "VpH7idvEQcs",
+   "ch": "w",
+   "title": "Haunted Oil Rig",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "Fft3qC9NYHA",
+   "ch": "w",
+   "title": "The Werewolf of Bedburg",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "cuaYtAuKzk4",
+   "ch": "w",
+   "title": "Alien Breeding Ground",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "dread"
+   ]
+  },
+  {
+   "id": "pbAqa5DegpQ",
+   "ch": "w",
+   "title": "Asanbosam - African Vampire",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "jungle",
+    "dread"
+   ]
+  },
+  {
+   "id": "x0c-6vl-GxM",
+   "ch": "w",
+   "title": "Reflecting Fear: The Legend of Bloody Mary",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "3x0DjM6rxgQ",
+   "ch": "w",
+   "title": "Gashadokuro - The Starving Skeleton from Japanese Mythology",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "yfydsXaNMSQ",
+   "ch": "w",
+   "title": "Ammit - Devourer of the Dead",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "desert",
+    "dread"
+   ]
+  },
+  {
+   "id": "QWxPSjzLNlk",
+   "ch": "w",
+   "title": "Hel - Ruler of the Norse Underworld",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "crypt",
+    "frozen"
+   ]
+  },
+  {
+   "id": "3QAWOfS469c",
+   "ch": "w",
+   "title": "Yeti - Nightfall in the Icy Void",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "mountain",
+    "dread"
+   ]
+  },
+  {
+   "id": "sYEl20XYpTs",
+   "ch": "w",
+   "title": "Black Death - Descent into an Abyss of Medieval Darkness",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "dread",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "Atb_FnSeY6M",
+   "ch": "w",
+   "title": "Shadow of the Serpent - Quetzalcoatl",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "jungle",
+    "temple",
+    "ritual"
+   ]
+  },
+  {
+   "id": "Q1IpD3bnRX0",
+   "ch": "w",
+   "title": "The Siren - Alluring Sounds from the Depth",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sea",
+    "eerie"
+   ]
+  },
+  {
+   "id": "fBR1Qp3njCM",
+   "ch": "w",
+   "title": "Hades - Journey through the Greek Underworld",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "crypt",
+    "dread"
+   ]
+  },
+  {
+   "id": "lRXZMlRLNjQ",
+   "ch": "w",
+   "title": "Fenrir - Norse Fury Unleashed",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "ixHz8iNdy6U",
+   "ch": "w",
+   "title": "Tale of the Blind Evil Nun",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "hdtEepEpnZc",
+   "ch": "w",
+   "title": "Vampire Hunter",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "tSjdFloCuqY",
+   "ch": "w",
+   "title": "Hecate - Goddess of Witchcraft",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "darkwood",
+    "arcane"
+   ]
+  },
+  {
+   "id": "FK6vMuD-W0U",
+   "ch": "w",
+   "title": "Wendigo - Nature's Darkest Hunger",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "1cw0xDokXX8",
+   "ch": "w",
+   "title": "Sekhmet - Goddess of War and Healing",
+   "min": 66,
+   "kind": "ambience",
+   "tags": [
+    "desert",
+    "temple",
+    "ritual"
+   ]
+  },
+  {
+   "id": "r0SxLHWHX6c",
+   "ch": "w",
+   "title": "Curse of the Shadowland",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "0S7xBOJ7mgQ",
+   "ch": "w",
+   "title": "Grýla - Icelandic Christmas Child Eater",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "eerie"
+   ]
+  },
+  {
+   "id": "2euV1QuGUFE",
+   "ch": "w",
+   "title": "Sleeping Beauty's mystical Dreamscapes",
+   "min": 70,
+   "kind": "ambience",
+   "tags": [
+    "fey",
+    "mysterious",
+    "wonder"
+   ]
+  },
+  {
+   "id": "kZUzK5ykA5U",
+   "ch": "w",
+   "title": "The Mystery of Skinwalker Ranch - Part I",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "desert",
+    "eerie",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "cWtd2Nw8iJc",
+   "ch": "w",
+   "title": "Terracotta Army - Hymn of the Silent Guardians",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "temple",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "M68HzCaJP6Q",
+   "ch": "w",
+   "title": "The Fall of the House of Usher by Edgar Allan Poe",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "SZW6swHagm8",
+   "ch": "w",
+   "title": "Haunted Asylum - Halloween Special",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "MLZ7ieZDNZA",
+   "ch": "w",
+   "title": "The Mothman Mystery",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "eerie",
+    "wasteland"
+   ]
+  },
+  {
+   "id": "rNuodxcxkzc",
+   "ch": "w",
+   "title": "Draugr - Norse Nightmare",
+   "min": 67,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "sYf2svpQMxg",
+   "ch": "w",
+   "title": "The Roswell Incident",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "HY-ExG2VHuU",
+   "ch": "w",
+   "title": "In the Belly of the Demeter",
+   "min": 82,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "dread"
+   ]
+  },
+  {
+   "id": "4ieTp1m-3to",
+   "ch": "w",
+   "title": "Medusa's Twisted Sisters",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "ruins",
+    "dread"
+   ]
+  },
+  {
+   "id": "hf7aLY5TjpU",
+   "ch": "w",
+   "title": "Join the Maya Sacrifice Ritual",
+   "min": 88,
+   "kind": "ambience",
+   "tags": [
+    "jungle",
+    "ritual"
+   ]
+  },
+  {
+   "id": "ziC1woHrZDE",
+   "ch": "w",
+   "title": "Whitechapel - Jack the Ripper's infamous Hunting Ground",
+   "min": 85,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "intrigue",
+    "dread"
+   ]
+  },
+  {
+   "id": "DI2RP5XjB4I",
+   "ch": "w",
+   "title": "Explore the Abandoned Space Mining Facility",
+   "min": 62,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "dread"
+   ]
+  },
+  {
+   "id": "ziROvaROOvw",
+   "ch": "w",
+   "title": "Jersey Devil - The Curse of the 13th Child",
+   "min": 66,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "swamp",
+    "dread"
+   ]
+  },
+  {
+   "id": "cgrWysVeolQ",
+   "ch": "w",
+   "title": "Lilith - Ancient Demoness",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "ritual"
+   ]
+  },
+  {
+   "id": "H3jombua0EU",
+   "ch": "w",
+   "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "arcane",
+    "eerie"
+   ]
+  },
+  {
+   "id": "IOVNAD_yU1o",
+   "ch": "w",
+   "title": "The Hall of the Dead King",
+   "min": 91,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "castle",
+    "dread"
+   ]
+  },
+  {
+   "id": "OO2y8DqClOA",
+   "ch": "w",
+   "title": "Explore the Museum of Alien Curiosities",
+   "min": 36,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "529wVt6Yg5I",
+   "ch": "w",
+   "title": "The Secret of the Doll Maker",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "E73L0Sv1Xnk",
+   "ch": "w",
+   "title": "Curse of the Werewolf",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "dread"
+   ]
+  },
+  {
+   "id": "qTnOqwsjl_k",
+   "ch": "w",
+   "title": "The Curse of La Llorona",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "sorrowful",
+    "swamp",
+    "haunted"
+   ]
+  },
+  {
+   "id": "fjSP7BQghWE",
+   "ch": "w",
+   "title": "ANUBIS AWAKENS",
+   "min": 71,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "desert",
+    "temple"
+   ]
+  },
+  {
+   "id": "M4MSUiAXLDc",
+   "ch": "w",
+   "title": "Yuki-onna - The Snow Woman will leave you frozen in Fear",
+   "min": 73,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "eerie"
+   ]
+  },
+  {
+   "id": "bKLccCHjd-I",
+   "ch": "w",
+   "title": "RENFIELD - Dracula's deranged Servant",
+   "min": 71,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "MivEwkaR0Ek",
+   "ch": "w",
+   "title": "Explore the Secrets of the Alien Jungle",
+   "min": 91,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "jungle"
+   ]
+  },
+  {
+   "id": "IiLoGWDy0sI",
+   "ch": "w",
+   "title": "H. P. LOVECRAFT - The Shadow over Innsmouth",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "coast",
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "OkOKPr38NGA",
+   "ch": "w",
+   "title": "Queen of Hearts - Alice in Wonderland Darkness",
+   "min": 37,
+   "kind": "ambience",
+   "tags": [
+    "fey",
+    "dread"
+   ]
+  },
+  {
+   "id": "vs2bXKqSjBA",
+   "ch": "w",
+   "title": "The Cursed Cargo Ship",
+   "min": 80,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "dread"
+   ]
+  },
+  {
+   "id": "-TDH_pPWnWQ",
+   "ch": "w",
+   "title": "Lost in the Minotaur's Labyrinth",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "dungeon",
+    "dread"
+   ]
+  },
+  {
+   "id": "wvfoQOIbbQY",
+   "ch": "w",
+   "title": "MEDIEVAL MONSTER HUNTER",
+   "min": 50,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "road",
+    "dread"
+   ]
+  },
+  {
+   "id": "FZKgOHhtMqc",
+   "ch": "w",
+   "title": "BEWARE OF THE KRAMPUS",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "eerie"
+   ]
+  },
+  {
+   "id": "94yS126ITqw",
+   "ch": "w",
+   "title": "The Pied Piper and the lost Children of Hamelin",
+   "min": 67,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "fey",
+    "eerie"
+   ]
+  },
+  {
+   "id": "qFQX7bfxoaw",
+   "ch": "w",
+   "title": "INSIDE THE ALIEN MOTHERSHIP — Dark Mysterious Space Music",
+   "min": 70,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "dread"
+   ]
+  },
+  {
+   "id": "w0nftKW4fWQ",
+   "ch": "w",
+   "title": "Kali - Goddess of Death and Destruction",
+   "min": 45,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "FXdMnxjM8C0",
+   "ch": "w",
+   "title": "Evil Robot on the loose",
+   "min": 50,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "dread"
+   ]
+  },
+  {
+   "id": "RRuuJGAhJeU",
+   "ch": "w",
+   "title": "The old Orphanage - wanna play?",
+   "min": 76,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "g-tZ-BZtuEM",
+   "ch": "w",
+   "title": "Headless Horseman - Sleepy Hollow Mood",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "haunted"
+   ]
+  },
+  {
+   "id": "uGlK6QMsbfY",
+   "ch": "w",
+   "title": "The Picture of Dorian Gray",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "city",
+    "arcane"
+   ]
+  },
+  {
+   "id": "keDVXpxAzNI",
+   "ch": "w",
+   "title": "Moll Dyer - The „real“ Blair Witch",
+   "min": 77,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "haunted"
+   ]
+  },
+  {
+   "id": "nKmrENrQpZo",
+   "ch": "w",
+   "title": "Creatures of the Sewer",
+   "min": 63,
+   "kind": "ambience",
+   "tags": [
+    "sewer",
+    "dread"
+   ]
+  },
+  {
+   "id": "35CaglZCykM",
+   "ch": "w",
+   "title": "Visions of Nostradamus",
+   "min": 45,
+   "kind": "ambience",
+   "tags": [
+    "arcane",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "kixsyPfmjLQ",
+   "ch": "w",
+   "title": "Abandoned Alien Dome",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "eerie"
+   ]
+  },
+  {
+   "id": "uCjhicyaHmc",
+   "ch": "w",
+   "title": "Tribal Voodoo Vibes",
+   "min": 30,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "jungle"
+   ]
+  },
+  {
+   "id": "9di4udqOT2k",
+   "ch": "w",
+   "title": "Colossus of Rhodes",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "coast",
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "tT8DY8xrGsI",
+   "ch": "w",
+   "title": "Annabelle — Cursed Doll Presence",
+   "min": 40,
+   "kind": "ambience",
+   "tags": [
+    "haunted"
+   ]
+  },
+  {
+   "id": "6fyajoEt3PM",
+   "ch": "w",
+   "title": "Lovecraft — Lost in Arkham",
+   "min": 45,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "O-qUz_djcfM",
+   "ch": "w",
+   "title": "Dead Planet and Meteoroid Shower",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "wasteland"
+   ]
+  },
+  {
+   "id": "6v3JQ7ydcKk",
+   "ch": "w",
+   "title": "Meet BABA YAGA in the Woods",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "darkwood",
+    "fey"
+   ]
+  },
+  {
+   "id": "eP9COzTxlz0",
+   "ch": "w",
+   "title": "Ghost in the Attic — Paranormal Atmosphere",
+   "min": 35,
+   "kind": "ambience",
+   "tags": [
+    "haunted"
+   ]
+  },
+  {
+   "id": "kmLdjn7JQV0",
+   "ch": "w",
+   "title": "Explore Loch Ness on a Submarine to find Nessie",
+   "min": 30,
+   "kind": "ambience",
+   "tags": [
+    "underwater",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "BcpDEM8IuVo",
+   "ch": "w",
+   "title": "The Evil Circus is Coming to your Town",
+   "min": 36,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "dread",
+    "eerie"
+   ]
+  },
+  {
+   "id": "zcdZhL-oOjU",
+   "ch": "w",
+   "title": "H. P. Lovecraft - The Dunwich Horror",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "cosmic",
+    "dread",
+    "plains"
+   ]
+  },
+  {
+   "id": "kbzsbwfoXII",
+   "ch": "w",
+   "title": "Frankenstein — Gothic Horror Atmosphere",
+   "min": 61,
+   "kind": "ambience",
+   "tags": [
+    "arcane",
+    "haunted"
+   ]
+  },
+  {
+   "id": "vOYHbSwF2Pw",
+   "ch": "w",
+   "title": "ONI - 鬼 — Japanese Demons",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "ritual"
+   ]
+  },
+  {
+   "id": "NEYz7gBg45I",
+   "ch": "w",
+   "title": "Enter Dracula’s Tomb — Gothic Mood",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "crypt",
+    "castle",
+    "haunted"
+   ]
+  },
+  {
+   "id": "BlhdvZYKG90",
+   "ch": "w",
+   "title": "VALHALLA — Dark Nordic Ambience",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "heroic",
+    "frozen"
+   ]
+  },
+  {
+   "id": "R5bwyMBMYXI",
+   "ch": "w",
+   "title": "MEDUSA - do you dare to watch?",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "ruins",
+    "dread"
+   ]
+  },
+  {
+   "id": "0XxxfsRxWls",
+   "ch": "w",
+   "title": "Dyatlov Pass Incident — Dead Mountain Atmosphere",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "frozen",
+    "mountain",
+    "dread"
+   ]
+  },
+  {
+   "id": "kvOyFdhqFwE",
+   "ch": "w",
+   "title": "Meet the Blood Countess — Elizabeth Báthory",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "dread"
+   ]
+  },
+  {
+   "id": "KQFJ96bWfNo",
+   "ch": "w",
+   "title": "Inside Room 237 - The Shining Ambience",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "ZWmMJoFB2V0",
+   "ch": "w",
+   "title": "Aboard Dracula's Ghost Ship Demeter",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "cZNx5nP4VVQ",
+   "ch": "w",
+   "title": "Chernobyl Music",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "OjW1Nxkhhac",
+   "ch": "w",
+   "title": "Salem Witch Trials Ambience",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "town",
+    "dread"
+   ]
+  },
+  {
+   "id": "nTIE5SJ7mwE",
+   "ch": "w",
+   "title": "Area 51",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "space",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "BmzXhQTxxNo",
+   "ch": "w",
+   "title": "Charon - Ferryman of the Underworld — Greek Mythology",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "sea",
+    "crypt"
+   ]
+  },
+  {
+   "id": "tOZpnR0UBds",
+   "ch": "w",
+   "title": "Tunguska Event",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "wasteland",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "TyJQjd5K_FE",
+   "ch": "w",
+   "title": "Jack the Ripper",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "dread",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "1-hgfyFBGrE",
+   "ch": "w",
+   "title": "Cthulhu",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "cosmic",
+    "underwater",
+    "dread"
+   ]
+  },
+  {
+   "id": "GB2Y8XiqNSE",
+   "ch": "w",
+   "title": "Vlad the Impaler",
+   "min": 90,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "dread"
+   ]
+  }
+ ],
+ "environments": {
+  "harsh-desert": [
+   "desert",
+   "wasteland",
+   "tense"
+  ],
+  "port-city": [
+   "coast",
+   "city",
+   "market"
+  ],
+  "moonlight-temple": [
+   "desert",
+   "temple",
+   "ritual"
+  ],
+  "ancient-tomb": [
+   "crypt",
+   "desert",
+   "ruins"
+  ],
+  "magic-city": [
+   "city",
+   "arcane",
+   "wonder"
+  ],
+  "ruined-castle": [
+   "ruins",
+   "castle",
+   "sorrowful"
+  ],
+  "arcane-magic-shop": [
+   "market",
+   "arcane",
+   "wonder"
+  ],
+  "jungle-path": [
+   "jungle",
+   "road",
+   "tense"
+  ],
+  "lizardfolk-village": [
+   "village",
+   "jungle",
+   "swamp"
+  ],
+  "civic-library": [
+   "library",
+   "city",
+   "peaceful"
+  ],
+  "devouring-green": [
+   "darkwood",
+   "jungle",
+   "dread"
+  ],
+  "devouring-green-ritual": [
+   "ritual",
+   "darkwood",
+   "dread"
+  ],
+  "domain-of-dinosaurs": [
+   "jungle",
+   "wonder",
+   "tense"
+  ],
+  "forgotten-temple-of-the-serpent": [
+   "ruins",
+   "jungle",
+   "temple"
+  ],
+  "jungle-trek": [
+   "jungle",
+   "road",
+   "tense"
+  ],
+  "tower-of-slime": [
+   "arcane",
+   "dungeon",
+   "eerie"
+  ],
+  "court-of-cats": [
+   "fey",
+   "wonder",
+   "peaceful"
+  ],
+  "court-of-hounds": [
+   "fey",
+   "castle",
+   "dread"
+  ],
+  "deserted-moor": [
+   "swamp",
+   "eerie",
+   "sorrowful"
+  ],
+  "fey-lands": [
+   "fey",
+   "wonder",
+   "mysterious"
+  ],
+  "haunted-mountain-pass": [
+   "mountain",
+   "haunted",
+   "dread"
+  ],
+  "mystic-ring": [
+   "ritual",
+   "plains",
+   "mysterious"
+  ],
+  "scorching-dungeon": [
+   "dungeon",
+   "volcano",
+   "tense"
+  ],
+  "shadowfen": [
+   "swamp",
+   "haunted",
+   "eerie"
+  ],
+  "unhallowed-ground": [
+   "temple",
+   "haunted",
+   "dread"
+  ],
+  "vampires-castle": [
+   "castle",
+   "haunted",
+   "dread"
+  ],
+  "wispy-wasteland": [
+   "swamp",
+   "eerie",
+   "mysterious"
+  ],
+  "city-out-of-time": [
+   "ruins",
+   "mysterious",
+   "cave"
+  ],
+  "deep-one-city": [
+   "underwater",
+   "city",
+   "dread"
+  ],
+  "dreamlands": [
+   "fey",
+   "wonder",
+   "mysterious"
+  ],
+  "green-doom-tangle": [
+   "darkwood",
+   "dread",
+   "storm"
+  ],
+  "green-doom-skies": [
+   "storm",
+   "dread"
+  ],
+  "acid-burrows": [
+   "underdark",
+   "cave",
+   "dread"
+  ],
+  "fighting-arena": [
+   "city",
+   "tense",
+   "festival"
+  ],
+  "gang-hideout": [
+   "intrigue",
+   "city",
+   "tense"
+  ],
+  "racetrack": [
+   "festival",
+   "plains",
+   "tense"
+  ],
+  "blood-marsh": [
+   "swamp",
+   "dread",
+   "eerie"
+  ],
+  "body": [
+   "cosmic",
+   "eerie",
+   "dread"
+  ],
+  "desert": [
+   "desert",
+   "wasteland"
+  ],
+  "magical-storm": [
+   "storm",
+   "arcane",
+   "wonder"
+  ],
+  "masquerade-party": [
+   "festival",
+   "romantic",
+   "city"
+  ],
+  "obstacle-course": [
+   "tense",
+   "heroic",
+   "road"
+  ],
+  "quickdraw": [
+   "tense",
+   "plains"
+  ],
+  "rooftop-chase": [
+   "city",
+   "tense",
+   "intrigue"
+  ],
+  "street-chase": [
+   "city",
+   "tense",
+   "road"
+  ],
+  "arctic": [
+   "frozen",
+   "wasteland"
+  ],
+  "bank-heist": [
+   "intrigue",
+   "city",
+   "tense"
+  ],
+  "circles-below-dis": [
+   "infernal",
+   "city",
+   "dread"
+  ],
+  "cloudy-sky": [
+   "sky",
+   "mysterious",
+   "wonder"
+  ],
+  "dripping-caverns": [
+   "cave",
+   "eerie"
+  ],
+  "jungle": [
+   "jungle"
+  ],
+  "murder-mystery": [
+   "intrigue",
+   "mysterious",
+   "tense"
+  ],
+  "valley-of-death": [
+   "crypt",
+   "wasteland",
+   "dread"
+  ],
+  "fortress": [
+   "castle",
+   "tense",
+   "heroic"
+  ],
+  "lunar-surface": [
+   "space",
+   "wasteland",
+   "mysterious"
+  ],
+  "terror-of-the-deep": [
+   "sea",
+   "dread",
+   "tense"
+  ],
+  "time-loop": [
+   "mysterious",
+   "eerie"
+  ],
+  "abandoned-mine": [
+   "underdark",
+   "cave",
+   "eerie"
+  ],
+  "alchemists-abandoned-workshop": [
+   "arcane",
+   "eerie",
+   "ruins"
+  ],
+  "corrupted-swamp": [
+   "swamp",
+   "dread"
+  ],
+  "cursed-graveyard": [
+   "crypt",
+   "haunted",
+   "dread"
+  ],
+  "grand-feast": [
+   "festival",
+   "tavern",
+   "peaceful"
+  ],
+  "hold-the-line": [
+   "tense",
+   "castle",
+   "heroic"
+  ],
+  "local-festival": [
+   "festival",
+   "town"
+  ],
+  "raiding-party": [
+   "coast",
+   "tense",
+   "town"
+  ],
+  "beach-day": [
+   "coast",
+   "peaceful"
+  ],
+  "deadly-dungeon": [
+   "dungeon",
+   "dread",
+   "tense"
+  ],
+  "duel": [
+   "tense",
+   "castle"
+  ],
+  "heist": [
+   "intrigue",
+   "tense",
+   "city"
+  ],
+  "masquerade-ball": [
+   "festival",
+   "romantic",
+   "castle"
+  ],
+  "ocean-voyage": [
+   "ship",
+   "sea",
+   "heroic"
+  ],
+  "vast-desert": [
+   "desert",
+   "wasteland"
+  ],
+  "witchs-hut": [
+   "darkwood",
+   "ritual",
+   "eerie"
+  ],
+  "archmages-tower": [
+   "arcane",
+   "wonder",
+   "mysterious"
+  ],
+  "astral-realm": [
+   "planar",
+   "wonder",
+   "mysterious"
+  ],
+  "crystal-wasteland": [
+   "wasteland",
+   "cosmic",
+   "wonder"
+  ],
+  "dragons-lair": [
+   "cave",
+   "volcano",
+   "dread"
+  ],
+  "megastorm": [
+   "storm",
+   "tense",
+   "dread"
+  ],
+  "sunken-citadel": [
+   "underwater",
+   "ruins",
+   "mysterious"
+  ],
+  "upscale-casino": [
+   "festival",
+   "intrigue",
+   "city"
+  ],
+  "volcanic-eruption": [
+   "volcano",
+   "tense",
+   "dread"
+  ],
+  "convergence-city-of-portals": [
+   "city",
+   "planar",
+   "wonder"
+  ],
+  "moon-kingdom": [
+   "ruins",
+   "mysterious",
+   "wonder"
+  ],
+  "realm-of-the-dead": [
+   "sea",
+   "crypt",
+   "eerie",
+   "sorrowful"
+  ],
+  "time-court": [
+   "planar",
+   "mysterious"
+  ],
+  "alcon-maw": [
+   "cave",
+   "volcano",
+   "tense"
+  ],
+  "arcanists-laboratory": [
+   "arcane",
+   "eerie",
+   "ruins"
+  ],
+  "astral-mound": [
+   "underdark",
+   "planar",
+   "mysterious"
+  ],
+  "beelzebufo-bog": [
+   "swamp",
+   "jungle",
+   "dread"
+  ],
+  "boreal-glacier": [
+   "frozen",
+   "mysterious",
+   "wonder"
+  ],
+  "bubblys-bottom": [
+   "haunted",
+   "festival",
+   "eerie"
+  ],
+  "castle-of-wails": [
+   "castle",
+   "haunted",
+   "sorrowful"
+  ],
+  "chthon-verlies": [
+   "dungeon",
+   "underdark",
+   "dread"
+  ],
+  "darkened-temple": [
+   "temple",
+   "dread",
+   "haunted"
+  ],
+  "the-endless-song": [
+   "cave",
+   "mysterious",
+   "wonder"
+  ],
+  "eternal-observatory": [
+   "arcane",
+   "cosmic",
+   "mysterious"
+  ],
+  "fairwell-casino": [
+   "festival",
+   "intrigue",
+   "arcane"
+  ],
+  "fathomless-baths-surface": [
+   "peaceful",
+   "coast",
+   "wonder"
+  ],
+  "fathomless-baths-deeps": [
+   "underwater",
+   "mysterious",
+   "wonder"
+  ],
+  "forum-between-worlds": [
+   "planar",
+   "library",
+   "peaceful"
+  ],
+  "horizon-lake": [
+   "sea",
+   "dread",
+   "mysterious"
+  ],
+  "infernal-railyard": [
+   "infernal",
+   "city",
+   "dread"
+  ],
+  "library-of-the-dusk-tree": [
+   "library",
+   "fey",
+   "mysterious"
+  ],
+  "martyrs-rest": [
+   "plains",
+   "crypt",
+   "sorrowful",
+   "peaceful"
+  ],
+  "museum-of-lost-realities": [
+   "arcane",
+   "mysterious",
+   "library"
+  ],
+  "para-lichs-archive": [
+   "library",
+   "crypt",
+   "dread"
+  ],
+  "the-shifting-city": [
+   "city",
+   "arcane",
+   "mysterious"
+  ],
+  "throne-of-three": [
+   "fey",
+   "temple",
+   "mysterious",
+   "wonder"
+  ],
+  "titan-boneyard": [
+   "wasteland",
+   "desert",
+   "mysterious"
+  ],
+  "unbound-arcanostorm": [
+   "storm",
+   "arcane",
+   "dread"
+  ],
+  "valley-of-ruination": [
+   "wasteland",
+   "ruins",
+   "sorrowful"
+  ],
+  "waterfalls-of-light-and-dark": [
+   "wonder",
+   "mysterious",
+   "forest"
+  ],
+  "yifangs-blackened-sands": [
+   "desert",
+   "volcano",
+   "dread"
+  ],
+  "haunted-oratorium": [
+   "haunted",
+   "ruins",
+   "sorrowful"
+  ],
+  "ruined-mage-tower": [
+   "arcane",
+   "ruins",
+   "eerie"
+  ],
+  "heal-the-land": [
+   "wasteland",
+   "sorrowful",
+   "heroic"
+  ],
+  "snow-squall": [
+   "frozen",
+   "storm",
+   "tense"
+  ],
+  "prehistoric-valley": [
+   "jungle",
+   "frozen",
+   "wonder"
+  ],
+  "frozen-lake": [
+   "frozen",
+   "tense",
+   "peaceful"
+  ],
+  "chronon-pools": [
+   "swamp",
+   "arcane",
+   "mysterious"
+  ],
+  "flickerstorm": [
+   "storm",
+   "arcane",
+   "eerie"
+  ],
+  "swamp-ruins": [
+   "swamp",
+   "ruins",
+   "eerie"
+  ],
+  "webbed-terrain": [
+   "underdark",
+   "cave",
+   "dread"
+  ],
+  "escape-the-swarm": [
+   "underdark",
+   "tense",
+   "dread"
+  ],
+  "thrumming-hives": [
+   "underdark",
+   "cave",
+   "eerie"
+  ],
+  "shard-field": [
+   "wasteland",
+   "tense",
+   "cosmic"
+  ],
+  "rewritten-grove": [
+   "forest",
+   "fey",
+   "eerie"
+  ],
+  "stop-the-collapse-of-reality": [
+   "planar",
+   "cosmic",
+   "tense"
+  ],
+  "neverhome-corridors": [
+   "haunted",
+   "dread",
+   "eerie"
+  ],
+  "neverhome-library": [
+   "library",
+   "haunted",
+   "dread"
+  ],
+  "shatter-the-heart": [
+   "haunted",
+   "dread"
+  ],
+  "forced-penance": [
+   "dread",
+   "sorrowful",
+   "ritual"
+  ],
+  "humble-altar": [
+   "temple",
+   "ritual",
+   "mysterious"
+  ],
+  "endless-catacombs": [
+   "crypt",
+   "dread"
+  ],
+  "aetherstone-grove": [
+   "cave",
+   "wonder",
+   "mysterious"
+  ],
+  "divert-the-river": [
+   "cave",
+   "tense"
+  ],
+  "corridor-of-flammable-air": [
+   "cave",
+   "tense",
+   "dread"
+  ],
+  "umbral-basin": [
+   "sea",
+   "dread",
+   "mysterious"
+  ],
+  "pool-of-pure-darkness": [
+   "sea",
+   "dread",
+   "eerie"
+  ],
+  "shadow-surge": [
+   "planar",
+   "dread",
+   "eerie"
+  ],
+  "sentient-ink-marsh": [
+   "swamp",
+   "arcane",
+   "mysterious"
+  ],
+  "mistfield-of-possibility": [
+   "swamp",
+   "ruins",
+   "mysterious"
+  ],
+  "the-waking-archives": [
+   "library",
+   "underdark",
+   "dread"
+  ],
+  "ouroborean-pass": [
+   "mountain",
+   "mysterious",
+   "ritual"
+  ],
+  "cauldera-valley": [
+   "forest",
+   "mountain",
+   "mysterious",
+   "ritual"
+  ],
+  "field-of-dreams": [
+   "plains",
+   "fey",
+   "wonder"
+  ],
+  "raging-river": [
+   "sea",
+   "tense"
+  ],
+  "abandoned-grove": [
+   "forest",
+   "ruins",
+   "sorrowful",
+   "peaceful"
+  ],
+  "ambushed": [
+   "tense",
+   "road"
+  ],
+  "local-tavern": [
+   "tavern",
+   "peaceful"
+  ],
+  "ambushers": [
+   "tense",
+   "road"
+  ],
+  "bustling-marketplace": [
+   "market",
+   "city"
+  ],
+  "outpost-town": [
+   "town",
+   "road",
+   "peaceful"
+  ],
+  "cliffside-ascent": [
+   "mountain",
+   "tense"
+  ],
+  "mountain-pass": [
+   "mountain",
+   "road"
+  ],
+  "haunted-city": [
+   "city",
+   "haunted",
+   "dread"
+  ],
+  "cult-ritual": [
+   "ritual",
+   "dread"
+  ],
+  "hallowed-temple": [
+   "temple",
+   "peaceful"
+  ],
+  "castle-siege": [
+   "castle",
+   "tense",
+   "heroic"
+  ],
+  "burning-heart-of-the-woods": [
+   "forest",
+   "dread",
+   "tense"
+  ],
+  "pitched-battle": [
+   "tense",
+   "heroic"
+  ],
+  "divine-usurpation": [
+   "temple",
+   "ritual",
+   "tense"
+  ],
+  "imperial-court": [
+   "castle",
+   "intrigue",
+   "city"
+  ],
+  "necromancers-ossuary": [
+   "crypt",
+   "dread",
+   "arcane"
+  ],
+  "chaos-realm": [
+   "planar",
+   "cosmic",
+   "dread"
+  ],
+  "laboratory": [
+   "arcane",
+   "eerie",
+   "dread"
+  ],
+  "gloaming-forest": [
+   "darkwood",
+   "eerie",
+   "dread"
+  ],
+  "possessed-abode": [
+   "haunted",
+   "dread"
+  ],
+  "chaotic-marketplace": [
+   "market",
+   "tense",
+   "city"
+  ],
+  "shadow-well": [
+   "planar",
+   "dread",
+   "eerie"
+  ],
+  "deep-underground-cave": [
+   "cave",
+   "dread"
+  ],
+  "forest-wildfire": [
+   "forest",
+   "tense"
+  ],
+  "rain-ritual": [
+   "ritual",
+   "forest",
+   "storm"
+  ],
+  "wishmaker-glade": [
+   "fey",
+   "wonder",
+   "peaceful"
+  ],
+  "unsettling-forest": [
+   "darkwood",
+   "eerie"
+  ],
+  "hags-hut": [
+   "darkwood",
+   "ritual",
+   "eerie"
+  ],
+  "hakturi-ambush": [
+   "jungle",
+   "tense"
+  ],
+  "undersea-trench": [
+   "underwater",
+   "dread"
+  ],
+  "rimefouled-wastes": [
+   "frozen",
+   "wasteland",
+   "dread"
+  ],
+  "ancient-power-conduit": [
+   "ruins",
+   "arcane",
+   "mysterious"
+  ],
+  "almara-forest": [
+   "forest",
+   "frozen",
+   "wonder"
+  ],
+  "dread-mire": [
+   "swamp",
+   "dread"
+  ],
+  "heart-of-the-mire": [
+   "swamp",
+   "ritual",
+   "dread"
+  ],
+  "droughtlands": [
+   "wasteland",
+   "desert",
+   "sorrowful"
+  ],
+  "demonic-abyss": [
+   "infernal",
+   "underdark",
+   "dread"
+  ],
+  "extraplanar-breach": [
+   "planar",
+   "cosmic",
+   "dread"
+  ],
+  "prison-city-pyrrhexis": [
+   "infernal",
+   "city",
+   "dread"
+  ],
+  "the-metal-throne-of-sin": [
+   "infernal",
+   "castle",
+   "dread"
+  ],
+  "the-profane-ascendancy": [
+   "ritual",
+   "infernal",
+   "dread"
+  ],
+  "death-butterfly-grove": [
+   "darkwood",
+   "eerie",
+   "mysterious"
+  ],
+  "tower-of-the-moon": [
+   "arcane",
+   "mysterious",
+   "wonder"
+  ],
+  "rifle-canyon-run": [
+   "desert",
+   "tense"
+  ],
+  "mounted-train-chase": [
+   "desert",
+   "tense",
+   "road"
+  ],
+  "drakkenheim-outer-city": [
+   "city",
+   "ruins",
+   "dread"
+  ],
+  "emberwood-village": [
+   "village",
+   "camp",
+   "peaceful"
+  ],
+  "rats-nest-tavern": [
+   "underdark",
+   "tavern",
+   "sewer"
+  ],
+  "midnight-monstrosity": [
+   "road",
+   "dread",
+   "tense"
+  ],
+  "search-the-ruins": [
+   "ruins",
+   "eerie",
+   "tense"
+  ],
+  "chapel-of-st-brenna": [
+   "temple",
+   "ruins",
+   "sorrowful"
+  ],
+  "cosmological-clocktower": [
+   "arcane",
+   "mysterious",
+   "wonder"
+  ],
+  "countess-rookery": [
+   "castle",
+   "haunted",
+   "dread"
+  ],
+  "city-streets": [
+   "city",
+   "market"
+  ],
+  "jazz-speakeasy": [
+   "tavern",
+   "intrigue",
+   "romantic"
+  ],
+  "spooky-forest": [
+   "darkwood",
+   "eerie"
+  ],
+  "abandoned-building": [
+   "haunted",
+   "eerie"
+  ],
+  "fighting-pit": [
+   "tavern",
+   "tense",
+   "festival"
+  ],
+  "catacomb-tunnels": [
+   "crypt",
+   "dread"
+  ],
+  "industrial-mine": [
+   "cave",
+   "underdark",
+   "tense"
+  ],
+  "arcane-laboratory": [
+   "arcane",
+   "eerie"
+  ],
+  "city-travel": [
+   "city",
+   "road",
+   "wonder"
+  ],
+  "interdimensional-building": [
+   "planar",
+   "arcane",
+   "wonder"
+  ],
+  "asteroid-chase": [
+   "space",
+   "tense"
+  ],
+  "den-of-vice-and-violence": [
+   "tavern",
+   "intrigue",
+   "tense"
+  ],
+  "planetary-blockade": [
+   "space",
+   "tense"
+  ],
+  "sand-sea": [
+   "desert",
+   "wasteland"
+  ],
+  "stream-fold": [
+   "planar",
+   "mysterious",
+   "wonder"
+  ],
+  "sovereignty-entanglements": [
+   "space",
+   "tense"
+  ],
+  "canyon-dogfight": [
+   "desert",
+   "tense",
+   "sky"
+  ],
+  "deadly-jungle": [
+   "jungle",
+   "tense",
+   "dread"
+  ],
+  "endless-forest": [
+   "forest",
+   "wonder",
+   "mysterious"
+  ],
+  "floating-mountains": [
+   "sky",
+   "mountain",
+   "wonder"
+  ],
+  "epic-duel": [
+   "tense",
+   "heroic"
+  ],
+  "sovereignty-outpost": [
+   "space",
+   "camp",
+   "tense"
+  ],
+  "capital-ship-assault": [
+   "space",
+   "tense"
+  ],
+  "capital-ship-high-alert": [
+   "space",
+   "tense"
+  ],
+  "capital-ship-infiltration": [
+   "space",
+   "tense",
+   "dread"
+  ],
+  "conclave-hall": [
+   "space",
+   "intrigue",
+   "castle"
+  ],
+  "operations-center": [
+   "space",
+   "intrigue",
+   "tense"
+  ],
+  "sovereignty-base": [
+   "space",
+   "tense",
+   "dread"
+  ],
+  "archons-throne-room": [
+   "castle",
+   "dread",
+   "space"
+  ],
+  "korathi-temple": [
+   "temple",
+   "ruins",
+   "mysterious"
+  ],
+  "planetary-invasion": [
+   "space",
+   "tense",
+   "dread"
+  ],
+  "root-rush-rescue": [
+   "forest",
+   "tense"
+  ],
+  "orphanmaker-river": [
+   "sea",
+   "eerie",
+   "dread"
+  ],
+  "the-ritual-of-renewal": [
+   "ritual",
+   "wonder",
+   "mysterious"
+  ],
+  "the-skyship-windfall": [
+   "ship",
+   "sky",
+   "heroic"
+  ],
+  "the-commanders-dinner": [
+   "festival",
+   "intrigue",
+   "castle"
+  ],
+  "bankburgh-chase": [
+   "city",
+   "tense",
+   "market"
+  ],
+  "keep-away": [
+   "city",
+   "tense",
+   "intrigue"
+  ],
+  "the-fortress": [
+   "castle",
+   "camp",
+   "tense"
+  ],
+  "the-garden": [
+   "sky",
+   "peaceful",
+   "wonder"
+  ],
+  "the-garage": [
+   "city",
+   "intrigue",
+   "tense"
+  ],
+  "deathrace": [
+   "desert",
+   "tense"
+  ],
+  "digestive-tract": [
+   "cosmic",
+   "eerie",
+   "dread"
+  ],
+  "bastion": [
+   "village",
+   "forest",
+   "peaceful"
+  ],
+  "bandit-hideout": [
+   "camp",
+   "forest",
+   "tense"
+  ],
+  "underroot-tunnels": [
+   "underdark",
+   "forest",
+   "mysterious"
+  ],
+  "the-village-of-hush": [
+   "village",
+   "forest",
+   "peaceful"
+  ],
+  "the-wandering-tavern": [
+   "tavern",
+   "wonder",
+   "peaceful"
+  ],
+  "progenitor-minds-lair": [
+   "underdark",
+   "cosmic",
+   "dread"
+  ],
+  "defense-of-the-river-fort": [
+   "castle",
+   "tense",
+   "heroic"
+  ],
+  "garden-of-the-tranquil-order": [
+   "temple",
+   "peaceful"
+  ],
+  "divine-feast": [
+   "festival",
+   "heroic",
+   "wonder"
+  ],
+  "drowned-sanctum": [
+   "temple",
+   "underwater",
+   "mysterious"
+  ],
+  "the-proving-pyre": [
+   "festival",
+   "heroic",
+   "tense"
+  ],
+  "teal-heart-inn": [
+   "tavern",
+   "peaceful"
+  ],
+  "stones-adrift": [
+   "sky",
+   "mountain",
+   "wonder"
+  ],
+  "overgrown-field": [
+   "plains",
+   "sorrowful",
+   "peaceful"
+  ],
+  "lost-village": [
+   "village",
+   "ruins",
+   "sorrowful"
+  ],
+  "lion-ascendant": [
+   "sky",
+   "ruins",
+   "wonder"
+  ],
+  "jungle-river-village": [
+   "village",
+   "jungle",
+   "peaceful"
+  ],
+  "hallow-rest": [
+   "crypt",
+   "sorrowful",
+   "peaceful"
+  ],
+  "gnarled-glen": [
+   "darkwood",
+   "fey",
+   "eerie"
+  ],
+  "frozen-chalice": [
+   "frozen",
+   "mysterious",
+   "wonder"
+  ],
+  "frosted-timber": [
+   "frozen",
+   "peaceful",
+   "mysterious"
+  ],
+  "blade-root-sanctum": [
+   "forest",
+   "ruins",
+   "mysterious"
+  ],
+  "portal-beyond": [
+   "planar",
+   "mysterious",
+   "wonder"
+  ],
+  "the-undermarket": [
+   "market",
+   "underdark",
+   "intrigue"
+  ],
+  "resting-dagger-inn": [
+   "tavern",
+   "peaceful"
+  ],
+  "buzzing-swamp": [
+   "swamp",
+   "eerie"
+  ],
+  "moonlight-bastion": [
+   "camp",
+   "mysterious",
+   "peaceful"
+  ],
+  "perilous-cliff": [
+   "mountain",
+   "tense",
+   "coast"
+  ],
+  "the-dungeoneer": [
+   "tavern",
+   "underdark",
+   "peaceful"
+  ],
+  "faestone-wode": [
+   "forest",
+   "fey",
+   "wonder"
+  ],
+  "bandit-attack": [
+   "town",
+   "tense"
+  ],
+  "desecrated-graveyard": [
+   "crypt",
+   "haunted",
+   "dread"
+  ],
+  "occupied-town": [
+   "town",
+   "tense",
+   "intrigue"
+  ],
+  "perilous-journey": [
+   "road",
+   "tense"
+  ],
+  "pursued": [
+   "road",
+   "tense"
+  ],
+  "pursuers": [
+   "road",
+   "tense"
+  ],
+  "raging-fire": [
+   "tense",
+   "dread"
+  ],
+  "road-blockade": [
+   "road",
+   "tense"
+  ],
+  "stampede": [
+   "plains",
+   "tense"
+  ],
+  "town-festival": [
+   "festival",
+   "town"
+  ],
+  "burning-sands": [
+   "desert",
+   "wasteland"
+  ],
+  "corrupt-court": [
+   "castle",
+   "intrigue",
+   "dread"
+  ],
+  "cursed-valley": [
+   "wasteland",
+   "haunted",
+   "dread"
+  ],
+  "dangerous-dungeon": [
+   "dungeon",
+   "tense",
+   "dread"
+  ],
+  "heros-tomb": [
+   "crypt",
+   "sorrowful",
+   "heroic"
+  ],
+  "shipwreck": [
+   "coast",
+   "sea",
+   "eerie"
+  ],
+  "thieves-guild": [
+   "intrigue",
+   "city",
+   "tavern"
+  ],
+  "thunderstorm": [
+   "storm"
+  ],
+  "wretched-mire": [
+   "swamp",
+   "dread"
+  ],
+  "ancient-city": [
+   "ruins",
+   "city",
+   "mysterious"
+  ],
+  "hallowed-cathedral": [
+   "temple",
+   "peaceful",
+   "wonder"
+  ],
+  "masquerade-ball-atlas": [
+   "festival",
+   "romantic",
+   "castle"
+  ],
+  "obsidian-forest": [
+   "wasteland",
+   "forest",
+   "eerie"
+  ],
+  "prophetic-nightmare": [
+   "dread",
+   "mysterious",
+   "eerie"
+  ],
+  "time-loop-atlas": [
+   "mysterious",
+   "eerie"
+  ],
+  "tornado": [
+   "storm",
+   "tense"
+  ],
+  "divine-audience": [
+   "temple",
+   "wonder",
+   "heroic"
+  ],
+  "fallen-citadel": [
+   "infernal",
+   "castle",
+   "dread"
+  ],
+  "planar-incursion-arcane-vortex": [
+   "planar",
+   "arcane",
+   "dread"
+  ],
+  "planar-incursion-invasion": [
+   "planar",
+   "infernal",
+   "dread"
+  ],
+  "valley-of-automata": [
+   "wasteland",
+   "ruins",
+   "mysterious"
+  ],
+  "hydrothermal-caverns": [
+   "cave",
+   "volcano",
+   "eerie"
+  ],
+  "city-festival": [
+   "festival",
+   "market",
+   "city"
+  ],
+  "the-squealing-boar-tavern-brawl": [
+   "tavern",
+   "festival",
+   "tense"
+  ],
+  "dark-forest-faerie-portal": [
+   "fey",
+   "darkwood",
+   "mysterious"
+  ],
+  "sanctuary-of-the-story-tree": [
+   "fey",
+   "peaceful",
+   "wonder"
+  ],
+  "siege-of-the-story-tree": [
+   "fey",
+   "tense",
+   "dread"
+  ],
+  "dark-forest-revel": [
+   "fey",
+   "festival",
+   "darkwood"
+  ],
+  "shattered-lands": [
+   "planar",
+   "wasteland",
+   "dread"
+  ],
+  "cattle-drive": [
+   "plains",
+   "road"
+  ],
+  "haunted-gold-mine": [
+   "underdark",
+   "haunted",
+   "eerie"
+  ],
+  "surrounded": [
+   "tense",
+   "dread"
+  ],
+  "high-noon": [
+   "tense",
+   "plains"
+  ],
+  "friendly-campfire": [
+   "camp",
+   "peaceful"
+  ],
+  "mounted-escape": [
+   "road",
+   "tense",
+   "plains"
+  ],
+  "mounted-pursuit": [
+   "road",
+   "tense",
+   "plains"
+  ],
+  "great-plains": [
+   "plains",
+   "peaceful",
+   "road"
+  ],
+  "murder-on-the-casino-train": [
+   "intrigue",
+   "festival",
+   "tense"
+  ],
+  "stagecoach-ambush": [
+   "road",
+   "tense",
+   "plains"
+  ],
+  "trading-post": [
+   "market",
+   "town",
+   "road"
+  ],
+  "gypsum-dunes": [
+   "desert",
+   "mysterious",
+   "wonder"
+  ],
+  "stranded-in-the-desert": [
+   "desert",
+   "wasteland",
+   "tense"
+  ],
+  "cosmic-crash": [
+   "space",
+   "wasteland",
+   "mysterious"
+  ],
+  "mother-o-gold": [
+   "forest",
+   "fey",
+   "mysterious"
+  ],
+  "festa-junina": [
+   "festival",
+   "village"
+  ],
+  "rondolo": [
+   "storm",
+   "sky",
+   "wonder"
+  ],
+  "opartaba": [
+   "ruins",
+   "underdark",
+   "mysterious"
+  ],
+  "torrential-rain": [
+   "storm"
+  ],
+  "hail": [
+   "storm",
+   "tense"
+  ],
+  "blizzard-cold": [
+   "frozen",
+   "storm"
+  ],
+  "lightning": [
+   "storm",
+   "tense"
+  ],
+  "violent-winds": [
+   "storm",
+   "tense"
+  ],
+  "elemental-chaos": [
+   "storm",
+   "planar",
+   "dread"
+  ],
+  "life-draining": [
+   "storm",
+   "dread",
+   "eerie"
+  ],
+  "plague-poison": [
+   "storm",
+   "dread",
+   "sorrowful"
+  ],
+  "searing-light": [
+   "storm",
+   "wonder",
+   "tense"
+  ],
+  "spatial-rifts": [
+   "planar",
+   "eerie",
+   "mysterious"
+  ],
+  "reality-time-altering": [
+   "planar",
+   "mysterious",
+   "eerie"
+  ],
+  "suiting-up": [
+   "tense",
+   "heroic",
+   "camp"
+  ],
+  "blue-hole": [
+   "underwater",
+   "cave",
+   "mysterious"
+  ],
+  "blighted-village": [
+   "village",
+   "sorrowful",
+   "eerie"
+  ],
+  "the-streets-of-jodurns-hold": [
+   "city",
+   "intrigue",
+   "tense"
+  ],
+  "nighttime-in-rinnesport": [
+   "city",
+   "haunted",
+   "dread"
+  ],
+  "seaside": [
+   "coast",
+   "town",
+   "peaceful"
+  ],
+  "hollow-peak-ascent": [
+   "mountain",
+   "tense"
+  ],
+  "hollow-peak-into-the-maw": [
+   "volcano",
+   "cave",
+   "dread"
+  ],
+  "meadow-marsh": [
+   "plains",
+   "swamp",
+   "peaceful"
+  ],
+  "brush-canyon": [
+   "desert",
+   "mysterious"
+  ],
+  "the-spined-wastes": [
+   "desert",
+   "wasteland",
+   "dread"
+  ],
+  "spellspire-city-of-magic": [
+   "city",
+   "arcane",
+   "wonder"
+  ],
+  "wailing-wilds-jungle": [
+   "jungle",
+   "dread",
+   "eerie"
+  ],
+  "tanglemist-outer-reaches": [
+   "jungle",
+   "swamp",
+   "mysterious"
+  ],
+  "tanglemist-awakened": [
+   "jungle",
+   "dread",
+   "eerie"
+  ],
+  "empty-cliffside-village": [
+   "village",
+   "ruins",
+   "sorrowful"
+  ],
+  "collapsing-floor-pirates": [
+   "dungeon",
+   "tense",
+   "ruins"
+  ],
+  "collapsing-floor-dread": [
+   "dungeon",
+   "dread",
+   "ruins"
+  ],
+  "shadow-rift": [
+   "planar",
+   "dread",
+   "eerie"
+  ],
+  "dread-mire-fractus": [
+   "swamp",
+   "dread"
+  ],
+  "stinging-winds": [
+   "storm",
+   "tense"
+  ],
+  "war-of-the-woods": [
+   "forest",
+   "tense",
+   "heroic"
+  ],
+  "mirror-lake-crossing": [
+   "sea",
+   "mysterious",
+   "eerie"
+  ],
+  "to-leave-or-not-to-leave": [
+   "tense",
+   "intrigue",
+   "camp"
+  ],
+  "for-all-the-marbles": [
+   "tense",
+   "wasteland"
+  ],
+  "for-stonebreak": [
+   "tense",
+   "wasteland",
+   "castle"
+  ],
+  "hunter-or-hunted": [
+   "forest",
+   "tense"
+  ],
+  "practice-makes-perfect": [
+   "mountain",
+   "tense"
+  ],
+  "tormented-ancient-crypt": [
+   "crypt",
+   "haunted",
+   "dread"
+  ],
+  "clockwork-nightmare": [
+   "dungeon",
+   "arcane",
+   "dread"
+  ],
+  "slippery-steep-spiral-stone-stairs": [
+   "dungeon",
+   "tense",
+   "eerie"
+  ],
+  "the-living-pub": [
+   "tavern",
+   "arcane",
+   "wonder"
+  ],
+  "the-darkwater-cavern": [
+   "cave",
+   "underwater",
+   "dread"
+  ],
+  "the-upper-level": [
+   "haunted",
+   "dread"
+  ],
+  "last-round-big-bar-brawl": [
+   "tavern",
+   "tense",
+   "festival"
+  ],
+  "hidden-shrine-of-saint-bungus": [
+   "temple",
+   "underdark",
+   "mysterious"
+  ],
+  "the-basement": [
+   "dungeon",
+   "dread"
+  ],
+  "the-dressing-room": [
+   "haunted",
+   "sorrowful",
+   "eerie"
+  ],
+  "the-laboratory": [
+   "arcane",
+   "eerie",
+   "dread"
+  ],
+  "the-library": [
+   "library",
+   "arcane",
+   "mysterious"
+  ],
+  "around-the-fire": [
+   "camp",
+   "peaceful"
+  ],
+  "raid": [
+   "camp",
+   "tense"
+  ],
+  "briar-thicket": [
+   "darkwood",
+   "tense"
+  ],
+  "drowning-bog": [
+   "swamp",
+   "dread"
+  ],
+  "forest-basin": [
+   "swamp",
+   "forest",
+   "mysterious"
+  ],
+  "dense-jungle": [
+   "jungle"
+  ],
+  "trading-tunnel": [
+   "market",
+   "underdark"
+  ],
+  "stampede-fangs-and-felons": [
+   "plains",
+   "tense"
+  ],
+  "echoing-maw": [
+   "cave",
+   "dread",
+   "eerie"
+  ],
+  "hissing-plains": [
+   "plains",
+   "mysterious"
+  ],
+  "caravan": [
+   "road",
+   "camp",
+   "peaceful"
+  ],
+  "chase": [
+   "road",
+   "tense"
+  ],
+  "scorched-dunes": [
+   "desert",
+   "wasteland"
+  ],
+  "overgrown-ruins": [
+   "ruins",
+   "forest",
+   "mysterious"
+  ],
+  "encampment": [
+   "camp",
+   "tense"
+  ],
+  "hostile-encampment": [
+   "camp",
+   "tense",
+   "dread"
+  ],
+  "saurian-city": [
+   "city",
+   "jungle",
+   "temple"
+  ],
+  "the-dinosaur-derby": [
+   "festival",
+   "jungle",
+   "tense"
+  ],
+  "the-final-stretch": [
+   "tense",
+   "heroic"
+  ],
+  "battle-of-apex-predators": [
+   "tense",
+   "dread"
+  ],
+  "volcanic-eruption-lost-lands": [
+   "volcano",
+   "jungle",
+   "tense"
+  ],
+  "pangeas-sundering": [
+   "volcano",
+   "wasteland",
+   "tense"
+  ],
+  "orbital-drop": [
+   "space",
+   "tense"
+  ],
+  "combat-extraction": [
+   "space",
+   "tense"
+  ],
+  "massive-power-core": [
+   "space",
+   "arcane",
+   "tense"
+  ],
+  "deep-space-battlefield": [
+   "space",
+   "tense",
+   "dread"
+  ],
+  "cursed-woods-trail": [
+   "darkwood",
+   "road",
+   "eerie"
+  ],
+  "basilisk-graveyard": [
+   "jungle",
+   "crypt",
+   "eerie"
+  ],
+  "hightower-fountain": [
+   "city",
+   "peaceful",
+   "market"
+  ],
+  "one-horse-town": [
+   "town",
+   "plains",
+   "peaceful"
+  ],
+  "burnin-settlement": [
+   "town",
+   "tense",
+   "sorrowful"
+  ],
+  "ghost-town": [
+   "town",
+   "haunted",
+   "eerie"
+  ],
+  "no-face-saloon": [
+   "tavern",
+   "intrigue",
+   "tense"
+  ],
+  "boreworm-migration": [
+   "wasteland",
+   "tense"
+  ],
+  "paracausal-zone": [
+   "planar",
+   "mysterious",
+   "eerie"
+  ],
+  "the-harborfront": [
+   "coast",
+   "market",
+   "city"
+  ],
+  "lucent-river-rapids": [
+   "sea",
+   "tense",
+   "jungle"
+  ],
+  "sleigh-the-skeletons": [
+   "frozen",
+   "tense",
+   "forest"
+  ],
+  "final-bonefrontation": [
+   "frozen",
+   "dread",
+   "tense"
+  ],
+  "confounding-swamp": [
+   "swamp",
+   "mysterious",
+   "eerie"
+  ]
+ },
+ "skipped": [
+  {
+   "id": "mwtG_BKmvwA",
+   "ch": "w",
+   "reason": "not a track"
+  },
+  {
+   "id": "h7szIT-O6Zc",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "U08Jx36Owy4",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "F09ONHQ7aWg",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "X5K7f5tkSA8",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "7CR23JqgZCw",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "rGIHl3o3rfA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "eV-_tiT2ypc",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "2_dGgIRypnQ",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "uFDdDkv-XvI",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "xRgrG1paKco",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "yz2Siv28gjg",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "0Cw5kOX7VkA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "lbLdNxKzOq0",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "VIUZGwQVmng",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "XNS0FtsNe3w",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "xMtoNGOLV0s",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "qE7L0mF1Hrg",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "ieZrvRJ2qCI",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "EwXjWnR0mIc",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "7RR_Pw4CBmY",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "WMLpIGpUeoA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "3fpU21bquCU",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "epGl9iELI3s",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "nDPc0FFn_Rs",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "ca6EPy2rEzg",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "LQjQcHBrAts",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "m-1S1V1PZHA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "378jfMSW8V4",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "2OCf9z3OZXM",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "mW0GqxhJqvc",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "ecJjYjVM5Ds",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "X2_KfR-xF2Y",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "FCdk4Hg31LA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "ZJWU85xQwp4",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "cSf58dzPlew",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "F71QAFFzX0c",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "okChtRH5uXc",
+   "ch": "r",
+   "reason": "off-theme"
+  },
+  {
+   "id": "LNnn_tjO9mY",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "w6cDmnsVDt8",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "lgB-U8yDh_c",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "0v5AUb_ltmM",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "CEIG9gDlEIE",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "Ovmkn75JOH4",
+   "ch": "r",
+   "reason": "off-theme"
+  },
+  {
+   "id": "HpZR2dK0mAI",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "C8OxuNQTr5g",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "_ZkvPUay54s",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "nzywyvJ6FIA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "ADKU9F3Kpw4",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "o6AWxpUlkn8",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "donMBqUvZ98",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "R7P58EVtC50",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "CdUDLLsSwZQ",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "pYSs3dBoXbI",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "0baFQzKGgSs",
+   "ch": "r",
+   "reason": "off-theme"
+  },
+  {
+   "id": "92Rx3dBlow4",
+   "ch": "r",
+   "reason": "not a track"
+  },
+  {
+   "id": "XXErtxtXqy8",
+   "ch": "r",
+   "reason": "off-theme"
+  },
+  {
+   "id": "7UZQ-OW_8_0",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "NFxHC0a2dAA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "gAgneIS4U-w",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "qCbjgRnZCJc",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "i-ZdUvk9xXw",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "Mr-T13aG6iE",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "oVZ8KGtZtwY",
+   "ch": "r",
+   "reason": "off-theme"
+  },
+  {
+   "id": "gkdX7kQaxZA",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "BWoGeXrNs_g",
+   "ch": "r",
+   "reason": "combat"
+  },
+  {
+   "id": "sd1Otp7s1Fk",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "ZXXGpziGgs4",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "QnX4rkyygOg",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "2GX9lVHfnxs",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "WahaiTaVw2k",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "ha7gIWdxidE",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "3YO67uD8TAo",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "zp8ZlBUGdgs",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "Cnse9bjma9s",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "H8n7K3jABhI",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "8Q7cioftmKs",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "YWLllXzFFA8",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "tBI63CPbW9c",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "_YpKEpF0oxo",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "CMjWhGWKWqU",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "mWT11B_-sjQ",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "c4-S9N1ecOo",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "wz4gTbWZmq0",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "xdhwil8WlEM",
+   "ch": "b",
+   "reason": "combat"
+  },
+  {
+   "id": "5TeUMQ37m0g",
+   "ch": "b",
+   "reason": "combat"
+  }
+ ]
+}
