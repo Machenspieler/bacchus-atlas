@@ -165,6 +165,12 @@ test('the nature channel lists only nature soundscapes; its horror is opt-in by 
   assert.ok(g.every(t => t.kind === 'ambience' && t.min >= 30), 'hour-long ambience only');
   assert.ok(g.every(t => !['tavern', 'town', 'city', 'market', 'village', 'festival', 'library', 'intrigue'].includes(t.tags[0])), 'no settlements');
   assert.ok(data.skipped.some(s => s.ch === 'g' && s.reason === 'out of scope'));
+  const hell = g.filter(t => t.tags.includes('infernal'));
+  assert.ok(hell.length >= 9 && hell.every(t => Ambience.isHorror(t, data)), 'the hell series is horror');
+  assert.ok(data.skipped.some(x => x.id === 'tFsVLeJsuLE' && x.reason === 'combat'), 'Avernus Eternal Battle');
+  ['volcanic-eruption', 'hollow-peak-into-the-maw', 'scorching-dungeon'].forEach(id => {
+    assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => hell.includes(t)), id);
+  });
   const styx = g.find(t => /Styx/.test(t.title));
   assert.ok(Ambience.isHorror(styx, data));
   const calm = g.find(t => t.title === 'Calm Forest');
@@ -192,11 +198,12 @@ test('a long recording shows whole hours, a short one minutes', () => {
   assert.equal(Ambience.lengthLabel(601, t), '10 h');
 });
 
-test('the D&D channel lists only its sea and storm scenes; its naval battle is combat', () => {
+test('the D&D channel lists only its sea and storm scenes and its Nine Hells; its naval battle is combat', () => {
   assert.equal(data.channels.s.handle, '@SwordCoastSoundscapes');
   const s = data.tracks.filter(t => t.ch === 's');
   assert.ok(s.length >= 10);
-  assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
+  assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater', 'infernal'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
+  assert.equal(s.filter(t => t.tags[0] === 'infernal').length, 10, 'nine circles and the Great Abyss');
   assert.ok(data.skipped.some(x => x.id === '_-ck4DAGtzs' && x.reason === 'combat'), 'Naval Battle');
   const voyage = Ambience.candidates(data, envs.find(e => e.id === 'ocean-voyage'));
   assert.ok(voyage.some(t => t.ch === 's') && voyage.some(t => t.tags.includes('ship') && t.tags.includes('storm')), 'a voyage keeps a storm at sea');
@@ -315,7 +322,7 @@ test('the Nine Hells channel lists only its nine ambient circles; their combat v
   assert.ok(h.every(x => x.tags[0] === 'infernal' && Ambience.isHorror(x, data)));
   assert.ok(data.skipped.some(x => x.id === 'Pc7qqYROUNM' && x.reason === 'combat'), 'Avernus (Combat Music)');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
-  ['circles-below-dis', 'infernal-railyard', 'prison-city-pyrrhexis'].forEach(id => assert.equal(reach(id)[0].title, 'The Nine Hells — Dis', id));
-  assert.equal(reach('the-metal-throne-of-sin')[0].title, 'The Nine Hells — Nessus');
+  ['circles-below-dis', 'infernal-railyard', 'prison-city-pyrrhexis'].forEach(id => assert.ok(reach(id).slice(0, 3).some(x => x.title === 'The Nine Hells — Dis'), id));
+  assert.ok(reach('the-metal-throne-of-sin').slice(0, 3).some(x => x.title === 'The Nine Hells — Nessus'));
   ['volcanic-eruption', 'hollow-peak-into-the-maw', 'scorching-dungeon'].forEach(id => assert.ok(!reach(id).some(x => x.ch === 'h'), id));
 });

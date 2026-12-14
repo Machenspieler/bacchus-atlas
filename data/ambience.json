@@ -7779,6 +7779,237 @@
     "castle",
     "dread"
    ]
+  },
+  {
+   "id": "igUK8P5uxTQ",
+   "ch": "g",
+   "title": "Hell Temple Depths",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "temple",
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "LrLaR8B-yyY",
+   "ch": "g",
+   "title": "Hell Temple — Agony, Chants, Screams",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "temple",
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "cnLxv5nLjPg",
+   "ch": "g",
+   "title": "Hellish Warmachines",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "wasteland",
+    "tense",
+    "dread"
+   ]
+  },
+  {
+   "id": "NMvnnO3oVYU",
+   "ch": "g",
+   "title": "Elturel — Hellish City",
+   "min": 120,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "city",
+    "dread"
+   ]
+  },
+  {
+   "id": "fbGM354M3ms",
+   "ch": "g",
+   "title": "Hell — Avernus",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "0ECkJFIq40I",
+   "ch": "g",
+   "title": "Hellish Slaughterhouse",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "dungeon",
+    "dread"
+   ]
+  },
+  {
+   "id": "rrE1EFE5MqI",
+   "ch": "g",
+   "title": "Dark Ritual — Summoning the Devil",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "ritual",
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "JzVIkY5tKcE",
+   "ch": "g",
+   "title": "Hell — Cries, Demons, Devils, Magma",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "volcano",
+    "dread"
+   ]
+  },
+  {
+   "id": "pdDJdfeY_xQ",
+   "ch": "g",
+   "title": "Gates of Hell",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "aaktyV_zdwg",
+   "ch": "s",
+   "title": "Avernus — 1st Circle of Hell",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "2KMMEDFtDd8",
+   "ch": "s",
+   "title": "Dis — 2nd Circle of Hell",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "city",
+    "dread"
+   ]
+  },
+  {
+   "id": "3VD8RIR4x-M",
+   "ch": "s",
+   "title": "Minauros — 3rd Circle of Hell",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "swamp",
+    "dread"
+   ]
+  },
+  {
+   "id": "XdrkkiYYZsM",
+   "ch": "s",
+   "title": "Phlegethos — 4th Circle of Hell",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "volcano",
+    "dread"
+   ]
+  },
+  {
+   "id": "_dsOKaFk6Ws",
+   "ch": "s",
+   "title": "Stygia — 5th Circle of Hell",
+   "min": 180,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "xcCmC4M_E-o",
+   "ch": "s",
+   "title": "Malbolge — 6th Circle of Hell",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "mountain",
+    "dread"
+   ]
+  },
+  {
+   "id": "IYhtR7MiVb4",
+   "ch": "s",
+   "title": "Maladomini — 7th Circle of Hell",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "ruins",
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "7AR6Mh6B2mg",
+   "ch": "s",
+   "title": "Cania — 8th Circle of Hell",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "frozen",
+    "dread"
+   ]
+  },
+  {
+   "id": "nosKm1iRIOk",
+   "ch": "s",
+   "title": "Nessus — 9th Circle of Hell",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "castle",
+    "dread"
+   ]
+  },
+  {
+   "id": "NtblaMOAS3U",
+   "ch": "s",
+   "title": "The Great Abyss",
+   "min": 601,
+   "kind": "ambience",
+   "tags": [
+    "infernal",
+    "planar",
+    "dread"
+   ]
   }
  ],
  "environments": {
@@ -11348,7 +11579,7 @@
   {
    "id": "tFsVLeJsuLE",
    "ch": "g",
-   "reason": "out of scope"
+   "reason": "combat"
   },
   {
    "id": "uIH1tIWmhOE",
@@ -11542,11 +11773,6 @@
   },
   {
    "id": "MFTiaszrhLU",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "igUK8P5uxTQ",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -12266,11 +12492,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "LrLaR8B-yyY",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "rSrLTfp9VmY",
    "ch": "g",
    "reason": "out of scope"
@@ -12826,11 +13047,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "cnLxv5nLjPg",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "901QKLEkW1o",
    "ch": "g",
    "reason": "out of scope"
@@ -12841,22 +13057,12 @@
    "reason": "out of scope"
   },
   {
-   "id": "NMvnnO3oVYU",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "7_jUag-2mzU",
    "ch": "g",
    "reason": "out of scope"
   },
   {
    "id": "LxfABC_3h6U",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "fbGM354M3ms",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -13331,11 +13537,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "0ECkJFIq40I",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "rEfKdWSlcUo",
    "ch": "g",
    "reason": "out of scope"
@@ -13561,11 +13762,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "rrE1EFE5MqI",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "fiH6dOvepK0",
    "ch": "g",
    "reason": "out of scope"
@@ -13577,11 +13773,6 @@
   },
   {
    "id": "Ryvc07VDsEM",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "JzVIkY5tKcE",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -14002,11 +14193,6 @@
   },
   {
    "id": "2Re9bcH0WY4",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "pdDJdfeY_xQ",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -21796,11 +21982,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "nosKm1iRIOk",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
    "id": "ImLj-ArdmMs",
    "ch": "s",
    "reason": "out of scope"
@@ -21901,41 +22082,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "7AR6Mh6B2mg",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "IYhtR7MiVb4",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "xcCmC4M_E-o",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "_dsOKaFk6Ws",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "XdrkkiYYZsM",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "3VD8RIR4x-M",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "2KMMEDFtDd8",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
    "id": "bSbYpFMNxLI",
    "ch": "s",
    "reason": "out of scope"
@@ -21947,11 +22093,6 @@
   },
   {
    "id": "ICk6BdQ9EWk",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "aaktyV_zdwg",
    "ch": "s",
    "reason": "out of scope"
   },
@@ -22002,11 +22143,6 @@
   },
   {
    "id": "FM3Ep3yka44",
-   "ch": "s",
-   "reason": "out of scope"
-  },
-  {
-   "id": "NtblaMOAS3U",
    "ch": "s",
    "reason": "out of scope"
   },
