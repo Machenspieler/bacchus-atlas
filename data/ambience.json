@@ -91,6 +91,10 @@
   "m": {
    "name": "AMBIENT METHOD",
    "handle": "@ambientmethod"
+  },
+  "c": {
+   "name": "The Ambience Channel",
+   "handle": "@TheAmbienceChannel"
   }
  },
  "tracks": [
@@ -6544,6 +6548,550 @@
    "tags": [
     "swamp",
     "sorrowful"
+   ]
+  },
+  {
+   "id": "cbs558TPI3I",
+   "ch": "c",
+   "title": "Crowded Tavern",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "x3skYa2i6Bg",
+   "ch": "c",
+   "title": "Tavern Party",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "an6-eSSAIM8",
+   "ch": "c",
+   "title": "Tavern Bard",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "H01x22_PKok",
+   "ch": "c",
+   "title": "Empty Tavern",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "-UmkWl4nvsk",
+   "ch": "c",
+   "title": "Nighttime Inn",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "qJxSYTRxkiQ",
+   "ch": "c",
+   "title": "Tavern Kitchen",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "3M24gwUlaCE",
+   "ch": "c",
+   "title": "Pirate Tavern",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "coast"
+   ]
+  },
+  {
+   "id": "QIoNzWHZtlM",
+   "ch": "c",
+   "title": "Dwarven Mead Hall",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern",
+    "festival",
+    "mountain"
+   ]
+  },
+  {
+   "id": "g0ddrHGlInk",
+   "ch": "c",
+   "title": "Eastern Tavern",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "u6q2mjSNuU0",
+   "ch": "c",
+   "title": "City Gates",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "road"
+   ]
+  },
+  {
+   "id": "6ksms45EOIg",
+   "ch": "c",
+   "title": "Busy Market",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "market",
+    "town"
+   ]
+  },
+  {
+   "id": "Hoba6ktJ1NA",
+   "ch": "c",
+   "title": "Artisan Street",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "market"
+   ]
+  },
+  {
+   "id": "FwdlwxpCvxY",
+   "ch": "c",
+   "title": "Town Bards",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "festival"
+   ]
+  },
+  {
+   "id": "glnsdpLN-40",
+   "ch": "c",
+   "title": "Street Preacher",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "temple"
+   ]
+  },
+  {
+   "id": "bPyLzYYugn0",
+   "ch": "c",
+   "title": "Public Bathhouse",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Sw9yC8rKcAY",
+   "ch": "c",
+   "title": "Town Panic",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "tense"
+   ]
+  },
+  {
+   "id": "aio5v9Fs870",
+   "ch": "c",
+   "title": "Rainy Funeral",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "storm",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "7LqWV3KZcPo",
+   "ch": "c",
+   "title": "Dwarven Smithy",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "mountain"
+   ]
+  },
+  {
+   "id": "h8dL9Igch60",
+   "ch": "c",
+   "title": "Pirate Harbour",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "coast",
+    "city",
+    "tense"
+   ]
+  },
+  {
+   "id": "dhQPzfmbjJE",
+   "ch": "c",
+   "title": "Greek Maritime City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "coast"
+   ]
+  },
+  {
+   "id": "_kcGGaQufv4",
+   "ch": "c",
+   "title": "Goblin Market",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "market",
+    "underdark",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "eYKWDUptWA4",
+   "ch": "c",
+   "title": "Scroll Shop",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "market",
+    "library"
+   ]
+  },
+  {
+   "id": "nfjrgINw0l4",
+   "ch": "c",
+   "title": "Cave City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "underdark"
+   ]
+  },
+  {
+   "id": "4dmPmVywWMw",
+   "ch": "c",
+   "title": "Forest City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "forest",
+    "wonder"
+   ]
+  },
+  {
+   "id": "6XTV76qBtCs",
+   "ch": "c",
+   "title": "Ice City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "frozen"
+   ]
+  },
+  {
+   "id": "jNFIrglmSfU",
+   "ch": "c",
+   "title": "Freezing City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "frozen",
+    "storm"
+   ]
+  },
+  {
+   "id": "7-xMmDoNZio",
+   "ch": "c",
+   "title": "Clockwork City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "arcane"
+   ]
+  },
+  {
+   "id": "nI-iFEFCySE",
+   "ch": "c",
+   "title": "Cursed City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "KTH8CuWEOvc",
+   "ch": "c",
+   "title": "Royal Palace",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "klIstouu6pU",
+   "ch": "c",
+   "title": "Medieval Feast",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "festival",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "J5HWAUgwITg",
+   "ch": "c",
+   "title": "Castle Guard",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle"
+   ]
+  },
+  {
+   "id": "6A6IRkaNrx4",
+   "ch": "c",
+   "title": "Ghostly Castle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "8tMZWESYXAA",
+   "ch": "c",
+   "title": "Vampire Castle",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "castle",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "qHsUQSRaqpg",
+   "ch": "c",
+   "title": "Insanity Mansion",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "7N5D5niaBWQ",
+   "ch": "c",
+   "title": "Filthy Sewers",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "sewer"
+   ]
+  },
+  {
+   "id": "gbYGvsTSk9k",
+   "ch": "c",
+   "title": "Dark Prison",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "FzzZ0Ll7UoA",
+   "ch": "c",
+   "title": "Abandoned Village",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "village",
+    "ruins",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "V5l2SxH6RgY",
+   "ch": "c",
+   "title": "Village Barn",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "rVmIsBn_dyI",
+   "ch": "c",
+   "title": "Village Fire",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "village",
+    "tense"
+   ]
+  },
+  {
+   "id": "gcPSA3sUilc",
+   "ch": "c",
+   "title": "Joyful Festival",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival"
+   ]
+  },
+  {
+   "id": "rkHA54puEhk",
+   "ch": "c",
+   "title": "Firework Festival",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "wonder"
+   ]
+  },
+  {
+   "id": "50kEdch_4ao",
+   "ch": "c",
+   "title": "Midsummer Festival",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "ritual"
+   ]
+  },
+  {
+   "id": "Z6six5WeZVY",
+   "ch": "c",
+   "title": "Pagan Festival",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "festival",
+    "ritual"
+   ]
+  },
+  {
+   "id": "TibQQe8Q-XM",
+   "ch": "c",
+   "title": "Arcane Library",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "library",
+    "arcane"
+   ]
+  },
+  {
+   "id": "1TwQY4dkWv0",
+   "ch": "c",
+   "title": "Old Library",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "library",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "BTVkNq072UE",
+   "ch": "c",
+   "title": "Holy Temple",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "ritual"
+   ]
+  },
+  {
+   "id": "4ZDht1QyTjc",
+   "ch": "c",
+   "title": "Solemn Temple",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "wSUgTrA4u4M",
+   "ch": "c",
+   "title": "Secluded Monastery",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "temple",
+    "mountain",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "J-1JR8lU1is",
+   "ch": "c",
+   "title": "Military Encampment",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "camp",
+    "tense"
    ]
   }
  ],
@@ -22739,6 +23287,1511 @@
   {
    "id": "BXEOjKPzj2c",
    "ch": "m",
+   "reason": "out of scope"
+  },
+  {
+   "id": "m9VAbObZCMc",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "l4hk3vOumag",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Es039_BWFAo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8ewzMnNvLHE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DzwHXjOYyWM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pJQ1XAKpAN8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lMTlcz14tmc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L3-9shlS84o",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RT5ckv7gwuw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "78IQvpwkm04",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DZ5uDtGhNqE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nuyWefE6-rA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TCEcGqgtyCU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kA9kqU_zHoQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "v47sp0_hh4U",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "9IjLfddFXfA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "U8BRk_yU8IU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZFOe_Wb3XjQ",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "SrB7d7TXotU",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "VUrsrwWJbSQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GmS1b1tu_v8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "36CKrFeCt3g",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "culyhXNNA6I",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "btoQ0sDQ_lg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4T6UprAc6nc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Ag5aQfwDKl8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "hrRrpb650_o",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RQaOGdDCbWQ",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "BIbe7P_wTzw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "MO64XfJv-Ro",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "02f51SpJ5lE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oYowCtXkIPs",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "r0oo2igHtCM",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "hQ24zbRWX0s",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "I5k0yK7AR-M",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "i-SSxSMG8bs",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TDR-IidQ7i4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DcItxb8-doM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "onBkGRbhxgk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Uc4FWITlS4s",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "k2O_3wcLMN8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nD7HO14wBY0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZsqgpFMWInI",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "n7eqHf0dhcU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FxoatHti3oY",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "MT_1a_qTlvU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "63gM4uwgCG0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1pRbmNwPz3w",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "i34oK0OJ9-A",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Lm7lzEc1JDY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ea_3C_bxCbU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kMSGIrc0yqs",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "4O3V9H8IAjY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ywUsbsHSv3g",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "133m1eKJiTs",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ukmq1_uB-L8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ioSO49vB5RI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "A6UNj4fXphc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sbYepH7lU_E",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JR-ttlf49Pw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OdGh5H9Oh0E",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fnfpIFWr6nM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Q9xudH8jmSU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RBfSK26yYbQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7jRH_zRlWiQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "iYMI6a34mVE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sHO6d11uk_0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qHYw-dPLcpc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PF1qPZwne_s",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "F6i1pZScSPg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pISfTp4iVxw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "M0pOQyfKCLo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "B-vkax5Pb2c",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "44_hhjDug48",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_bOBpWwu-Mw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1EdyKoz4rbc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KRFLzK0D-7g",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lYsLeQNM9Ik",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lLtciCIq9uA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6-JC8EpmXxw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "S3ffLsCm3pk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LVth-5k7yJo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4j9pXU_Yd2E",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bQni_BSueqQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "54A9KtuccBw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-_1buDjV1SI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XeaORj8Br7k",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Vlt_zyTdUhg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SvmFPvtZJ8c",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9RM37lW4hhQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "0xr8kdeawpA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "smktUTVJdoo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nEh7uCz_Pbg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "omTNYgE9AV0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "O4X7gyN440U",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NoF6_70LzC0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "42-WJcftL1Y",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ocwPdE4Qcdg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lxT5B30DxmI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WU8Qoifk0yo",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "QAVs2W7wKR0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "C0RSRNVAeA8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1WE7eNC8Olg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "etFpvHgjZU4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bpubcxKQJmg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Wb6WdjpsX90",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WnODQOy01QE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9C_ZUPVaSV0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "17wIoPULquA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rQiTaTFBfaU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1t7_hX79s1k",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lPLPZR2lZaQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OQkCVZpfQhE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pGUKNNu42Vw",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "zgwgzjnLuVo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V4LMFa1fZGU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PuItqOyTDlk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "t6mNGG6g378",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "Os1yu1ZXyUI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rA9nO-De1Zc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1NzLmREZqSY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vFR7QFVCkHs",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "z3UB3yaJee4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "owqcy7sfkE4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L_BhK3C-u3g",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eQFbkmHjx6I",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UhyD0m5igv8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BaWvLbEHt28",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JzRclrjcHV8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LA_usD5h640",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7phUzXCPmWc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "80IXXagr_B4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZHB-Yy_4dzU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "18KN9L4VIGk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "zIY_-M2lPJY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bfGdYOKBZus",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "LboMqM5mEFA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QGQltGAWAU0",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "QVQD9_eB8Qg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GpH6wKwOpy0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wflzworJizA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fXnIDBEa0Qs",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "B7PQv77VmSw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pOm1dVXSqG0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HB_1VXOQbEo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sSTVlP1v6-M",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8lZWC0PwaLA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QZyoM1nXWRo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "iVLpFoo7ToA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4hLE7zm1yww",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JElsb_pLXqg",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "ou245Tc6tt4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "5FVpHQJBeKM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "345Cf-nsdnI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "WSoBRWF-Cw4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "T_4VNSHOnGU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PEtel5NTwAQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DnmcTBFZRwU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8Hr6QEQPhJY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PdhVCPe3XA4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_BUlHXNExPM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nSm-RIO-1H8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HYkhuvqkOdw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sJr1JK3149M",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2AsBiBm7YqA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TdBX9cjY2mA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7DVo4NiYyUc",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "gXJM1L1cFpw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7zdulN7PKho",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "A1y09YspJvQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "E-J9oPhdB5k",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_ft7Nk2il_4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nfK5wGJEjjs",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3qo2dMkDEJk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4B-tHXtHw_k",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "G2Zmffr4iBU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "l123ewMXptU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qP9lmVaBhDI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "G7HS6hP21LA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mcuZQFauy0w",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PFpAPHbYTWo",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "Rpim1NAFT18",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VqJ841bDbGo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "K1AuH72oi5I",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fDogW8-RL-4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lrZA4RoxO_M",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7B9W6gFZNS0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gOyBE-oBicc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LEs2J01gZX8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1QLWFguij-Y",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NkziO7QkExk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8HHtObBH0iE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Af5-S2o7bcM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Vx0bqo88XG8",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "PPQtr5PDaL8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "aQLvd6h6WTM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LZeNKZOXAOo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TTyOsAYD-Ng",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3hEY8hFQ55o",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "z4sWBPr4wGM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "f6Ohca45lY4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8Ic9-r417gs",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RukWUhWekcU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vXqVrspYuLs",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "rJlbizvKSGU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-zyK1nv5l5s",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "m3qV0ZvHLXU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3bY-zIGNZxs",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "jFCTt0VH2R4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vnoLRJJJ8BQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IgoCbdd7yfY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EZJ4vU5aesc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YyKW2EmGVO8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V7vl9iIZgMI",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "TUKaKXdam9s",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "exf2967RCjg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Kws7g5Qqae0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DKYvu3hmH2Q",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CK4X-tNnR1M",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uWcC1jlbwSA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9ta0_OKYADg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lxNvXSpvc3s",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PxalDgmxAFo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IaPEdWTPopA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HoWVCG1H_bg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mXbwarVE52U",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8jA_Q0oHSrg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "thnSlpl5pIU",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "mOMOX0FoKP4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V7PpeZzltLI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OKY_wpP-ZAo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RoBjokc-s8M",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "BkmO28ihl2Y",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kUhDNbBPPhQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gD8o7ShYnXo",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "-bP2oZy9Kjg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tZSLkRLreFQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oBsHWwmXbcM",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "7sEI8_MW16Q",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PJ7ePH9eVZ0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bXujtcFHcxc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kSK2iyMS8GY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "26Byt2pNV4M",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "128kAIlwh4g",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HkCSrnsd2F8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "p2tO8lNCRRI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wo1Z8DdOrqA",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "xcdBdAUXo3Y",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "g-qPRt4IRMo",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SXYLUuEjbqk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "W3Ep_LocbAY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "J2RiEp-M4Og",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nd3nIxU3g7Y",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "q5dQT7-Xoh0",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6aA1Jh0ohd4",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "qXAkVD4qvHY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UxNILOXJVhM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XgZivLuAnaU",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "tELTUn9jP5M",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "4BAdhivcV90",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Bz0Cye__3AQ",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "nNpDCYUaaFg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_5SwTjctJ-w",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gsn1HnI1pCQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9I3ShuKYiFk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8WrKG28WTVM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QVtwZW7YQik",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gJpb9I3I1N8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6XQZWTfS5CE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4ovTEOsPnCk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EQIrzBh1EIk",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "QgJsoaUdHys",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KWbo3PslD-M",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8wvtDdEWqms",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oZ2aCy43AOI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "LC4am6qDWrk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cuUb08zzBTY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pmuRfU8RS0A",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FWYqxqXkyXc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BzpdJXyR9Io",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "HuKBWPd-PI4",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "MGQDtF_-UvE",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "N5M6stAd8uY",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_LmC4aDniAM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PtktRQWAcxQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bzHqm-AyaNM",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oRP9mnTkgac",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pzn9t1Me6qk",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-LpBf87xuEw",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Ys5KpQSEsG8",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "y6a66O0LIwE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lJpJRygR6vQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VzUVQMWyrWE",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OvX9YrCg0K4",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "5Ze-4Ez0mXc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "vNHisdJfBKA",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2X71luNaHQc",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Ll0vtrU2oaI",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wm6AaLi-pzQ",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JEUTQJzKef4",
+   "ch": "c",
+   "reason": "combat"
+  },
+  {
+   "id": "vuc0LK4LNWI",
+   "ch": "c",
    "reason": "out of scope"
   }
  ]

@@ -237,3 +237,20 @@ test('the forest channel lists only forests and swamps; its dark pieces reach on
   const briar = Ambience.candidates(data, envs.find(e => e.id === 'briar-thicket'))[0];
   assert.equal(briar.title, 'Wolves in a Dark Forest');
 });
+
+test('the town channel lists only towns, taverns, courts and temples; its brawls and sieges are combat', () => {
+  assert.equal(data.channels.c.handle, '@TheAmbienceChannel');
+  assert.ok(!data.channels.c.dark);
+  const c = data.tracks.filter(t => t.ch === 'c');
+  assert.ok(c.length >= 30);
+  const places = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'castle', 'temple', 'library', 'sewer', 'dungeon', 'camp', 'haunted', 'coast'];
+  assert.ok(c.every(t => places.includes(t.tags[0])), c.map(t => t.title + ' ' + t.tags[0]).join(' | '));
+  assert.ok(data.skipped.some(x => x.id === 'wo1Z8DdOrqA' && x.reason === 'combat'), 'Tavern Brawl');
+  const inn = Ambience.candidates(data, envs.find(e => e.id === 'resting-dagger-inn'));
+  assert.ok(inn.slice(0, 3).some(t => t.ch === 'c' && t.tags[0] === 'tavern'), inn.map(t => t.title).join(' | '));
+  assert.ok(!inn.some(t => Ambience.isHorror(t, data)));
+  const siege = Ambience.candidates(data, envs.find(e => e.id === 'castle-siege'));
+  assert.ok(!siege.some(t => t.title === 'Medieval Feast'), 'a feast never opens a siege');
+  const chase = Ambience.candidates(data, envs.find(e => e.id === 'street-chase'));
+  assert.ok(!chase.slice(0, 3).some(t => /Harbour|Freezing/.test(t.title)), chase.map(t => t.title).join(' | '));
+});
