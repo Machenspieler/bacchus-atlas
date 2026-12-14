@@ -1098,6 +1098,7 @@
       ui.root.toggleAttribute('data-sepia', showSepia);
       applyMotion();
       watchSystemMotion();
+      playEntrance();
       ui.partyMark.hidden = !playerMode;
       showOutline = !!prefs.showPlacedOutline;
       savedView = prefs.view;
@@ -4462,6 +4463,16 @@
       if (MP) MP.save(motionStorage, motionPref);              // a failed write keeps the choice for this page load only
       applyMotion();
       updateFogUi();
+    }
+
+    /** The one-time entrance (PD-126): the map is already drawn; the rail, the panel and the map bar slide in from their own edges, staggered in CSS.
+     *  Runs once per mount (buildSurface), never on a re-render, a mode switch or a language change; `data-enter` is only a switch for the keyframes
+     *  and is dropped once they are over, so nothing can replay them. Static effects / reduced motion: no attribute, the controls are simply there. */
+    function playEntrance() {
+      if (staticFx || !ui.stage) return;
+      const stage = ui.stage;
+      stage.setAttribute('data-enter', '');
+      setTimeout(() => { if (!inst.disposed) stage.removeAttribute('data-enter'); }, 900);
     }
 
     /** Resolves the preference (an explicit choice, else the system setting) and pushes it to the three effects: the Echo CSS (`data-motion`), the ruin canvases and the living shadow. */

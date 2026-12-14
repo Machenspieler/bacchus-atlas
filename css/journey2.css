@@ -227,6 +227,21 @@ body[data-route="playermap"] #grid-wrap { display: block; }
   background: var(--ink-raised); border: 1px solid var(--line-strong); border-radius: var(--r-md); box-shadow: var(--e-2);
   transition: left 250ms var(--j2-ease);
 }
+/* Entrance (PD-126): once, when the page is mounted, the map is already there and the controls slide in from the edge they hang on — rail, then
+ * panel, then the map bar. Transform and opacity only, `backwards` fill so the final state is the ordinary one (no stale transform left to fight
+ * the panel's own collapse transition). The attribute is set by playEntrance() only when effects are animated, and dropped after the last keyframe. */
+@keyframes j2-enter-left { from { opacity: 0; transform: translateX(calc(-1 * (var(--j2-rail-w) + var(--j2-side-gap)))); } }
+@keyframes j2-enter-up   { from { opacity: 0; transform: translateY(var(--s-6)); } }
+@keyframes j2-enter-down { from { opacity: 0; transform: translateY(calc(-1 * var(--s-4))); } }
+.j2-stage[data-enter] .j2-rail   { animation: j2-enter-left 340ms var(--j2-ease) 60ms backwards; }
+.j2-stage[data-enter] .j2-side   { animation: j2-enter-left 340ms var(--j2-ease) 150ms backwards; }
+.j2-stage[data-enter] .j2-mapbar { animation: j2-enter-up 300ms var(--j2-ease) 240ms backwards; }
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  /* the player page's phone layout: the rail is the bottom bar and rises from the bottom edge, Fit (top right) drops in; the legend is a sheet and stays put */
+  .j2[data-player] .j2-stage[data-enter] .j2-rail   { animation: j2-enter-up 340ms var(--j2-ease) 60ms backwards; }
+  .j2[data-player] .j2-stage[data-enter] .j2-side   { animation: none; }
+  .j2[data-player] .j2-stage[data-enter] .j2-mapbar { animation: j2-enter-down 300ms var(--j2-ease) 200ms backwards; }
+}
 /* The rail only fills the top of the left strip, so with the panel folded the bar sits flush on the rail's own left margin; it keeps clear of the
  * panel (full height) when that is open, and of the rail itself when the window is too short for both (a tall GM rail is ~560px). */
 .j2-stage[data-side="collapsed"] { --j2-bar-left: var(--j2-side-gap); }
