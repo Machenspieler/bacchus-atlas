@@ -143,12 +143,12 @@ test('a raging river opens on rapids, never on a haunted oil rig or a negotiatio
   assert.ok(!list.some(t => /Oil Rig|Negotiations|Tavern|Styx/.test(t.title)));
 });
 
-test('the river channel lists only a few hand-picked rivers; a calm river scene never gets the roaring ones', () => {
+test('the white-noise channel lists only a few hand-picked rivers, seas and storms; a calm river scene never gets the roaring ones', () => {
   assert.equal(data.channels.n.handle, '@RelaxingWhiteNoise');
   assert.ok(!data.channels.n.dark);
   const n = data.tracks.filter(t => t.ch === 'n');
-  assert.ok(n.length >= 10 && n.length <= 30);
-  assert.ok(n.every(t => t.kind === 'ambience' && t.tags.includes('river')));
+  assert.ok(n.length >= 10 && n.length <= 40);
+  assert.ok(n.every(t => t.kind === 'ambience' && ['river', 'sea', 'ship', 'coast', 'storm'].some(x => t.tags.includes(x))), n.map(t => t.title).join(' | '));
   assert.ok(data.skipped.filter(s => s.ch === 'n').every(s => s.reason === 'out of scope'));
   const calm = { id: 'calm-test', biomes: [] };
   const fake = Object.assign({}, data, { environments: Object.assign({}, data.environments, { 'calm-test': ['river', 'peaceful'] }) });
@@ -190,4 +190,23 @@ test('a long recording shows whole hours, a short one minutes', () => {
   assert.equal(Ambience.lengthLabel(60, t), '60 min');
   assert.equal(Ambience.lengthLabel(175, t), '3 h');
   assert.equal(Ambience.lengthLabel(601, t), '10 h');
+});
+
+test('the D&D channel lists only its sea and storm scenes; its naval battle is combat', () => {
+  assert.equal(data.channels.s.handle, '@SwordCoastSoundscapes');
+  const s = data.tracks.filter(t => t.ch === 's');
+  assert.ok(s.length >= 10);
+  assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
+  assert.ok(data.skipped.some(x => x.id === '_-ck4DAGtzs' && x.reason === 'combat'), 'Naval Battle');
+  const voyage = Ambience.candidates(data, envs.find(e => e.id === 'ocean-voyage'));
+  assert.ok(voyage.some(t => t.title === 'Ship In Storm'));
+});
+
+test('a plain storm opens on real thunder, never on a magical storm', () => {
+  ['tornado', 'hail', 'lightning', 'violent-winds'].forEach(id => {
+    const first = Ambience.candidates(data, envs.find(e => e.id === id))[0];
+    assert.ok(first.tags.includes('storm') && !first.tags.includes('arcane') && !first.tags.includes('planar'), id + ': ' + first.title);
+  });
+  const magic = Ambience.candidates(data, envs.find(e => e.id === 'magical-storm'))[0];
+  assert.ok(magic.tags.includes('arcane'), magic.title);
 });
