@@ -1685,7 +1685,7 @@ function validateRepositoryData(rootPath) {
 
 const AMBIENCE_FILE = 'data/ambience.json';
 const AMBIENCE_KINDS = ['ambience', 'music', 'song'];
-const AMBIENCE_SKIP_REASONS = ['combat', 'off-theme', 'not a track'];
+const AMBIENCE_SKIP_REASONS = ['combat', 'off-theme', 'not a track', 'out of scope'];
 
 /** The ambience list (PD-124): tracks and environment profiles share one fixed tag vocabulary; every id is real, no
  * recording is listed twice, and an environment with no listed profile is only a warning (the matcher derives one). */
@@ -1775,7 +1775,7 @@ function main() {
   if (su) {
     console.log(`Darkheart suitability: ${su.profiles} profiled environments, ${su.exclusions} excluded, ${su.overrides} overrides; environments per outcome: ${Object.entries(su.byOutcome).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
   }
-  if (result.ambience) console.log(`Ambience: ${result.ambience.tracks} recordings, ${result.ambience.profiles} environment profiles, ${result.ambience.skipped} skipped (combat and off-theme), ${result.ambience.unlisted} environments without a profile.`);
+  if (result.ambience) console.log(`Ambience: ${result.ambience.tracks} recordings, ${result.ambience.profiles} environment profiles, ${result.ambience.skipped} skipped (combat, off-theme, out of scope), ${result.ambience.unlisted} environments without a profile.`);
   console.log(`Data validation complete: ${result.errorCount} errors, ${result.warningCount} warnings.`);
   process.exitCode = result.errorCount > 0 ? 1 : 0;
 }

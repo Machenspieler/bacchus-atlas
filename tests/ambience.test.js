@@ -24,12 +24,14 @@ test('the validator rejects an unknown tag, a duplicate recording and a recordin
   bad.tracks[0].tags = ['not-a-tag'];
   bad.tracks[1].id = bad.tracks[2].id;
   bad.skipped.push({ id: bad.tracks[3].id, ch: 'b', reason: 'combat' });
+  bad.skipped.push({ id: 'zzzzzzzzzzz', ch: 'g', reason: 'boring' });
   const diagnostics = [];
   validateAmbience(bad, 'x', diagnostics, envIds);
   const messages = diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('\n');
   assert.match(messages, /Unknown tag "not-a-tag"/);
   assert.match(messages, /listed twice/);
   assert.match(messages, /both listed and skipped/);
+  assert.match(messages, /Must be one of combat, off-theme, not a track, out of scope/);
 });
 
 test('combat music is never listed: no recording whose title says fight, battle, combat or duel', () => {
@@ -126,15 +128,34 @@ test('horror is opt-in: a dark recording or a dark channel only reaches a dark e
   assert.ok(Ambience.candidates(data, vampires).some(t => t.ch === 'w'), 'a dark place still gets dark ambient');
 });
 
-test('a river is matched on water (no channel has a river yet), never on a haunted oil rig or a negotiation', () => {
+test('a river opens on a river recording of the nature channel, never on a haunted oil rig or a negotiation', () => {
   const river = envs.find(e => e.id === 'raging-river');
   assert.equal(data.environments['raging-river'][0], 'river');
-  assert.ok(!data.tracks.some(t => t.tags.includes('river')), 'river steps aside only while no recording carries it');
   const list = Ambience.candidates(data, river);
   assert.ok(list.length >= 3);
-  assert.equal(list[0].title, 'Sea Adventure');
-  assert.ok(list.every(t => t.tags.includes('sea') || !t.tags.some(x => data.vocabulary.places.includes(x))), list.map(t => t.title).join(' | '));
-  assert.ok(!list.some(t => /Oil Rig|Negotiations|Tavern/.test(t.title)));
+  assert.equal(list[0].ch, 'g');
+  assert.ok(list[0].tags.includes('river'), list[0].title);
+  ['orphanmaker-river', 'lucent-river-rapids', 'divert-the-river'].forEach(id => {
+    const first = Ambience.candidates(data, envs.find(e => e.id === id))[0];
+    assert.ok(first.tags.includes('river'), id + ': ' + first.title);
+  });
+  assert.ok(!list.some(t => /Oil Rig|Negotiations|Tavern|Styx/.test(t.title)));
+});
+
+test('the nature channel lists only nature soundscapes; its horror is opt-in by tag, the channel is not dark', () => {
+  assert.equal(data.channels.g.handle, '@MichaelGhelfiStudios');
+  assert.ok(!data.channels.g.dark);
+  const g = data.tracks.filter(t => t.ch === 'g');
+  assert.ok(g.length >= 100);
+  assert.ok(g.every(t => t.kind === 'ambience' && t.min >= 30), 'hour-long ambience only');
+  assert.ok(g.every(t => !['tavern', 'town', 'city', 'market', 'village', 'festival', 'library', 'intrigue'].includes(t.tags[0])), 'no settlements');
+  assert.ok(data.skipped.some(s => s.ch === 'g' && s.reason === 'out of scope'));
+  const styx = g.find(t => /Styx/.test(t.title));
+  assert.ok(Ambience.isHorror(styx, data));
+  const calm = g.find(t => t.title === 'Calm Forest');
+  assert.ok(!Ambience.isHorror(calm, data));
+  const ship = envs.find(e => e.id === 'capital-ship-assault');
+  assert.ok(!Ambience.candidates(data, ship).some(t => /Exoplanet/.test(t.title)), 'a starship bridge gets no planet nature');
 });
 
 test('the place must agree: tracks of another place only top a thin list up to three', () => {
