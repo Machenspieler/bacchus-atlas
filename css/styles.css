@@ -1288,12 +1288,12 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
  * classes on purpose, never every <details>. A card rebuilt in place (language switch) sets
  * `open` before its first style pass, so it never replays. */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-  .adversary-block, .story-seeds { interpolate-size: allow-keywords; } /* .ambience-all is a .story-seeds */
-  .adversary-block::details-content, .story-seeds::details-content {
+  .adversary-block, .story-seeds, .ambience-all { interpolate-size: allow-keywords; }
+  .adversary-block::details-content, .story-seeds::details-content, .ambience-all::details-content {
     block-size: 0; overflow: clip;
     transition: block-size var(--t-base) var(--ease-out), content-visibility var(--t-base) allow-discrete;
   }
-  .adversary-block[open]::details-content, .story-seeds[open]::details-content { block-size: auto; }
+  .adversary-block[open]::details-content, .story-seeds[open]::details-content, .ambience-all[open]::details-content { block-size: auto; }
 }
 /* The number in "Showing N of M" turns over when a filter changes it (js renderGrid). */
 .count-n { display: inline-block; }
@@ -1564,11 +1564,22 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 }
 .ambience-note { margin: var(--s-2) 0 0; min-height: 1.2em; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
 .ambience-note:empty { display: none; }
-/* "All matches" is a disclosure, not an action, so it is the same component as Story seeds (▸ + label + count) and sits
- * under the action row instead of in it. */
-.ambience-all { margin-top: var(--s-3); }
-.ambience-all > .story-seeds-summary { margin: 0; }
-.ambience-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; border-top: 1px solid var(--line); }
+/* "All matches" is a disclosure, not an action and not a section: a quiet ▸ line directly under the action row (same ▸
+ * as Story seeds, but muted mono, no teal caps), and its list is nested under it by a rule on the left, like a feature. */
+.ambience-all { margin-top: var(--s-2); }
+.ambience-all-summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--s-2); width: fit-content;
+  font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); padding: var(--s-1) 0;
+}
+.ambience-all-summary::-webkit-details-marker { display: none; }
+.ambience-all-summary::before {
+  content: "▸"; color: var(--teal-soft); font-size: var(--fs-xs);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.ambience-all[open] > .ambience-all-summary::before { transform: rotate(90deg); }
+.ambience-all-summary:hover { color: var(--parchment-dim); }
+.ambience-all-summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.ambience-list { list-style: none; margin: var(--s-1) 0 0 3px; padding: 0 0 0 var(--s-3); border-left: 1px solid var(--line-strong); }
 .ambience-list li { border-bottom: 1px solid var(--line); }
 /* The card footer's own top rule closes the list: no second line right above it. */
 .ambience-list li:last-child { border-bottom: 0; }

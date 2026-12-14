@@ -7409,8 +7409,8 @@ function mountAmbience(host, env) {
           <span class="ambience-btn-label">${escapeHtml(t('ambience_random'))}</span></button>
       </div>
       <p class="ambience-note" role="status" aria-live="polite"></p>
-      ${list.length > 1 ? `<details class="story-seeds ambience-all">
-        <summary class="story-seeds-summary section-label">${escapeHtml(t('ambience_all').replace('{n}', String(list.length)))}</summary>
+      ${list.length > 1 ? `<details class="ambience-all">
+        <summary class="ambience-all-summary">${escapeHtml(t('ambience_all').replace('{n}', String(list.length)))}</summary>
         <ul class="ambience-list">${rows}</ul>
       </details>` : ''}`;
     host.hidden = false;
