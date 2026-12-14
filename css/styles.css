@@ -501,6 +501,16 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
   85%  { transform: rotate(0.6deg); }
   100% { height: calc(var(--hdr-h) + var(--rb-end)); transform: rotate(0); }
 }
+/* First load (PD-126): each ribbon hangs in from above the header and swings once. Transform only — the length and the header never change, so nothing
+ * shifts. Delay comes per ribbon from playRibbonCascade(); `backwards` holds it above the edge until its turn. */
+.ribbon.cascade { animation: ribbon-cascade 700ms ease-out var(--rb-cd, 0ms) backwards; }
+@keyframes ribbon-cascade {
+  0%   { transform: translateY(calc(-1 * (var(--hdr-h) + var(--rb-t2) + 12px))) rotate(0); }
+  55%  { transform: translateY(4px) rotate(2.4deg); }
+  75%  { transform: translateY(0) rotate(-1.5deg); }
+  90%  { transform: rotate(0.6deg); }
+  100% { transform: none; }
+}
 /* A bookmark has just been added to a list (flyToLists): the My Lists ribbon nods once. Rotation only. */
 .ribbon.receive { animation: ribbon-receive 520ms ease-out; }
 @keyframes ribbon-receive {
@@ -523,7 +533,7 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
 @keyframes ribbon-sway { 0% { transform: rotate(0); } 40% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) {
   .ribbon, .ribbon-fab::after { transition: none; }
-  .ribbon, .ribbon:hover, .ribbon.drop, .ribbon.receive { animation: none; }
+  .ribbon, .ribbon:hover, .ribbon.drop, .ribbon.receive, .ribbon.cascade { animation: none; }
 }
 
 .lang-switch {

@@ -1852,6 +1852,29 @@ if (new URLSearchParams(location.search).get('ribbonSkin') !== 'css') document.d
 // that has just become current drop in with a swing, then clears it.
 let ribbonDropPending = false;
 
+/* The first-load cascade (PD-126): when the site opens, the ribbons hang in one after another from the header's top edge. Once per page load —
+ * ribbonCascadeAt is the moment it began; a header rebuilt while it is still running (startup renders twice) resumes it at the right point through
+ * negative delays instead of restarting or cutting it, and after RIBBON_CASCADE_MS nothing replays it (language switch, navigation). */
+const RIBBON_STAGGER_MS = 70;
+const RIBBON_CASCADE_MS = 1150;
+let ribbonCascadeAt = null;
+function playRibbonCascade(nav) {
+  if (!nav) return;
+  const now = performance.now();
+  if (ribbonCascadeAt === null) {
+    if (!motionAllowed()) { ribbonCascadeAt = -Infinity; return; }
+    ribbonCascadeAt = now;
+  }
+  const elapsed = now - ribbonCascadeAt;
+  if (elapsed >= RIBBON_CASCADE_MS) return;
+  const ribbons = Array.from(nav.querySelectorAll('.ribbon'));
+  ribbons.forEach((rb, i) => {
+    rb.style.setProperty('--rb-cd', (i * RIBBON_STAGGER_MS - elapsed) + 'ms');
+    rb.classList.add('cascade');
+  });
+  setTimeout(() => ribbons.forEach(rb => { rb.classList.remove('cascade'); rb.style.removeProperty('--rb-cd'); }), RIBBON_CASCADE_MS - elapsed);
+}
+
 function ribbonHtml(r, current) {
   const on = r.id === current;
   const label = t(r.label);
@@ -1908,6 +1931,7 @@ function renderHeader() {
     </div>`;
   bindLangSwitch(el);
   if (!playerPage) SoundboardUI.sync();
+  if (!playerPage) playRibbonCascade(el.querySelector('.header-nav'));
   (playerPage ? [] : RIBBONS).forEach(r => {
     const btn = document.getElementById(`btn-${r.id}`);
     btn.addEventListener('click', () => {
