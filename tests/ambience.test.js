@@ -282,3 +282,18 @@ test('the sailing-ship channel lists only ships and harbours; its ghost ship rea
   assert.equal(reach('the-harborfront')[0].title, 'Coming into Port in a Pirate Republic');
   assert.ok(reach('ocean-voyage').slice(0, 3).some(t => t.ch === 'p'));
 });
+
+test('the magic channel lists only magic and temple scenes; its battles are combat and its jungle temples stay in the jungle', () => {
+  assert.equal(data.channels.t.handle, '@TavernMusicbox');
+  const t = data.tracks.filter(x => x.ch === 't');
+  assert.ok(t.length >= 10);
+  assert.ok(t.every(x => ['arcane', 'library', 'temple'].some(y => x.tags.includes(y))), t.map(x => x.title).join(' | '));
+  assert.ok(data.skipped.some(x => x.id === 'ZLj5zhjhSC8' && x.reason === 'combat'), 'Mage Duel Battle Music');
+  const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
+  assert.equal(reach('eternal-observatory')[0].title, "Wizard's Observatory Above the Sleeping City");
+  assert.ok(reach('archmages-tower').slice(0, 3).every(x => x.ch === 't'));
+  ['chapel-of-st-brenna', 'hallowed-cathedral', 'divine-audience'].forEach(id => {
+    assert.ok(!reach(id).some(x => x.ch === 't' && x.tags.includes('jungle')), id);
+  });
+  ['laboratory', 'the-laboratory'].forEach(id => assert.ok(!reach(id).some(x => x.tags.includes('peaceful')), id));
+});
