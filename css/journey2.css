@@ -137,6 +137,10 @@ body[data-route="playermap"] #grid-wrap { display: block; }
 .j2-menu-item:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset-inset); }
 .j2-menu-item[aria-checked="true"] { background: var(--hope-selected-bg); color: var(--hope-soft); }
 
+/* The shared ▸ (styles.css, PD-125) takes the panels' own quiet ink here: Journey's section labels are not teal, and the
+ * only teal in an inspector is the environment link, which the marker must not echo. */
+.j2-host { --disclosure-color: var(--parchment-dim); }
+
 /* ---------- stage: map + overlay rail and panel ---------- */
 /* The map fills the whole stage. The rail (map tools, always visible) and the panel (content) float above its left edge and never reserve a column;
  * collapsing the panel leaves the rail alone. --j2-inset-left is the strip they cover, used by every map chip and by Fit. */
@@ -867,6 +871,7 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
 .j2-insp-line::-webkit-details-marker { display: none; }
 
 .j2-insp-summary.has-more > .j2-insp-line { cursor: pointer; }
+.j2-insp-summary.has-more > .j2-insp-line:hover { --disclosure-color: var(--parchment); }
 .j2-insp-summary:not(.has-more) > .j2-insp-line { pointer-events: none; }
 .j2-insp-summary > .j2-insp-line:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 .j2-insp-sechead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }

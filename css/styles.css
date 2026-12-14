@@ -1863,7 +1863,10 @@ ol.feature-bullets { list-style: decimal; }
 /* ---------- disclosure marker ----------
  * ONE marker for everything that unfolds in place (Atlas card, Darkheart, Journey inspector, the phone's Filters button):
  * a teal ▸ at the start of the line that turns 90° when open. Menus and popovers that float over the page are not
- * disclosures and keep their own ▾. A new disclosure joins these two lists; it never draws its own arrow. */
+ * disclosures and keep their own ▾. A new disclosure joins these two lists; it never draws its own arrow.
+ * Shape, size, place and turn are shared; the colour follows the section labels of the surface it sits on
+ * (--disclosure-color): teal on the Atlas card and in Darkheart, where teal is the structural colour; a surface whose
+ * labels are not teal (Journey's panels) sets its own. */
 .adversary-summary::before,
 .story-seeds-summary::before,
 .ambience-all-summary::before,
@@ -1875,7 +1878,7 @@ ol.feature-bullets { list-style: decimal; }
 .dh-hist > summary::before,
 .j2-insp-summary.has-more > .j2-insp-line::before,
 .filter-toggle::before {
-  content: "▸"; flex: none; color: var(--teal-soft); font-size: var(--fs-xs); line-height: 1;
+  content: "▸"; flex: none; color: var(--disclosure-color, var(--teal-soft)); font-size: var(--fs-xs); line-height: 1;
   transition: transform var(--t-fast) var(--ease-out);
 }
 .adversary-block[open] > .adversary-summary::before,

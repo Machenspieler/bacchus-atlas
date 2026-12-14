@@ -204,7 +204,7 @@ authored framing, the rest is derived (`suit-<envId>`). Participants (NPC, roste
 
 ### Disclosure marker
 
-Every in-place disclosure (Atlas card, Darkheart `<details>`, Journey inspector line, phone Filters button) shares one teal `▸` that turns 90° when open, drawn once in `css/styles.css`; a new one joins its two selector lists, never draws its own arrow. Floating menus and popovers keep `▾`. Decision record: [docs/product-decisions.md](docs/product-decisions.md) PD-125, detail: [design.md](design.md).
+Every in-place disclosure (Atlas card, Darkheart `<details>`, Journey inspector line, phone Filters button) shares one `▸` that turns 90° when open, drawn once in `css/styles.css`; its colour follows the surface's section labels via `--disclosure-color` (teal on the Atlas card and Darkheart, muted parchment in Journey); a new one joins its two selector lists, never draws its own arrow. Floating menus and popovers keep `▾`. Decision record: [docs/product-decisions.md](docs/product-decisions.md) PD-125, detail: [design.md](design.md).
 
 ### Ambience links
 
