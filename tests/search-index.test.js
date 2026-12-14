@@ -22,10 +22,10 @@ const {
   buildEnvironmentSearchIndex,
   prepareSearchQuery,
   matches,
-  aliasTermsFor,
-  wordStartRegex,
+  score,
+  stemFor,
+  isInflection,
   MIN_ALIAS_QUERY,
-  SEARCH_ALIASES,
 } = SearchIndex;
 
 function makeEnv(overrides = {}) {
@@ -40,129 +40,84 @@ function makeEnv(overrides = {}) {
 
 /* ---------------- record construction ---------------- */
 
-test('English and Russian names are indexed', () => {
+const allText = r => [r.name, r.secondary, r.body, r.adversaries].join('\n');
+
+test('a record has exactly the four searchable fields', () => {
   const r = buildEnvironmentSearchRecord(makeEnv());
-  assert.ok(r.aliasText.includes('whispering market'));
-  assert.ok(r.aliasText.includes('шепчущий рынок'));
+  assert.deepEqual(Object.keys(r).sort(), ['adversaries', 'body', 'name', 'secondary']);
 });
 
-test('English and Russian impulses are indexed', () => {
+test('English and Russian names are indexed in the name field', () => {
+  const r = buildEnvironmentSearchRecord(makeEnv());
+  assert.ok(r.name.includes('whispering market'));
+  assert.ok(r.name.includes('шепчущий рынок'));
+});
+
+test('English and Russian impulses are indexed in the secondary field', () => {
   const env = makeEnv({ impulses: { en: ['Haggle Loudly'], ru: ['Громко торговаться'] } });
   const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('haggle loudly'));
-  assert.ok(r.aliasText.includes('громко торговаться'));
+  assert.ok(r.secondary.includes('haggle loudly'));
+  assert.ok(r.secondary.includes('громко торговаться'));
 });
 
-test('feature names are indexed', () => {
+test('feature names are indexed in the secondary field', () => {
   const env = makeEnv({ features: [{ name: { en: 'Glowing Stall', ru: 'Светящийся прилавок' } }] });
   const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('glowing stall'));
-  assert.ok(r.aliasText.includes('светящийся прилавок'));
+  assert.ok(r.secondary.includes('glowing stall'));
+  assert.ok(r.secondary.includes('светящийся прилавок'));
 });
 
-test('feature descriptions are indexed', () => {
-  const env = makeEnv({ features: [{ description: { en: 'A stall that hums softly', ru: 'Прилавок тихо гудит' } }] });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('hums softly'));
-  assert.ok(r.aliasText.includes('тихо гудит'));
-});
-
-test('feature prompts are indexed', () => {
-  const env = makeEnv({ features: [{ prompt: { en: 'What do you haggle for?', ru: 'За что вы торгуетесь?' } }] });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('what do you haggle for'));
-  assert.ok(r.aliasText.includes('за что вы торгуетесь'));
-});
-
-test('raw text is indexed', () => {
-  const env = makeEnv({ rawText: { en: 'Original book text here', ru: 'Исходный текст книги' } });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('original book text here'));
-  assert.ok(r.aliasText.includes('исходный текст книги'));
-});
-
-test('lore is indexed', () => {
-  const env = makeEnv({ lore: { en: 'Founded by a wandering merchant', ru: 'Основан странствующим торговцем' } });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('founded by a wandering merchant'));
-  assert.ok(r.aliasText.includes('основан странствующим торговцем'));
-});
-
-test('potential adversaries are in literal search text', () => {
-  const env = makeEnv({ potential_adversaries: { en: ['Merchant'], ru: ['Торговец'] } });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.literalText.includes('merchant'));
-  assert.ok(r.literalText.includes('торговец'));
-});
-
-test('potential adversaries are not in alias-eligible text', () => {
-  const env = makeEnv({ potential_adversaries: { en: ['Merchant'], ru: ['Торговец'] } });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(!r.aliasText.includes('merchant'));
-  assert.ok(!r.aliasText.includes('торговец'));
-});
-
-test('story seeds are excluded', () => {
-  const env = makeEnv({ story_seeds: { en: ['A secret smuggling ring'], ru: ['Тайная сеть контрабандистов'] } });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(!r.aliasText.includes('smuggling'));
-  assert.ok(!r.literalText.includes('smuggling'));
-});
-
-test('source is excluded', () => {
-  const env = makeEnv({ source: 'Voyage Beyond the Deep' });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(!r.aliasText.includes('voyage'));
-  assert.ok(!r.literalText.includes('voyage'));
-});
-
-test('biomes are excluded', () => {
-  const env = makeEnv({ biomes: ['tropical', 'aquatic'] });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(!r.aliasText.includes('tropical'));
-  assert.ok(!r.literalText.includes('aquatic'));
-});
-
-test('environment type is excluded', () => {
-  const env = makeEnv({ type: 'social' });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(!r.aliasText.includes('social'));
-  assert.ok(!r.literalText.includes('social'));
-});
-
-test('missing optional fields do not throw', () => {
-  assert.doesNotThrow(() => buildEnvironmentSearchRecord(makeEnv()));
-});
-
-test('empty optional strings do not produce malformed separators', () => {
-  const env = makeEnv({ impulses: { en: [], ru: [] }, features: [], rawText: null, lore: null });
-  const r = buildEnvironmentSearchRecord(env);
-  assert.ok(!r.aliasText.includes('  '));
-  assert.equal(r.aliasText, 'whispering market шепчущий рынок');
-});
-
-test('field order matches the current contract: name, impulses, features, rawText, lore', () => {
+test('feature descriptions and prompts, raw text and lore are indexed in the body field', () => {
   const env = makeEnv({
-    impulses: { en: ['Impulse'], ru: [] },
-    features: [{ name: { en: 'Feature', ru: '' } }],
-    rawText: { en: 'RawText', ru: '' },
-    lore: { en: 'LoreText', ru: '' },
+    features: [{ description: { en: 'A stall that hums softly', ru: 'Прилавок тихо гудит' },
+      prompt: { en: 'What do you haggle for?', ru: 'За что вы торгуетесь?' } }],
+    rawText: { en: 'Original book text here', ru: 'Исходный текст книги' },
+    lore: { en: 'Founded by a wandering merchant', ru: 'Основан странствующим торговцем' },
   });
   const r = buildEnvironmentSearchRecord(env);
-  const order = ['whispering market', 'impulse', 'feature', 'rawtext', 'loretext'];
-  let lastIndex = -1;
-  for (const term of order) {
-    const idx = r.aliasText.indexOf(term);
-    assert.ok(idx > lastIndex, `expected "${term}" to appear after previous fields`);
-    lastIndex = idx;
+  for (const s of ['hums softly', 'тихо гудит', 'what do you haggle for', 'за что вы торгуетесь',
+    'original book text here', 'исходный текст книги', 'founded by a wandering merchant', 'основан странствующим торговцем']) {
+    assert.ok(r.body.includes(s), s);
   }
+});
+
+test('potential adversaries live only in their own field', () => {
+  const env = makeEnv({ potential_adversaries: { en: ['Merchant'], ru: ['Торговец'] } });
+  const r = buildEnvironmentSearchRecord(env);
+  assert.ok(r.adversaries.includes('merchant'));
+  assert.ok(r.adversaries.includes('торговец'));
+  assert.ok(![r.name, r.secondary, r.body].join(' ').includes('merchant'));
+});
+
+test('story seeds, source, biomes and type are not searchable text', () => {
+  const env = makeEnv({
+    story_seeds: { en: ['A secret smuggling ring'], ru: [] },
+    source: 'Voyage Beyond the Deep',
+    biomes: ['tropical', 'aquatic'],
+    type: 'social',
+  });
+  const text = allText(buildEnvironmentSearchRecord(env));
+  for (const s of ['smuggling', 'voyage', 'tropical', 'aquatic', 'social']) assert.ok(!text.includes(s), s);
+});
+
+test('missing optional fields do not throw and give empty fields', () => {
+  const r = buildEnvironmentSearchRecord(makeEnv());
+  assert.equal(r.secondary, '');
+  assert.equal(r.body, '');
+  assert.equal(r.adversaries, '');
+});
+
+test('parts are joined by a line break and whitespace runs collapse to one space', () => {
+  const env = makeEnv({ impulses: { en: [], ru: [] }, features: [], rawText: { en: 'Two\n\n  lines', ru: '' }, lore: null });
+  const r = buildEnvironmentSearchRecord(env);
+  assert.equal(r.name, 'whispering market\nшепчущий рынок');
+  assert.equal(r.body, 'two lines');
 });
 
 test('indexed text is lowercased once', () => {
   const env = makeEnv({ name: { en: 'UPPER Case Name', ru: '' } });
   const r = buildEnvironmentSearchRecord(env);
-  assert.ok(r.aliasText.includes('upper case name'));
-  assert.ok(!/[A-Z]/.test(r.aliasText));
+  assert.equal(r.name, 'upper case name');
 });
 
 test('environment input objects are not mutated', () => {
@@ -183,151 +138,167 @@ test('empty input produces an empty prepared query', () => {
 });
 
 test('whitespace-only input produces an empty prepared query', () => {
-  const q = prepareSearchQuery('   ');
-  assert.equal(q.empty, true);
+  assert.equal(prepareSearchQuery('   ').empty, true);
 });
 
-test('leading and trailing whitespace is removed', () => {
-  const q = prepareSearchQuery('  market  ');
-  assert.equal(q.normalized, 'market');
+test('whitespace is trimmed and collapsed, case is folded', () => {
+  assert.equal(prepareSearchQuery('  MaRkEt   Stall ').normalized, 'market stall');
 });
 
-test('mixed case is normalized', () => {
-  const q = prepareSearchQuery('MaRkEt');
-  assert.equal(q.normalized, 'market');
-});
-
-test('alias terms are expanded once for a qualifying query', () => {
+test('alias terms are expanded once for a qualifying query, without the query itself', () => {
   const q = prepareSearchQuery('market');
   assert.ok(q.aliasTerms.includes('рынок'));
   assert.ok(q.aliasTerms.includes('базар'));
+  assert.ok(!q.aliasTerms.includes('market'));
 });
 
 test('a query below MIN_ALIAS_QUERY is not expanded', () => {
-  const shortQuery = 'm'.repeat(MIN_ALIAS_QUERY - 1);
-  const q = prepareSearchQuery(shortQuery);
-  assert.deepEqual(q.aliasTerms, []);
+  assert.deepEqual(prepareSearchQuery('m'.repeat(MIN_ALIAS_QUERY - 1)).aliasTerms, []);
 });
 
-test('a multi-word query is not expanded', () => {
+test('a multi-word query is not expanded and not stemmed', () => {
   const q = prepareSearchQuery('market stall');
   assert.deepEqual(q.aliasTerms, []);
+  assert.equal(q.stem, null);
 });
 
 test('existing alias groups produce the expected configured terms', () => {
-  const q = prepareSearchQuery('shop');
-  assert.deepEqual(new Set(q.aliasTerms), new Set(['магазин', 'лавк', 'shop']));
+  assert.deepEqual(new Set(prepareSearchQuery('shop').aliasTerms), new Set(['магазин', 'лавк']));
 });
 
-test('RegExp metacharacters in configured terms remain escaped', () => {
-  assert.doesNotThrow(() => wordStartRegex('a.b*c'));
-  const re = wordStartRegex('a.b*c');
-  assert.equal(re.test('xa.b*cx'), false);
-  assert.equal(re.test(' a.b*c'), true);
+test('an inflected one-word query carries its stem', () => {
+  assert.equal(stemFor('леса'), 'лес');
+  assert.equal(stemFor('болото'), 'болот');
+  assert.equal(stemFor('лесной'), 'лес');
+  assert.equal(stemFor('горы'), 'гор');
+  assert.equal(stemFor('forests'), 'forest');
+});
+
+test('no stem for a bare stem, a short word or a word without an ending', () => {
+  assert.equal(stemFor('лес'), null);
+  assert.equal(stemFor('храм'), null);
+  assert.equal(stemFor('город'), null);
+  assert.equal(stemFor('glass'), null);
+  assert.equal(stemFor('ice'), null);
 });
 
 test('prepared query creation does not access environment records', () => {
-  // Pure function of the raw string only — no environments argument exists.
   assert.equal(prepareSearchQuery.length, 1);
 });
 
-/* ---------------- matching ---------------- */
+/* ---------------- matching: words, not substrings (PD-127) ---------------- */
+
+const rec = overrides => buildEnvironmentSearchRecord(makeEnv(overrides));
+const q = prepareSearchQuery;
 
 test('empty query matches every valid record', () => {
-  const record = buildEnvironmentSearchRecord(makeEnv());
-  assert.equal(matches(record, prepareSearchQuery('')), true);
+  assert.equal(matches(rec(), q('')), true);
 });
 
-test('literal name match works', () => {
-  const record = buildEnvironmentSearchRecord(makeEnv());
-  assert.equal(matches(record, prepareSearchQuery('whispering')), true);
+test('a query never matches in the middle of a word', () => {
+  const r = rec({ name: { en: 'Splash', ru: 'Всплеск и блеск' }, features: [{ description: { en: '', ru: 'Доблесть, плесень, колесо' } }] });
+  assert.equal(matches(r, q('лес')), false);
+  const service = rec({ name: { en: 'Service Price Notice', ru: '' } });
+  assert.equal(matches(service, q('ice')), false);
 });
 
-test('literal feature match works', () => {
-  const env = makeEnv({ features: [{ name: { en: 'Glowing Stall', ru: '' } }] });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('glowing stall')), true);
+test('a query matches the whole word and its inflections', () => {
+  for (const text of ['Тёмный лес', 'В лесу', 'Опушка леса', 'Лесной пожар', 'Под лесами', 'Лесная тропа']) {
+    assert.ok(matches(rec({ name: { en: 'x', ru: text } }), q('лес')), text);
+  }
+  for (const text of ['Forest', 'Forests', 'Forested hills']) {
+    assert.ok(matches(rec({ name: { en: text, ru: '' } }), q('forest')), text);
+  }
 });
 
-test('literal lore match works', () => {
-  const env = makeEnv({ lore: { en: 'A cursed fountain', ru: '' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('cursed fountain')), true);
+test('an inflected query finds the other forms of its word', () => {
+  assert.ok(matches(rec({ name: { en: 'x', ru: 'В лесу' } }), q('леса')));
+  assert.ok(matches(rec({ name: { en: 'x', ru: 'Гиблые болота' } }), q('болото')));
+  assert.ok(matches(rec({ name: { en: 'Endless Forest', ru: '' } }), q('forests')));
 });
 
-test('literal raw-text match works', () => {
-  const env = makeEnv({ rawText: { en: 'Verbatim source paragraph', ru: '' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('verbatim source')), true);
+test('a longer word that starts with the query still matches, but weaker', () => {
+  const stairs = rec({ name: { en: 'x', ru: 'Винтовая лестница' } });
+  const forest = rec({ name: { en: 'x', ru: 'Жуткий лес' } });
+  assert.ok(matches(stairs, q('лес')), 'prefix keeps search-as-you-type working');
+  assert.ok(score(forest, q('лес')) > score(stairs, q('лес')));
 });
 
-test('literal adversary match works', () => {
-  const env = makeEnv({ potential_adversaries: { en: ['Merchant'], ru: [] } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('merchant')), true);
+test('literal phrase, punctuation and multi-word matching', () => {
+  const r = rec({ rawText: { en: "Merchant's Row, at dusk!", ru: '' }, features: [{ name: { en: 'Glowing Stall', ru: '' } }] });
+  assert.equal(matches(r, q("merchant's row")), true);
+  assert.equal(matches(r, q('merchant row')), false);
+  assert.equal(matches(r, q('glowing stall')), true);
+  assert.equal(matches(r, q('glowing st')), true, 'the last word may still be typed');
+  assert.equal(matches(r, q('lowing stall')), false);
 });
 
-test('alias match works against alias-eligible text', () => {
-  const env = makeEnv({ name: { en: 'Sunlit Tavern', ru: '' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('tavern')), true);
+test('adversary names are found when typed outright', () => {
+  assert.equal(matches(rec({ potential_adversaries: { en: ['Merchant'], ru: [] } }), q('merchant')), true);
+});
+
+test('alias match works against name, secondary and body text', () => {
+  assert.equal(matches(rec({ name: { en: 'Sunlit Tavern', ru: '' } }), q('трактир')), true);
+  assert.equal(matches(rec({ rawText: { en: '', ru: 'Загадочная лавка торговца' } }), q('магазин')), true);
 });
 
 test('alias match does not work through adversary-only text', () => {
-  // The alias for "market" (магазин group is 'shop'; use market group directly)
-  // pulls in "рынок"/"базар"; an environment with no place-name match but a
-  // Merchant adversary must not match through alias expansion.
-  const env = makeEnv({
-    name: { en: 'Silent Ruins', ru: 'Тихие руины' },
-    potential_adversaries: { en: ['Merchant'], ru: ['Торговец'] },
-  });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('market')), false);
-  // But typing the adversary word directly still finds it literally.
-  assert.equal(matches(record, prepareSearchQuery('merchant')), true);
-});
-
-test('literal matching takes precedence over alias matching', () => {
-  const env = makeEnv({ name: { en: 'Marketplace of Echoes', ru: '' } });
-  const record = buildEnvironmentSearchRecord(env);
-  // "market" is both a literal substring of "marketplace" and an alias term.
-  assert.equal(matches(record, prepareSearchQuery('market')), true);
-});
-
-test('word-start alias behavior remains intact', () => {
-  const env = makeEnv({ rawText: { en: '', ru: 'Загадочная лавка торговца' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('магазин')), true);
-});
-
-test('alias text does not match inside the middle of an unrelated longer word', () => {
-  // "бар" is not a configured alias term (deliberately, per the code comments),
-  // but this proves word-start matching in general: a stem embedded mid-word
-  // in an otherwise unrelated term must not satisfy wordStartRegex.
-  const re = wordStartRegex('бар');
-  assert.equal(re.test('барьер'), true); // word-start still matches at string start
-  assert.equal(re.test('квбарьер'), false); // not preceded by a non-letter boundary
+  const r = rec({ name: { en: 'Silent Ruins', ru: 'Тихие руины' }, potential_adversaries: { en: ['Market Guard'], ru: [] } });
+  assert.equal(matches(r, q('рынок')), false);
+  assert.equal(matches(r, q('market')), true, 'typing the adversary word itself still finds it');
 });
 
 test('unicode English and Russian text works', () => {
-  const env = makeEnv({ name: { en: 'Café Interlude', ru: 'Ёлочный посёлок' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('café')), true);
-  assert.equal(matches(record, prepareSearchQuery('ёлочный')), true);
-});
-
-test('punctuation behavior remains unchanged (preserved, not stripped)', () => {
-  const env = makeEnv({ rawText: { en: "Merchant's Row, at dusk!", ru: '' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery("merchant's row")), true);
-  assert.equal(matches(record, prepareSearchQuery('merchant row')), false);
+  const r = rec({ name: { en: 'Café Interlude', ru: 'Ёлочный посёлок' } });
+  assert.equal(matches(r, q('café')), true);
+  assert.equal(matches(r, q('ёлочный')), true);
 });
 
 test('search is independent of active UI language', () => {
-  const env = makeEnv({ name: { en: 'English Only Name', ru: 'Только русское название' } });
-  const record = buildEnvironmentSearchRecord(env);
-  assert.equal(matches(record, prepareSearchQuery('english only')), true);
-  assert.equal(matches(record, prepareSearchQuery('русское название')), true);
+  const r = rec({ name: { en: 'English Only Name', ru: 'Только русское название' } });
+  assert.equal(matches(r, q('english only')), true);
+  assert.equal(matches(r, q('русское название')), true);
+});
+
+test('isInflection accepts endings and rejects other word tails', () => {
+  for (const rest of ['', 'а', 'у', 'ами', 'ной', 'ская', 'овый', 's', "'s", 'ed', 'ing']) assert.ok(isInflection(rest), rest);
+  for (const rest of ['тница', 'ть', 'ник', 'од', 'berg', 'ce']) assert.ok(!isInflection(rest), rest);
+});
+
+/* ---------------- ranking (PD-127) ---------------- */
+
+test('an empty query scores every record the same', () => {
+  assert.equal(score(rec(), q('')), score(rec({ name: { en: 'Other', ru: '' } }), q('')));
+});
+
+test('no match scores 0', () => {
+  assert.equal(score(rec(), q('dragon')), 0);
+});
+
+test('fields rank name > impulses and feature names > body > adversaries', () => {
+  const inName = rec({ name: { en: 'Dragon Lair', ru: '' } });
+  const inSecondary = rec({ features: [{ name: { en: 'Dragon Fire', ru: '' } }] });
+  const inBody = rec({ lore: { en: 'A dragon sleeps here', ru: '' } });
+  const inAdversaries = rec({ potential_adversaries: { en: ['Dragon'], ru: [] } });
+  const s = [inName, inSecondary, inBody, inAdversaries].map(r => score(r, q('dragon')));
+  assert.ok(s[0] > s[1] && s[1] > s[2] && s[2] > s[3], s.join(' > '));
+});
+
+test('a whole word in the body outranks a mere prefix in the name', () => {
+  const prefixInName = rec({ name: { en: 'x', ru: 'Лестница' } });
+  const wordInBody = rec({ lore: { en: '', ru: 'Дорога через лес' } });
+  assert.ok(score(wordInBody, q('лес')) > score(prefixInName, q('лес')));
+});
+
+test('a direct word outranks an alias in the same field', () => {
+  assert.ok(score(rec({ name: { en: 'Tavern', ru: '' } }), q('tavern')) > score(rec({ name: { en: 'Old Inn', ru: 'Трактир' } }), q('tavern')));
+});
+
+test('repeated mentions add a bonus that never crosses into the next level', () => {
+  const once = rec({ lore: { en: 'one dragon', ru: '' } });
+  const many = rec({ lore: { en: 'dragon dragon dragon dragon dragon dragon dragon', ru: '' } });
+  assert.ok(score(many, q('dragon')) > score(once, q('dragon')));
+  assert.ok(score(many, q('dragon')) < SearchIndex.POINTS.body[3] + 1, 'stays below the next level up');
 });
 
 /* ---------------- index lifecycle ---------------- */
@@ -390,8 +361,8 @@ test('a one-time missing-record fallback caches the repaired record', () => {
 test('no search record is persisted or serialized into source data', () => {
   const env = makeEnv();
   buildEnvironmentSearchRecord(env);
-  assert.equal(JSON.stringify(env).includes('aliasText'), false);
-  assert.equal(JSON.stringify(env).includes('literalText'), false);
+  assert.equal(JSON.stringify(env).includes('secondary'), false);
+  assert.equal(JSON.stringify(env).includes('adversaries'), false);
 });
 
 /* ---------------- production data ---------------- */
@@ -411,8 +382,7 @@ test('production data/environments.json builds a complete, valid index', () => {
   for (const env of environments) {
     const record = index.get(env.id);
     assert.ok(record, `missing record for ${env.id}`);
-    assert.equal(typeof record.aliasText, 'string');
-    assert.equal(typeof record.literalText, 'string');
+    for (const field of ['name', 'secondary', 'body', 'adversaries']) assert.equal(typeof record[field], 'string');
     assert.equal(Object.keys(env).some(k => k.startsWith('_search')), false);
   }
 
@@ -451,6 +421,60 @@ test('production data/environments.json builds a complete, valid index', () => {
   assert.ok(Array.isArray(marketMatches));
 });
 
+/* ---------------- production ranking (PD-127) ----------------
+ * Reference queries with an expected head of the result list, so the ranking
+ * can't silently regress. They assert shape (what comes first, what never
+ * appears), not the full list, so new data can add results. */
+
+const shipped = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/environments.json'), 'utf8')).environments;
+const shippedIndex = buildEnvironmentSearchIndex(shipped);
+function ranked(query) {
+  const prepared = prepareSearchQuery(query);
+  return shipped
+    .map(env => ({ env, points: score(shippedIndex.get(env.id), prepared) }))
+    .filter(x => x.points > 0)
+    .sort((a, b) => b.points - a.points || a.env.tier - b.env.tier)
+    .map(x => x.env);
+}
+const ruWords = env => SearchIndex.foldText(env.name.ru).split(/[^\p{L}]+/u);
+
+test('«лес»: every environment with the forest in its Russian name comes first', () => {
+  const list = ranked('лес');
+  const named = shipped.filter(env => ruWords(env).some(w => /^лес(|а|у|ом|е|ной|ная|ное|ные)$/.test(w)));
+  assert.ok(named.length >= 10);
+  const head = new Set(list.slice(0, named.length).map(env => env.id));
+  for (const env of named) assert.ok(head.has(env.id), env.name.ru);
+});
+
+test('«лес»: nothing is found only through «всплеск», «блеск», «доблесть» and the like', () => {
+  const prepared = prepareSearchQuery('лес');
+  for (const env of ranked('лес')) {
+    const r = shippedIndex.get(env.id);
+    const text = [r.name, r.secondary, r.body, r.adversaries].join(' ');
+    assert.ok(/(^|[^\p{L}])лес/u.test(text), env.name.ru + ' matched without a word starting with «лес»');
+  }
+  assert.ok(prepared.normalized === 'лес');
+});
+
+test('«лес»: a name that only starts with the letters («…лестница») ranks below every whole-word hit', () => {
+  const list = ranked('лес');
+  const stairs = list.findIndex(env => ruWords(env).some(w => w.startsWith('лестниц')));
+  assert.ok(stairs > 0, 'the stairs environment is still found');
+  const prepared = prepareSearchQuery('лес');
+  for (const env of list.slice(0, stairs)) assert.ok(score(shippedIndex.get(env.id), prepared) >= SearchIndex.POINTS.body[3]);
+});
+
+test('"ice" no longer matches service, notice, price…', () => {
+  const list = ranked('ice');
+  assert.ok(list.length > 0 && list.length < 30, `${list.length} results`);
+});
+
+test('«таверна» finds the taverns by name first, then the inns through the alias group', () => {
+  const list = ranked('таверна');
+  assert.ok(list.slice(0, 3).every(env => /таверн/i.test(env.name.ru)));
+  assert.ok(list.some(env => /трактир/i.test(env.name.ru)));
+});
+
 /* ---------------- static regression assertions ---------------- */
 
 test('envMatchesFilters() in js/app.js no longer traverses features or joins search text', () => {
@@ -478,6 +502,7 @@ test('query preparation happens in sortedFilteredEnvs(), outside the per-environ
   const match = src.match(/function sortedFilteredEnvs\([\s\S]*?\r?\n}\r?\n/);
   assert.ok(match, 'sortedFilteredEnvs() not found in js/app.js');
   assert.ok(match[0].includes('SearchIndex.prepareSearchQuery'), 'query is not prepared once per filtering pass');
+  assert.ok(match[0].includes('SearchIndex.score'), 'results are not ranked by SearchIndex.score');
 });
 
 test('index.html loads js/search-index.js with the automatic cache-version marker, before js/app.js', () => {

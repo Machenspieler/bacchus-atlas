@@ -144,10 +144,14 @@ contract: [.claude/rules/browser-state.md](.claude/rules/browser-state.md).
 
 The environment catalog's searchable text is built once, in
 `setEnvironmentCatalog()`, into `state.environmentSearchIndex` — never
-rebuilt per filter pass or per language switch. Adding a searchable field
-means updating `js/search-index.js`, not reaching for
-`JSON.stringify(environment)`. Full contract:
-[docs/architecture.md](docs/architecture.md) "Environment search index".
+rebuilt per filter pass or per language switch. A query matches words, not
+substrings (a listed inflection = whole word, anything longer = weaker
+prefix), and with a query the grid is ordered by `SearchIndex.score()`
+(field × fit: name > impulses/feature names > body > adversaries), ties by
+tier then name (PD-127). Adding a searchable field means updating
+`js/search-index.js`, not reaching for `JSON.stringify(environment)`. Full
+contract: [docs/architecture.md](docs/architecture.md) "Environment search
+index", [docs/product-decisions.md](docs/product-decisions.md) PD-127.
 
 ### Prep
 

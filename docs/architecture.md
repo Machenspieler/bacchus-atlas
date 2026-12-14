@@ -434,17 +434,27 @@ On `#/` and `#/lists/<id>`, at 901px and wider, `.toolbar` and `.toolbar-filters
 
 ## Environment search index
 
-`js/search-index.js` (`SearchIndex`) builds a `Map<environmentId, { aliasText,
-literalText }>` once, in `setEnvironmentCatalog()`, right after
-`environments.json` loads — never rebuilt on language switch or filter
+`js/search-index.js` (`SearchIndex`) builds a `Map<environmentId, { name,
+secondary, body, adversaries }>` once, in `setEnvironmentCatalog()`, right
+after `environments.json` loads — never rebuilt on language switch or filter
 change, and never stored as a hidden property on the environment records
-themselves. `sortedFilteredEnvs()` calls
-`SearchIndex.prepareSearchQuery()` once per filtering pass and threads the
-prepared query through every `envMatchesFilters()` call; that function only
-looks up the precomputed record and calls `SearchIndex.matches()` — it must
-never rebuild text haystacks or traverse `env.features` itself. See
-`buildEnvironmentSearchRecord()` in `js/search-index.js` for exactly which
-fields are alias-eligible vs. literal-only vs. excluded. Both the indexed text
+themselves. Each field is one folded string (EN then RU, parts joined by a
+line break, whitespace runs collapsed): `name`; `secondary` = impulses and
+feature names; `body` = feature descriptions and prompts, rawText, lore;
+`adversaries` = potential_adversaries. Type, biomes, source and story seeds
+are not searchable text.
+
+`sortedFilteredEnvs()` calls `SearchIndex.prepareSearchQuery()` once per
+filtering pass (normalized text, the stem of an inflected one-word query,
+alias terms), keeps the environments that pass `envMatchesFilters()` (the
+facet filters only), and asks `SearchIndex.score()` once per environment:
+0 drops it, otherwise the grid is ordered by score, ties by tier then
+displayed name; with no query the order is tier then name, as before.
+Neither function may rebuild text haystacks or traverse `env.features`
+itself. Matching and ranking (PD-127): a query must start a word; a hit is a
+whole word when the rest of that word is empty or a listed inflection,
+otherwise a weaker prefix hit; aliases reach every field but `adversaries`;
+points per field and fit live in `SearchIndex.POINTS`. Both the indexed text
 and the query pass through the same `foldText()`: Unicode NFC (a decomposed ё
 or й is the typed letter), lower case, ё→е, and apostrophes / quotation marks
 folded to `'` / `"` (’ ‘ ʼ → ', “ ” « » → "), so straight and curled

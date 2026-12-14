@@ -2304,13 +2304,14 @@ function bindMultiSelectField({ field, trigger, panel, onToggle, updateLabel, on
   return controller;
 }
 
-/* Environment search text is precomputed once by js/search-index.js
+/* Environment search records are precomputed once by js/search-index.js
  * (SearchIndex) rather than rebuilt on every filter pass — see the
- * "Environment search index" section in CLAUDE.md. The alias groups,
- * MIN_ALIAS_QUERY, and the word-start alias-matching rules that used to
- * live here moved there unchanged; envMatchesFilters() below only looks
- * index records up, and must never traverse features, join text,
- * lowercase environment content, or expand aliases itself. */
+ * "Environment search index" section in docs/architecture.md. Matching,
+ * word forms, aliases and relevance scoring all live there (PD-127);
+ * envMatchesFilters() below checks the facet filters only, and
+ * sortedFilteredEnvs() only looks index records up and asks for a score —
+ * neither may traverse features, join text, lowercase environment content,
+ * or expand aliases itself. */
 
 /* Under normal operation every environment already has an index record,
  * built by setEnvironmentCatalog() at load time. If one is unexpectedly
@@ -2326,9 +2327,10 @@ function getSearchRecord(env) {
   return record;
 }
 
-function envMatchesFilters(env, preparedQuery) {
+/* The facet filters (tier, type, source, region, storm, biome) — the search
+ * text is scored separately in sortedFilteredEnvs(). */
+function envMatchesFilters(env) {
   const f = state.filters;
-  if (!preparedQuery.empty && !SearchIndex.matches(getSearchRecord(env), preparedQuery)) return false;
   if (f.tiers.size && !EnvTierUtils.envTiers(env).some(n => f.tiers.has(n))) return false;
   if (f.types.size && !f.types.has(env.type)) return false;
   if (f.sources.size && !f.sources.has(env.source)) return false;
@@ -2343,16 +2345,22 @@ function envMatchesFilters(env, preparedQuery) {
   return true;
 }
 
-/* Tier first, then the displayed name — so the grid reads as a ladder and each
- * rung is alphabetical in whichever language is on screen. The query is
- * normalized and alias-expanded exactly once here, before iterating
- * environments — not once per environment inside envMatchesFilters(). */
+/* Without a search: tier first, then the displayed name — so the grid reads as
+ * a ladder and each rung is alphabetical in whichever language is on screen.
+ * With a search: best match first (PD-127), the same ladder breaking ties. The
+ * query is prepared exactly once here, and each environment is scored once. */
 function sortedFilteredEnvs() {
   const collator = new Intl.Collator(state.lang, { sensitivity: 'base', numeric: true });
+  const byTierThenName = (a, b) => a.tier - b.tier || collator.compare(envName(a), envName(b));
   const preparedQuery = SearchIndex.prepareSearchQuery(state.filters.search);
-  return currentEnvs()
-    .filter(env => envMatchesFilters(env, preparedQuery))
-    .sort((a, b) => a.tier - b.tier || collator.compare(envName(a), envName(b)));
+  const envs = currentEnvs().filter(env => envMatchesFilters(env));
+  if (preparedQuery.empty) return envs.sort(byTierThenName);
+  const scores = new Map();
+  for (const env of envs) {
+    const points = SearchIndex.score(getSearchRecord(env), preparedQuery);
+    if (points > 0) scores.set(env, points);
+  }
+  return [...scores.keys()].sort((a, b) => scores.get(b) - scores.get(a) || byTierThenName(a, b));
 }
 
 /* ---------------- main catalog progressive loading ("Show more") ----------------
