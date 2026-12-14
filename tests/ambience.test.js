@@ -254,3 +254,17 @@ test('the town channel lists only towns, taverns, courts and temples; its brawls
   const chase = Ambience.candidates(data, envs.find(e => e.id === 'street-chase'));
   assert.ok(!chase.slice(0, 3).some(t => /Harbour|Freezing/.test(t.title)), chase.map(t => t.title).join(' | '));
 });
+
+test('the desert and mountain channel lists only deserts, mountains and snow; a dangerous mountain gets no village', () => {
+  assert.equal(data.channels.u.handle, '@MartiasMuses');
+  const u = data.tracks.filter(t => t.ch === 'u');
+  assert.ok(u.length >= 10);
+  assert.ok(u.every(t => ['desert', 'mountain', 'frozen'].some(x => t.tags.includes(x))), u.map(t => t.title).join(' | '));
+  const temple = Ambience.candidates(data, envs.find(e => e.id === 'moonlight-temple'))[0];
+  assert.equal(temple.title, 'Desert Temple');
+  const pass = Ambience.candidates(data, envs.find(e => e.id === 'mountain-pass'))[0];
+  assert.equal(pass.title, 'Journey Over the Mountains');
+  ['perilous-cliff', 'haunted-mountain-pass', 'cliffside-ascent'].forEach(id => {
+    assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => t.title === 'Village in a Mountain Pass'), id);
+  });
+});
