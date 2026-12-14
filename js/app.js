@@ -801,6 +801,8 @@ const ICON_CHEVRON_DOWN = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="tru
 const ICON_SEARCH_EMPTY = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 10.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const ICON_GRID = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>`;
 const ICON_BOOKMARK = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+// A pair of beamed notes: the environment card's jump to its Ambience block (PD-124).
+const ICON_MUSIC = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="15.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>`;
 // The one close glyph: dismiss, clear-value and remove-entry controls all use it
 // (the semantic role is carried by the button's class/hover, not by a different glyph).
 const ICON_CLOSE = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -7450,6 +7452,18 @@ function mountAmbience(host, env) {
         <ul class="ambience-list">${rows}</ul>
       </details>` : ''}`;
     host.hidden = false;
+    // The block sits at the foot of a long card (on a phone, five screens down), so the card's action group carries a
+    // jump to it: shown only once there is something to jump to, it brings the Best / Random row into view, so one
+    // more tap opens YouTube. From the keyboard (a click with detail 0) focus follows to Best match; a tap or a mouse
+    // click leaves focus alone, since focusing a tooltip trigger would leave its tooltip standing on a touch screen.
+    const jump = host.closest('#detail-modal')?.querySelector('[data-ambience-jump]');
+    if (jump) {
+      jump.hidden = false;
+      jump.addEventListener('click', e => {
+        host.querySelector('.ambience-row').scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
+        if (e.detail === 0) host.querySelector('.ambience-best').focus({ preventScroll: true });
+      });
+    }
     const note = host.querySelector('.ambience-note');
     host.querySelector('.ambience-random').addEventListener('click', () => {
       const pick = Ambience.pickRandom(list, state.ambienceLast && state.ambienceLast[env.id], Math.random);
@@ -7698,6 +7712,7 @@ function openDetailOverlay(envId, carry = null) {
           <div class="env-actions">
             ${envPrepButtonHtml(env)}
             <button type="button" class="card-add-btn${isEnvInAnyList(env.id) ? ' is-listed' : ''}" id="detail-add-to-list" data-env-list-indicator="${env.id}" aria-label="${escapeAttr(listButtonLabel(env.id))}" data-tip="${escapeAttr(listButtonLabel(env.id))}" aria-haspopup="dialog">${ICON_BOOKMARK}</button>
+            <button type="button" class="env-jump-btn" data-ambience-jump hidden aria-label="${escapeAttr(t('ambience_jump'))}" data-tip="${escapeAttr(t('ambience_jump'))}">${ICON_MUSIC}</button>
           </div>
         </div>
         <div class="rank-pills detail-tier-pills" id="detail-tier-pills" role="group" aria-label="${t('view_as_tier')}">${tierPillsHtml}</div>

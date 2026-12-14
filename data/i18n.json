@@ -17,6 +17,8 @@
 
     "ambience_label": "Ambience",
 
+    "ambience_jump": "Go to ambience",
+
     "ambience_best": "Best match",
 
     "ambience_random": "Random",
@@ -1307,6 +1309,8 @@
     "source_label": "Источник:",
 
     "ambience_label": "Атмосфера",
+
+    "ambience_jump": "К атмосфере",
 
     "ambience_best": "Лучший вариант",
 

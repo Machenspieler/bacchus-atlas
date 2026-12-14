@@ -308,6 +308,10 @@ removable at the cap), plus but dimmed with no hover and `not-allowed` =
 unavailable because the Prep is full. State is always badge glyph +
 `aria-pressed` + gold colour together, never colour alone. The same symbol without
 the badge is the neutral Prep "Environments" section icon.
+The detail card adds a third button of the same shape, `.env-jump-btn` (a pair of
+beamed notes, "Go to ambience"), shown only once the card's Ambience block has
+recordings; it scrolls the Best / Random row into view (PD-124). It is a jump,
+not a state: no `aria-pressed`, never gold at rest.
 
 ### Buttons (`.btn`)
 One base class, four modifiers: `.btn-primary` (gold fill, the only

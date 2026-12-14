@@ -1101,8 +1101,9 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
 .card-open:focus-visible { outline: none; }
 
 /* The environment action group: [add/remove from current Prep] [add to list],
- * on the catalog/Lists card and in the detail card's title row. Two square
- * buttons that share one shape; each is its own hit area (no ::after
+ * on the catalog/Lists card and in the detail card's title row, where a third,
+ * [go to Ambience] (.env-jump-btn, PD-124), joins them once the card has
+ * recordings. Square buttons that share one shape; each is its own hit area (no ::after
  * enlargement — two neighbours with overlapping invisible targets would let a
  * click between the icons hit the wrong one), so the visible box *is* the
  * target. On the card the group is pulled toward the corner with negative
@@ -1111,7 +1112,7 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
 .env-actions { display: flex; align-items: center; flex: none; }
 .card-top .env-actions { margin: -6px -8px 0 0; }
 
-.card-add-btn, .env-prep-btn {
+.card-add-btn, .env-prep-btn, .env-jump-btn {
   position: relative; z-index: 2;
   flex: none; width: 28px; height: 28px; border-radius: var(--r-sm);
   border: 1px solid transparent;
@@ -1120,10 +1121,11 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
   transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out),
               background var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
 }
-.card-add-btn:hover, .env-prep-btn:hover { border-color: var(--hope); color: var(--hope); background: var(--hope-hover-bg); }
-.card-add-btn svg { display: block; width: 18px; height: 18px; pointer-events: none; }
+.card-add-btn:hover, .env-prep-btn:hover, .env-jump-btn:hover { border-color: var(--hope); color: var(--hope); background: var(--hope-hover-bg); }
+.env-jump-btn[hidden] { display: none; }
+.card-add-btn svg, .env-jump-btn svg { display: block; width: 18px; height: 18px; pointer-events: none; }
 @media (pointer: coarse) {
-  .card-add-btn, .env-prep-btn { width: 40px; height: 40px; }
+  .card-add-btn, .env-prep-btn, .env-jump-btn { width: 40px; height: 40px; }
   .card-top .env-actions { margin: -12px -14px 0 0; }
 }
 
@@ -1600,6 +1602,12 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 .ambience-item .ext-icon { margin-left: 0; vertical-align: 0; }
 @media (max-width: 480px) {
   .ambience-best-title { max-width: 16ch; }
+}
+/* A finger gets the 44px target the rest of the site gives it: Best / Random grow to it, and the All matches line gets
+ * the height without growing its text (it stays a quiet line). */
+@media (pointer: coarse) {
+  .ambience-row .btn { min-height: 44px; }
+  .ambience-all-summary { min-height: 44px; }
 }
 
 /* No rule under the label: the teal uppercase and the space above it already
