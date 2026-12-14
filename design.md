@@ -372,6 +372,10 @@ outline). `.active` inverts to a gold fill. Two sizes: full-size in the detail
 overlay, `.rank-icon-sm` (26px, scaled up to 44px on the touch breakpoint) on
 cards and pills.
 
+### Disclosure marker (PD-125)
+
+Everything that unfolds in place — Story seeds, Traversal, All matches, the adversary block, Darkheart's `<details>`, the Journey inspector's terrain line, the phone Filters button — wears one teal `▸` at the start of the line, turning 90° when open (one rule in `css/styles.css`; a new disclosure joins its two selector lists). Floating menus and popovers keep `▾`. Level by role: teal-caps section, quiet muted nested line, titled card. The label never changes on open.
+
 ### Toolbar & multiselect
 Text inputs and `<select>` share one field style (`--h-md` 40px tall,
 `--line`/`--line-strong`/`--hope` border progression for rest/hover/focus).

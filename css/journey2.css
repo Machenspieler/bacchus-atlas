@@ -867,9 +867,6 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
 .j2-insp-line::-webkit-details-marker { display: none; }
 
 .j2-insp-summary.has-more > .j2-insp-line { cursor: pointer; }
-.j2-insp-summary.has-more > .j2-insp-line:hover::after { border-color: var(--parchment); }
-.j2-insp-summary.has-more > .j2-insp-line::after { content: ""; width: 8px; height: 8px; margin-left: auto; border: solid var(--parchment-dim); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform var(--t-base) var(--ease-out); }
-.j2-insp-summary.has-more[open] > .j2-insp-line::after { transform: rotate(-135deg) translateY(-2px); }
 .j2-insp-summary:not(.has-more) > .j2-insp-line { pointer-events: none; }
 .j2-insp-summary > .j2-insp-line:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 .j2-insp-sechead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }

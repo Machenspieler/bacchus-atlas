@@ -54,6 +54,7 @@ before substantial UI work — this file assumes both.
   respect safe areas and the dynamic browser toolbar. Contract and
   checklist: [docs/product-decisions.md](../../docs/product-decisions.md)
   PD-067, [docs/manual-qa.md](../../docs/manual-qa.md) "Phone-first".
+- **One disclosure marker.** Anything that unfolds in place uses the single teal `▸` (turns 90° when open) from the "disclosure marker" block in `css/styles.css`; add the new selector to its two lists instead of drawing an arrow. Floating menus/popovers keep `▾`. See PD-125.
 - **Check the state the feature can actually be in**: empty, loading,
   populated, error, and — where the feature has them — expanded/collapsed.
   A collapsed header/section must meaningfully reduce occupied space, not

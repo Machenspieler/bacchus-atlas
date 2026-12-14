@@ -1572,11 +1572,6 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); padding: var(--s-1) 0;
 }
 .ambience-all-summary::-webkit-details-marker { display: none; }
-.ambience-all-summary::before {
-  content: "▸"; color: var(--teal-soft); font-size: var(--fs-xs);
-  transition: transform var(--t-fast) var(--ease-out);
-}
-.ambience-all[open] > .ambience-all-summary::before { transform: rotate(90deg); }
 .ambience-all-summary:hover { color: var(--parchment-dim); }
 .ambience-all-summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .ambience-list { list-style: none; margin: var(--s-1) 0 0 3px; padding: 0 0 0 var(--s-3); border-left: 1px solid var(--line-strong); }
@@ -1820,11 +1815,6 @@ ol.feature-bullets { list-style: decimal; }
   display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap;
 }
 .adversary-summary::-webkit-details-marker { display: none; }
-.adversary-summary::before {
-  content: "▸"; color: var(--teal-soft); font-size: var(--fs-xs);
-  transition: transform var(--t-fast) var(--ease-out);
-}
-.adversary-block[open] > .adversary-summary::before { transform: rotate(90deg); }
 .adversary-summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .adversary-name {
   font-family: var(--font-display); font-weight: 400;
@@ -1870,6 +1860,37 @@ ol.feature-bullets { list-style: decimal; }
   .adversary-experience-mod { margin-left: 0; }
 }
 
+/* ---------- disclosure marker ----------
+ * ONE marker for everything that unfolds in place (Atlas card, Darkheart, Journey inspector, the phone's Filters button):
+ * a teal ▸ at the start of the line that turns 90° when open. Menus and popovers that float over the page are not
+ * disclosures and keep their own ▾. A new disclosure joins these two lists; it never draws its own arrow. */
+.adversary-summary::before,
+.story-seeds-summary::before,
+.ambience-all-summary::before,
+.dh-src > summary::before,
+.dh-manual > summary::before,
+.dh-rest > summary::before,
+.dh-opt > summary::before,
+.dh-why > summary::before,
+.dh-hist > summary::before,
+.j2-insp-summary.has-more > .j2-insp-line::before,
+.filter-toggle::before {
+  content: "▸"; flex: none; color: var(--teal-soft); font-size: var(--fs-xs); line-height: 1;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.adversary-block[open] > .adversary-summary::before,
+.story-seeds[open] > .story-seeds-summary::before,
+.ambience-all[open] > .ambience-all-summary::before,
+.dh-src[open] > summary::before,
+.dh-manual[open] > summary::before,
+.dh-rest[open] > summary::before,
+.dh-opt[open] > summary::before,
+.dh-why[open] > summary::before,
+.dh-hist[open] > summary::before,
+.j2-insp-summary.has-more[open] > .j2-insp-line::before,
+.filter-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+.filter-toggle::before { margin-right: var(--s-2); }
+
 /* ---------- story seeds ---------- */
 .story-seeds { margin-top: var(--s-7); }
 .story-seeds-summary {
@@ -1877,11 +1898,6 @@ ol.feature-bullets { list-style: decimal; }
   display: flex; align-items: center; gap: var(--s-2);
 }
 .story-seeds-summary::-webkit-details-marker { display: none; }
-.story-seeds-summary::before {
-  content: "▸"; color: var(--teal-soft); font-size: var(--fs-xs);
-  transition: transform var(--t-fast) var(--ease-out);
-}
-.story-seeds[open] > .story-seeds-summary::before { transform: rotate(90deg); }
 .story-seeds-summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .story-seeds-body { margin-top: var(--s-4); }
 .story-seed + .story-seed { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line-faint); }

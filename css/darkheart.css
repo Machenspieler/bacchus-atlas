@@ -502,12 +502,10 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-chip-btn.is-on { border-color: var(--hope-border); background: var(--hope-selected-bg); color: var(--hope-soft); }
 .dh-chip-btn:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 
-/* disclosure summaries: one chevron for every <details> on the page (display:flex on a summary removes the native marker) */
+/* disclosure summaries: the marker itself (one ▸ for the whole site) is in styles.css; display:flex on a summary removes the native one */
 .dh-src > summary, .dh-manual > summary, .dh-rest > summary, .dh-opt > summary, .dh-why > summary, .dh-hist > summary { list-style: none; display: flex; align-items: center; gap: var(--s-2); }
 .dh-opt > summary { flex-wrap: wrap; align-items: baseline; column-gap: var(--s-3); }
 .dh-src > summary::-webkit-details-marker, .dh-rest > summary::-webkit-details-marker, .dh-manual > summary::-webkit-details-marker, .dh-opt > summary::-webkit-details-marker, .dh-why > summary::-webkit-details-marker, .dh-hist > summary::-webkit-details-marker { display: none; }
-.dh-src > summary::before, .dh-rest > summary::before, .dh-manual > summary::before, .dh-opt > summary::before, .dh-why > summary::before, .dh-hist > summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent currentColor; opacity: 0.8; align-self: center; }
-details[open] > summary::before { transform: rotate(90deg); }
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px) {
