@@ -43,7 +43,7 @@ let darkheartRaw = null;   // the stored text of dhcodex_darkheart this tab last
  * left in storage by a build that wrote the bare string. */
 function storedLang() {
   return SafeStorage.loadStoredJson(lsStorage, LS_KEYS.lang, {
-    fallback: () => 'ru',
+    fallback: () => LangDetect.detect(LangDetect.browserLanguages()),   // nothing chosen yet: follow the browser, but never save it (PD-130)
     parse: raw => {
       try { return normalizeLang(JSON.parse(raw)); }
       catch { return normalizeLang(raw); }

@@ -18,6 +18,7 @@ build's asset-versioning pass:
 ```
 js/safe-storage.js      — localStorage read/write boundary
 js/motion-pref.js       — the device-wide "Static effects" preference (dhcodex_motion)
+js/lang-detect.js       — the language before the first RU / EN choice: follows the browser, never stored (PD-130)
 js/data-version.js      — versionedDataUrl() for data/*.json fetches
 js/route-utils.js       — location.hash parsing/building
 js/list-utils.js        — Lists name validation

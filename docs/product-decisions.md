@@ -2195,3 +2195,13 @@ Decided 2026-12-14 (owner: "make the biome filter hint in the search", after the
 **Not done.** No hint for a type, tier or source; the search itself is unchanged (it still finds what the text mentions); Prep, whose pickers already match biome labels, gets no hint.
 
 Where: `js/search-index.js` (`BIOME_WORDS`, `biomeHintsFor`), `js/app.js` (`biomeHintIds`, `biomeHintButtonsHtml`, `applyBiomeHint`, `renderGrid`), `data/i18n.json` (`biome_hint`, `biome_hint_aria`), `tests/search-index.test.js`.
+
+## PD-130: The first language follows the browser
+
+**Decision (owner request, 2026-12-14).** A reader who has never pressed RU / EN sees the first of the browser's preferred languages (`navigator.languages`) that the site has — Russian or English — and English when the list holds neither (a German or Polish browser gets English; the site used to open in Russian for everyone). Pure rule in `js/lang-detect.js` (`LangDetect.detect`, region and case ignored, the reader's own order wins: `["de", "ru", "en"]` → Russian), used only as the fallback of `storedLang()` in `js/app.js`.
+
+**Never stored.** The detected language is shown, not saved: only the switch writes `dhcodex_lang`, so a reader who changes the browser's language is followed until they choose, and a corrupt stored value falls back to detection too. The shared player map's rule (PD-052: the GM's language is the default for a reader who has not chosen) is unchanged and still outranks detection, because `hasStoredLang()` stays false until a real choice.
+
+**Not done.** No Ukrainian / Belarusian → Russian mapping (those readers get English unless Russian is also in their list), no third language, no in-page "switch language?" banner.
+
+Tests: `tests/lang-detect.test.js`.
