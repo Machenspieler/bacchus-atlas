@@ -12,6 +12,8 @@ const LS_KEYS = {
   storageNoticeDismissed: 'dhcodex_storage_notice_dismissed',
   prep: 'dhcodex_session_prep',
   prepSessionHintSeen: 'dhcodex_session_prep_hint_seen',
+  navHintSeen: 'dhcodex_nav_hint_seen',
+  tierHintSeen: 'dhcodex_tier_hint_seen',
   battlePointsPcs: 'dhcodex_battle_points_pcs',
   soundboard: 'dhcodex_soundboard',
   prepItemView: 'dhcodex_prep_item_view',
@@ -1900,6 +1902,34 @@ function brandLogoSrc() {
   return (link && link.getAttribute('href')) || 'img/brand-logo.png';
 }
 
+/* One-time section legend for a phone (<= 800px), where the five ribbons are icons only. Written as seen BEFORE it is shown: if the
+ * flag cannot be saved the hint is skipped rather than repeated. Not on Prep (it has its own one-time hint) or the player page. */
+const NAV_HINT_QUERY = '(max-width: 800px)';
+let navHintEl = null;   // alive until dismissed; renderHeader() rebuilds #header, so the same node is re-attached
+function maybeShowNavHint(header, current) {
+  if (!navHintEl) {
+    if (navHintEl === false) return;   // already shown and dismissed in this page load
+    if (state.route.name === 'playermap' || current === 'prep') return;
+    if (!window.matchMedia || !window.matchMedia(NAV_HINT_QUERY).matches) return;
+    if (SafeStorage.readRawFlag(lsStorage, LS_KEYS.navHintSeen) === '1') return;
+    if (!SafeStorage.writeRaw(lsStorage, LS_KEYS.navHintSeen, '1').ok) return;
+    const el = document.createElement('div');
+    el.className = 'nav-hint';
+    el.setAttribute('role', 'status');
+    el.innerHTML = `<p class="nav-hint-text">${t('nav_hint')}</p>
+      <ul class="nav-hint-list">${RIBBONS.map(r => `<li>${r.icon()}<span>${t(r.label)}</span></li>`).join('')}</ul>
+      <button type="button" class="btn-ghost nav-hint-close">${t('nav_hint_ok')}</button>`;
+    const close = () => { document.removeEventListener('keydown', onKey, true); el.remove(); navHintEl = false; };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey, true);
+    el.querySelector('.nav-hint-close').addEventListener('click', close);
+    el.addEventListener('nav-hint-close', close);
+    navHintEl = el;
+  }
+  header.appendChild(navHintEl);
+  header.querySelectorAll('.ribbon').forEach(b => b.addEventListener('click', () => navHintEl && navHintEl.dispatchEvent(new Event('nav-hint-close')), { once: true }));
+}
+
 function renderHeader() {
   const el = document.getElementById('header');
   /* Named routes, not "anything but the catalog" — with a third section that
@@ -1934,6 +1964,7 @@ function renderHeader() {
   bindLangSwitch(el);
   if (!playerPage) SoundboardUI.sync();
   if (!playerPage) playRibbonCascade(el.querySelector('.header-nav'));
+  maybeShowNavHint(el, current);
   (playerPage ? [] : RIBBONS).forEach(r => {
     const btn = document.getElementById(`btn-${r.id}`);
     btn.addEventListener('click', () => {
@@ -5477,8 +5508,8 @@ function centralHeadHtml({ titleId, icon, title, countHtml, metaHtml = '', clear
     </div>`;
 }
 
-function centralEmptyHtml(key) {
-  return `<p class="prep-empty">${escapeHtml(t(key))}</p>`;
+function centralEmptyHtml(key, hintKey) {
+  return `<p class="prep-empty">${escapeHtml(t(key))}</p>${hintKey ? `<p class="prep-empty-hint">${escapeHtml(t(hintKey))}</p>` : ''}`;
 }
 
 function centralEnvCardHtml(env) {
@@ -5501,7 +5532,7 @@ function centralEnvCardHtml(env) {
  * the GM's own (manually reorderable) order, never re-sorted. The "All
  * Environments" picker keeps its Tier-then-name sort (prepFilteredEnvs()). */
 function centralEnvListHtml(prep) {
-  if (!prep.environmentIds.length) return centralEmptyHtml('prep_no_environments');
+  if (!prep.environmentIds.length) return centralEmptyHtml('prep_no_environments', 'prep_no_environments_hint');
   const envs = prep.environmentIds.map(id => allEnvs().find(e => e.id === id)).filter(Boolean);
   return `<ul class="prep-sel-list prep-sel-grid prep-sel-grid--env">${envs.map(centralEnvCardHtml).join('')}</ul>`;
 }
@@ -7524,6 +7555,35 @@ function mountAmbience(host, env) {
   }).catch(err => { console.error('ambience:', err); });
 }
 
+/* One-time hint at the first card a mouse reader opens: the 1-4 dots read as a rank badge, not as a switch. A touch screen already has the
+ * visible "Read as tier" caption (PD-080 amendment), so it never gets this. Flag is written before showing; unsaveable = skipped. */
+const TIER_HINT_MS = 8000;
+function maybeShowTierHint(overlay) {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 641px)').matches) return;
+  const pills = overlay.querySelector('#detail-tier-pills');
+  const header = overlay.querySelector('.modal-header');
+  if (!pills || !header || overlay.classList.contains('is-rebuild')) return;
+  if (SafeStorage.readRawFlag(lsStorage, LS_KEYS.tierHintSeen) === '1') return;
+  if (!SafeStorage.writeRaw(lsStorage, LS_KEYS.tierHintSeen, '1').ok) return;
+  const el = document.createElement('div');
+  el.className = 'tier-hint';
+  el.setAttribute('role', 'status');
+  el.textContent = t('tier_hint');
+  const hr = header.getBoundingClientRect(), pr = pills.getBoundingClientRect();
+  el.style.left = `${Math.max(0, pr.left - hr.left)}px`;
+  header.appendChild(el);
+  let timer = 0;
+  const close = () => {
+    clearTimeout(timer);
+    document.removeEventListener('pointerdown', close, true);
+    document.removeEventListener('keydown', close, true);
+    el.remove();
+  };
+  document.addEventListener('pointerdown', close, true);
+  document.addEventListener('keydown', close, true);
+  timer = setTimeout(close, TIER_HINT_MS);
+}
+
 function openDetailOverlay(envId, carry = null) {
   const env = allEnvs().find(e => e.id === envId);
   if (!env) return;
@@ -7939,6 +7999,7 @@ function openDetailOverlay(envId, carry = null) {
     replaceEnv(btn.dataset.regionEnv);
   }));
 
+  maybeShowTierHint(overlay);
   overlay.querySelector('#detail-add-to-list').addEventListener('click', () => openAddToListPopup(env.id));
   overlay.querySelectorAll('[data-env-prep-toggle]').forEach(btn => btn.addEventListener('click', () => handleEnvPrepToggleClick(btn)));
 }

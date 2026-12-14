@@ -4404,3 +4404,30 @@ body.is-prep-dragging .tooltip { display: none !important; }
   :root { --rb-w: 32px; }
   .header-actions { gap: var(--s-1); }
 }
+
+/* One-time phone legend for the icon-only ribbons (maybeShowNavHint): hangs under the header, like .sp-session-hint. */
+.nav-hint {
+  position: absolute; top: calc(100% + var(--s-1)); left: var(--s-3); right: var(--s-3); z-index: 40;
+  padding: var(--s-3); background: var(--ink-raised); border: 1px solid var(--hope); border-radius: var(--r-sm);
+  box-shadow: var(--e-3); color: var(--parchment);
+  font-size: var(--fs-sm); line-height: var(--lh-sm);
+  animation: sp-session-hint-in var(--t-base) var(--ease-out);
+}
+.nav-hint-text { margin: 0 0 var(--s-2); }
+.nav-hint-list { list-style: none; margin: 0 0 var(--s-3); padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.nav-hint-list li { display: flex; align-items: center; gap: var(--s-2); }
+.nav-hint-list svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
+.nav-hint-close { min-height: 44px; width: 100%; }
+@media (min-width: 801px) { .nav-hint { display: none; } }
+
+/* Empty Prep: one quiet line of purpose under "nothing selected". */
+.prep-empty-hint { margin: var(--s-1) 0 0; color: var(--parchment-dim); font-size: var(--fs-xs); line-height: var(--lh-xs); }
+/* One-time pointer hint under the card's tier dots (maybeShowTierHint), same surface as .sp-session-hint. */
+.tier-hint {
+  position: absolute; top: 100%; margin-top: var(--s-1); z-index: 40;
+  width: max-content; max-width: min(280px, 100%); padding: var(--s-1) var(--s-2);
+  background: var(--ink-raised); border: 1px solid var(--hope); border-radius: var(--r-sm);
+  box-shadow: var(--e-3); color: var(--parchment);
+  font-size: var(--fs-xs); line-height: var(--lh-xs); pointer-events: none;
+  animation: sp-session-hint-in var(--t-base) var(--ease-out);
+}

@@ -2171,3 +2171,15 @@ Accepted limits: a homonym still matches («строительные леса» 
 Still out of scope: typo tolerance, a "did you mean", showing why a card matched, a filter chip when the query is a biome or type name, searching item descriptions.
 
 Where: `js/search-index.js` (the core: `normalizeText`, `prepareQuery`, `scoreRecord`, `rankByScore`; the catalogue: `buildEnvironmentSearchRecord`, `prepareSearchQuery`, `score`), `js/prep-utils.js` (`NAME_META_POINTS`, `rankBySearch`, `rankItemsBySearch`, the three `build*SearchIndex` / `filter*ByToolbar`), `js/app.js` (`envMatchesFilters`, `sortedFilteredEnvs`, `prepFilteredEnvs`, `prepFilteredAdversaries`, `advPickerListHtml`, `prepFilteredItems`, the catalogue field's Escape), `data/i18n.json` (`search_placeholder`), `tests/search-index.test.js` and `tests/prep-utils.test.js` (unit rules plus reference queries on the shipped data: «лес», «волк», «тёмный лес», «таверна», "ice", a name typed without its colon).
+
+## PD-128: First-visit hints are few, local and one-time
+
+**Context.** Question: does a first-time reader need hints? A walk-through with an empty `localStorage`, on a 1024 px desktop and a 375 px phone, showed that most surfaces already explain themselves (clickable dice look like buttons, Lists / Journey / Darkheart have teaching empty states). Three gaps remained.
+
+**Decision.** No tour, no welcome dialog, no spotlight overlay. Three small additions, each tied to the place it explains:
+
+1. **Phone section legend.** On <= 800 px the five ribbons are icons only. The first load of a section other than Prep (which has its own hint) hangs a short legend under the header (icon + name of each section, a "Got it" button, Escape or a press on any ribbon closes it). `maybeShowNavHint()`, key `dhcodex_nav_hint_seen`.
+2. **Empty Prep says what it is for.** One quiet line under "No environments selected" (`prep_no_environments_hint`). Not stored: it disappears when something is chosen.
+3. **Tier switch hint.** The 1-4 dots in a card read as a rank badge. The first card a mouse reader opens (fine pointer, > 640 px) shows one line under the dots for 8 s or until a press / key. `maybeShowTierHint()`, key `dhcodex_tier_hint_seen`. Touch already has the visible "Read as tier" caption.
+
+**Rules for any further one-time hint.** The flag is written before the hint is shown, through `SafeStorage.writeRaw`; if it cannot be saved the hint is skipped (never repeated every visit, never a storage-failure banner for a hint). Never on the player page (`#/map/<link>`, no storage). A hint is a popover anchored to its control, never a modal, and never takes focus. "Once" means once per browser, not per person; that is accepted.
