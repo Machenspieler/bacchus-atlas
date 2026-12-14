@@ -7908,6 +7908,114 @@
    ]
   },
   {
+   "id": "whtz44p9oII",
+   "ch": "g",
+   "title": "Panicking Crowd",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "tense"
+   ]
+  },
+  {
+   "id": "UNibrdgIVSw",
+   "ch": "g",
+   "title": "Angry Crowd",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "tense",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "UYGc79SRjWg",
+   "ch": "g",
+   "title": "Raided Village",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "village",
+    "fire",
+    "tense",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "5maXAc1uWG8",
+   "ch": "g",
+   "title": "Collapsing City",
+   "min": 175,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "fire",
+    "tense"
+   ]
+  },
+  {
+   "id": "2ya2drfb4rA",
+   "ch": "g",
+   "title": "Building on Fire",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "fire",
+    "tense"
+   ]
+  },
+  {
+   "id": "41ID91zup7E",
+   "ch": "g",
+   "title": "Ruined Town",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "ruins",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "Qhi0hp-gcxI",
+   "ch": "g",
+   "title": "Plague",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "town",
+    "dread",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "ZniSzJxwPXw",
+   "ch": "g",
+   "title": "Darkwood Village",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "village",
+    "darkwood",
+    "ritual",
+    "eerie"
+   ]
+  },
+  {
+   "id": "FvgV3G-EnnQ",
+   "ch": "g",
+   "title": "Evening in the City",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "intrigue",
+    "tense"
+   ]
+  },
+  {
    "id": "aaktyV_zdwg",
    "ch": "s",
    "title": "Avernus — 1st Circle of Hell",
@@ -10386,7 +10494,8 @@
    "tense"
   ],
   "practice-makes-perfect": [
-   "mountain",
+   "town",
+   "village",
    "tense"
   ],
   "tormented-ancient-crypt": [
@@ -10593,7 +10702,8 @@
   "ghost-town": [
    "town",
    "haunted",
-   "eerie"
+   "eerie",
+   "ruins"
   ],
   "no-face-saloon": [
    "tavern",
@@ -12954,11 +13064,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "5maXAc1uWG8",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "UiqK1lsOvPA",
    "ch": "g",
    "reason": "out of scope"
@@ -13924,16 +14029,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "whtz44p9oII",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "2ya2drfb4rA",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "5X-cnwVZqAA",
    "ch": "g",
    "reason": "out of scope"
@@ -13965,11 +14060,6 @@
   },
   {
    "id": "5BRD6wBRW0Y",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "Qhi0hp-gcxI",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -14144,11 +14234,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "41ID91zup7E",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "Ci0XbtlNMys",
    "ch": "g",
    "reason": "out of scope"
@@ -14194,11 +14279,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "UNibrdgIVSw",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
    "id": "0YvfKLYsqCU",
    "ch": "g",
    "reason": "out of scope"
@@ -14215,11 +14295,6 @@
   },
   {
    "id": "9jCTWTRGaAE",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "FvgV3G-EnnQ",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -14310,11 +14385,6 @@
   },
   {
    "id": "AeyuFHjRgGA",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "UYGc79SRjWg",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -14455,11 +14525,6 @@
   },
   {
    "id": "RG1ydqEEa0c",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "ZniSzJxwPXw",
    "ch": "g",
    "reason": "out of scope"
   },

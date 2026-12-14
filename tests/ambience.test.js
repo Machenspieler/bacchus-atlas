@@ -163,7 +163,11 @@ test('the nature channel lists only nature soundscapes; its horror is opt-in by 
   const g = data.tracks.filter(t => t.ch === 'g');
   assert.ok(g.length >= 100);
   assert.ok(g.every(t => t.kind === 'ambience' && t.min >= 30), 'hour-long ambience only');
-  assert.ok(g.every(t => !['tavern', 'town', 'city', 'market', 'village', 'festival', 'library', 'intrigue'].includes(t.tags[0])), 'no settlements');
+  // settlements only from its "settlement in trouble" scenes (panic, riot, raid, plague, ruin): never a calm one
+  const settlement = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'library', 'intrigue'];
+  const troubled = g.filter(t => settlement.includes(t.tags[0]));
+  assert.deepEqual(troubled.map(t => t.title).sort(), ['Angry Crowd', 'Collapsing City', 'Darkwood Village', 'Evening in the City', 'Panicking Crowd', 'Plague', 'Raided Village', 'Ruined Town']);
+  assert.ok(troubled.every(t => !t.tags.includes('peaceful') && t.tags.some(x => ['tense', 'sorrowful', 'dread', 'eerie'].includes(x))), 'no settlements');
   assert.ok(data.skipped.some(s => s.ch === 'g' && s.reason === 'out of scope'));
   const hell = g.filter(t => t.tags.includes('infernal'));
   assert.ok(hell.length >= 9 && hell.every(t => Ambience.isHorror(t, data)), 'the hell series is horror');
@@ -413,4 +417,21 @@ test('fire is a place: a fire opens on a fire, and no forest that is not burning
   ['root-rush-rescue', 'blade-root-sanctum', 'war-of-the-woods', 'hunter-or-hunted'].forEach(id => {
     assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => t.tags.includes('fire')), id);
   });
+});
+
+test('a settlement in trouble opens on a settlement in trouble, never on a calm village (Ghelfi, PD-124)', () => {
+  const best = id => Ambience.best(data, envs.find(e => e.id === id));
+  assert.match(best('practice-makes-perfect').title, /Panic/, 'a wyvern hunting in a village: panic, not a misty mountain');
+  assert.equal(best('occupied-town').title, 'Angry Crowd');
+  assert.equal(best('raging-fire').title, 'Building on Fire');
+  assert.equal(best('ghost-town').title, 'Ruined Town');
+  assert.equal(best('burnin-settlement').title, 'Village Fire');
+  ['bandit-attack', 'occupied-town', 'high-noon', 'practice-makes-perfect', 'burnin-settlement'].forEach(id => {
+    const list = Ambience.candidates(data, envs.find(e => e.id === id));
+    assert.ok(!list.some(t => t.tags.includes('peaceful')), id);
+    assert.ok(list.slice(0, 3).every(t => t.tags.some(x => ['town', 'village', 'fire'].includes(x))), id + ': ' + list.map(t => t.title).join(' | '));
+  });
+  // a raid's fire and tension never top a plague village or a lost one
+  assert.notEqual(best('blighted-village').title, 'Raided Village');
+  assert.notEqual(best('lost-village').title, 'Raided Village');
 });
