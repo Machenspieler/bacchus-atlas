@@ -1710,6 +1710,15 @@ function syncDetailMorphed(prevEnv) {
   const closing = !!prevEnv && !nextEnv;
   const returnTo = closing ? morphOpenedFrom : null;
   if (closing || opening) morphOpenedFrom = null;
+  /* Where the card cannot morph (the Journey map, PD-122) it still does not just
+   * vanish: it fades out (the overlay's is-closing exit, opacity/transform only, no
+   * page snapshot), and only then comes off the screen. The address has already
+   * moved on, so a reopen, Back or Escape during the fade lands in syncDetail(),
+   * which takes the fading card down at once; the late callback is then a no-op. */
+  if (closing && motionAllowed() && !MORPH_ROUTES.includes(state.route.name)) {
+    const overlay = document.getElementById('detail-modal')?.closest('.modal-overlay');
+    if (overlay && !overlay.classList.contains('is-closing')) { closeOverlayAnimated(overlay, syncDetail); return; }
+  }
   if (!(opening || closing) || !morphAllowed() || !MORPH_ROUTES.includes(state.route.name)) { syncDetail(); return; }
 
   let from = null;
@@ -1754,7 +1763,10 @@ function applyDetailRoute() {
   // language's text. Rebuilding is the only way to change it, since the card is
   // written out in one piece.
   const stale = openDetailId !== null && openDetailLang !== state.lang;
-  if (wanted === openDetailId && !stale) return;
+  // A card still fading out (Journey, PD-122) is on its way off the screen: the
+  // same card asked for again is opened afresh rather than left half-gone.
+  const fading = openDetailId !== null && !!document.querySelector('.modal-overlay.is-closing #detail-modal');
+  if (wanted === openDetailId && !stale && !fading) return;
   /* Rebuilt for the language alone, the card should come back the way the
    * reader left it rather than as a freshly opened one. */
   const carry = stale && wanted === openDetailId ? detailViewState() : null;

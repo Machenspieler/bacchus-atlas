@@ -2052,7 +2052,7 @@ Amends PD-117 (which wrote it for the catalogue only). The control the reader pr
 
 1. **Environment cards** from the catalogue and a list (`catalog`, `list`), the Session Prep (picker row or selected tile, `prep`) and the Darkheart scene's "Open environment" link (`darkheart`). On close the card folds into the environment's own tile when it is on screen (a catalogue card, or its selected tile on the Prep), else into the control it came from.
 2. **Item cards** opened from the Prep (icon, row, selected tile) or from an item button inside a card's text: the same morph, for the reader's own dismissal (×, backdrop, Escape); the craft chain and a restack stay plain.
-3. **Not on the Journey map** (`journey`, and the player map): its WebGL canvases make a full-page snapshot the one place the cost is not negligible; a card opened there opens as before. Revisit only with a measurement.
+3. **Not on the Journey map** (`journey`, and the player map): its WebGL canvases make a full-page snapshot the one place the cost is not negligible; a card opened there opens as before (the plain `modal-in` entrance). Revisit only with a measurement. Amended 2026-12-14 (owner request): there a dismissed card no longer vanishes but **fades out** with the overlay's own `is-closing` exit (`closeOverlayAnimated()` from `syncDetailMorphed()`, opacity/transform only, no View Transitions snapshot) and is taken down when it ends; under reduced motion / "Static effects" it closes at once. A reopen, Back or Escape during the fade takes the fading card down immediately.
 
 ## PD-123: A standing light over the catalogue's tier buttons — tried, removed
 
