@@ -82,8 +82,8 @@ test('pickRandom avoids the last pick when it can and handles tiny lists', () =>
 });
 
 test('links point to YouTube watch pages only', () => {
-  assert.equal(Ambience.youtubeUrl({ id: 'dQw4w9WgXcQ' }), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1s');
-  data.tracks.forEach(t => assert.match(Ambience.youtubeUrl(t), /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&t=1s$/));
+  assert.equal(Ambience.youtubeUrl({ id: 'dQw4w9WgXcQ' }), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=0s');
+  data.tracks.forEach(t => assert.match(Ambience.youtubeUrl(t), /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&t=0s$/));
 });
 
 test('the card opens links in a new tab without a player or embed', () => {

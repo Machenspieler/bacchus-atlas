@@ -152,10 +152,9 @@
     return t('ambience_minutes').replace('{n}', String(min));
   }
 
-  /** Always from the top: an explicit start time overrides YouTube's "resume where you left off". 1s, not 0 —
-   *  a zero start can be read as "no start time" and the saved position wins (PD-124). */
+  /** Always from the top: an explicit start time overrides YouTube's "resume where you left off" (PD-124). */
   function youtubeUrl(track) {
-    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(track.id) + '&t=1s';
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(track.id) + '&t=0s';
   }
 
   return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
