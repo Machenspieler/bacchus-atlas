@@ -254,6 +254,14 @@ test('camera maths: round trip, cursor-anchored zoom, clamping, fit, grid agreem
   }
 });
 
+test('revealShift: the smallest move that shows a span inside the free band, centred when it cannot fit', () => {
+  assert.equal(Geo.revealShift(100, 200, 0, 400), 0);                 // already inside: no move
+  assert.equal(Geo.revealShift(350, 500, 0, 400), -100);              // under the sheet: up just enough
+  assert.equal(Geo.revealShift(-50, 100, 0, 400), 50);                // off the top: down just enough
+  assert.equal(Geo.revealShift(-100, 600, 0, 400), -50);              // longer than the band: centred in it
+  assert.equal(Geo.revealShift(100, 200, 0, 0), 0);                   // no band: nothing
+});
+
 test('centered glyph: the standard position at natural size, even where a sanctuary icon leaves no clear box', () => {
   const prot = Geo.protectionRects(template, anchorsDoc).filter(p => p.kind !== 'built-in-label');
   const glyph = { w: 24.2, h: 28.6, dots: 4 };            // tropical / forest at the view's glyph scale, worst-case dots

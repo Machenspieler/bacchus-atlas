@@ -422,6 +422,19 @@
   }
 
   /**
+   * How far (screen px, along one axis) to move the view so the span [lo, hi] is seen whole inside the free band [bandLo, bandHi]:
+   * 0 when it already is, the smallest shift that brings it in when it fits, and when it is longer than the band the shift that
+   * centres it there. Positive moves the content down / right (the camera's tx / ty grow).
+   */
+  function revealShift(lo, hi, bandLo, bandHi) {
+    if (!(hi >= lo) || !(bandHi > bandLo)) return 0;
+    if (hi - lo > bandHi - bandLo) return (bandLo + bandHi) / 2 - (lo + hi) / 2;
+    if (lo < bandLo) return bandLo - lo;
+    if (hi > bandHi) return bandHi - hi;
+    return 0;
+  }
+
+  /**
    * Bounds the camera to the map. Per axis, inside the free area (the viewport minus `inset.left` / `inset.right` px that overlays cover):
    * a map smaller than the area (plus `margin` px of slack on each side) is centred, a larger one may not leave more than `margin` px of
    * empty space beside its edges — so zooming out never strands the map in a corner of an empty viewport.
@@ -749,5 +762,6 @@
     ZOOM_STEPS: ZOOM_STEPS,
     stepZoom: stepZoom,
     clampCamera: clampCamera,
+    revealShift: revealShift,
   };
 });

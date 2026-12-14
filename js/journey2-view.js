@@ -284,6 +284,7 @@
     let routeDrawn = { line: '', mark: '' };
     let printSafety = null;                                 // O-01: the one print-only instruction line (see mountPrintSafety)
     let routeDetails = false;                               // the selected route's details popover is open (a click on its bubble; transient)
+    let routeSheetOpen = false;                             // the details panel was showing at the last render (the phone lifts the route above it on open)
     let routeBubbleSpecs = [];                              // [{ s, x, y }] world anchor of each drawn route's bubble (rebuilt by every paint)                                    // signature of what the route layers currently show (a re-render with the same state must not restart the draw-in)
     let routePinDrag = null;                                // transient (PD-031 / PD-045): { which: 'start'|'end', pointerId, from } — the A or B pin being dragged; never stored
     let partyDraft = null;                                  // transient (PD-045): { cell, placing, pointerId, from } — the party marker being placed (following the cursor) or dragged; never stored
@@ -3380,6 +3381,40 @@
       renderRoutePanel();
       positionRouteBubbles();
       ui.root.setAttribute('data-route-panel', ui.route.hidden ? '' : 'open');   // the phone's docked summary and the details sheet are one surface in two states: CSS hides the summary while the details show
+      const sheetOpen = !ui.route.hidden;
+      if (sheetOpen !== routeSheetOpen) {
+        routeSheetOpen = sheetOpen;
+        if (cameraReady && phoneSheets()) { if (sheetOpen) revealRouteAboveSheet(); else settleCamera(); }
+      }
+    }
+
+    /**
+     * PD-083 amendment: on the phone the details sheet covers the lower map, and the route it describes was often entirely under it. When the drawn route (all its
+     * lines, hexes and pins) is not wholly visible above the sheet, the camera glides just enough to show it there — vertically only, never a zoom; a route taller
+     * than the free band is centred in it. A route already in view does not move. The sheet counts in the camera limit while open, so a southern route can rise too.
+     */
+    function revealRouteAboveSheet() {
+      const v = routeView();
+      if (!v || !ui.route || ui.route.hidden || !ui.viewport) return;
+      let lo = Infinity, hi = -Infinity;
+      for (const s of v.shown) for (const id of v.st.routes[s].cells) {
+        const c = Geo.parseCellId(id);
+        if (!c) continue;
+        for (const p of data.grid.cellCorners(c.q, c.r)) { const y = Geo.worldToScreen(cam, p[0], p[1])[1]; lo = Math.min(lo, y); hi = Math.max(hi, y); }
+        const y = Geo.worldToScreen(cam, ...routeCenter(id))[1]; lo = Math.min(lo, y - 18); hi = Math.max(hi, y + 18);   // the A / B pins keep their screen size
+      }
+      if (lo === Infinity) return;
+      const vr = ui.viewport.getBoundingClientRect(), m = getComputedStyle(ui.route).transform;
+      const slide = m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0;           // the sheet is still sliding in: measure where it will rest
+      const sheetTop = ui.route.getBoundingClientRect().top - slide - vr.top;
+      const dy = Geo.revealShift(lo, hi, 16, sheetTop - 24);
+      if (Math.abs(dy) >= 1) animateCameraBy(0, dy, 250);
+    }
+
+    /** The sheet closed: the camera limit is the bar again, so a view lifted above the sheet glides back inside it (otherwise the next drag would jump). */
+    function settleCamera() {
+      const c = clampedCamera(cam), dx = c.tx - cam.tx, dy = c.ty - cam.ty;
+      if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) animateCameraBy(dx, dy, 250);
     }
 
     const routeCenter = id => { const c = Geo.parseCellId(id), p = data.grid.cellCenter(c.q, c.r); return [p[0], p[1]]; };
@@ -4170,13 +4205,13 @@
     /**
      * On a phone the player page has a bottom bar and (when open) the legend panel over the lower map: the camera limit stops above the highest of them, so the very bottom
      * of the map can be dragged into view. The Fit button counts only while it floats over the lower half — it sits top right since PD-083, and counting it there let the
-     * map's bottom edge be dragged up to the top of the screen.
+     * map's bottom edge be dragged up to the top of the screen. The route details sheet counts too while it is open (PD-083 amendment).
      */
     function bottomInset() {
-      if (!playerMode || !ui.rail || !ui.viewport || getComputedStyle(ui.rail).flexDirection !== 'row') return 0;
+      if (!phoneSheets() || !ui.viewport) return 0;
       const vr = ui.viewport.getBoundingClientRect(), bottom = vr.bottom, middle = vr.top + vr.height / 2;
       let top = Infinity;
-      for (const node of [ui.rail, sideCollapsed ? null : ui.side, ui.mapbar]) {
+      for (const node of [ui.rail, sideCollapsed ? null : ui.side, ui.mapbar, ui.route]) {   // the route details sheet counts while open, so a southern route can be lifted above it
         if (!node || node.hidden) continue;
         const r = node.getBoundingClientRect();
         if (node === ui.mapbar && r.top < middle) continue;
@@ -4185,9 +4220,16 @@
       return top === Infinity ? 0 : Math.max(0, Math.round(bottom - top));
     }
 
-    function setCamera(next, keepFit) {
+    /** The player page's phone layout: a bottom bar, and the legend, menus and route details as sheets over the lower map (PD-083). */
+    function phoneSheets() { return !!(playerMode && ui.rail && getComputedStyle(ui.rail).flexDirection === 'row'); }
+
+    function clampedCamera(next) {
       const [vw, vh] = viewSize();
-      cam = Geo.clampCamera(next, vw, vh, data.template.worldSizePx[0], data.template.worldSizePx[1], 24, { left: sideInset(), right: panelInset(), bottom: bottomInset() });
+      return Geo.clampCamera(next, vw, vh, data.template.worldSizePx[0], data.template.worldSizePx[1], 24, { left: sideInset(), right: panelInset(), bottom: bottomInset() });
+    }
+
+    function setCamera(next, keepFit) {
+      cam = clampedCamera(next);
       if (!keepFit) fitMode = false;
       if (cameraReady) liveView = measureView() || liveView;
       scheduleApply();
@@ -4875,6 +4917,12 @@
         if (!playerMode || sideCollapsed || !isPhoneWidth() || !ui.side || !ui.rail) return;
         if (ui.side.contains(e.target) || ui.rail.contains(e.target)) return;
         sideCollapsed = true; applySideState(false);
+      }, true);
+      // ...and so do the route details: a press outside the sheet and the bar closes them (the press still pans the map)
+      listen(document, 'pointerdown', e => {
+        if (!routeDetails || !phoneSheets() || !ui.route || ui.route.hidden) return;
+        if (ui.route.contains(e.target) || ui.rail.contains(e.target)) return;
+        routeDetails = false; renderRoute();
       }, true);
       importInput = el('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' });
       ui.root.appendChild(importInput);

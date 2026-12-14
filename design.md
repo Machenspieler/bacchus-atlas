@@ -410,7 +410,9 @@ bottom sheets — map width minus `--j2-side-gap` each side, `--r-lg`, `--e-3`, 
 safe-area inset, plus the docked route summary while a route is drawn), height-capped by `--j2-sheet-max` (`min(60dvh, 480px, …)` so a sheet never
 reaches Fit), a header of one line with a 44px close, and a body that scrolls on its own. They share one motion (`j2-sheet-in`, 180ms, off under
 `prefers-reduced-motion`). The route summary is the route bubbles docked as one row above the bar (Fastest first); the route-planning chip is one
-row (A / B step badge, the prompt, a 44px icon-only cancel) left of Fit, which sits top right. Primary touch controls there are at least 44 x 44. Journey panels use `--font-body`, never `--font-ui`; disabled
+row (A / B step badge, the prompt, a 44px icon-only cancel) left of Fit, which sits top right. Opening the route details is the one sheet that
+moves the camera: if the route is under the sheet it glides up just enough to sit above it, and back inside the ordinary limit on close (PD-083,
+2026-12-14). Primary touch controls there are at least 44 x 44. Journey panels use `--font-body`, never `--font-ui`; disabled
 Journey controls use `--opacity-disabled`.
 
 ### Journey rail and side drawer (`.j2-rail`, `.j2-side`, `.j2-mapbar`)
