@@ -128,6 +128,10 @@
   "f": {
    "name": "Focus Soundscapes",
    "handle": "@FocusSoundscapesMusic"
+  },
+  "d": {
+   "name": "Adventurer's Music Pack",
+   "handle": "@adventurersmusicpack"
   }
  },
  "tracks": [
@@ -8016,6 +8020,18 @@
    ]
   },
   {
+   "id": "V_FimUxIhSg",
+   "ch": "g",
+   "title": "Army Marching",
+   "min": 60,
+   "kind": "ambience",
+   "tags": [
+    "heroic",
+    "tense",
+    "road"
+   ]
+  },
+  {
    "id": "aaktyV_zdwg",
    "ch": "s",
    "title": "Avernus — 1st Circle of Hell",
@@ -8708,6 +8724,28 @@
     "space",
     "market",
     "peaceful"
+   ]
+  },
+  {
+   "id": "JCGWHs1uy7o",
+   "ch": "d",
+   "title": "Onward",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "heroic"
+   ]
+  },
+  {
+   "id": "cMAALHrANz0",
+   "ch": "d",
+   "title": "Prepare for Battle",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "heroic"
    ]
   }
  ],
@@ -14515,11 +14553,6 @@
   },
   {
    "id": "CSPjCl_7hXo",
-   "ch": "g",
-   "reason": "out of scope"
-  },
-  {
-   "id": "V_FimUxIhSg",
    "ch": "g",
    "reason": "out of scope"
   },
@@ -30366,6 +30399,316 @@
   {
    "id": "IFepu0LjWh0",
    "ch": "f",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Odc0jBJ98as",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "biE2vvI8Xd0",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "2E_mAF2IYMk",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TLoyw_S8Zrk",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "3mvetGnL-kc",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "FztGn9VAxZo",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "su8xa6RxgOQ",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IaVg3v0kUvk",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gV0Y-L_pi-g",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "80434yVbGp4",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Go4TIl8gao0",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "fi2OAywA1NI",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V2qNOf4hozU",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "FLGhBlOzbkY",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "VhXLTv_eNrE",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "cn9mrEqSALY",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "SDPCdJg51xg",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7OitN0Aswz8",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PM5m3cgdD_M",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "287bTI_G0sY",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "qJzmYc3e18o",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "giFYToinM_8",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "L3LV1c-4VsY",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IeUigL6h-wM",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "zJ0MwDTkuQ4",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8ebjQx0_Otk",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fbd11lMdyR0",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gPvYT8Dy82g",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "9s-ZyewKzrs",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fhJyXSvBhrk",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Jg6H6vN322s",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "FTgEjbwWTWQ",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Rnkpun5ZPHo",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "O5ZGg9dSvk0",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ofYvTL2fzuA",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "Mjli4GqLiPo",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TyQWHthtz7M",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Sg-Lf6_dJ5M",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "yy2LIH8vAMo",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QNb3VhySM0Q",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "J9FmOAsPeLg",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "tWMdAx9-VYE",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nq_JIsh0JI4",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "__KaYO6UKRQ",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "E7s3axW3JsU",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "mA15X0-ULd0",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lkyCrdk98j4",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "7nt82bDGjC4",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eNWLtUvBB2Q",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "XGCiElEnYHM",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "9k3DAiSs3ow",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Mj9R4p7D7sg",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "zRGGgo3Z0GY",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "v6idxP5gEOo",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "-ZlePSGk_Bw",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fwW6DGYEw88",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "2nqinnSh7ZU",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qmysSMdSZCE",
+   "ch": "d",
+   "reason": "combat"
+  },
+  {
+   "id": "Mr6UXhV_G7s",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "w4g2c-FudpU",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "y9T5Al-XtgA",
+   "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "lXcGeAL9Vr4",
+   "ch": "d",
    "reason": "out of scope"
   }
  ]

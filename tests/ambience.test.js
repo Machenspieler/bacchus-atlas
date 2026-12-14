@@ -36,7 +36,8 @@ test('the validator rejects an unknown tag, a duplicate recording and a recordin
 
 test('combat music is never listed: no recording whose title says fight, battle, combat or duel', () => {
   const combat = /\b(fight|battle|combat|duel|brawl|assault|boss)\b/i;
-  assert.deepEqual(data.tracks.filter(t => combat.test(t.title)).map(t => t.title), []);
+  // "Prepare for Battle" is the tension before a fight, a category of its own on its channel, not a fight
+  assert.deepEqual(data.tracks.filter(t => combat.test(t.title.replace(/^Prepare for Battle$/, ''))).map(t => t.title), []);
   assert.ok(data.skipped.some(s => s.reason === 'combat'));
 });
 
@@ -434,4 +435,23 @@ test('a settlement in trouble opens on a settlement in trouble, never on a calm 
   // a raid's fire and tension never top a plague village or a lost one
   assert.notEqual(best('blighted-village').title, 'Raided Village');
   assert.notEqual(best('lost-village').title, 'Raided Village');
+});
+
+test('a fight scene opens on the tension before the fight, never on combat music (Adventurer\'s Music Pack, PD-124)', () => {
+  assert.equal(data.channels.d.handle, '@adventurersmusicpack');
+  assert.ok(!data.channels.d.dark);
+  const d = data.tracks.filter(t => t.ch === 'd');
+  assert.deepEqual(d.map(t => t.title).sort(), ['Onward', 'Prepare for Battle'], 'only its "Prepare for Battle" pieces');
+  assert.ok(d.every(t => t.tags[0] === 'tense' && t.tags.includes('heroic')));
+  assert.ok(data.skipped.filter(s => s.ch === 'd' && s.reason === 'combat').length >= 10, 'its battle music stays out');
+  const best = id => Ambience.best(data, envs.find(e => e.id === id));
+  ['pitched-battle', 'duel', 'epic-duel', 'surrounded', 'quickdraw', 'the-final-stretch', 'hold-the-line', 'suiting-up'].forEach(id => {
+    assert.ok(best(id).ch === 'd', id + ': ' + best(id).title);
+  });
+  assert.equal(best('obstacle-course').title, 'Army Marching');
+  // a calm place never gets them: they are tense
+  envs.forEach(env => {
+    if (!Ambience.envTags(data, env).includes('peaceful')) return;
+    assert.ok(!Ambience.candidates(data, env).some(t => t.ch === 'd'), env.id);
+  });
 });
