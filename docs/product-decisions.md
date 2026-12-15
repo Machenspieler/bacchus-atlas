@@ -2313,3 +2313,12 @@ Where: `js/app.js` (`placePrepSessionSlot`, `paintSessionControl`), `css/styles.
 ## PD-138: Wetland tint is peat brown
 
 Tropical, Wetland and Forest were three near-identical greens, so two neighbouring regions told apart only by their outline. The Wetland Biome Tint is now peat brown `#8a6a3a` (opacity unchanged, 0.28) — a bog's water — distinct from the greens, the sand Drylands and the rust Badlands. The other eleven tints are unchanged. Where: `js/journey2-biome-tint.js` (the one palette).
+
+
+## PD-139: Touch hit area of the header's language switch and sound button; Wetland tint final
+
+**Hit area.** The header's RU/EN switch and the sound button stay 28px tall (a 44px control would fill the 46px phone header). At `(pointer: coarse), (max-width: 800px)` an invisible `::after` makes each 44px tall and 4px wider on the outer side, so nothing moves; the group's `overflow: hidden` becomes `visible` and the two segments carry their own corner radii. Each language segment is 36×44px to touch (they meet in the middle). Verified in the running app: layout identical (65×28), hit points above/below/outside register on the right button.
+
+**Tests.** `tests/build.test.js` and `tests/loading-state.test.js` spawn the build scripts with `process.execPath`, not a bare `node`, so they pass wherever `node` is not on PATH (portable Node on Windows).
+
+**Wetland tint (supersedes PD-138's colour).** Peat brown `#4a2c06` at opacity 0.32 (the palette keeps its 0.24–0.32 translucency range, so the pigment is darker instead of the wash heavier): the first tries (`#8a6a3a` @ 0.28, `#6b4a24` @ 0.36, `#5a3a12` @ 0.44) read as beige/taupe next to the sand Drylands on the sepia ground or broke the range; this one is clearly a dark bog brown beside green, lilac and Drylands, and the black glyphs stay readable. Checked in the GM view, Player Preview and on the player link, including a blighted Wetland with its living shadow.

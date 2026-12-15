@@ -115,7 +115,7 @@ test('--out builds elsewhere and leaves the working tree dist/ alone; it refuses
   const out = tmp('atlas-build-');
   try {
     if (hadDist) fs.writeFileSync(sentinel, 'keep');
-    execFileSync('node', ['scripts/build.js', '--out', out], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, ['scripts/build.js', '--out', out], { cwd: ROOT, stdio: 'pipe' });
     assert.ok(fs.existsSync(path.join(out, 'index.html')));
     assert.ok(fs.existsSync(path.join(out, '.nojekyll')));
     for (const p of ['CLAUDE.md', 'README.md', 'design.md', 'docs', 'tests', 'package.json', '.gitignore', 'scripts']) assert.equal(fs.existsSync(path.join(out, p)), false, p);

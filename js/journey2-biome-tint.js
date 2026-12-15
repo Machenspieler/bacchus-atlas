@@ -23,7 +23,7 @@
   const PALETTE = Object.freeze({
     underground: Object.freeze({ color: '#6a3fb5', opacity: 0.28 }),   // muted violet / charcoal-purple
     aquatic:     Object.freeze({ color: '#1f6fd6', opacity: 0.26 }),   // cool blue
-    wetland:     Object.freeze({ color: '#8a6a3a', opacity: 0.28 }),   // peat brown, bog water (PD-138)
+    wetland:     Object.freeze({ color: '#4a2c06', opacity: 0.32 }),   // peat brown, bog water (PD-138, PD-139)
     grassland:   Object.freeze({ color: '#9ec41a', opacity: 0.28 }),   // soft yellow-green
     tropical:    Object.freeze({ color: '#06b36b', opacity: 0.26 }),   // subdued emerald
     forest:      Object.freeze({ color: '#17803a', opacity: 0.3 }),   // natural deep green

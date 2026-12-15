@@ -192,14 +192,14 @@ test('the production build contains the same generic loading shell and passes th
   // Built into a temp dir, never the working tree's dist/ (which may hold a stamped artefact).
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-build-'));
   try {
-    execFileSync('node', ['scripts/build.js', '--out', out], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, ['scripts/build.js', '--out', out], { cwd: ROOT, stdio: 'pipe' });
     const distHtml = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.equal(countOccurrences(distHtml, 'data-initial-loading="toolbar"'), 1);
     assert.equal(countOccurrences(distHtml, 'data-initial-loading="grid"'), 1);
     assert.equal(countOccurrences(distHtml, 'class="sk sk-card"'), 6);
 
     // Delegates to the real checker rather than reimplementing its rules here.
-    execFileSync('node', ['scripts/check-unlisted-build.js', '--dist', out], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, ['scripts/check-unlisted-build.js', '--dist', out], { cwd: ROOT, stdio: 'pipe' });
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }

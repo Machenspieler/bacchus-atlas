@@ -554,6 +554,21 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
  * rather than as the segment shrinking against the dark group edge. */
 .lang-switch button.active:focus-visible { outline-color: var(--hope-ink); outline-offset: -4px; }
 
+/* Touch: the header's language switch and sound button are 28px tall by design — a 44px control would fill the 46px phone
+ * header. Their hit area grows instead, without moving anything: an invisible ::after reaches 44px tall and 4px past the outer
+ * edges (the two segments meet in the middle, so each stays 36px wide). overflow stays visible so the pseudo-element is not
+ * clipped; the segments carry their own corner radii in place of the group's clip. */
+@media (pointer: coarse), (max-width: 800px) {
+  .header-utils .lang-switch { overflow: visible; }
+  .header-utils .lang-switch button { position: relative; }
+  .header-utils .lang-switch button:first-child { border-radius: calc(var(--r-sm) - 1px) 0 0 calc(var(--r-sm) - 1px); }
+  .header-utils .lang-switch button:last-child { border-radius: 0 calc(var(--r-sm) - 1px) calc(var(--r-sm) - 1px) 0; }
+  .header-utils .lang-switch button::after, .header-utils .sb-trigger::after { content: ""; position: absolute; top: 50%; height: var(--h-tap); transform: translateY(-50%); }
+  .header-utils .lang-switch button:first-child::after { left: calc(var(--s-1) * -1); right: 0; }
+  .header-utils .lang-switch button:last-child::after { right: calc(var(--s-1) * -1); left: 0; }
+  .header-utils .sb-trigger::after { left: calc(var(--s-1) * -1); right: calc(var(--s-1) * -1); }
+}
+
 /* The same control, pinned to the corner while a stat block is open — the one
  * in the header is behind the backdrop by then. Above the overlays it rides
  * over (z-index 100), below the panels that anchor to something inside a card:
