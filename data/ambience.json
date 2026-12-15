@@ -134,6 +134,38 @@
   "d": {
    "name": "Adventurer's Music Pack",
    "handle": "@adventurersmusicpack"
+  },
+  "e": {
+   "name": "CritCadence",
+   "handle": "@CritCadence"
+  },
+  "q": {
+   "name": "Ambient Grimoire",
+   "handle": "@AmbientGrimoire"
+  },
+  "v": {
+   "name": "Zinkas the Bard",
+   "handle": "@ZinkastheBard"
+  },
+  "i": {
+   "name": "Francis Bonin Music",
+   "handle": "@francisboninmusic"
+  },
+  "j": {
+   "name": "Songs of Dice and Fire",
+   "handle": "@dice-and-fire"
+  },
+  "k": {
+   "name": "The Wizard's Retreat",
+   "handle": "@TheWizardsRetreat"
+  },
+  "x": {
+   "name": "The GM's Soundtrack",
+   "handle": "@TheGmsSoundtrack"
+  },
+  "z": {
+   "name": "Traveller's Rest",
+   "handle": "@TravellerRest"
   }
  },
  "tracks": [
@@ -11813,6 +11845,182 @@
    "tags": [
     "combat",
     "heroic"
+   ]
+  },
+  {
+   "id": "fbd11lMdyR0",
+   "ch": "d",
+   "title": "Chase Music — Flight",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "action",
+    "tense"
+   ]
+  },
+  {
+   "id": "mA15X0-ULd0",
+   "ch": "d",
+   "title": "Horror Chase — Run",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "action",
+    "dread",
+    "tense"
+   ]
+  },
+  {
+   "id": "duGp1PewUjQ",
+   "ch": "t",
+   "title": "Guards Are Right Behind You — Escape & Pursuit",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "action",
+    "city",
+    "tense"
+   ]
+  },
+  {
+   "id": "8297dMX9isQ",
+   "ch": "e",
+   "title": "Run For Your Life — Tense Escape",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "action",
+    "tense"
+   ]
+  },
+  {
+   "id": "o4k-nWNiTPs",
+   "ch": "e",
+   "title": "The Thief's Wild Escape — Urban Pursuit",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "action",
+    "city",
+    "market",
+    "tense"
+   ]
+  },
+  {
+   "id": "M2R3mfWueJY",
+   "ch": "e",
+   "title": "Shadow in the Crowd — Stealth & Chase",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "action",
+    "city",
+    "intrigue",
+    "tense"
+   ]
+  },
+  {
+   "id": "uKBwtvItkZI",
+   "ch": "q",
+   "title": "Galloping Glory — Horse Race",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "action",
+    "plains",
+    "festival"
+   ]
+  },
+  {
+   "id": "HxqdzzjAM9Q",
+   "ch": "q",
+   "title": "Wild Hunt Chase — Mounted Pursuit",
+   "min": 96,
+   "kind": "music",
+   "tags": [
+    "action",
+    "road",
+    "plains"
+   ]
+  },
+  {
+   "id": "jT0EBHignX0",
+   "ch": "v",
+   "title": "Fantasy Chase Scene",
+   "min": 119,
+   "kind": "music",
+   "tags": [
+    "action",
+    "tense"
+   ]
+  },
+  {
+   "id": "Tmevc-omIhw",
+   "ch": "v",
+   "title": "Dinosaur Chase",
+   "min": 32,
+   "kind": "music",
+   "tags": [
+    "action",
+    "jungle",
+    "tense"
+   ]
+  },
+  {
+   "id": "BC-SCz07SHQ",
+   "ch": "i",
+   "title": "Last Minute Run — High Intensity Chase",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "action",
+    "tense"
+   ]
+  },
+  {
+   "id": "_8pZDPMM1VU",
+   "ch": "j",
+   "title": "Hot Pursuit",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "action",
+    "tense"
+   ]
+  },
+  {
+   "id": "NzF_uHgycVo",
+   "ch": "k",
+   "title": "Forest Chase",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "action",
+    "forest",
+    "tense"
+   ]
+  },
+  {
+   "id": "NT07oSqPeaM",
+   "ch": "x",
+   "title": "Medieval Chase",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "action",
+    "road",
+    "tense"
+   ]
+  },
+  {
+   "id": "UUzz9f8frsI",
+   "ch": "z",
+   "title": "The Chase",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "action",
+    "tense"
    ]
   }
  ],
@@ -29685,11 +29893,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "duGp1PewUjQ",
-   "ch": "t",
-   "reason": "out of scope"
-  },
-  {
    "id": "PZE72I5X3yY",
    "ch": "t",
    "reason": "out of scope"
@@ -32435,11 +32638,6 @@
    "reason": "out of scope"
   },
   {
-   "id": "fbd11lMdyR0",
-   "ch": "d",
-   "reason": "out of scope"
-  },
-  {
    "id": "9s-ZyewKzrs",
    "ch": "d",
    "reason": "out of scope"
@@ -32501,11 +32699,6 @@
   },
   {
    "id": "__KaYO6UKRQ",
-   "ch": "d",
-   "reason": "out of scope"
-  },
-  {
-   "id": "mA15X0-ULd0",
    "ch": "d",
    "reason": "out of scope"
   },

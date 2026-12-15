@@ -320,7 +320,7 @@ test('the sailing-ship channel lists only ships and harbours; its ghost ship rea
 
 test('the magic channel lists only magic and temple scenes; its battles are combat and its jungle temples stay in the jungle', () => {
   assert.equal(data.channels.t.handle, '@TavernMusicbox');
-  const t = data.tracks.filter(x => x.ch === 't' && !Ambience.isCombat(x));
+  const t = data.tracks.filter(x => x.ch === 't' && !Ambience.isCombat(x) && !Ambience.isAction(x));
   assert.ok(t.length >= 10);
   assert.ok(t.every(x => ['arcane', 'library', 'temple'].some(y => x.tags.includes(y))), t.map(x => x.title).join(' | '));
   assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'ZLj5zhjhSC8')), 'Mage Duel Battle Music');
@@ -469,7 +469,7 @@ test('a settlement in trouble opens on a settlement in trouble, never on a calm 
 test('a fight opens on combat music; the scene before it opens on the tension before the fight (Adventurer\'s Music Pack, PD-124)', () => {
   assert.equal(data.channels.d.handle, '@adventurersmusicpack');
   assert.ok(!data.channels.d.dark);
-  const d = data.tracks.filter(t => t.ch === 'd' && !Ambience.isCombat(t));
+  const d = data.tracks.filter(t => t.ch === 'd' && !Ambience.isCombat(t) && !Ambience.isAction(t));
   assert.deepEqual(d.map(t => t.title).sort(), ['Onward', 'Prepare for Battle'], 'its "Prepare for Battle" pieces');
   assert.ok(d.every(t => t.tags[0] === 'tense' && t.tags.includes('heroic')));
   assert.ok(data.tracks.filter(t => t.ch === 'd' && Ambience.isCombat(t)).length >= 5, 'and its battle music');
@@ -509,10 +509,17 @@ test('pace: a chase, a race or an escape gets fast music, never a slow, sad or f
     });
   });
   const best = id => Ambience.best(data, envs.find(e => e.id === id));
-  assert.equal(best('chase').title, 'Chase');
-  assert.equal(best('rooftop-chase').title, 'Running From Guards');
+  ['chase', 'pursued', 'mounted-escape', 'deathrace', 'asteroid-chase'].forEach(id => assert.ok(Ambience.isAction(best(id)) && !Ambience.isCombat(best(id)), id + ': ' + best(id).title));
+  // a place keeps its own: a city chase opens in a city, a dungeon swarm in the Underdark, a derby on the dinosaurs
+  assert.ok(best('rooftop-chase').tags.includes('city'));
   assert.equal(best('escape-the-swarm').title, 'Underdark Chase');
   assert.equal(best('the-dinosaur-derby').title, 'Dinosaur Race');
+  assert.equal(best('racetrack').title, 'Galloping Glory — Horse Race');
+  // eight channels were added for chase pieces only: every recording of theirs is action
+  ['e', 'q', 'v', 'i', 'j', 'k', 'x', 'z'].forEach(k => {
+    const own = data.tracks.filter(t => t.ch === k);
+    assert.ok(own.length >= 1 && own.every(t => Ambience.isAction(t) && t.min >= 30), k);
+  });
 });
 
 test('pace: running music is opt-in too; a stealthy or tense scene never opens on it (PD-134)', () => {
