@@ -2308,3 +2308,8 @@ Where: `js/app.js` (`placePrepSessionSlot`, `paintSessionControl`), `css/styles.
 **List names.** `.list-rename` (an `<input>`) shows «…» when the name does not fit; while it has focus the text is clipped so the caret and typing work normally.
 
 **Player page and the bookmark hint.** `#/map/<link>` has no bookmarks (only the brand), so the one-time bookmark hint is deliberately never shown there and its flag is not consumed; it appears once at the first catalogue visit on a phone.
+
+
+## PD-138: Wetland tint is peat brown
+
+Tropical, Wetland and Forest were three near-identical greens, so two neighbouring regions told apart only by their outline. The Wetland Biome Tint is now peat brown `#8a6a3a` (opacity unchanged, 0.28) — a bog's water — distinct from the greens, the sand Drylands and the rust Badlands. The other eleven tints are unchanged. Where: `js/journey2-biome-tint.js` (the one palette).
