@@ -2286,3 +2286,16 @@ Rules for a new import: capitalise the first word; after a colon, a comma or a s
 **Not covered:** feature names inside environments («Доска Заданий», 736 of them) still use Title Case. Many are character or rule names, so they need a separate, hand-checked pass; this decision does not touch them.
 
 Where: `data/environments.json` (`name.ru`), `data/regions.json`.
+
+
+## PD-136: Darkheart is written one way; the phone gets its own session strip
+
+**Naming.** In Russian text the place and its rules are «Тёмное Сердце» / «Тёмного Сердца» («Правило Тёмного Сердца», the page «Лес Тёмного Сердца»); the Latin "Darkheart" stays only in English text and in `source` attributions, always written "The Darkheart Forest" (never "DarkHeart"). A scene's own countdown in Russian is «отсчёт правила Тёмного Сердца», so it is never confused with the Quest Board's «Отсчёт Тёмного Сердца».
+
+**Ambience.** "Best match" shows the YouTube recording's own title (e.g. "Village") in language-aware quotes (`<q>`), so it reads as a title and not as a category.
+
+**Prep on a phone (≤ 640px).** The session control is no longer the header pill: it is a full-width, 44px-tall strip at the top of `<main>` — status dot, session name in the display face, a sub-line with the save state, chevron — that opens the same Prep Bar popover. Wider screens keep the header pill. `placePrepSessionSlot()` moves the one node on a width change.
+
+**CSS debt.** Journey and Darkheart stylesheets use the gold role tokens and `--t-*` durations instead of literals; documented exemptions in design.md are unchanged.
+
+Where: `js/app.js` (`placePrepSessionSlot`, `paintSessionControl`), `css/styles.css` (`.sp-session-*`), `data/darkheart-scenes.json`, `data/i18n.json`.

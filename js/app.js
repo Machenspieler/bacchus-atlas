@@ -7022,6 +7022,7 @@ function paintSessionControl() {
   const html =
     `<span class="sp-session-label" aria-hidden="true">${escapeHtml(t('prep_session_label'))} ·</span>` +
     `<span class="sp-session-name">${escapeHtml(name)}</span>` +
+    `<span class="sp-session-sub" data-state="${status.kind}" aria-hidden="true">${escapeHtml(status.text)}</span>` +
     `<span class="sp-session-status" data-state="${status.kind}" aria-hidden="true">${icon}</span>` +
     `<span class="sp-session-chevron" aria-hidden="true">${compact ? ICON_CHEVRON_DOWN : ICON_CHEVRON_UP}</span>`;
   if (c.paintedHtml !== html) { btn.innerHTML = html; c.paintedHtml = html; }
@@ -7118,6 +7119,25 @@ function prepChromeSetMode(next) {
   applyPrepChromeDom();
 }
 
+/** Phone width (the global phone composition, PD-080): the session control is a full-width strip at the top of the page,
+ * not a pill squeezed into the header between five ribbons — there it shrank to a bare dot (UI audit 2026-12-15). */
+const PREP_PHONE_QUERY = '(max-width: 640px)';
+
+/** Puts the session slot where the current width wants it: <main>'s first child on a phone, the header's middle
+ * otherwise. Moving the node keeps the button; focus is handed back in case the move dropped it. */
+function placePrepSessionSlot() {
+  const c = prepChromeState;
+  if (!c || !c.slotEl) return;
+  const focused = document.activeElement === c.toggleEl;
+  const phone = window.matchMedia(PREP_PHONE_QUERY).matches;
+  const main = document.getElementById('main');
+  const headerInner = document.querySelector('#header .header-inner');
+  const headerActions = headerInner && headerInner.querySelector('.header-actions');
+  if (phone && main) main.prepend(c.slotEl);
+  else if (headerInner && headerActions) headerInner.insertBefore(c.slotEl, headerActions);
+  if (focused && document.activeElement !== c.toggleEl) c.toggleEl.focus({ preventScroll: true });
+}
+
 /** Builds (once) and (re-)attaches the session control's slot into
  * #header's current .header-inner, between the brand and .header-actions.
  * Safe to call any number of times — every call after the first just moves
@@ -7148,7 +7168,11 @@ function initPrepChrome() {
     });
     prepChromeState = c;
   }
-  headerInner.insertBefore(c.slotEl, headerActions);
+  placePrepSessionSlot();
+  if (!c.phoneQuery) {
+    c.phoneQuery = window.matchMedia(PREP_PHONE_QUERY);
+    c.phoneQuery.addEventListener('change', placePrepSessionSlot);
+  }
 
   applyPrepChromeDom();
   if (fresh && PrepUtils.shouldShowSessionHint(c.mode, storedPrepSessionHintSeen())) showPrepSessionHint();
@@ -7165,6 +7189,7 @@ function destroyPrepChrome() {
   dismissPrepSessionHint();
   if (c.mode === 'expanded') prepChromeSetMode('compact');
   delete document.body.dataset.spHeaderMode;
+  if (c.phoneQuery) c.phoneQuery.removeEventListener('change', placePrepSessionSlot);
   if (c.slotEl) c.slotEl.remove();
   prepChromeState = null;
 }
@@ -7502,7 +7527,7 @@ function mountAmbience(host, env) {
       <div class="ambience-row">
         <a class="btn btn-ghost btn-sm ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs}
            data-tip="${escapeAttr(t('ambience_open_tip'))}" aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title)}">
-          <span class="ambience-btn-label">${escapeHtml(t('ambience_best'))}</span><span class="ambience-best-title">${escapeHtml(best.title)}</span>${extIconHtml()}</a>
+          <span class="ambience-btn-label">${escapeHtml(t('ambience_best'))}</span><q class="ambience-best-title">${escapeHtml(best.title)}</q>${extIconHtml()}</a>
         <button type="button" class="btn btn-ghost btn-sm ambience-random" data-tip="${escapeAttr(t('ambience_open_tip'))}">
           <span class="ambience-btn-label">${escapeHtml(t('ambience_random'))}</span></button>
       </div>

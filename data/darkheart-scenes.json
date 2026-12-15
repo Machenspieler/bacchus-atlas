@@ -582,7 +582,7 @@
           "adaptation": {
             "summary": {
               "en": "The Darkheart roll that brought the party here has already failed, so Secrets of the Dead is read at its own failure result instead of asking for a second Instinct Roll.",
-              "ru": "Бросок Darkheart, приведший отряд сюда, уже провален, поэтому «Secrets of the Dead» читается по собственному результату провала вместо второго броска Инстинкта."
+              "ru": "Бросок Тёмного Сердца, приведший отряд сюда, уже провален, поэтому «Secrets of the Dead» читается по собственному результату провала вместо второго броска Инстинкта."
             },
             "changes": [
               {
@@ -610,7 +610,7 @@
           "adaptation": {
             "summary": {
               "en": "The Darkheart roll that brought the party here has already succeeded with Hope, so Secrets of the Dead is read at its own Hope result instead of asking for a second Instinct Roll.",
-              "ru": "Бросок Darkheart, приведший отряд сюда, уже удался с Надеждой, поэтому «Secrets of the Dead» читается по собственному результату успеха с Надеждой вместо второго броска Инстинкта."
+              "ru": "Бросок Тёмного Сердца, приведший отряд сюда, уже удался с Надеждой, поэтому «Secrets of the Dead» читается по собственному результату успеха с Надеждой вместо второго броска Инстинкта."
             },
             "changes": [
               {
@@ -661,7 +661,7 @@
           "adaptation": {
             "summary": {
               "en": "The Darkheart roll that brought the party here has already succeeded with Hope, so Valley Flora is read at its own Hope result instead of asking for a Knowledge or Instinct Roll.",
-              "ru": "Бросок Darkheart, приведший отряд сюда, уже удался с Надеждой, поэтому «Valley Flora» читается по собственному результату успеха с Надеждой вместо броска Знания или Инстинкта."
+              "ru": "Бросок Тёмного Сердца, приведший отряд сюда, уже удался с Надеждой, поэтому «Valley Flora» читается по собственному результату успеха с Надеждой вместо броска Знания или Инстинкта."
             },
             "changes": [
               {
@@ -787,7 +787,7 @@
             ],
             "text": {
               "en": "The Darkheart countdown (6) is the clock; Snapping Vines is how it bites. Raise the vines' damage to severe if the Master wants the hazard to feel deadly.",
-              "ru": "Отсчёт Darkheart (6) — это часы; «Snapping Vines» — то, как они кусают. Если нужна по-настоящему смертельная опасность, поднимите урон лоз до тяжёлого."
+              "ru": "Отсчёт правила Тёмного Сердца (6) — это часы; «Snapping Vines» — то, как они кусают. Если нужна по-настоящему смертельная опасность, поднимите урон лоз до тяжёлого."
             }
           }
         }
@@ -854,7 +854,7 @@
             ],
             "text": {
               "en": "The guardians are the Master's dial: send fewer Tangle Brambles against a small or hurt party, or let the Darkheart countdown alone stand for the guard.",
-              "ru": "Стражи — рычаг Мастера: против малого или раненого отряда выпускайте меньше Тангл Брамблов или пусть стражей заменит один лишь отсчёт Darkheart."
+              "ru": "Стражи — рычаг Мастера: против малого или раненого отряда выпускайте меньше Тангл Брамблов или пусть стражей заменит один лишь отсчёт правила Тёмного Сердца."
             }
           }
         }
@@ -1054,7 +1054,7 @@
             ],
             "text": {
               "en": "The Darkheart countdown (6) is the clock; the burst and the pillars are how it bites.",
-              "ru": "Отсчёт Darkheart (6) — это часы; извержение и колонны — то, как они кусают."
+              "ru": "Отсчёт правила Тёмного Сердца (6) — это часы; извержение и колонны — то, как они кусают."
             }
           }
         }
@@ -1182,7 +1182,7 @@
             ],
             "text": {
               "en": "The source loops its countdown; here the Darkheart countdown (6) replaces it. Protective cloth still helps.",
-              "ru": "В источнике отсчёт зацикливается; здесь его заменяет отсчёт Darkheart (6). Защитная ткань по-прежнему помогает."
+              "ru": "В источнике отсчёт зацикливается; здесь его заменяет отсчёт правила Тёмного Сердца (6). Защитная ткань по-прежнему помогает."
             }
           }
         }
@@ -1290,7 +1290,7 @@
             ],
             "text": {
               "en": "The fissure keeps its own countdown (1); the Darkheart countdown (6) is the deadline for the party to get everyone out of its pull.",
-              "ru": "У трещины свой отсчёт (1); отсчёт Darkheart (6) — срок, за который отряд должен вытащить всех из её притяжения."
+              "ru": "У трещины свой отсчёт (1); отсчёт правила Тёмного Сердца (6) — срок, за который отряд должен вытащить всех из её притяжения."
             }
           }
         }
@@ -1502,7 +1502,7 @@
           "adaptation": {
             "summary": {
               "en": "The source counts the way out with its own Lost Countdown (6) and ends with the party leaving the woods; here the Darkheart countdown (3) is the obstacle and the way out leads on to the next hex.",
-              "ru": "Источник отсчитывает выход своим «Отсчётом блуждания» (6) и заканчивается выходом из леса; здесь препятствие — отсчёт Darkheart (3), а выход ведёт в следующий гекс."
+              "ru": "Источник отсчитывает выход своим «Отсчётом блуждания» (6) и заканчивается выходом из леса; здесь препятствие — отсчёт правила Тёмного Сердца (3), а выход ведёт в следующий гекс."
             },
             "changes": [
               {
@@ -1511,7 +1511,7 @@
                 "source": "Start a Lost Countdown (6)",
                 "adapted": {
                   "en": "Run the Darkheart countdown (3) instead",
-                  "ru": "Запустите вместо него отсчёт Darkheart (3)"
+                  "ru": "Запустите вместо него отсчёт правила Тёмного Сердца (3)"
                 },
                 "why": "Only the length changes; it still ticks down on a successful navigation roll and its stress for spending Hope still applies."
               },
@@ -1579,7 +1579,7 @@
           "adaptation": {
             "summary": {
               "en": "The source sets a Progress Countdown (6) for crossing a particular creature's back; here the Darkheart countdown (3) is the obstacle and the woods are simply woods.",
-              "ru": "Источник задаёт Отсчёт Прогресса (6) для пересечения спины конкретного существа; здесь препятствие — отсчёт Darkheart (3), а лес — просто лес."
+              "ru": "Источник задаёт Отсчёт Прогресса (6) для пересечения спины конкретного существа; здесь препятствие — отсчёт правила Тёмного Сердца (3), а лес — просто лес."
             },
             "changes": [
               {
@@ -1588,7 +1588,7 @@
                 "source": "complete a Progress Countdown (6)",
                 "adapted": {
                   "en": "run down the Darkheart countdown (3)",
-                  "ru": "отсчитайте отсчёт Darkheart (3)"
+                  "ru": "отсчитайте отсчёт правила Тёмного Сердца (3)"
                 },
                 "why": "Only the length changes; the party still has to complete it to pass, and a failure with Fear still brings the Stag Knight."
               },
@@ -1661,7 +1661,7 @@
           "adaptation": {
             "summary": {
               "en": "The source runs a Progress Countdown (8), a long trek; the Darkheart obstacle runs a Countdown 3, so only its length changes.",
-              "ru": "Источник ведёт Отсчёт Прогресса (8) — долгий поход; препятствие Darkheart ведёт Отсчёт 3, поэтому меняется только его длина."
+              "ru": "Источник ведёт Отсчёт Прогресса (8) — долгий поход; препятствие Тёмного Сердца ведёт Отсчёт 3, поэтому меняется только его длина."
             },
             "changes": [
               {
@@ -1728,7 +1728,7 @@
           "adaptation": {
             "summary": {
               "en": "The source runs a Progress Countdown (6) for a whole segment of a walking forest; here the Darkheart obstacle runs a Countdown 3.",
-              "ru": "Источник ведёт Отсчёт Прогресса (6) для целого участка ходячего леса; здесь препятствие Darkheart ведёт Отсчёт 3."
+              "ru": "Источник ведёт Отсчёт Прогресса (6) для целого участка ходячего леса; здесь препятствие Тёмного Сердца ведёт Отсчёт 3."
             },
             "changes": [
               {
@@ -2268,7 +2268,7 @@
           "adaptation": {
             "summary": {
               "en": "The source is a six-story tavern at the heart of a village; here it is a smaller roadhouse in the roots of an ancient tree. The Traveler’s campfire is the Darkheart outcome’s own, not the source’s: it burns in the tavern’s hearth and carries the rule’s safe rest.",
-              "ru": "Источник — шестиэтажный трактир в центре деревни; здесь это придорожная таверна поменьше в корнях древнего дерева. Костёр Путника принадлежит исходу Darkheart, а не источнику: он горит в очаге трактира и несёт правило спокойного отдыха."
+              "ru": "Источник — шестиэтажный трактир в центре деревни; здесь это придорожная таверна поменьше в корнях древнего дерева. Костёр Путника принадлежит исходу Тёмного Сердца, а не источнику: он горит в очаге трактира и несёт правило спокойного отдыха."
             },
             "changes": [
               {
@@ -2637,7 +2637,7 @@
             ],
             "text": {
               "en": "Play the hunted version: a merry chase, then a stand. The source's own countdown is yours to skip; the Darkheart rule already makes it deadly.",
-              "ru": "Играйте версию «добыча»: весёлая погоня, затем бой. Собственный отсчёт источника можно пропустить: правило Darkheart и так делает встречу смертельной."
+              "ru": "Играйте версию «добыча»: весёлая погоня, затем бой. Собственный отсчёт источника можно пропустить: правило Тёмного Сердца и так делает встречу смертельной."
             }
           }
         }

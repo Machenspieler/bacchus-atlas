@@ -223,3 +223,5 @@ Environment text, settled by the 2026-10-27 proofreading pass:
 Campaign frame: *Journey to Horizon* = «Путешествие к Горизонту» (per
 daggerheart.ru/frame/journey-to-horizon). Used as the Journey page's visible
 title (PD-056); the nav tab stays «Путешествие».
+
+- Darkheart (Forest) → «Тёмное Сердце» / «Лес Тёмного Сердца»; never leave Latin "Darkheart" in Russian text (PD-136). The `source` string stays "The Darkheart Forest".

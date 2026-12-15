@@ -211,7 +211,7 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
   display: flex; align-items: center; gap: var(--s-1); height: var(--s-9); padding: 0 var(--s-2) 0 var(--s-1);
   border: 1px solid var(--die-edge); border-radius: var(--r-sm); background: linear-gradient(90deg, var(--die-wash), transparent 70%), var(--ink-raised);
   cursor: text; transition: border-color .15s, box-shadow .15s; }
-.dh-dice .dh-die--hope { --die-edge: var(--hope-border); --die-wash: rgba(217,164,65,0.12); }
+.dh-dice .dh-die--hope { --die-edge: var(--hope-border); --die-wash: var(--hope-art-wash); }
 .dh-dice .dh-die--fear { --die-edge: rgba(140,110,210,0.50); --die-wash: rgba(110,80,190,0.16); }
 .dh-dice .dh-die:hover { border-color: var(--line-strong); }
 .dh-dice .dh-die:focus-within { border-color: var(--hope); box-shadow: 0 0 0 1px var(--hope); }

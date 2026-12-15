@@ -1574,7 +1574,7 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
 .ambience-row .ext-icon { margin-left: 0; vertical-align: 0; --ext-icon-size: var(--icon-sm); }
 .ambience-best-title {
   min-width: 0; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: var(--parchment-dim); font-weight: 400;
+  color: var(--parchment-dim); font-weight: 400; font-style: normal;
 }
 .ambience-note { margin: var(--s-2) 0 0; min-height: 1.2em; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
 .ambience-note:empty { display: none; }
@@ -2927,6 +2927,41 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   }
 }
 
+/* The save status as a second line: only the phone strip below shows it (the header pill keeps it as an icon). */
+.sp-session-sub { display: none; }
+
+/* Phone (<= 640px, js/app.js placePrepSessionSlot): the control leaves the header — five ribbons, sound and language left it
+ * 23px, a bare dot nobody could read as "the session" — and becomes a full-width strip at the top of the page, the
+ * Prep Bar's own selector in miniature: save status, the session name (display face, the strongest line), the status
+ * as a quiet second line, and a chevron. 56px tall, so it is a real touch target; the whole strip opens the Prep Bar. */
+@media (max-width: 640px) {
+  body[data-route="prep"] .brand { display: flex; }   /* the slot no longer needs the header's room (it hides the brand from 641 to 900px) */
+  .sp-session-slot { flex: none; min-width: 0; display: block; margin: var(--s-2) 0; container-type: normal; }
+  .sp-session-control {
+    width: 100%; max-width: none; min-width: 0; height: auto; min-height: var(--h-tap);
+    padding: var(--s-2) var(--s-3);
+    display: grid; grid-template-columns: var(--icon-md) minmax(0, 1fr) var(--icon-md); align-items: center; column-gap: var(--s-3); row-gap: 2px;
+    grid-template-areas: "status name chev" "status sub chev";
+    text-align: left; border-radius: var(--r-md); border-color: var(--line); color: var(--parchment);
+  }
+  .sp-session-control[aria-expanded="true"] { border-color: var(--hope-border-soft); }
+  .sp-session-label { display: none; }
+  .sp-session-name {
+    grid-area: name; max-width: none;
+    font-family: var(--font-display); font-size: var(--fs-md); line-height: var(--lh-md); letter-spacing: var(--tracking-display);
+  }
+  .sp-session-sub {
+    grid-area: sub; display: block; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--muted);
+  }
+  .sp-session-sub[data-state="error"] { color: var(--fear-soft); }
+  .sp-session-status { grid-area: status; width: var(--icon-md); height: var(--icon-md); }
+  .sp-session-status svg { width: var(--icon-md); height: var(--icon-md); }
+  .sp-session-chevron { grid-area: chev; }
+  .sp-session-hint { left: 0; translate: none; max-width: 100%; text-align: left; }
+}
+
 /* One-time hint: an overlay under the control (absolute, out of flow — no
    layout shift), same surface as .tooltip but able to take a short sentence. */
 .sp-session-hint {
@@ -4276,14 +4311,14 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   width: 100%; min-width: 0; height: 18px; margin: 0; padding: 0; background: transparent; cursor: pointer;
 }
 .sb-slider::-webkit-slider-runnable-track {
-  height: 6px; border-radius: 3px; border: 1px solid #6e5f45; background-clip: padding-box;
+  height: 6px; border-radius: 3px; border: 1px solid var(--line-strong); background-clip: padding-box;
   /* no-repeat + a dark base colour: the panel sits at a fractional x, so the tiled
      gradient left a sliver of its gold start at the right cap whenever fill > 0. */
-  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), #3a3128 var(--sb-fill)) no-repeat 0 0 / 100% 100% padding-box, #3a3128;
+  background: linear-gradient(to right, var(--hope-soft) var(--sb-fill), var(--line-faint) var(--sb-fill)) no-repeat 0 0 / 100% 100% padding-box, var(--line-faint);
   background-clip: padding-box;
 }
 .sb-slider::-moz-range-track {
-  height: 6px; border-radius: 3px; border: 1px solid #6e5f45; background: #3a3128 padding-box;
+  height: 6px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--line-faint) padding-box;
 }
 .sb-slider::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--hope-soft); }
 .sb-slider::-webkit-slider-thumb {

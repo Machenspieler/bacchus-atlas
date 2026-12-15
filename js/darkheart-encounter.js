@@ -272,7 +272,7 @@
     var difficulty = inp.difficulty == null ? 'standard' : inp.difficulty;
     if (DIFFICULTIES.indexOf(difficulty) === -1) errors.push({ code: 'invalid-difficulty', text: { en: 'Difficulty must be easier, standard or harder.', ru: 'Сложность — easier, standard или harder.' } });
     var policy = OUTCOME_POLICY[inp.outcome];
-    if (!policy) errors.push({ code: 'invalid-outcome', text: { en: 'Unknown Darkheart outcome.', ru: 'Неизвестный исход Darkheart.' } });
+    if (!policy) errors.push({ code: 'invalid-outcome', text: { en: 'Unknown Darkheart outcome.', ru: 'Неизвестный исход Тёмного Сердца.' } });
     var env = inp.environment || (c.environmentById && c.environmentById.get(inp.environmentId));
     if (!env) errors.push({ code: 'invalid-environment', text: { en: 'The selected environment is not in the catalogue.', ru: 'Выбранного окружения нет в каталоге.' } });
     if (errors.length) return { schema: SCHEMA, component: 'encounter', status: 'invalid', errors: errors, adversaries: [], warnings: [], reasoning: [] };

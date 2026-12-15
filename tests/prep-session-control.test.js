@@ -69,8 +69,9 @@ test('the control is one real <button> with aria-expanded / aria-controls and no
 });
 
 test('the standalone chevron in .header-actions is gone; the slot sits between brand and actions', () => {
-  const init = fnSource('initPrepChrome');
+  const init = fnSource('initPrepChrome') + fnSource('placePrepSessionSlot');
   assert.match(init, /insertBefore\(c\.slotEl, headerActions\)/);
+  assert.match(init, /main\.prepend\(c\.slotEl\)/);
   assert.doesNotMatch(init, /headerActions\.appendChild/);
   assert.doesNotMatch(CSS, /\.header-actions::after/);
 });
@@ -142,7 +143,8 @@ test('narrowing lowers the title max-width while the label stays visible', () =>
   const first = CSS.indexOf('@container sp-session (max-width: 270px)');
   const second = CSS.indexOf('@container sp-session (max-width: 190px)');
   assert.ok(first !== -1 && second > first);
-  assert.doesNotMatch(CSS, /\.sp-session-label \{ display: none; \}/);
+  // the label is hidden only on the phone strip (<= 640px), where the sub-line carries the status
+  assert.doesNotMatch(CSS.slice(0, CSS.indexOf('@media (max-width: 640px)', second)), /\.sp-session-label \{ display: none; \}/);
   assert.match(CSS.slice(first, second), /\.sp-session-name \{ max-width: 24ch; \}/);
   assert.match(CSS.slice(second, second + 120), /\.sp-session-name \{ max-width: 12ch; \}/);
 });
