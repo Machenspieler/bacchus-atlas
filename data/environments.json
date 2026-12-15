@@ -713,7 +713,7 @@
       "difficulty": 10,
       "name": {
         "en": "Arcane Magic Shop",
-        "ru": "Магическая Лавка"
+        "ru": "Магическая лавка"
       },
       "lore": {
         "en": "A place for adventurers and the wealthy to buy and sell magic items. Often attached to a wizard’s residence.",
@@ -821,7 +821,7 @@
       "difficulty": 11,
       "name": {
         "en": "Jungle Path",
-        "ru": "Тропа через Джунгли"
+        "ru": "Тропа через джунгли"
       },
       "lore": {
         "en": "As soon as you leave the river with its farms and villages, the hills rise wild with jungle and swamp.",
@@ -929,7 +929,7 @@
       "difficulty": 12,
       "name": {
         "en": "Lizardfolk Village",
-        "ru": "Деревня Ящеролюдов"
+        "ru": "Деревня ящеролюдов"
       },
       "lore": {
         "en": "A small village of lizardfolk in a swamp, jungle, or both.",
@@ -1031,7 +1031,7 @@
       "difficulty": 15,
       "name": {
         "en": "The Civic Library",
-        "ru": "Городская Библиотека"
+        "ru": "Городская библиотека"
       },
       "lore": {
         "en": "An impressive two-story building with an intricately patterned brick exterior. Inside, grand stone stairways lead up to a main hall with a high ceiling and glass dome. The floor is inlaid tile depicting scenes from fantastical myths. The walls are lined with shelves of books, many lying open invitingly.",
@@ -1148,7 +1148,7 @@
       "difficulty": 14,
       "name": {
         "en": "The Devouring Green",
-        "ru": "Пожирающая Зелень"
+        "ru": "Пожирающая зелень"
       },
       "lore": {
         "en": "The PCs enter a deep part of the forest or jungle and feel the malice directed at them. This swath of dense vegetation is hungry for meat. Once normal plants have turned into dangerous predators. A healing ritual must be learned and performed to heal the Green. See the Devouring Green Ritual.",
@@ -1244,7 +1244,7 @@
       "difficulty": 14,
       "name": {
         "en": "Devouring Green Ritual",
-        "ru": "Ритуал Пожирающей Зелени"
+        "ru": "Ритуал пожирающей зелени"
       },
       "lore": {
         "en": "In this environment within an environment, the PCs try to complete a ritual while the forces of the Devouring Green try to stop them.",
@@ -1353,7 +1353,7 @@
       "difficulty": 14,
       "name": {
         "en": "Domain of Dinosaurs",
-        "ru": "Владения Динозавров"
+        "ru": "Владения динозавров"
       },
       "lore": {
         "en": "Wilderness dominated by dinosaurs that will resist outsiders entering uninvited.",
@@ -1438,7 +1438,7 @@
       "difficulty": 14,
       "name": {
         "en": "Forgotten Temple of the Serpent",
-        "ru": "Забытый Храм Змея"
+        "ru": "Забытый храм змея"
       },
       "lore": {
         "en": "Overgrown ruins hide new threats and old. New owners (Giants work well) have claimed the ruins, but hide until they are ready to spring into action.",
@@ -1542,7 +1542,7 @@
       "difficulty": 15,
       "name": {
         "en": "Jungle Trek",
-        "ru": "Переход через Джунгли"
+        "ru": "Переход через джунгли"
       },
       "lore": {
         "en": "Travel through the jungle is never an easy task.",
@@ -1669,7 +1669,7 @@
       "difficulty": 14,
       "name": {
         "en": "Tower of Slime",
-        "ru": "Башня Слизи"
+        "ru": "Башня слизи"
       },
       "lore": {
         "en": "A tower with doors, arrow slits, and everything. Only made of ever-dripping slime. Tower guards, servants, and others come and go. And they are all made of slime.",
@@ -1788,7 +1788,7 @@
       "difficulty": 18,
       "name": {
         "en": "Court of Cats",
-        "ru": "Кошачий Двор"
+        "ru": "Кошачий двор"
       },
       "lore": {
         "en": "A fey woodland with wondrous towers, bridges, meadows all around. While it has lots and lots of cats, lots of other creatures live here. Even a few half-humans! While not everyone is a cat, there are certainly a lot of catty folk.",
@@ -1944,7 +1944,7 @@
       "difficulty": 18,
       "name": {
         "en": "Court of Hounds",
-        "ru": "Псиный Двор"
+        "ru": "Псиный двор"
       },
       "lore": {
         "en": "A Fey realm of imposing castles, dark forest, wild heaths, rolling hills, and long lakes. Where the day is short, the night is long, the hounds are howling, and the wind is blowing.",
@@ -2073,7 +2073,7 @@
       "difficulty": 16,
       "name": {
         "en": "Deserted Moor",
-        "ru": "Пустынная Пустошь"
+        "ru": "Пустынная пустошь"
       },
       "lore": {
         "en": "A lonely moor with curious plants and the haunting howl of wolves.",
@@ -2183,7 +2183,7 @@
       "difficulty": 18,
       "name": {
         "en": "Fey Lands",
-        "ru": "Фейские Земли"
+        "ru": "Фейские земли"
       },
       "lore": {
         "en": "A realm of magic, wonder, and danger. Emotions run high here, and logic takes a back seat to feelings. In these lands, you may find the Court of Cats and the Court of Hounds, and any other Fey courts you care to add. The Fey courts are a part of the Fey lands, and anything in this environment can happen in the courts.",
@@ -2313,7 +2313,7 @@
       "difficulty": 18,
       "name": {
         "en": "Haunted Mountain Pass",
-        "ru": "Призрачный Горный Перевал"
+        "ru": "Призрачный горный перевал"
       },
       "lore": {
         "en": "A choke point on the way to an important and dangerous place, steep cliffs up and down, roaring mountain rivers, impenetrable mists, and tall trees blocking the sun all make this a forbidding place to navigate. The pass has fallen under a dark spell.",
@@ -2416,7 +2416,7 @@
       "difficulty": 16,
       "name": {
         "en": "Mystic Ring",
-        "ru": "Мистическое Кольцо"
+        "ru": "Мистическое кольцо"
       },
       "lore": {
         "en": "A circle of massive standing stones holds secrets.",
@@ -2505,7 +2505,7 @@
       "difficulty": 17,
       "name": {
         "en": "Scorching Dungeon",
-        "ru": "Раскалённое Подземелье"
+        "ru": "Раскалённое подземелье"
       },
       "lore": {
         "en": "Lava, steam, giant furnaces, and magic make this dungeon hot and dangerous. The creatures here are those bred for this environment.",
@@ -2721,7 +2721,7 @@
       "difficulty": 17,
       "name": {
         "en": "Shadowfen",
-        "ru": "Сумрачная Топь"
+        "ru": "Сумрачная топь"
       },
       "lore": {
         "en": "A fog-shrouded marsh with things gleaming through the murk of the cold waters.",
@@ -2814,7 +2814,7 @@
       "difficulty": 18,
       "name": {
         "en": "Unhallowed Ground",
-        "ru": "Оскверненная Земля"
+        "ru": "Оскверненная земля"
       },
       "lore": {
         "en": "Once a holy place, now a place of shadows and evil, with new owners. It looks abandoned, but hides a dark secret. Example: Carfax Abbey from Dracula by Bram Stoker.",
@@ -2940,7 +2940,7 @@
       "difficulty": 17,
       "name": {
         "en": "Vampire’s Castle",
-        "ru": "Замок Вампира"
+        "ru": "Замок вампира"
       },
       "lore": {
         "en": "High up a haunted mountain pass, with views down to a river in a steep ravine, this Gothic castle is built to impress. Outside, bats fly and wolves howl in the night and screams are heard from inside the castle.",
@@ -3066,7 +3066,7 @@
       "difficulty": 16,
       "name": {
         "en": "Wispy Wasteland",
-        "ru": "Туманная Пустошь"
+        "ru": "Туманная пустошь"
       },
       "lore": {
         "en": "Moors, swamps, grasslands and the occasional forest haunted by Wisps. These wisps can’t be fought, can barely interact with PCs, but can provide clues to your larger campaign. When playing Against the Dying of the Light, use Starchild for the Faction encountered here. Otherwise use your own helpful faction.",
@@ -3155,7 +3155,7 @@
       "difficulty": 19,
       "name": {
         "en": "City Out of Time",
-        "ru": "Город Вне Времени"
+        "ru": "Город вне времени"
       },
       "lore": {
         "en": "Years ago, a character had a bizarre experience while exploring an ancient ruin. Their mind was swapped with those of a Yithian who lived ages ago. The character’s mind was abruptly stuffed into the body of the Yithian, and the Yithian took over the character’s body. The Yithian used the body to explore the world and delve into occult mysteries, then they both returned to their original bodies. The character had no memory of this time. Now memories of being trapped in a Yithian’s body are returning during nightmares. The character is drawn to the ancient ruins, where this all began. If the character is a PC, make sure they don’t mind this addition to their backstory. The ruins are filled with spiraling ramps, massive shafts, and cyclopean galleries.",
@@ -3325,7 +3325,7 @@
       "difficulty": 20,
       "name": {
         "en": "Deep One City",
-        "ru": "Город Глубоководных"
+        "ru": "Город глубоководных"
       },
       "lore": {
         "en": "Just off a dangerous reef lies an undersea city grown from coral. It is one of the homes of Mother Hydra, and thousands of Deep Ones live here. Undersea life is rich, and local people who worship Mother Hydra fish these waters while Deep Ones drive fish into their nets.",
@@ -3434,7 +3434,7 @@
       "difficulty": 20,
       "name": {
         "en": "Dreamlands",
-        "ru": "Страна Снов"
+        "ru": "Страна снов"
       },
       "lore": {
         "en": "A world where cats speak their own language and can leap from gabled roofs to the moon. Where shining cities trade with flying ships with unspeakable crews. A world of breathtaking beauty and relentless horror. Where people from the waking world can enter during their dreams or where people can use artifacts, such as the Silver Key, to enter physically while awake. Ghoul burrows often connect the two worlds, and magic gates are known to exist.",
@@ -3554,7 +3554,7 @@
       "difficulty": 18,
       "name": {
         "en": "Green Doom Tangle",
-        "ru": "Чаща Зелёной Гибели"
+        "ru": "Чаща зелёной гибели"
       },
       "lore": {
         "en": "A walking forest dripping with slime under a perpetual cloud. It is hiding an emerald obelisk in its center. PCs must traverse the woodlands to move from one segment to another. Flying over 100 feet up moves the PC into the Clouds.",
@@ -3651,7 +3651,7 @@
       "difficulty": 18,
       "name": {
         "en": "Green Doom Skies",
-        "ru": "Небеса Зелёной Гибели"
+        "ru": "Небеса зелёной гибели"
       },
       "lore": {
         "en": "A perpetual storm with thunder and crimson lightning, with gale-force winds that fight fliers, but don’t affect Slime Dragons.",
@@ -5958,7 +5958,7 @@
       "difficulty": 17,
       "name": {
         "en": "Murder Mystery",
-        "ru": "Загадочное Убийство"
+        "ru": "Загадочное убийство"
       },
       "lore": {
         "en": "An ally of the PCs was murdered, and it is up to the PCs to find the culprit.",
@@ -7246,7 +7246,7 @@
       "difficulty": 11,
       "name": {
         "en": "Hold the Line",
-        "ru": "Держать Оборону"
+        "ru": "Держать оборону"
       },
       "lore": {
         "en": "A defensive situation in which the party must withstand successive waves of enemies while an ally completes an important objective.",
@@ -9316,7 +9316,7 @@
       "difficulty": 20,
       "name": {
         "en": "Convergence, City of Portals",
-        "ru": "Конвергенция, Город Порталов"
+        "ru": "Конвергенция, город порталов"
       },
       "lore": {
         "en": "A vast metropolis at a nexus of creation where powerful beings from many different realms come together.",
@@ -11613,7 +11613,7 @@
       "difficulty": 13,
       "name": {
         "en": "Library of the Dusk Tree",
-        "ru": "Библиотека Сумеречного Древа"
+        "ru": "Библиотека сумеречного древа"
       },
       "lore": {
         "en": "An impressive library full of the stories and histories of an entire city’s populace over the centuries and generations.",
@@ -17161,7 +17161,7 @@
       "difficulty": 14,
       "name": {
         "en": "Cult Ritual",
-        "ru": "Ритуал Культа"
+        "ru": "Ритуал культа"
       },
       "lore": {
         "en": "A Fallen cult assembles around a sigil of the defeated gods and a bonfire that burns a sickly shade of green.",
@@ -17261,7 +17261,7 @@
       "difficulty": 13,
       "name": {
         "en": "Hallowed Temple",
-        "ru": "Священный Храм"
+        "ru": "Священный храм"
       },
       "lore": {
         "en": "A bustling but well-kept temple that provides healing and hosts regular services, overseen by a priest or seraph.",
@@ -18043,7 +18043,7 @@
       "difficulty": 20,
       "name": {
         "en": "Chaos Realm",
-        "ru": "Царство Хаоса"
+        "ru": "Царство хаоса"
       },
       "lore": {
         "en": "An otherworldly space where the laws of reality are unstable and dangerous.",
@@ -18274,7 +18274,7 @@
       "difficulty": 11,
       "name": {
         "en": "Gloaming Forest",
-        "ru": "Сумеречный Лес"
+        "ru": "Сумеречный лес"
       },
       "lore": {
         "en": "A forest that has overtaken a village, seemingly overnight. It is wrought with alluring flowers and hidden marshes but hides resentment beneath the boughs of its twisted, humanoid-shaped trees.",
@@ -18380,7 +18380,7 @@
       "difficulty": 12,
       "name": {
         "en": "Possessed Abode",
-        "ru": "Одержимое Жилище"
+        "ru": "Одержимое жилище"
       },
       "lore": {
         "en": "A dwelling that has taken on the personality of a former owner or entity currently residing in it.",
@@ -18505,7 +18505,7 @@
       "difficulty": 11,
       "name": {
         "en": "Chaotic Marketplace",
-        "ru": "Хаотичный Рынок"
+        "ru": "Хаотичный рынок"
       },
       "lore": {
         "en": "Something has happened—a skirmish with guards, a fire, or other incident—which has caused the Shoppers and Merchants to panic and flee for their lives.",
@@ -18600,7 +18600,7 @@
       "difficulty": 14,
       "name": {
         "en": "Shadow Well",
-        "ru": "Теневой Колодец"
+        "ru": "Теневой колодец"
       },
       "lore": {
         "en": "A realm of shadow, smoke, and terror has carved an opening to our world.",
@@ -18702,7 +18702,7 @@
       "difficulty": 14,
       "name": {
         "en": "Deep Underground Cave",
-        "ru": "Глубокая Подземная Пещера"
+        "ru": "Глубокая подземная пещера"
       },
       "lore": {
         "en": "A damp cave with narrow passages, freezing temperatures, and cavernous spaces.",
@@ -18822,7 +18822,7 @@
       "difficulty": 14,
       "name": {
         "en": "Forest Wildfire",
-        "ru": "Лесной Пожар"
+        "ru": "Лесной пожар"
       },
       "lore": {
         "en": "An orange glow in the distance precedes a fire which rages out of control through a parched forest.",
@@ -18949,7 +18949,7 @@
       "difficulty": 14,
       "name": {
         "en": "Rain Ritual",
-        "ru": "Ритуал Дождя"
+        "ru": "Ритуал дождя"
       },
       "lore": {
         "en": "A ritual has begun to bring rain to a charred region, but the fire continues to rage.",
@@ -19059,7 +19059,7 @@
       "difficulty": 14,
       "name": {
         "en": "Wishmaker Glade",
-        "ru": "Поляна Желаний"
+        "ru": "Поляна желаний"
       },
       "lore": {
         "en": "A blessed glade hosting a large twisting tree with purple leaves. The nearby community hangs wish tokens from the branches, which are now heavily laden as tourists swarm the glade to make their own wishes. The grass is trodden and worn down from heavy foot traffic.",
@@ -19212,7 +19212,7 @@
       "difficulty": 14,
       "name": {
         "en": "Unsettling Forest",
-        "ru": "Тревожный Лес"
+        "ru": "Тревожный лес"
       },
       "lore": {
         "en": "A creepy forest twisted by the presence of a terrible hag who steals children from nearby towns and villages.",
@@ -19320,7 +19320,7 @@
       "difficulty": 14,
       "name": {
         "en": "Hag’s Hut",
-        "ru": "Хижина Ведьмы"
+        "ru": "Хижина ведьмы"
       },
       "lore": {
         "en": "A hag’s lair that is filled with putrid reagents and animated objects. Deals are struck and words are twisted within its walls.",
@@ -19490,7 +19490,7 @@
       "difficulty": 15,
       "name": {
         "en": "Undersea Trench",
-        "ru": "Подводная Впадина"
+        "ru": "Подводная впадина"
       },
       "lore": {
         "en": "Beneath the waves, monsters congregate.",
@@ -19592,7 +19592,7 @@
       "difficulty": 13,
       "name": {
         "en": "Rimefouled Wastes",
-        "ru": "Иневлаженные Пустоши"
+        "ru": "Иневлаженные пустоши"
       },
       "lore": {
         "en": "A frozen tundra steeped in cursed magical energy that chills to the very bone.",
@@ -19677,7 +19677,7 @@
       "difficulty": 13,
       "name": {
         "en": "Ancient Power Conduit",
-        "ru": "Древний Проводник Силы"
+        "ru": "Древний проводник силы"
       },
       "lore": {
         "en": "A ruin that housed great knowledge and power about the old world.",
@@ -19867,7 +19867,7 @@
       "difficulty": 16,
       "name": {
         "en": "Dread Mire",
-        "ru": "Гиблая Топь"
+        "ru": "Гиблая топь"
       },
       "lore": {
         "en": "The deepest parts of the swamp hold their secrets tight, and interlopers even tighter.",
@@ -20019,7 +20019,7 @@
       "difficulty": 16,
       "name": {
         "en": "Heart of the Mire",
-        "ru": "Сердце Топи"
+        "ru": "Сердце топи"
       },
       "lore": {
         "en": "Surrounded by a group of ancient, standing stones, the Heart has been broken and corrupted by an unknown evil for a very long time.",
@@ -20152,7 +20152,7 @@
       "difficulty": 16,
       "name": {
         "en": "Droughtlands",
-        "ru": "Засушливые Земли"
+        "ru": "Засушливые земли"
       },
       "lore": {
         "en": "Dry grass crunches underfoot and barren trees and bushes litter the parched ground while dust devils swirl in the air.",
@@ -20262,7 +20262,7 @@
       "difficulty": 17,
       "name": {
         "en": "Demonic Abyss",
-        "ru": "Демоническая Бездна"
+        "ru": "Демоническая бездна"
       },
       "lore": {
         "en": "A wide scar deep beneath a mountain that crawls with mutated monsters. Above the gaping maw hangs the corpse of an enormous infernal being, wrapped in chains, viscera still dripping from its thousands of wounds.",
@@ -20383,7 +20383,7 @@
       "difficulty": 17,
       "name": {
         "en": "Extraplanar Breach",
-        "ru": "Внепланарный Разлом"
+        "ru": "Внепланарный разлом"
       },
       "lore": {
         "en": "A portal has opened in an ancient ruin and unwanted visitors are staking a claim on your home.",
@@ -20500,7 +20500,7 @@
       "difficulty": 20,
       "name": {
         "en": "Prison City Pyrrhexis",
-        "ru": "Тюремный Город Пиррексис"
+        "ru": "Тюремный город Пиррексис"
       },
       "lore": {
         "en": "This city of burning ash and iron bars in the center of the Circle of the Burned is home to the souls of the damned.",
@@ -20605,7 +20605,7 @@
       "difficulty": 20,
       "name": {
         "en": "The Metal Throne of Sin",
-        "ru": "Железный Трон Греха"
+        "ru": "Железный трон греха"
       },
       "lore": {
         "en": "The evil heart at the center of the Circle of the Burned, the Throne of Sin.",
@@ -20707,7 +20707,7 @@
       "difficulty": 18,
       "name": {
         "en": "The Profane Ascendancy",
-        "ru": "Нечестивое Восхождение"
+        "ru": "Нечестивое восхождение"
       },
       "lore": {
         "en": "A shadow-touched being reaches for once-holy power to corrupt it, fueled by infested congregants.",
@@ -20811,7 +20811,7 @@
       "difficulty": 12,
       "name": {
         "en": "Death Butterfly Grove",
-        "ru": "Роща Бабочек Смерти"
+        "ru": "Роща бабочек смерти"
       },
       "lore": {
         "en": "Spiral firs have taken over a clearing or corridor, their needles dense with seemingly docile, black-and-white checkered butterflies. Dense groundcover of moss and ferns hides the shattered, skeletal remains of the swarms’ previous victims.",
@@ -20892,7 +20892,7 @@
       "difficulty": 15,
       "name": {
         "en": "Tower of the Moon",
-        "ru": "Башня Луны"
+        "ru": "Башня луны"
       },
       "lore": {
         "en": "A multi-level tower covered in a moonlike façade, where the Moonlit King and his loyal creatures lurk.",
@@ -20999,7 +20999,7 @@
       "difficulty": 14,
       "name": {
         "en": "Rifle Canyon Run",
-        "ru": "Пробег по Ружейному Каньону"
+        "ru": "Пробег по ружейному каньону"
       },
       "lore": {
         "en": "A deep and narrow canyon filled with high vantage points, perfect for snipers.",
@@ -21120,7 +21120,7 @@
       "difficulty": 14,
       "name": {
         "en": "Mounted Train Chase",
-        "ru": "Погоня за Поездом Верхом"
+        "ru": "Погоня за поездом верхом"
       },
       "lore": {
         "en": "Outlaws have stolen a train full of gold! Mount up and board it before they hit the tunnel!",
@@ -21220,7 +21220,7 @@
       "difficulty": 13,
       "name": {
         "en": "Drakkenheim: Outer City",
-        "ru": "Драккенхайм: Внешний Город"
+        "ru": "Драккенхайм: внешний город"
       },
       "lore": {
         "en": "A ramshackle slum consisting of crumbling tenements, wattle and daub cottages, and fieldstone hovels.",
@@ -21441,7 +21441,7 @@
       "difficulty": 14,
       "name": {
         "en": "Rat’s Nest Tavern",
-        "ru": "Таверна «Крысиное Гнездо»"
+        "ru": "Таверна «Крысиное гнездо»"
       },
       "lore": {
         "en": "A subterranean ratling colony with twisting tunnels, muddy slopes, and no lighting.",
@@ -21556,7 +21556,7 @@
       "difficulty": 13,
       "name": {
         "en": "Midnight Monstrosity",
-        "ru": "Полуночное Чудовище"
+        "ru": "Полуночное чудовище"
       },
       "lore": {
         "en": "The party meets a group of travelers fleeing Drakkenheim and learn the dangers of contamination first-hand.",
@@ -21681,7 +21681,7 @@
       },
       "name": {
         "en": "Search the Ruins",
-        "ru": "Обыск Руин"
+        "ru": "Обыск руин"
       },
       "lore": {
         "en": "The party searches the cursed city for scavenged supplies, lost treasures, delerium deposits, unknown locations, a hidden foe, or a safe place to rest, etc.",
@@ -21808,7 +21808,7 @@
       "difficulty": 14,
       "name": {
         "en": "Chapel of St. Brenna",
-        "ru": "Часовня Святой Бренны"
+        "ru": "Часовня святой Бренны"
       },
       "lore": {
         "en": "A moldering chapel containing remains of beloved heroes of the Sacred Flame, protected by puzzling doors and rites of preservation.",
@@ -21908,7 +21908,7 @@
       "difficulty": 15,
       "name": {
         "en": "Cosmological Clocktower",
-        "ru": "Космологическая Часовая Башня"
+        "ru": "Космологическая часовая башня"
       },
       "lore": {
         "en": "A three-hundred-foot-tall square tower, about fifty feet wide at the base, with an intricate clock permanently showing a time of 11:11 from 111 years ago. Now the roost of the Crimson Countess, queen of the harpies.",
@@ -22040,7 +22040,7 @@
       "difficulty": 17,
       "name": {
         "en": "Countess’s Rookery",
-        "ru": "Гнездовье Графини"
+        "ru": "Гнездовье графини"
       },
       "lore": {
         "en": "A disgusting amalgamation of bird nest and boudoir. Macabre decorations of bone, skulls, and body parts are presented alongside ruined finery: pillows, sheets, veils, and the like. Gibbet cages with skeletal remains of several prisoners hang from the balconies.",
@@ -22162,7 +22162,7 @@
       "difficulty": 11,
       "name": {
         "en": "City Streets",
-        "ru": "Городские Улицы"
+        "ru": "Городские улицы"
       },
       "lore": {
         "en": "A busy street with traffic, toxic smog and peddlers.",
@@ -22252,7 +22252,7 @@
       "difficulty": 11,
       "name": {
         "en": "Jazz Speakeasy",
-        "ru": "Джазовый Спикизи"
+        "ru": "Джазовый спикизи"
       },
       "lore": {
         "en": "A secret, late-night music club run by criminals.",
@@ -22327,7 +22327,7 @@
       "difficulty": 11,
       "name": {
         "en": "Spooky Forest",
-        "ru": "Жуткий Лес"
+        "ru": "Жуткий лес"
       },
       "lore": {
         "en": "An overgrown wood with shadowy trees where it’s easy to get lost.",
@@ -22395,7 +22395,7 @@
       "difficulty": 14,
       "name": {
         "en": "Abandoned Building",
-        "ru": "Заброшенное Здание"
+        "ru": "Заброшенное здание"
       },
       "lore": {
         "en": "A multistory building that’s rumored to be cursed.",
@@ -22461,7 +22461,7 @@
       "difficulty": 14,
       "name": {
         "en": "Fighting Pit",
-        "ru": "Бойцовская Яма"
+        "ru": "Бойцовская яма"
       },
       "lore": {
         "en": "A legally dubious fighting ring with raucous crowds.",
@@ -22535,7 +22535,7 @@
       "difficulty": 14,
       "name": {
         "en": "Catacomb Tunnels",
-        "ru": "Туннели Катакомб"
+        "ru": "Туннели катакомб"
       },
       "lore": {
         "en": "Miles of musty tunnels beneath the city.",
@@ -22599,7 +22599,7 @@
       "difficulty": 17,
       "name": {
         "en": "Industrial Mine",
-        "ru": "Промышленный Рудник"
+        "ru": "Промышленный рудник"
       },
       "lore": {
         "en": "A working site where unstable magical ore is mined.",
@@ -22702,7 +22702,7 @@
       "difficulty": 16,
       "name": {
         "en": "Arcane Laboratory",
-        "ru": "Тайная Лаборатория"
+        "ru": "Тайная лаборатория"
       },
       "lore": {
         "en": "Bubbling vials, odd devices, half-finished creatures.",
@@ -22801,7 +22801,7 @@
       "difficulty": 17,
       "name": {
         "en": "City Travel",
-        "ru": "Городское Передвижение"
+        "ru": "Городское передвижение"
       },
       "lore": {
         "en": "Busy roads and skies throughout a magical metropolis.",
@@ -22893,7 +22893,7 @@
       "difficulty": 20,
       "name": {
         "en": "Interdimensional Building",
-        "ru": "Межпространственное Здание"
+        "ru": "Межпространственное здание"
       },
       "lore": {
         "en": "A curious, enchanted building full of planar portals.",
@@ -22974,7 +22974,7 @@
       "difficulty": 12,
       "name": {
         "en": "Asteroid Chase",
-        "ru": "Погоня в Астероидах"
+        "ru": "Погоня в астероидах"
       },
       "lore": {
         "en": "A desperate pursuit through a cluttered asteroid field.",
@@ -23082,7 +23082,7 @@
       "difficulty": 12,
       "name": {
         "en": "Den of Vice and Violence",
-        "ru": "Логово Порока и Насилия"
+        "ru": "Логово порока и насилия"
       },
       "lore": {
         "en": "A social spot packed with seedy characters and dangerous criminals.",
@@ -23203,7 +23203,7 @@
       "difficulty": 12,
       "name": {
         "en": "Planetary Blockade",
-        "ru": "Планетарная Блокада"
+        "ru": "Планетарная блокада"
       },
       "lore": {
         "en": "Hostile ships swarm in orbit, allowing only those with the right credentials, contacts, or a small fortune in Denarii on or off planet.",
@@ -23298,7 +23298,7 @@
       "difficulty": 12,
       "name": {
         "en": "Sand Sea",
-        "ru": "Песчаное Море"
+        "ru": "Песчаное море"
       },
       "lore": {
         "en": "A desolate, sand-filled wasteland teeming with threats.",
@@ -23421,7 +23421,7 @@
       "difficulty": 12,
       "name": {
         "en": "Stream Fold",
-        "ru": "Складка Потока"
+        "ru": "Складка потока"
       },
       "lore": {
         "en": "Entering and successfully traversing the Stream Fold requires precise calculations, a strong nerve, and just a bit of luck.",
@@ -23607,7 +23607,7 @@
       "difficulty": 14,
       "name": {
         "en": "Canyon Dogfight",
-        "ru": "Воздушный Бой в Каньоне"
+        "ru": "Воздушный бой в каньоне"
       },
       "lore": {
         "en": "A desperate air duel amidst narrow, twisting canyons.",
@@ -23728,7 +23728,7 @@
       "difficulty": 15,
       "name": {
         "en": "Deadly Jungle",
-        "ru": "Смертоносные Джунгли"
+        "ru": "Смертоносные джунгли"
       },
       "lore": {
         "en": "A wild and dangerous jungle where everything seems out to kill you.",
@@ -23879,7 +23879,7 @@
       "difficulty": 14,
       "name": {
         "en": "Endless Forest",
-        "ru": "Бескрайний Лес"
+        "ru": "Бескрайний лес"
       },
       "lore": {
         "en": "A forest of impossibly tall trees, where each level of the canopy forms its own ecosystem.",
@@ -23998,7 +23998,7 @@
       "difficulty": 15,
       "name": {
         "en": "Floating Mountains",
-        "ru": "Парящие Горы"
+        "ru": "Парящие горы"
       },
       "lore": {
         "en": "Immense and majestic floating mountains connected by a network of massive vines.",
@@ -24105,7 +24105,7 @@
       "type": "event",
       "name": {
         "en": "Epic Duel",
-        "ru": "Эпическая Дуэль"
+        "ru": "Эпическая дуэль"
       },
       "lore": {
         "en": "An epic showdown between skilled warriors that is emblematic of the story’s larger themes and conflicts.",
@@ -24385,7 +24385,7 @@
       "difficulty": 18,
       "name": {
         "en": "Capital Ship Assault",
-        "ru": "Штурм Линкора"
+        "ru": "Штурм линкора"
       },
       "lore": {
         "en": "A massive warship under siege by an invading force.",
@@ -24536,7 +24536,7 @@
       "difficulty": 18,
       "name": {
         "en": "Capital Ship High Alert",
-        "ru": "Линкор на Боевой Тревоге"
+        "ru": "Линкор на боевой тревоге"
       },
       "lore": {
         "en": "A heavily secured warship on total lockdown, with security forces scouring every deck and the entire ship braced for intruders.",
@@ -24657,7 +24657,7 @@
       "difficulty": 18,
       "name": {
         "en": "Capital Ship Infiltration",
-        "ru": "Проникновение на Линкор"
+        "ru": "Проникновение на линкор"
       },
       "lore": {
         "en": "A heavily secured warship crawling with enemies. What’s so important aboard that the PCs would risk sneaking inside?",
@@ -24776,7 +24776,7 @@
       "difficulty": 17,
       "name": {
         "en": "Conclave Hall",
-        "ru": "Зал Конклава"
+        "ru": "Зал конклава"
       },
       "lore": {
         "en": "The supposed governing body of the Sovereignty is less a parliament and more a nest of vipers, where ambition and betrayal rule the day.",
@@ -24950,7 +24950,7 @@
       "difficulty": 17,
       "name": {
         "en": "Operations Center",
-        "ru": "Оперативный Центр"
+        "ru": "Оперативный центр"
       },
       "lore": {
         "en": "Command and control nodes coordinate the Sovereignty’s efforts across the galaxy.",
@@ -25194,7 +25194,7 @@
       "difficulty": 20,
       "name": {
         "en": "Archon’s Throne Room",
-        "ru": "Тронный Зал Архонта"
+        "ru": "Тронный зал архонта"
       },
       "lore": {
         "en": "The Room from which the Archon’s dark power emanates across the Sovereignty.",
@@ -25330,7 +25330,7 @@
       "difficulty": 20,
       "name": {
         "en": "Korathi Temple",
-        "ru": "Коратский Храм"
+        "ru": "Коратский храм"
       },
       "lore": {
         "en": "An ancient temple holding untold secrets, haunted by the Shadow essence of long-dead Korath and guarded by deadly automated defenses.",
@@ -25457,7 +25457,7 @@
       "difficulty": 21,
       "name": {
         "en": "Planetary Invasion",
-        "ru": "Планетарное Вторжение"
+        "ru": "Планетарное вторжение"
       },
       "lore": {
         "en": "The overwhelming might of the Sovereignty’s forces descends on a world.",
@@ -25601,7 +25601,7 @@
       "difficulty": 12,
       "name": {
         "en": "Root Rush Rescue",
-        "ru": "Спасательный Бросок Наперегонки"
+        "ru": "Спасательный бросок наперегонки"
       },
       "impulses": {
         "en": [
@@ -25670,7 +25670,7 @@
       "difficulty": 13,
       "name": {
         "en": "Orphanmaker River",
-        "ru": "Река Сирот"
+        "ru": "Река сирот"
       },
       "impulses": {
         "en": [
@@ -25750,7 +25750,7 @@
       "difficulty": 11,
       "name": {
         "en": "The Ritual of Renewal",
-        "ru": "Ритуал Обновления"
+        "ru": "Ритуал обновления"
       },
       "impulses": {
         "en": [
@@ -25810,7 +25810,7 @@
       "difficulty": 14,
       "name": {
         "en": "The Skyship Windfall",
-        "ru": "Небесный Корабль «Внезапная Удача»"
+        "ru": "Небесный корабль «Внезапная удача»"
       },
       "lore": {
         "en": "A brand-new freighter of the royal navy with three masts at the top and one each on the sides.",
@@ -25865,7 +25865,7 @@
       "difficulty": 14,
       "name": {
         "en": "The Commander’s Dinner",
-        "ru": "Ужин у Командора"
+        "ru": "Ужин у командора"
       },
       "lore": {
         "en": "A spacious officer’s quarters bathed in warm magical light, dominated by a wooden table laden with a fine dinner spread.",
@@ -26054,7 +26054,7 @@
       "difficulty": 12,
       "name": {
         "en": "Keep-Away",
-        "ru": "Не Отдам"
+        "ru": "Не отдам"
       },
       "lore": {
         "en": "Keeping the tiara out of the party’s hands while they battle the Wish Thief.",
@@ -26126,7 +26126,7 @@
       "difficulty": 20,
       "name": {
         "en": "The Fortress",
-        "ru": "Дорожная Крепость"
+        "ru": "Дорожная крепость"
       },
       "lore": {
         "en": "The main convoy and headquarters of the Roadwarden, Ramrodicus, and his Motor-Cult. Various oversized rigs connected by Mechanus Chains tow a massive metal tower where he sits in his life-sustaining “Driver’s Seat.” Only members of the cult come and go freely here – although sometimes a hitcher might catch his eye and be permitted an audience with the One True God-King of the Road. Anyone caught trespassing in this district is captured and sent to Dr. Killjoy’s lab for experimentation and “processing.”",
@@ -26339,7 +26339,7 @@
       },
       "name": {
         "en": "Deathrace",
-        "ru": "Гонка Смерти"
+        "ru": "Гонка смерти"
       },
       "impulses": {
         "en": [
@@ -26419,7 +26419,7 @@
       "difficulty": 14,
       "name": {
         "en": "Digestive Tract",
-        "ru": "Пищеварительный Тракт"
+        "ru": "Пищеварительный тракт"
       },
       "impulses": {
         "en": [
@@ -26574,7 +26574,7 @@
       "difficulty": 12,
       "name": {
         "en": "Bandit Hideout",
-        "ru": "Логово Бандитов"
+        "ru": "Логово бандитов"
       },
       "lore": {
         "en": "A shabby but well-defended hideout nestled among the brambles of the Sablewood.",
@@ -26689,7 +26689,7 @@
       "difficulty": 11,
       "name": {
         "en": "Underroot Tunnels",
-        "ru": "Подкоренные Туннели"
+        "ru": "Подкоренные туннели"
       },
       "lore": {
         "en": "Fortified and well-kept tunnels leading to underborne communities within the great forest.",
@@ -27014,7 +27014,7 @@
       "difficulty": 16,
       "name": {
         "en": "Progenitor Mind’s Lair",
-        "ru": "Логово Разума-Прародителя"
+        "ru": "Логово разума-прародителя"
       },
       "lore": {
         "en": "A pulsating teal labyrinth of too-smooth vines and worn-away rocks—the Progenitor Mind awaiting within.",
@@ -27106,7 +27106,7 @@
       "difficulty": 10,
       "name": {
         "en": "Defense of the River-Fort",
-        "ru": "Защита Речного Форта"
+        "ru": "Защита речного форта"
       },
       "lore": {
         "en": "Bandits assail the humble river-fort, hoping to use speed and numbers to overwhelm.",
@@ -27218,7 +27218,7 @@
       "difficulty": 11,
       "name": {
         "en": "Garden of the Tranquil Order",
-        "ru": "Сад Безмятежного Ордена"
+        "ru": "Сад безмятежного ордена"
       },
       "lore": {
         "en": "A tranquil garden shrine hiding secrets in serenity.",
@@ -27448,7 +27448,7 @@
       "difficulty": 16,
       "name": {
         "en": "Drowned Sanctum",
-        "ru": "Затонувшая Святыня"
+        "ru": "Затонувшая святыня"
       },
       "lore": {
         "en": "A stone shrine encased in saltwater, nature and chiseled slabs melding harmoniously.",
@@ -27560,7 +27560,7 @@
       "difficulty": 11,
       "name": {
         "en": "The Proving Pyre",
-        "ru": "Испытующий Костёр"
+        "ru": "Испытующий костёр"
       },
       "lore": {
         "en": "An arena wreathed in fire, awaiting combatants.",
@@ -27681,7 +27681,7 @@
       "difficulty": 10,
       "name": {
         "en": "Teal-Heart Inn",
-        "ru": "Трактир «Бирюзовое Сердце»"
+        "ru": "Трактир «Бирюзовое сердце»"
       },
       "lore": {
         "en": "A pleasant roadside inn that offers a warm bed and a dark corner to sleep and scheme.",
@@ -27813,7 +27813,7 @@
       "difficulty": 12,
       "name": {
         "en": "Stones Adrift",
-        "ru": "Дрейфующие Камни"
+        "ru": "Дрейфующие камни"
       },
       "lore": {
         "en": "Floating rocks high above a misty descent to the gorge impossibly far below.",
@@ -28184,7 +28184,7 @@
       "difficulty": 12,
       "name": {
         "en": "Lion Ascendant",
-        "ru": "Восходящий Лев"
+        "ru": "Восходящий лев"
       },
       "lore": {
         "en": "A floating ruin in the sky.",
@@ -28539,7 +28539,7 @@
       "difficulty": 12,
       "name": {
         "en": "Gnarled Glen",
-        "ru": "Кривая Лощина"
+        "ru": "Кривая лощина"
       },
       "lore": {
         "en": "A twisted wood, dark canopies heavy with shadow and memories.",
@@ -28660,7 +28660,7 @@
       "difficulty": 12,
       "name": {
         "en": "Frozen Chalice",
-        "ru": "Ледяная Чаша"
+        "ru": "Ледяная чаша"
       },
       "lore": {
         "en": "A frozen crucible, mist rolling off the walls, and white clouds forming with every breath.",
@@ -28766,7 +28766,7 @@
       "difficulty": 11,
       "name": {
         "en": "Frosted Timber",
-        "ru": "Заиндевевшее Древо"
+        "ru": "Заиндевевшее древо"
       },
       "lore": {
         "en": "A lonely frozen tree, stood tall in a chilling white snowfield.",
@@ -28883,7 +28883,7 @@
       "difficulty": 14,
       "name": {
         "en": "Blade Root Sanctum",
-        "ru": "Святилище Клинкового Корня"
+        "ru": "Святилище клинкового корня"
       },
       "lore": {
         "en": "A verdant sanctum of deep green flora and ancient stones.",
@@ -29372,7 +29372,7 @@
       "difficulty": 11,
       "name": {
         "en": "Buzzing Swamp",
-        "ru": "Гудящее Болото"
+        "ru": "Гудящее болото"
       },
       "lore": {
         "en": "A bubbling swamp overrun with Witherwild growth, deep enough to trap wagon wheels and feet alike. The buzz of insects reverberates in your ears.",
@@ -29464,7 +29464,7 @@
       "difficulty": 11,
       "name": {
         "en": "Moonlight Bastion",
-        "ru": "Лунный Бастион"
+        "ru": "Лунный бастион"
       },
       "lore": {
         "en": "A Haven field-hospital and research outpost encircled by a protective moonlit ward. Compassion is channeled through discipline here.",
@@ -29564,7 +29564,7 @@
       "difficulty": 16,
       "name": {
         "en": "Perilous Cliff",
-        "ru": "Опасный Утёс"
+        "ru": "Опасный утёс"
       },
       "lore": {
         "en": "A windswept cliff high above jagged rocks and frigid waters.",
@@ -29869,7 +29869,7 @@
       "difficulty": 10,
       "name": {
         "en": "Faestone Wode",
-        "ru": "Чаща с Мегалитами Фейри"
+        "ru": "Чаща с мегалитами фейри"
       },
       "lore": {
         "en": "A dark and verdant wilderness, suddenly lit with purple-and-blue lights emanating from a beguiling set of stones.",
@@ -29994,7 +29994,7 @@
       "difficulty": 12,
       "name": {
         "en": "Bandit Attack",
-        "ru": "Налёт Бандитов"
+        "ru": "Налёт бандитов"
       },
       "lore": {
         "en": "A coordinated raid on a settlement by a bandit gang, in pursuit of wealth.",
@@ -32107,7 +32107,7 @@
       "difficulty": 13,
       "name": {
         "en": "Wretched Mire",
-        "ru": "Злосчастная Трясина"
+        "ru": "Злосчастная трясина"
       },
       "lore": {
         "en": "A cursed swamp suffused with poison and dreadful creatures that have made it their home.",
@@ -32217,7 +32217,7 @@
       "difficulty": 16,
       "name": {
         "en": "Ancient City",
-        "ru": "Древний Город"
+        "ru": "Древний город"
       },
       "lore": {
         "en": "A largely intact, abandoned city from a past civilization, hidden from casual discovery, rich with long-buried secrets.",
@@ -32334,7 +32334,7 @@
       "difficulty": 18,
       "name": {
         "en": "Hallowed Cathedral",
-        "ru": "Освящённый Собор"
+        "ru": "Освящённый собор"
       },
       "lore": {
         "en": "A majestic stronghold of a divine power, propagating their doctrine in the mortal realm.",
@@ -32614,7 +32614,7 @@
       "difficulty": 17,
       "name": {
         "en": "Obsidian Forest",
-        "ru": "Обсидиановый Лес"
+        "ru": "Обсидиановый лес"
       },
       "lore": {
         "en": "A dense landscape of jagged stone, created by supernatural lava flows and charged with volatile magic.",
@@ -32738,7 +32738,7 @@
       "difficulty": 17,
       "name": {
         "en": "Prophetic Nightmare",
-        "ru": "Вещий Кошмар"
+        "ru": "Вещий кошмар"
       },
       "lore": {
         "en": "A supernatural dream-turned-nightmare that tests the PCs’ resolve and hints at future dangers and opportunities.",
@@ -33257,7 +33257,7 @@
       "difficulty": 20,
       "name": {
         "en": "Fallen Citadel",
-        "ru": "Цитадель Падших"
+        "ru": "Цитадель падших"
       },
       "lore": {
         "en": "A deadly fortress of the circles below, preparing to wage war upon the mortal world.",
@@ -33399,7 +33399,7 @@
       "difficulty": 19,
       "name": {
         "en": "Planar Incursion: Arcane Vortex",
-        "ru": "Планарное вторжение: Арканная воронка"
+        "ru": "Планарное вторжение: арканная воронка"
       },
       "lore": {
         "en": "A hidden nexus of planar confluences, dangerous, alluring, and containing potential for interdimensional upheaval.",
@@ -33515,7 +33515,7 @@
       "difficulty": 20,
       "name": {
         "en": "Planar Incursion: Invasion",
-        "ru": "Планарное вторжение: Нашествие"
+        "ru": "Планарное вторжение: нашествие"
       },
       "lore": {
         "en": "A global invasion from a chaotic anti-reality dominated by outer realms monstrosities who swarm the world to consume all life.",
@@ -33660,7 +33660,7 @@
       "difficulty": 11,
       "name": {
         "en": "Valley of Automata",
-        "ru": "Долина Автоматов"
+        "ru": "Долина автоматов"
       },
       "lore": {
         "en": "Colossal metal bodies and their inner gearwork strewn left and right, metal mountains pressed together.",
@@ -34023,7 +34023,7 @@
       "difficulty": 12,
       "name": {
         "en": "The Squealing Boar Tavern Brawl",
-        "ru": "Трактирная драка в «Визжащем Кабане»"
+        "ru": "Трактирная драка в «Визжащем кабане»"
       },
       "lore": {
         "en": "The tavern’s animated boar’s head starts to squeal and the brawl begins. Local laborers come here to blow off steam.",
@@ -34236,7 +34236,7 @@
       "difficulty": 14,
       "name": {
         "en": "Dark Forest Faerie Portal",
-        "ru": "Портал Фейри в Тёмном Лесу"
+        "ru": "Портал фейри в Тёмном Лесу"
       },
       "lore": {
         "en": "A subtle natural formation that marks an entrance to Faerie that only a few locals believe actually exists.",
@@ -34368,7 +34368,7 @@
       "difficulty": 14,
       "name": {
         "en": "Sanctuary of The Story Tree",
-        "ru": "Убежище Древа Историй"
+        "ru": "Убежище древа историй"
       },
       "lore": {
         "en": "An ancient, sentient tree known as Seanachas, whose roots thrive on the completed stories of the dead buried beneath it.",
@@ -34502,7 +34502,7 @@
       "difficulty": 12,
       "name": {
         "en": "Siege of The Story Tree",
-        "ru": "Осада Древа Историй"
+        "ru": "Осада древа историй"
       },
       "lore": {
         "en": "A Fae lich attacks Seanachas the Story Tree to siphon power from the tales of the living gathered there, and the dead underneath.",
@@ -34742,7 +34742,7 @@
       "difficulty": 19,
       "name": {
         "en": "Shattered Lands",
-        "ru": "Расколотые Земли"
+        "ru": "Расколотые земли"
       },
       "lore": {
         "en": "A world torn asunder, raw pink skies over ghastly blue chasms.",
@@ -34874,7 +34874,7 @@
       "difficulty": 11,
       "name": {
         "en": "Cattle Drive",
-        "ru": "Перегон Скота"
+        "ru": "Перегон скота"
       },
       "lore": {
         "en": "A cattle drive across the great plains.",
@@ -34963,7 +34963,7 @@
       "difficulty": 11,
       "name": {
         "en": "Haunted Gold Mine",
-        "ru": "Проклятый Золотой Рудник"
+        "ru": "Проклятый золотой рудник"
       },
       "lore": {
         "en": "A spooky abandoned gold mine hidden deep in the rocky hills.",
@@ -35090,7 +35090,7 @@
       },
       "name": {
         "en": "Surrounded",
-        "ru": "В Окружении"
+        "ru": "В окружении"
       },
       "lore": {
         "en": "The heroes are surrounded by foes, unable to escape!",
@@ -35175,7 +35175,7 @@
       "difficulty": 10,
       "name": {
         "en": "High Noon",
-        "ru": "Ровно в Полдень"
+        "ru": "Ровно в полдень"
       },
       "lore": {
         "en": "A quick-draw duel between two gunfighters.",
@@ -35260,7 +35260,7 @@
       "difficulty": 11,
       "name": {
         "en": "Friendly Campfire",
-        "ru": "Дружеский Костёр"
+        "ru": "Дружеский костёр"
       },
       "lore": {
         "en": "Whether a solitary camp in the midst of the great plains or a cookfire in a settlement, the campfire is a place to share meals, swap stories, and hear the latest gossip.",
@@ -35380,7 +35380,7 @@
       "difficulty": 11,
       "name": {
         "en": "Mounted Escape",
-        "ru": "Бегство Верхом"
+        "ru": "Бегство верхом"
       },
       "lore": {
         "en": "As the heroes flee on their mounts, their pursuers are not far behind!",
@@ -35486,7 +35486,7 @@
       "difficulty": 11,
       "name": {
         "en": "Mounted Pursuit",
-        "ru": "Погоня Верхом"
+        "ru": "Погоня верхом"
       },
       "lore": {
         "en": "A group of mounted riders flees from the party. Saddle up and catch them!",
@@ -35577,7 +35577,7 @@
       "difficulty": 14,
       "name": {
         "en": "Great Plains",
-        "ru": "Великие Равнины"
+        "ru": "Великие равнины"
       },
       "lore": {
         "en": "A vast rolling prairie, full of wildlife and very little cover.",
@@ -35685,7 +35685,7 @@
       "difficulty": 14,
       "name": {
         "en": "Murder on the Casino Train",
-        "ru": "Убийство в Поезде-Казино"
+        "ru": "Убийство в поезде-казино"
       },
       "lore": {
         "en": "A rolling gambling house where the festivities have been interrupted by a MURDER!",
@@ -35793,7 +35793,7 @@
       "difficulty": 14,
       "name": {
         "en": "Stagecoach Ambush",
-        "ru": "Засада на Дилижанс"
+        "ru": "Засада на дилижанс"
       },
       "lore": {
         "en": "A short ride from safety, outlaws descend on the party as the heroes drive a stagecoach full of valuable cargo.",
@@ -35916,7 +35916,7 @@
       "difficulty": 15,
       "name": {
         "en": "Trading Post",
-        "ru": "Торговая Фактория"
+        "ru": "Торговая фактория"
       },
       "lore": {
         "en": "A bustling trading post where supplies can be sold or bartered.",
@@ -36026,7 +36026,7 @@
       "difficulty": 17,
       "name": {
         "en": "Gypsum Dunes",
-        "ru": "Гипсовые Дюны"
+        "ru": "Гипсовые дюны"
       },
       "lore": {
         "en": "Endless white dunes of gypsum, giving it the appearance of snowfields. Strange structures poke through the fine powder every so often.",
@@ -36149,7 +36149,7 @@
       "difficulty": 16,
       "name": {
         "en": "Stranded in the Desert",
-        "ru": "Затерянные в Пустыне"
+        "ru": "Затерянные в пустыне"
       },
       "lore": {
         "en": "Bleached bones, scrub brush, and rocky desert as far as the eye can see. No water. No hope.",
@@ -36258,7 +36258,7 @@
       "difficulty": 20,
       "name": {
         "en": "Cosmic Crash",
-        "ru": "Космическое Крушение"
+        "ru": "Космическое крушение"
       },
       "lore": {
         "en": "An otherworldly vessel, half buried in the rocks and sand. A gaping hole in its side invites ingress.",
@@ -36356,7 +36356,7 @@
       "difficulty": 11,
       "name": {
         "en": "Mother o’ Gold",
-        "ru": "Мать Золота"
+        "ru": "Мать золота"
       },
       "lore": {
         "en": "Surrounded by trees, a curious sight, a woman-shaped figure with golden hair appears before the group.",
@@ -36831,7 +36831,7 @@
       },
       "name": {
         "en": "Torrential Rain",
-        "ru": "Проливной Дождь"
+        "ru": "Проливной дождь"
       },
       "lore": {
         "en": "Rain drowns the region, coming down in sheets and flooding low areas in a matter of minutes.",
@@ -37109,7 +37109,7 @@
       },
       "name": {
         "en": "Blizzard/Cold",
-        "ru": "Метель/Стужа"
+        "ru": "Метель/стужа"
       },
       "lore": {
         "en": "Cold, harsh enough to freeze exposed skin in minutes, and blowing snow, thick enough to make seeing your hand before your face difficult, envelops the area.",
@@ -37436,7 +37436,7 @@
       },
       "name": {
         "en": "Violent Winds",
-        "ru": "Свирепые Ветры"
+        "ru": "Свирепые ветры"
       },
       "lore": {
         "en": "Severe winds in the forms of cyclones and tornadoes uproot trees, destroy structures, and threaten lives.",
@@ -37589,7 +37589,7 @@
       },
       "name": {
         "en": "Elemental Chaos",
-        "ru": "Стихийный Хаос"
+        "ru": "Стихийный хаос"
       },
       "lore": {
         "en": "A giant collection of chaotic and destructive magical energies roils and rages through the sky—looking more like a living thing than storm clouds—wreaking untold damage wherever it touches.",
@@ -37740,7 +37740,7 @@
       },
       "name": {
         "en": "Life Draining",
-        "ru": "Высасывание Жизни"
+        "ru": "Высасывание жизни"
       },
       "lore": {
         "en": "A storm of night-black fog and rain which leeches away the essence of every living thing.",
@@ -37880,7 +37880,7 @@
       },
       "name": {
         "en": "Plague/Poison",
-        "ru": "Мор/Яд"
+        "ru": "Мор/яд"
       },
       "lore": {
         "en": "A floating, rolling miasma which carries disease, decay, and death everywhere it touches.",
@@ -38018,7 +38018,7 @@
       },
       "name": {
         "en": "Searing Light",
-        "ru": "Обжигающий Свет"
+        "ru": "Обжигающий свет"
       },
       "lore": {
         "en": "Light can heal. It can also burn. This storm is radiance personified—bright clouds which burst with blinding rays of pure sunshine, too beautiful for most to bear.",
@@ -38188,7 +38188,7 @@
       },
       "name": {
         "en": "Spatial Rifts",
-        "ru": "Пространственные Разломы"
+        "ru": "Пространственные разломы"
       },
       "lore": {
         "en": "A boiling fog which warps space and distances in the area and rips open passages to other places.",
@@ -38322,7 +38322,7 @@
       },
       "name": {
         "en": "Reality/Time Altering",
-        "ru": "Искажение Реальности/Времени"
+        "ru": "Искажение реальности/времени"
       },
       "lore": {
         "en": "Magical forces have become so warped that the laws of reality and time don’t apply while this storm rages.",
@@ -38548,7 +38548,7 @@
       "difficulty": 16,
       "name": {
         "en": "Blue Hole",
-        "ru": "Синяя Дыра"
+        "ru": "Синяя дыра"
       },
       "lore": {
         "en": "A deep well of water that extends deep into snaking, underwater caves. As alluring as they are dangerous.",
@@ -38664,7 +38664,7 @@
       "difficulty": 14,
       "name": {
         "en": "Blighted Village",
-        "ru": "Поражённая Деревня"
+        "ru": "Поражённая деревня"
       },
       "lore": {
         "en": "A village abandoned because of the conjuritis plague. Restless spirits roam its empty buildings and contaminated food sits uneaten, but still seemingly fresh after all this time.",
@@ -38769,7 +38769,7 @@
       "difficulty": 14,
       "name": {
         "en": "The Streets of Jodurn’s Hold",
-        "ru": "Улицы Оплота Йодурна"
+        "ru": "Улицы оплота Йодурна"
       },
       "lore": {
         "en": "A city struggling to cling onto civility, filled with refugees from the surrounding blighted farmlands. Honest work is hard to come by. Dishonest work is becoming a necessity for some.",
@@ -39153,7 +39153,7 @@
       "difficulty": 15,
       "name": {
         "en": "Hollow Peak: Ascent",
-        "ru": "Полая Вершина: Подъём"
+        "ru": "Полая вершина: подъём"
       },
       "lore": {
         "en": "The roosting site of the Western Redback Wyvern colony; the outside of the mountain is scalable, but challenging in the best of circumstances.",
@@ -39223,7 +39223,7 @@
       "difficulty": 15,
       "name": {
         "en": "Hollow Peak: Into the Maw",
-        "ru": "Полая Вершина: В пасть"
+        "ru": "Полая вершина: в пасть"
       },
       "lore": {
         "en": "The interior of the dead volcano is studded with generations of wyvern nests on every available ledge and outcropping within the cavernous space.",
@@ -39354,7 +39354,7 @@
       "difficulty": 12,
       "name": {
         "en": "Meadow Marsh",
-        "ru": "Луговое Болото"
+        "ru": "Луговое болото"
       },
       "lore": {
         "en": "Each spring, snow melt from the Hollow Peaks and gentle rainstorms blowing up from the Hole in the World flood the Plains and for several weeks they flush with wildflowers and connected shallow lakes.",
@@ -39537,7 +39537,7 @@
       "difficulty": 18,
       "name": {
         "en": "The Spined Wastes",
-        "ru": "Шипастые Пустоши"
+        "ru": "Шипастые пустоши"
       },
       "lore": {
         "en": "A desert that shifts not only its sands, but its very configuration.",
@@ -39629,7 +39629,7 @@
       "difficulty": 15,
       "name": {
         "en": "Spellspire, City of Magic",
-        "ru": "Спеллспайр, Город Магии"
+        "ru": "Спеллспайр, город магии"
       },
       "lore": {
         "en": "A city of magical windmills, mercurial merchants, and wizards. Its streets are illuminated by pale wisps of light that cast long shadows covering political machinations.",
@@ -39724,7 +39724,7 @@
       "difficulty": 16,
       "name": {
         "en": "Wailing Wilds Jungle",
-        "ru": "Джунгли Воющих Дебрей"
+        "ru": "Джунгли воющих дебрей"
       },
       "lore": {
         "en": "A nearly impassible jungle of rotten plant life, disease, and danger which harbors creatures who are neither living nor dead and the tormented spirits of the distant past.",
@@ -39828,7 +39828,7 @@
       "difficulty": 19,
       "name": {
         "en": "Tanglemist Outer Reaches",
-        "ru": "Окраины Спутанной Мглы"
+        "ru": "Окраины спутанной мглы"
       },
       "lore": {
         "en": "The edges of this dense jungle hold more secrets and danger than most anywhere outside the Maelstrom itself. Foliage so thick machetes beg for mercy and bogs which latch onto limbs like hardening concrete make passage nearly impossible. And if that doesn’t defeat you, the mist awaits.",
@@ -39958,7 +39958,7 @@
       "difficulty": 20,
       "name": {
         "en": "Tanglemist Awakened",
-        "ru": "Пробуждённая Спутанная Мгла"
+        "ru": "Пробуждённая спутанная мгла"
       },
       "lore": {
         "en": "The jungle itself has awakened, with vines and roots hundreds of feet long and thicker than castle walls slamming the earth and grasping for the brightest sources of power and life.",
@@ -40097,7 +40097,7 @@
       "difficulty": 11,
       "name": {
         "en": "Empty Cliffside Village",
-        "ru": "Опустевшая Деревня на Утёсе"
+        "ru": "Опустевшая деревня на утёсе"
       },
       "lore": {
         "en": "An abandoned community carved or built behind a waterfall on the side of a cliff face, stalked by entities who abhor light and feed off the very essence of the living.",
@@ -40200,7 +40200,7 @@
       "difficulty": 11,
       "name": {
         "en": "Collapsing Floor (Pirates)",
-        "ru": "Обваливающийся Пол (Пираты)"
+        "ru": "Обваливающийся пол (пираты)"
       },
       "lore": {
         "en": "An ancient chamber with an unstable floor and an endless expanse of air below.",
@@ -40274,7 +40274,7 @@
       "difficulty": 11,
       "name": {
         "en": "Collapsing Floor (Dread)",
-        "ru": "Обваливающийся Пол (Ужас)"
+        "ru": "Обваливающийся пол (ужас)"
       },
       "lore": {
         "en": "An ancient chamber with an unstable floor and an endless expanse of air below.",
@@ -40346,7 +40346,7 @@
       "difficulty": 13,
       "name": {
         "en": "Shadow Rift",
-        "ru": "Теневой Разлом"
+        "ru": "Теневой разлом"
       },
       "lore": {
         "en": "A realm of shadow and terror has torn its way into our world.",
@@ -40416,7 +40416,7 @@
       "difficulty": 16,
       "name": {
         "en": "Dread Mire",
-        "ru": "Гиблая Топь"
+        "ru": "Гиблая топь"
       },
       "lore": {
         "en": "The deepest parts of the swamp hold their secrets tight, and interlopers even tighter.",
@@ -40543,7 +40543,7 @@
       "difficulty": 10,
       "name": {
         "en": "Stinging Winds",
-        "ru": "Жалящие Ветры"
+        "ru": "Жалящие ветры"
       },
       "lore": {
         "en": "Strong winds have pushed a large number of stingbags into Jacktown to harry and potentially injure the townsfolk.",
@@ -40628,7 +40628,7 @@
       "difficulty": 12,
       "name": {
         "en": "War of the Woods",
-        "ru": "Война за Лес"
+        "ru": "Война за лес"
       },
       "lore": {
         "en": "Whichever side you’re on in the technology vs. nature conflict, the time has come to take a stand. Diplomacy could still win the day, but so far, hotter heads have prevailed and the clash of swords—or saws and bone knives—has commenced.",
@@ -40734,7 +40734,7 @@
       "difficulty": 10,
       "name": {
         "en": "Mirror Lake Crossing",
-        "ru": "Переправа через Зеркальное Озеро"
+        "ru": "Переправа через зеркальное озеро"
       },
       "lore": {
         "en": "A normally placid lake of unusual depth which hides some recently disturbed threats.",
@@ -41361,7 +41361,7 @@
       "difficulty": 19,
       "name": {
         "en": "Tormented Ancient Crypt",
-        "ru": "Измученный Древний Склеп"
+        "ru": "Измученный древний склеп"
       },
       "lore": {
         "en": "A burial ground from a bygone era infused with powerful, chaotic magic that is beginning to awaken specters of the past.",
@@ -41472,7 +41472,7 @@
       "difficulty": 14,
       "name": {
         "en": "Clockwork Nightmare",
-        "ru": "Заводной Кошмар"
+        "ru": "Заводной кошмар"
       },
       "lore": {
         "en": "A moving maze of 10-foot wide by 10-foot tall corridors filled with mechanical constructs warped and run amok by broken magic.",
@@ -41843,7 +41843,7 @@
       "difficulty": 12,
       "name": {
         "en": "The Darkwater Cavern",
-        "ru": "Пещера Тёмных Вод"
+        "ru": "Пещера тёмных вод"
       },
       "lore": {
         "en": "A vast dark flooded cavern full of jagged stone, slick ledges, and black brackish water. Sound carries strangely here, and footing is uncertain.",
@@ -42005,7 +42005,7 @@
       "difficulty": 13,
       "name": {
         "en": "Last Round Big Bar Brawl",
-        "ru": "Большая барная драка «Последнего Раунда»"
+        "ru": "Большая барная драка «Последнего раунда»"
       },
       "lore": {
         "en": "A strange battlefield of animated pub furniture fighting a rising threat from below.",
@@ -42101,7 +42101,7 @@
       "difficulty": 13,
       "name": {
         "en": "Hidden Shrine of Saint Bungus",
-        "ru": "Тайная святыня Святого Бунгуса"
+        "ru": "Тайная святыня святого Бунгуса"
       },
       "lore": {
         "en": "A small space dedicated to Saint Bungus, hidden and forgotten, holding a lingering blessing to its faithful but vulnerable to corruption.",
@@ -43044,7 +43044,7 @@
       "difficulty": 11,
       "name": {
         "en": "Drowning Bog",
-        "ru": "Топь Утопленников"
+        "ru": "Топь утопленников"
       },
       "lore": {
         "en": "A choking swamp of mud, decay, and stagnant water where the ground cannot be trusted.",
@@ -43611,7 +43611,7 @@
       "difficulty": 17,
       "name": {
         "en": "Echoing Maw",
-        "ru": "Гулкая Пасть"
+        "ru": "Гулкая пасть"
       },
       "lore": {
         "en": "A labyrinth of damp stone, echoing drips, and the smell of rot and old bone.",
@@ -45560,7 +45560,7 @@
       "difficulty": 11,
       "name": {
         "en": "Cursed Woods Trail",
-        "ru": "Тропа Проклятого леса"
+        "ru": "Тропа проклятого леса"
       },
       "lore": {
         "en": "A tight, overgrown path through dark woods.",
@@ -45801,7 +45801,7 @@
       "difficulty": 14,
       "name": {
         "en": "Hightower Fountain",
-        "ru": "Фонтан Высокой башни"
+        "ru": "Фонтан высокой башни"
       },
       "lore": {
         "en": "A pristine fountain between pristine boulevards, beneath the grand clock tower.",
@@ -45928,7 +45928,7 @@
       "difficulty": 10,
       "name": {
         "en": "One-Horse Town",
-        "ru": "Захолустный Городок"
+        "ru": "Захолустный городок"
       },
       "lore": {
         "en": "A town with not a lot going on. At least at first glance.",
@@ -46034,7 +46034,7 @@
       "difficulty": 16,
       "name": {
         "en": "Burnin’ Settlement",
-        "ru": "Горящее Поселение"
+        "ru": "Горящее поселение"
       },
       "lore": {
         "en": "A frontier settlement has been put to flame and folks are still trapped inside the buildings. Save as many as you can!",
@@ -46252,7 +46252,7 @@
       "difficulty": 14,
       "name": {
         "en": "No Face Saloon",
-        "ru": "Салун «Без Лица»"
+        "ru": "Салун «Без лица»"
       },
       "lore": {
         "en": "A saloon rife with criminals, murderers, and worse. Everyone is required to give up their guns and don a mask upon entry.",
@@ -46356,7 +46356,7 @@
       "difficulty": 16,
       "name": {
         "en": "Boreworm Migration",
-        "ru": "Миграция Буровых Червей"
+        "ru": "Миграция буровых червей"
       },
       "lore": {
         "en": "The earth churns for miles around as thousands of boreworms follow the mother of tunnels to more bountiful ore deposits.",
@@ -46441,7 +46441,7 @@
       "difficulty": 20,
       "name": {
         "en": "Paracausal Zone",
-        "ru": "Парапричинная Зона"
+        "ru": "Парапричинная зона"
       },
       "lore": {
         "en": "Warped and thinning realities bleed into one another to reveal that all worlds are experiencing the same ending.",
@@ -46528,7 +46528,7 @@
       "difficulty": 12,
       "name": {
         "en": "The Harborfront",
-        "ru": "Портовая Набережная"
+        "ru": "Портовая набережная"
       },
       "lore": {
         "en": "Stretched along the coast, a large portion of what comes in or goes out of the city starts or ends its journey in the Harborfront...",
@@ -47082,7 +47082,7 @@
       "difficulty": 14,
       "name": {
         "en": "Court-Tomb of the Last Lady",
-        "ru": "Двор-гробница Последней Госпожи"
+        "ru": "Двор-гробница последней госпожи"
       },
       "lore": {
         "en": "Dark stone halls and demonic red lights await any who would seek audience, a court of the undead eyeing them impassively.",

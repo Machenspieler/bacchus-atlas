@@ -61,7 +61,7 @@ locally") before starting.
       the card behind (and, when opened above `#/prep`, the central
       Environments list, its count, and the picker checkbox).
 - [ ] Phone (PD-080): at 320x568, 360x640, 375x667, 390x844 and 430x932, in
-      Russian with the longest names ("Планарное вторжение: Арканная воронка",
+      Russian with the longest names ("Планарное вторжение: арканная воронка",
       "Заброшенная мастерская алхимика") and in English: the name takes the full
       width and wraps at hyphenation points, not mid-word; only a ~56px bar
       (Prep, bookmark, ×) stays pinned while scrolling, with the × beside the

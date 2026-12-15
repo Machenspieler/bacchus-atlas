@@ -66,7 +66,7 @@
     },
     {
       "id": "smokevein-caverns",
-      "name": { "en": "Smokevein Caverns", "ru": "Пещеры Дымных Жил" },
+      "name": { "en": "Smokevein Caverns", "ru": "Пещеры дымных жил" },
       "environments": [
         "aetherstone-grove",
         "corridor-of-flammable-air",
@@ -84,7 +84,7 @@
     },
     {
       "id": "watchers-grave",
-      "name": { "en": "The Watcher’s Grave", "ru": "Могила Наблюдателя" },
+      "name": { "en": "The Watcher’s Grave", "ru": "Могила наблюдателя" },
       "environments": [
         "sentient-ink-marsh",
         "mistfield-of-possibility",
@@ -93,7 +93,7 @@
     },
     {
       "id": "witches-cauldera",
-      "name": { "en": "Witches’ Cauldera", "ru": "Каулдера Ведьм" },
+      "name": { "en": "Witches’ Cauldera", "ru": "Каулдера ведьм" },
       "environments": [
         "ouroborean-pass",
         "field-of-dreams",
@@ -103,7 +103,7 @@
     {
       "_note": "Not from the source's `region` field — the Ritual card is a scene inside the Devouring Green, so the two are grouped here. Remove this entry if you want regions to stay strictly source-backed.",
       "id": "devouring-green",
-      "name": { "en": "The Devouring Green", "ru": "Пожирающая Зелень" },
+      "name": { "en": "The Devouring Green", "ru": "Пожирающая зелень" },
       "environments": [
         "devouring-green",
         "devouring-green-ritual",

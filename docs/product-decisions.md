@@ -2275,3 +2275,14 @@ Decided 2026-12-15 (owner, after Deathrace and Chase opened on a slow, dramatic 
 **Not verified by ear.** The tempo was judged from titles and channel descriptions, not measured (no ffmpeg on the owner's machine); a recording that is slow in fact is fixed by editing its tags. The pool was a dozen pieces before the chase channels above; it is now about thirty, so a chase is no longer short of genuine chase music.
 
 Where: `data/ambience.json` (`vocabulary.moods`, tracks, 20 profiles), `js/ambience.js` (`isAction`, `MOOD_CONFLICTS`, `candidates`), `tests/ambience.test.js` ("pace:" tests), `.claude/skills/add-environment` step 9a.
+
+
+## PD-135: Russian environment names are in sentence case
+
+Decided 2026-12-15 (owner, after the UI audit): a Russian environment name is written like a Russian title — only the first word and proper names are capitalised («Городские улицы», «Бродячая таверна», «Пасть Алкона», «Таверна «Крысиное гнездо»»). Before this, 194 of 423 names copied the English Title Case («Городские Улицы»), and the catalogue grid showed both styles side by side (the sources were already mostly sentence case: Archibald's, Hope & Fear, Core Rulebook). Region names follow the same rule (PD-099-era decision of 2026-10-28), so four stragglers were fixed with them.
+
+Rules for a new import: capitalise the first word; after a colon, a comma or a slash the next word is lower case; inside «…» the first word is capitalised and the rest follow the rule; a proper name (a person, a place, a faction: «Йодурна», «Пиррексис», «Суверенитета») keeps its capital; «Тёмный Лес» stays capitalised (the Darkheart forest's own name). Fixed names in the translation glossary («Мастер», rest terms like «Ходы Отдыха») are not environment names and are unchanged.
+
+**Not covered:** feature names inside environments («Доска Заданий», 736 of them) still use Title Case. Many are character or rule names, so they need a separate, hand-checked pass; this decision does not touch them.
+
+Where: `data/environments.json` (`name.ru`), `data/regions.json`.
