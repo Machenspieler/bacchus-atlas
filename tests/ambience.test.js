@@ -497,7 +497,7 @@ test('pace: a chase, a race or an escape gets fast music, never a slow, sad or f
   assert.ok(data.vocabulary.moods.includes('action'));
   const chases = envs.filter(e => Ambience.envTags(data, e).includes('action'));
   assert.ok(chases.length >= 15, 'the chases, races and escapes carry action');
-  ['rooftop-chase', 'street-chase', 'mounted-train-chase', 'deathrace', 'stampede', 'chase', 'pursued', 'mounted-escape', 'asteroid-chase', 'racetrack'].forEach(id => {
+  ['rooftop-chase', 'street-chase', 'mounted-train-chase', 'deathrace', 'stampede', 'chase', 'pursued', 'mounted-escape', 'asteroid-chase', 'racetrack', 'sleigh-the-skeletons'].forEach(id => {
     assert.ok(chases.some(e => e.id === id), id + ' carries action');
   });
   chases.forEach(env => {
@@ -523,7 +523,7 @@ test('pace: running music is opt-in too; a stealthy or tense scene never opens o
     assert.ok(!Ambience.candidates(data, env).some(t => tracks.includes(t)), env.id);
   });
   // a slow, sad or calm recording never reaches an action environment, even with the same place
-  assert.deepEqual(Ambience.MOOD_CONFLICTS.sorrowful, ['action']);
+  assert.deepEqual(Ambience.MOOD_CONFLICTS.sorrowful, ['action', 'tense']);
   assert.ok(Ambience.clashes(['sorrowful'], ['action', 'road']));
   assert.ok(!Ambience.clashes(['sorrowful'], ['action', 'sorrowful']));
 });

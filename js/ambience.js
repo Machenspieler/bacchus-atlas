@@ -32,7 +32,7 @@
     eerie: ['peaceful', 'romantic'],
     romantic: ['dread', 'eerie', 'action'],
     /* Pace (PD-134): a chase, a race or an escape is never slow, sad or still. */
-    sorrowful: ['action'],
+    sorrowful: ['action', 'tense'],
     mysterious: ['action'],
     /* An awed, marvelling recording is not a dread place's sound (a Deep One city is not "Underwater City"). */
     wonder: ['dread', 'action'],
