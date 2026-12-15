@@ -2299,3 +2299,12 @@ Where: `data/environments.json` (`name.ru`), `data/regions.json`.
 **CSS debt.** Journey and Darkheart stylesheets use the gold role tokens and `--t-*` durations instead of literals; documented exemptions in design.md are unchanged.
 
 Where: `js/app.js` (`placePrepSessionSlot`, `paintSessionControl`), `css/styles.css` (`.sp-session-*`), `data/darkheart-scenes.json`, `data/i18n.json`.
+
+
+## PD-137: Feature names follow PD-135; a list name that does not fit ends in «…»
+
+**Feature names.** Russian feature names inside environments (`features[].name.ru`, 738 of them) are now in sentence case like environment names (PD-135): first word capitalised, the rest lower case; kept as written: proper names (Тёмный Лес, Стикс, Ултар, Сахарин, Эфирит…), names in «…» (first word capital), the first word after `.`/`!`/`?`, abbreviations (T3, Г, Т). This closes the "Not covered" note of PD-135. Two odd environment names were re-translated from the English original: Unhallowed Ground → «Осквернённая земля» (ё), Rimefouled Wastes → «Пустоши осквернённого инея».
+
+**List names.** `.list-rename` (an `<input>`) shows «…» when the name does not fit; while it has focus the text is clipped so the caret and typing work normally.
+
+**Player page and the bookmark hint.** `#/map/<link>` has no bookmarks (only the brand), so the one-time bookmark hint is deliberately never shown there and its flag is not consumed; it appears once at the first catalogue visit on a phone.
