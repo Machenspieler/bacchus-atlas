@@ -57,7 +57,8 @@
    "ritual",
    "romantic",
    "heroic",
-   "combat"
+   "combat",
+   "action"
   ]
  },
  "channels": {
@@ -1403,9 +1404,10 @@
    "min": 59,
    "kind": "music",
    "tags": [
-    "tense",
+    "action",
     "city",
-    "intrigue"
+    "intrigue",
+    "tense"
    ]
   },
   {
@@ -1547,8 +1549,8 @@
    "min": 60,
    "kind": "music",
    "tags": [
-    "tense",
-    "road"
+    "action",
+    "tense"
    ]
   },
   {
@@ -1717,7 +1719,8 @@
    "kind": "music",
    "tags": [
     "combat",
-    "tense"
+    "tense",
+    "action"
    ]
   },
   {
@@ -2411,6 +2414,7 @@
    "min": 68,
    "kind": "music",
    "tags": [
+    "action",
     "underdark",
     "tense"
    ]
@@ -3001,7 +3005,8 @@
    "kind": "music",
    "tags": [
     "combat",
-    "heroic"
+    "heroic",
+    "action"
    ]
   },
   {
@@ -3047,6 +3052,7 @@
    "min": 62,
    "kind": "music",
    "tags": [
+    "action",
     "jungle",
     "festival",
     "tense"
@@ -3178,7 +3184,8 @@
    "kind": "music",
    "tags": [
     "combat",
-    "tense"
+    "tense",
+    "action"
    ]
   },
   {
@@ -9150,7 +9157,8 @@
    "tags": [
     "underdark",
     "combat",
-    "dread"
+    "dread",
+    "action"
    ]
   },
   {
@@ -9201,7 +9209,8 @@
    "tags": [
     "cave",
     "combat",
-    "dread"
+    "dread",
+    "action"
    ]
   },
   {
@@ -9213,7 +9222,8 @@
    "tags": [
     "darkwood",
     "combat",
-    "dread"
+    "dread",
+    "action"
    ]
   },
   {
@@ -9238,7 +9248,8 @@
    "tags": [
     "mountain",
     "combat",
-    "tense"
+    "tense",
+    "action"
    ]
   },
   {
@@ -9577,9 +9588,9 @@
    "kind": "music",
    "tags": [
     "city",
-    "intrigue",
     "combat",
-    "tense"
+    "tense",
+    "action"
    ]
   },
   {
@@ -9761,9 +9772,9 @@
    "kind": "music",
    "tags": [
     "fey",
-    "darkwood",
     "combat",
-    "dread"
+    "dread",
+    "action"
    ]
   },
   {
@@ -11706,7 +11717,8 @@
    "kind": "music",
    "tags": [
     "combat",
-    "tense"
+    "tense",
+    "action"
    ]
   },
   {
@@ -11788,7 +11800,8 @@
    "kind": "music",
    "tags": [
     "combat",
-    "tense"
+    "tense",
+    "action"
    ]
   },
   {
@@ -11981,8 +11994,9 @@
    "tense"
   ],
   "racetrack": [
-   "festival",
+   "action",
    "plains",
+   "festival",
    "tense"
   ],
   "blood-marsh": [
@@ -12020,14 +12034,16 @@
    "heroic"
   ],
   "rooftop-chase": [
+   "action",
    "city",
-   "tense",
-   "intrigue"
+   "intrigue",
+   "tense"
   ],
   "street-chase": [
+   "action",
    "city",
-   "tense",
-   "road"
+   "road",
+   "tense"
   ],
   "arctic": [
    "frozen",
@@ -12415,9 +12431,10 @@
    "dread"
   ],
   "escape-the-swarm": [
+   "action",
    "underdark",
-   "tense",
-   "dread"
+   "dread",
+   "tense"
   ],
   "thrumming-hives": [
    "underdark",
@@ -12746,13 +12763,15 @@
    "mysterious"
   ],
   "rifle-canyon-run": [
+   "action",
    "desert",
    "tense"
   ],
   "mounted-train-chase": [
+   "action",
    "desert",
-   "tense",
-   "road"
+   "road",
+   "tense"
   ],
   "drakkenheim-outer-city": [
    "city",
@@ -12843,6 +12862,7 @@
    "mysterious"
   ],
   "asteroid-chase": [
+   "action",
    "space",
    "tense"
   ],
@@ -12946,6 +12966,7 @@
    "dread"
   ],
   "root-rush-rescue": [
+   "action",
    "forest",
    "tense"
   ],
@@ -12970,9 +12991,10 @@
    "intrigue"
   ],
   "bankburgh-chase": [
+   "action",
    "city",
-   "tense",
-   "market"
+   "market",
+   "tense"
   ],
   "keep-away": [
    "city",
@@ -12995,6 +13017,7 @@
    "tense"
   ],
   "deathrace": [
+   "action",
    "desert",
    "tense"
   ],
@@ -13173,10 +13196,12 @@
    "tense"
   ],
   "pursued": [
+   "action",
    "road",
    "tense"
   ],
   "pursuers": [
+   "action",
    "road",
    "tense"
   ],
@@ -13189,6 +13214,7 @@
    "tense"
   ],
   "stampede": [
+   "action",
    "plains",
    "tense"
   ],
@@ -13364,14 +13390,16 @@
    "peaceful"
   ],
   "mounted-escape": [
+   "action",
    "road",
-   "tense",
-   "plains"
+   "plains",
+   "tense"
   ],
   "mounted-pursuit": [
+   "action",
    "road",
-   "tense",
-   "plains"
+   "plains",
+   "tense"
   ],
   "great-plains": [
    "plains",
@@ -13705,6 +13733,7 @@
    "underdark"
   ],
   "stampede-fangs-and-felons": [
+   "action",
    "plains",
    "tense"
   ],
@@ -13724,6 +13753,7 @@
    "tense"
   ],
   "chase": [
+   "action",
    "road",
    "tense"
   ],
@@ -13753,8 +13783,9 @@
    "temple"
   ],
   "the-dinosaur-derby": [
-   "festival",
+   "action",
    "jungle",
+   "festival",
    "tense"
   ],
   "the-final-stretch": [

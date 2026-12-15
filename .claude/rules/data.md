@@ -173,7 +173,7 @@ for the environment schema in full before editing `data/environments.json`.
   line in `environments` of `data/ambience.json`: 1–4 tags from its
   `vocabulary` (places first, then moods), judged by the character of the
   whole place, with a mood that rules out the wrong recordings (`tense` /
-  `dread` / `eerie` / `peaceful`) and horror tags only for a truly dark place.
+  `dread` / `eerie` / `peaceful`) and horror tags only for a truly dark place; a chase, race or escape leads with `action` (PD-134).
   The biome + type fallback is a safety net, not a profile. Check that
   `Ambience.candidates()` gives at least three fitting recordings; fix the
   profile, never the matcher (PD-124, `/add-environment` step 9a).

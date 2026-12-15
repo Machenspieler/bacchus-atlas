@@ -8,7 +8,8 @@
    Tracks carry tags from the same vocabulary. A track suits an environment when they share
    tags, weighted by position (first tag counts most) — never by what a title or the
    environment's text mentions. Nothing is played or embedded here: the card only links out.
-   Combat music is listed but opt-in: it reaches only an environment that carries `combat`.
+   Combat music is listed but opt-in: it reaches only an environment that carries `combat` (or, as fight music
+   only, one that carries `action`, the pace of a chase, PD-134).
    ============================================================ */
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
@@ -25,13 +26,16 @@
    * moods is never offered, however well the place matches (a calm "Green Plains" for a tense duel):
    * unless the environment carries that mood itself. */
   var MOOD_CONFLICTS = {
-    peaceful: ['tense', 'dread', 'eerie'],
+    peaceful: ['tense', 'dread', 'eerie', 'action'],
     tense: ['peaceful'],
     dread: ['peaceful', 'romantic', 'wonder'],
     eerie: ['peaceful', 'romantic'],
-    romantic: ['dread', 'eerie'],
+    romantic: ['dread', 'eerie', 'action'],
+    /* Pace (PD-134): a chase, a race or an escape is never slow, sad or still. */
+    sorrowful: ['action'],
+    mysterious: ['action'],
     /* An awed, marvelling recording is not a dread place's sound (a Deep One city is not "Underwater City"). */
-    wonder: ['dread'],
+    wonder: ['dread', 'action'],
   };
 
   /* Weather is a lighter mismatch than a wrong place: a castle "in the rain" is still the castle, so on a tie a
@@ -52,9 +56,16 @@
     return (track.tags || []).some(function (t) { return HORROR_TRACK_TAGS.indexOf(t) >= 0; });
   }
   /* Combat is opt-in too (PD-124, amended): fight music is offered only to an environment that is itself a fight
-   * (it carries `combat`), never to a tense river, a storm or a chase. */
+   * (it carries `combat`), never to a tense river or a storm; a chase (`action`, PD-134) gets fight MUSIC only. */
   function isCombat(track) {
     return (track.tags || []).indexOf('combat') >= 0;
+  }
+  /* Action is pace, not place: fast, high-adrenaline music for a chase, a race, an escape, a stampede (PD-134).
+   * A recording that carries it is offered only to an environment that carries it too (or to a fight, which
+   * already takes combat music); and an environment that carries it is offered only such recordings, or fight
+   * MUSIC (never a battle soundscape: clashing steel is not a chase), never a slow or a field recording. */
+  function isAction(track) {
+    return (track.tags || []).indexOf('action') >= 0;
   }
   function isDark(envT) {
     return envT.some(function (t) { return DARK_ENV_TAGS.indexOf(t) >= 0; });
@@ -118,13 +129,19 @@
     var et = envTags(data, env).filter(function (t) { return carried[t]; });
     var lead = et.slice(0, 2);
     var dark = isDark(et);
+    var envAction = et.indexOf('action') >= 0;
+    var envCombat = et.indexOf('combat') >= 0;
     var places = {};
     ((data.vocabulary && data.vocabulary.places) || []).forEach(function (t) { places[t] = true; });
     var envPlaces = et.filter(function (t) { return places[t]; });
     var rows = [];
     data.tracks.forEach(function (tr, index) {
-      var shared = lead.some(function (t) { return tr.tags.indexOf(t) >= 0; });
-      if (!shared || clashes(tr.tags, et) || (!dark && isHorror(tr, data)) || (isCombat(tr) && et.indexOf('combat') < 0)) return;
+      var fightMusic = isCombat(tr) && tr.kind !== 'ambience';
+      var shared = lead.some(function (t) { return tr.tags.indexOf(t) >= 0; }) || (envAction && fightMusic);
+      if (!shared || clashes(tr.tags, et) || (!dark && isHorror(tr, data))) return;
+      if (isCombat(tr) && !envCombat && !(envAction && fightMusic)) return;
+      if (envAction && !isAction(tr) && !fightMusic) return;
+      if (isAction(tr) && !isCombat(tr) && !envAction) return;
       var s = score(tr.tags, et);
       if (s < MIN_SCORE) return;
       /* The place must agree: a recording's main place (its first place tag) is one of the environment's
@@ -176,5 +193,5 @@
   }
 
   return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
-    envTags: envTags, clashes: clashes, isHorror: isHorror, isCombat: isCombat, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl, lengthLabel: lengthLabel };
+    envTags: envTags, clashes: clashes, isHorror: isHorror, isCombat: isCombat, isAction: isAction, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl, lengthLabel: lengthLabel };
 });

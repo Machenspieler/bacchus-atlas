@@ -74,6 +74,10 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
     - **Mood decides what never plays.** Add `tense` / `dread` / `eerie` to
       a dangerous or creepy place, `peaceful` to a calm one — clashing moods
       never match (`MOOD_CONFLICTS`), so a calm recording can't open a duel.
+    - **Pace.** A chase, race, escape, pursuit or stampede leads with `action`
+      (the one exception to "places first"), then its place and `tense`; it is
+      then offered only fast music (PD-134). Never use `action` for stealth,
+      a heist, a contest or a hazard.
     - **Horror is opt-in.** Only an environment carrying `dread`, `eerie`,
       `haunted`, `crypt` or `infernal` ever gets a horror recording; use
       them only when the place really is one.

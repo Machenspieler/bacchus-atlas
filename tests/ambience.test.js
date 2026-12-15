@@ -44,8 +44,10 @@ test('combat music is opt-in: every fight recording carries combat and reaches o
   assert.ok(fights.length >= 200 && fights.every(t => t.min >= 30), 'hour-long fights only');
   assert.ok(!data.skipped.some(s => s.reason === 'combat'), 'a fight is listed with its tag, not skipped');
   envs.forEach(env => {
-    if (Ambience.envTags(data, env).includes('combat')) return;
-    assert.ok(!Ambience.candidates(data, env).some(t => Ambience.isCombat(t)), env.id);
+    const tags = Ambience.envTags(data, env);
+    if (tags.includes('combat')) return;
+    // a chase (action, PD-134) is offered fight MUSIC only, never a battle soundscape
+    assert.ok(!Ambience.candidates(data, env).some(t => Ambience.isCombat(t) && !(tags.includes('action') && t.kind !== 'ambience')), env.id);
   });
   // the same recording is out of reach without the tag and in reach with it
   const brawl = envs.find(e => e.id === 'the-squealing-boar-tavern-brawl');
@@ -376,7 +378,7 @@ test('the sci-fi channel lists only space scenes and one airship; alien planets 
   assert.ok(l.every(x => x.tags[0] === 'space' || x.title === 'Steampunk Airship'), l.map(x => x.title).join(' | '));
   assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'EqbufPdA5GI')), 'Space Battle');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
-  ['asteroid-chase', 'orbital-drop', 'capital-ship-assault', 'lunar-surface'].forEach(id => {
+  ['orbital-drop', 'capital-ship-assault', 'lunar-surface'].forEach(id => {
     assert.ok(reach(id).filter(x => x.tags[0] === 'space').length >= 10, id);
   });
   assert.equal(reach('lunar-surface')[0].title, 'Desert Planet');
@@ -406,9 +408,15 @@ test('on an equal score a recording with no place, weather or mood the environme
 
 test('the catalogue: a desert opens on desert, a fountain square on a city, a magical pub on a tavern', () => {
   const best = id => Ambience.best(data, envs.find(e => e.id === id));
-  ['sand-sea', 'harsh-desert', 'rifle-canyon-run', 'deathrace', 'scorched-dunes', 'stranded-in-the-desert'].forEach(id => {
+  ['sand-sea', 'harsh-desert', 'scorched-dunes', 'stranded-in-the-desert'].forEach(id => {
     const t = best(id);
     assert.deepEqual(t.tags.filter(x => data.vocabulary.places.includes(x)), ['desert'], id + ': ' + t.title);
+  });
+  // a desert chase opens on fast music first (pace before place, PD-134) and keeps desert fight music behind it
+  ['rifle-canyon-run', 'deathrace'].forEach(id => {
+    const list = Ambience.candidates(data, envs.find(e => e.id === id));
+    assert.ok(Ambience.isAction(list[0]), id);
+    assert.ok(list.some(x => x.tags.includes('desert')), id);
   });
   assert.ok(!best('hightower-fountain').tags.includes('frozen'));
   assert.ok(!best('the-living-pub').tags.includes('sea'));
@@ -483,4 +491,39 @@ test('a fight opens on combat music; the scene before it opens on the tension be
     if (!Ambience.envTags(data, env).includes('peaceful')) return;
     assert.ok(!Ambience.candidates(data, env).some(t => t.ch === 'd'), env.id);
   });
+});
+
+test('pace: a chase, a race or an escape gets fast music, never a slow, sad or field recording (PD-134)', () => {
+  assert.ok(data.vocabulary.moods.includes('action'));
+  const chases = envs.filter(e => Ambience.envTags(data, e).includes('action'));
+  assert.ok(chases.length >= 15, 'the chases, races and escapes carry action');
+  ['rooftop-chase', 'street-chase', 'mounted-train-chase', 'deathrace', 'stampede', 'chase', 'pursued', 'mounted-escape', 'asteroid-chase', 'racetrack'].forEach(id => {
+    assert.ok(chases.some(e => e.id === id), id + ' carries action');
+  });
+  chases.forEach(env => {
+    const list = Ambience.candidates(data, env);
+    assert.ok(list.length >= 3, env.id + ' has a choice');
+    list.forEach(t => {
+      assert.ok(Ambience.isAction(t) || (Ambience.isCombat(t) && t.kind !== 'ambience'), env.id + ': ' + t.title);
+      assert.ok(!t.tags.some(m => ['peaceful', 'sorrowful', 'mysterious', 'romantic', 'wonder'].includes(m)), env.id + ': ' + t.title);
+    });
+  });
+  const best = id => Ambience.best(data, envs.find(e => e.id === id));
+  assert.equal(best('chase').title, 'Chase');
+  assert.equal(best('rooftop-chase').title, 'Running From Guards');
+  assert.equal(best('escape-the-swarm').title, 'Underdark Chase');
+  assert.equal(best('the-dinosaur-derby').title, 'Dinosaur Race');
+});
+
+test('pace: running music is opt-in too; a stealthy or tense scene never opens on it (PD-134)', () => {
+  const tracks = data.tracks.filter(t => Ambience.isAction(t) && !Ambience.isCombat(t));
+  assert.ok(tracks.length >= 3);
+  envs.forEach(env => {
+    if (Ambience.envTags(data, env).includes('action')) return;
+    assert.ok(!Ambience.candidates(data, env).some(t => tracks.includes(t)), env.id);
+  });
+  // a slow, sad or calm recording never reaches an action environment, even with the same place
+  assert.deepEqual(Ambience.MOOD_CONFLICTS.sorrowful, ['action']);
+  assert.ok(Ambience.clashes(['sorrowful'], ['action', 'road']));
+  assert.ok(!Ambience.clashes(['sorrowful'], ['action', 'sorrowful']));
 });
