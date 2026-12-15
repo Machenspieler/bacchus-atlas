@@ -1928,7 +1928,7 @@ function maybeShowNavHint(header, current) {
   // Filled on every header render, so a language switch while it is open re-words it.
   navHintEl.innerHTML = `<p class="nav-hint-text">${t('nav_hint')}</p>
     <ul class="nav-hint-list">${RIBBONS.map(r => `<li>${r.icon()}<span>${t(r.label)}</span></li>`).join('')}</ul>
-    <button type="button" class="btn-ghost nav-hint-close">${t('nav_hint_ok')}</button>`;
+    <button type="button" class="btn btn-ghost nav-hint-close">${t('nav_hint_ok')}</button>`;
   header.appendChild(navHintEl);
   header.querySelectorAll('.ribbon').forEach(b => b.addEventListener('click', () => navHintEl && navHintEl.dispatchEvent(new Event('nav-hint-close')), { once: true }));
 }
@@ -2097,7 +2097,7 @@ function renderToolbar() {
             <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/>
             <line x1="13.6" y1="13.6" x2="18" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <input type="text" id="f-search" aria-label="${t('search_label')}" placeholder="${t('search_placeholder')}" value="${escapeAttr(state.filters.search)}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <input type="text" id="f-search" aria-label="${t('search_label')}" placeholder="${t('search_placeholder_short')}" value="${escapeAttr(state.filters.search)}" autocomplete="off" spellcheck="false" enterkeyhint="search">
           <button type="button" class="icon-btn icon-btn--reach search-clear-btn" id="f-search-clear" aria-label="${t('clear_search')}" style="${state.filters.search ? '' : 'display:none;'}">${ICON_CLOSE}</button>
         </div>
       </div>
@@ -4428,7 +4428,7 @@ function envPickerColumnHtml(prep) {
         <div class="prep-env-toolbar">
           <div class="field search-field prep-search prep-env-search">
             <input type="search" id="prep-env-search" aria-label="${escapeAttr(t('prep_environment_search'))}"
-                   placeholder="${escapeAttr(t('prep_environment_search'))}" value="${escapeAttr(state.prepUI.envSearch)}">
+                   placeholder="${escapeAttr(t('prep_environment_search_ph'))}" value="${escapeAttr(state.prepUI.envSearch)}">
           </div>
           <div class="rank-pills prep-env-tiers" role="group" aria-label="${escapeAttr(t('filter_tier'))}">
             ${envTierButtonsHtml()}
@@ -4625,7 +4625,7 @@ function advToolbarHtml() {
     <div class="prep-adv-toolbar">
       <div class="field search-field prep-search prep-adv-search">
         <input type="text" id="prep-adv-search" aria-label="${escapeAttr(t('prep_adversary_search'))}"
-               placeholder="${escapeAttr(t('prep_adversary_search'))}" value="${escapeAttr(state.prepUI.advSearch)}">
+               placeholder="${escapeAttr(t('prep_adversary_search_ph'))}" value="${escapeAttr(state.prepUI.advSearch)}">
         <button type="button" class="icon-btn icon-btn--reach search-clear-btn" id="prep-adv-search-clear" data-sp-clear-search="adv"
                 aria-label="${escapeAttr(t('prep_clear_adversary_search'))}"
                 style="${state.prepUI.advSearch ? '' : 'display:none;'}">${ICON_CLOSE}</button>
@@ -4934,7 +4934,7 @@ function itemToolbarHtml() {
       </div>
       <div class="field search-field prep-search item-toolbar-search">
         <input type="text" id="prep-item-search" aria-label="${escapeAttr(t('prep_item_search'))}"
-               placeholder="${escapeAttr(t('prep_item_search'))}" value="${escapeAttr(state.prepUI.itemSearch)}">
+               placeholder="${escapeAttr(t('prep_item_search_ph'))}" value="${escapeAttr(state.prepUI.itemSearch)}">
       </div>
       <button type="button" class="btn btn-ghost item-clear-btn" id="prep-item-search-clear" data-sp-clear-search="item"
               aria-label="${escapeAttr(t('prep_clear_item_filters'))}" data-tip="${escapeAttr(t('prep_clear_item_filters'))}"
