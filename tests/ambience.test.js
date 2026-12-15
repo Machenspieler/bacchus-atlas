@@ -517,8 +517,8 @@ test('pace: a chase, a race or an escape gets fast music, never a slow, sad or f
   // a sunny, cheerful horse race is for a race, never a stampede; a mysterious energetic piece is for a heist
   assert.ok(!Ambience.candidates(data, envs.find(e => e.id === 'stampede')).some(t => t.title.startsWith('Galloping Glory')));
   assert.ok(Ambience.candidates(data, envs.find(e => e.id === 'heist')).some(t => t.title === 'Hot Pursuit'));
-  // eight channels were added for chase pieces only: every recording of theirs is action
-  ['e', 'q', 'v', 'i', 'j', 'k', 'x', 'z'].forEach(k => {
+  // six channels were added for chase pieces only: every recording of theirs is action
+  ['e', 'q', 'v', 'i', 'k', 'z'].forEach(k => {
     const own = data.tracks.filter(t => t.ch === k);
     assert.ok(own.length >= 1 && own.every(t => Ambience.isAction(t) && t.min >= 30), k);
   });

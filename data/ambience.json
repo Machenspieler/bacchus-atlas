@@ -159,10 +159,6 @@
    "name": "The Wizard's Retreat",
    "handle": "@TheWizardsRetreat"
   },
-  "x": {
-   "name": "The GM's Soundtrack",
-   "handle": "@TheGmsSoundtrack"
-  },
   "z": {
    "name": "Traveller's Rest",
    "handle": "@TravellerRest"
@@ -32749,11 +32745,6 @@
    "id": "lXcGeAL9Vr4",
    "ch": "d",
    "reason": "out of scope"
-  },
-  {
-   "id": "NT07oSqPeaM",
-   "ch": "x",
-   "reason": "off-theme"
   }
  ]
 }
