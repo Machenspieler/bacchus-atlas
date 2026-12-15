@@ -11927,7 +11927,6 @@
    "kind": "music",
    "tags": [
     "action",
-    "plains",
     "festival"
    ]
   },
@@ -11984,8 +11983,9 @@
    "min": 64,
    "kind": "music",
    "tags": [
-    "action",
-    "tense"
+    "intrigue",
+    "tense",
+    "mysterious"
    ]
   },
   {
@@ -11997,18 +11997,6 @@
    "tags": [
     "action",
     "forest",
-    "tense"
-   ]
-  },
-  {
-   "id": "NT07oSqPeaM",
-   "ch": "x",
-   "title": "Medieval Chase",
-   "min": 61,
-   "kind": "music",
-   "tags": [
-    "action",
-    "road",
     "tense"
    ]
   },
@@ -32761,6 +32749,11 @@
    "id": "lXcGeAL9Vr4",
    "ch": "d",
    "reason": "out of scope"
+  },
+  {
+   "id": "NT07oSqPeaM",
+   "ch": "x",
+   "reason": "off-theme"
   }
  ]
 }
