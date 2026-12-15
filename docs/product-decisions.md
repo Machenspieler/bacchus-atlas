@@ -2322,3 +2322,10 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 **Tests.** `tests/build.test.js` and `tests/loading-state.test.js` spawn the build scripts with `process.execPath`, not a bare `node`, so they pass wherever `node` is not on PATH (portable Node on Windows).
 
 **Wetland tint (supersedes PD-138's colour).** Peat brown `#4a2c06` at opacity 0.32 (the palette keeps its 0.24–0.32 translucency range, so the pigment is darker instead of the wash heavier): the first tries (`#8a6a3a` @ 0.28, `#6b4a24` @ 0.36, `#5a3a12` @ 0.44) read as beige/taupe next to the sand Drylands on the sepia ground or broke the range; this one is clearly a dark bog brown beside green, lilac and Drylands, and the black glyphs stay readable. Checked in the GM view, Player Preview and on the player link, including a blighted Wetland with its living shadow.
+
+
+## PD-140: Tropical is jade teal; feature-name review
+
+**Tropical tint.** Tropical (emerald `#06b36b`) and Forest (`#17803a`) were two close greens. Tropical is now jade teal `#0e9f8e` at 0.30 (inside the palette's 0.24–0.32 range); Forest stays natural green. Checked side by side on the live map: a mint-teal region against an olive-green forest, with the lilac Mountains, the brown Wetland and the cream Drylands around them; neither reads as the other, the blue Aquatic (`#1f6fd6`) is far enough away in hue. Where: `js/journey2-biome-tint.js`.
+
+**Feature names (PD-137 follow-up).** All 758 changed Russian feature names were read one by one against the English. Fixes from that pass: a name that opens with «…» keeps a capital after the quote («Всегда найдётся такой…», 13 names); the bracket tag before a name ("(Без укрытия)", "(В укрытии)", "(Г)", "(T4)") and the first word after it are capitalised; «Примеры проверок: Бастион» keeps the place name capital. No proper name was found lowercased.

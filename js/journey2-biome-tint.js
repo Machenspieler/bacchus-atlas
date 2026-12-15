@@ -25,7 +25,7 @@
     aquatic:     Object.freeze({ color: '#1f6fd6', opacity: 0.26 }),   // cool blue
     wetland:     Object.freeze({ color: '#4a2c06', opacity: 0.32 }),   // peat brown, bog water (PD-138, PD-139)
     grassland:   Object.freeze({ color: '#9ec41a', opacity: 0.28 }),   // soft yellow-green
-    tropical:    Object.freeze({ color: '#06b36b', opacity: 0.26 }),   // subdued emerald
+    tropical:    Object.freeze({ color: '#0e9f8e', opacity: 0.30 }),   // jade teal
     forest:      Object.freeze({ color: '#17803a', opacity: 0.3 }),   // natural deep green
     drylands:    Object.freeze({ color: '#dba03a', opacity: 0.3 }),   // sand / muted terracotta
     rolling:     Object.freeze({ color: '#7f8f1c', opacity: 0.28 }),   // soft olive

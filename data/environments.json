@@ -7207,7 +7207,7 @@
           "type": "action",
           "name": {
             "en": "“There’s Always That One…”",
-            "ru": "«всегда найдётся такой…»"
+            "ru": "«Всегда найдётся такой…»"
           },
           "description": {
             "en": "Spend a Fear to Trap a PC in conversation with the most unpleasant person at the party until the PC succeeds on an action roll to extricate themself from this social black hole. While Trapped, a PC can’t make action rolls except to try to clear this condition. When a Trapped PC fails an action roll, they must mark a Stress.",
@@ -7300,7 +7300,7 @@
           "type": "passive",
           "name": {
             "en": "“I Must Not Fail!”",
-            "ru": "«я не имею права проиграть!»"
+            "ru": "«Я не имею права проиграть!»"
           },
           "description": {
             "en": "When the first wave of adversaries appears, place a Resolve Countdown next to the Charge with a value equal to the number of PCs in the scene. When an adversary makes an attack against the Charge, the attack automatically succeeds and ticks down the Resolve Countdown. When it triggers, the Charge either flees, dies, or becomes incapacitated.",
@@ -7419,7 +7419,7 @@
           "type": "action",
           "name": {
             "en": "“Let the Games Begin!”",
-            "ru": "«да начнутся игры!»"
+            "ru": "«Да начнутся игры!»"
           },
           "description": {
             "en": "One of the festival’s signature events is a sporting competition or series of games. If one or more PCs throw their hat into the ring, introduce rival competitors for them to face off against. To claim victory, the PCs must complete a Progress Countdown (5) to win events or score points before their rivals complete a Consequence Countdown (5).",
@@ -7519,7 +7519,7 @@
           "type": "action",
           "name": {
             "en": "“Fire the Cannons!”",
-            "ru": "«огонь из пушек!»"
+            "ru": "«Огонь из пушек!»"
           },
           "description": {
             "en": "Spend up to 3 Fear to have the pirate ship fire its cannons into the combat. For each Fear spent, choose a point anywhere on the battlefield. Each PC within Close range of one or more of those points must make an Agility Reaction Roll. Targets who fail take 1d8+3 physical damage. Targets who succeed must mark a Stress or take half damage.",
@@ -7605,7 +7605,7 @@
           "type": "passive",
           "name": {
             "en": "“Our Story So Far…”",
-            "ru": "«наша история до сих пор…»"
+            "ru": "«Наша история до сих пор…»"
           },
           "description": {
             "en": "Once per scene when a PC recounts a memorable moment from the campaign in conversation with another PC, they both gain a Hope.",
@@ -7802,7 +7802,7 @@
           "type": "passive",
           "name": {
             "en": "“I Demand Satisfaction.”",
-            "ru": "«я требую удовлетворения»"
+            "ru": "«Я требую удовлетворения»"
           },
           "description": {
             "en": "When an adversary challenges a PC to one-on-one combat, the PC chooses whether to accept. If they reject the challenge, they must mark a Stress, and you gain a Fear. If a PC accepts an adversary’s challenge, activate a Progress Countdown (6) and a Consequence Countdown (4). If the Progress Countdown triggers first, the PC wins the Duel and gains a favor or concession from their adversary. If the Consequence Countdown triggers first, the adversary wins the Duel and claims a favor or concession from the PC.",
@@ -8046,7 +8046,7 @@
           "type": "passive",
           "name": {
             "en": "“Care to Dance?”",
-            "ru": "«не желаете потанцевать?»"
+            "ru": "«Не желаете потанцевать?»"
           },
           "description": {
             "en": "While dancing, a PC can make an Agility Roll instead of a Presence Roll to influence others.",
@@ -8165,7 +8165,7 @@
           "type": "action",
           "name": {
             "en": "“Pirates!”",
-            "ru": "«пираты!»"
+            "ru": "«Пираты!»"
           },
           "description": {
             "en": "Spend a Fear to have a crewmember in the crow’s nest spy black sails on the horizon! Start a Consequence Countdown (4). If it triggers before the party reaches their destination, the pirates catch up to the ship and board it. Gain a Fear, then summon one Pirate Captain and three Hordes of Pirate Raiders within Close range of the party.",
@@ -9749,7 +9749,7 @@
           "type": "reaction",
           "name": {
             "en": "“Order in the Court!”",
-            "ru": "«тишина в зале суда!»"
+            "ru": "«Тишина в зале суда!»"
           },
           "description": {
             "en": "When the PCs attempt to escape or end the trial through force, summon a number of Temporal Enforcers equal to the number of PCs in the scene within Close range and immediately spotlight one.",
@@ -27759,7 +27759,7 @@
           "type": "action",
           "name": {
             "en": "“It’s Them!”",
-            "ru": "«это они!»"
+            "ru": "«Это они!»"
           },
           "description": {
             "en": "Spend a Fear to have a group of Mercs move in on the party—someone has paid them to ensure the party doesn’t check out tonight.",
@@ -28134,7 +28134,7 @@
           "type": "action",
           "name": {
             "en": "“We Were Expecting You”",
-            "ru": "«мы вас ждали»"
+            "ru": "«Мы вас ждали»"
           },
           "description": {
             "en": "Ambushers reveal themselves amidst the ruins, and you gain 2 Fear; whether Deeproot Defenders, Mercenaries, Guards, or Bandits, they seem to have seen the party coming.",
@@ -28942,7 +28942,7 @@
           "type": "reaction",
           "name": {
             "en": "“We Knew You’d Do That”",
-            "ru": "«мы знали, что вы это сделаете»"
+            "ru": "«Мы знали, что вы это сделаете»"
           },
           "description": {
             "en": "When a PC moves to a space no PC has entered before, spend 1 Fear to unleash a poisonous spike trap on them. They must pass an Agility Roll or suffer 1d10 damage that armor cannot defend against.",
@@ -29544,7 +29544,7 @@
           "type": "passive",
           "name": {
             "en": "Example Skill Checks: The Bastion",
-            "ru": "Примеры проверок: бастион"
+            "ru": "Примеры проверок: Бастион"
           },
           "description": {
             "en": "\n- **Presence Roll (12):** Convince the gate guards the party has legitimate business at the camp — plead a case, deceive, perform a role.\n- **Knowledge Roll (11):** Recognize the ward structure as Wickling-adjacent plant-magic despite Haven’s colors on everything — analyze, recall.\n- **Finesse Roll (12):** Move through the medical compound without drawing attention to the more questionable things in the party’s packs — hide, escape notice.",
@@ -30387,7 +30387,7 @@
           "type": "reaction",
           "name": {
             "en": "“Seize Them!”",
-            "ru": "«взять их!»"
+            "ru": "«Взять их!»"
           },
           "description": {
             "en": "When the PCs break curfew or otherwise draw negative attention to themselves, spend a Fear to introduce a number of Bladed Guards equal to the number of PCs, plus an Arcanist Guard and a Head Guard to apprehend and imprison the party.",
@@ -36877,7 +36877,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Drenched",
-            "ru": "(без укрытия) промокшие до нитки"
+            "ru": "(Без укрытия) Промокшие до нитки"
           },
           "description": {
             "en": "Spend up to (T) Fear to create a burst of especially heavy rain, completely soaking everyone in the scene. Armor and clothing become exceptionally heavy and PCs gain a Hindrance token for each Fear spent on this feature. PCs have a -1 penalty for each Hindrance token for action and reaction rolls until they take rest following the storm or find another method to thoroughly dry themselves.",
@@ -36892,7 +36892,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) Spring a Leak",
-            "ru": "(в укрытии) течь"
+            "ru": "(В укрытии) Течь"
           },
           "description": {
             "en": "Spend a Fear to introduce a complication to the PCs’ shelter and water begins to rush in. To stem the tide of water, begin a Challenge Countdown (6, 5). If the PCs complete their Progress Countdown first, the issue is fixed and the shelter remains viable. If the storm’s Consequence Countdown ticks down first, the shelter is irreversibly compromised and the PCs are now Exposed.",
@@ -37017,7 +37017,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Size Matters",
-            "ru": "(без укрытия) размер имеет значение"
+            "ru": "(Без укрытия) Размер имеет значение"
           },
           "description": {
             "en": "Spend a Fear to increase the size and frequency of the hailstones. Creatures exposed to the storm take Td6+T physical damage and must make an Agility Reaction Roll. Those who fail are struck in the head and become Dazed. Dazed creatures have disadvantage on Agility rolls until they clear a HP. PCs with a shield equipped take half damage, or they can choose to shield another creature for half damage.",
@@ -37032,7 +37032,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) Beat Down",
-            "ru": "(в укрытии) град-молот"
+            "ru": "(В укрытии) Град-молот"
           },
           "description": {
             "en": "Spend a Fear to pummel the shelter the PCs have chosen with massive hail, creating holes and weak points in the structure. Activate a Progress Countdown (3) for the PCs to make repairs. If they fail or roll with Fear twice before completing it, however, the damage is too great and the shelter must be abandoned.",
@@ -37159,7 +37159,7 @@
           "type": "passive",
           "name": {
             "en": "(Exposed) Snowblind",
-            "ru": "(без укрытия) снежная слепота"
+            "ru": "(Без укрытия) Снежная слепота"
           },
           "description": {
             "en": "The blowing snow and biting cold severely hamper visibility. PCs must succeed on an Instinct Roll to perceive anything beyond Very Close range and all ranged attacks have disadvantage.",
@@ -37189,7 +37189,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) A Different Sudden Drop",
-            "ru": "(без укрытия) другое внезапное падение"
+            "ru": "(Без укрытия) Другое внезапное падение"
           },
           "description": {
             "en": "Target a nonflying PC who must make an Agility Reaction Roll or fall into a deep snow drift. On a failure, the PC marks a Stress and is Encased in snow. Encased PCs are Restrained and Vulnerable, but can clear the condition with a Strength Roll with disadvantage.",
@@ -37204,7 +37204,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) Buried Alive",
-            "ru": "(в укрытии) заживо погребённые"
+            "ru": "(В укрытии) Заживо погребённые"
           },
           "description": {
             "en": "Spend a Fear for the snow to fall thick and heavy over the PCs’ shelter. Once the storm has passed, the PCs must dig their way out without causing a collapse. Activate a Challenge Countdown (T+2, T+1) to escape. If the PCs’ Progress Countdown triggers first, they manage to emerge unharmed. If the snow’s Consequence Countdown triggers first, the PCs take Td6+T physical damage from the snow and collapse of their shelter.",
@@ -37329,7 +37329,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Heavens’ Smite",
-            "ru": "(без укрытия) кара небес"
+            "ru": "(Без укрытия) Кара небес"
           },
           "description": {
             "en": "Spend a Fear and select a point in the scene which is struck by lightning. All creatures within Close range must succeed on an Agility or Instinct Reaction Roll or take Td8 direct magic damage and become Deafened. Deafened PCs have disadvantage on reaction rolls until the end of the scene because of their dulled senses. Those who succeed take half damage and are not Deafened.",
@@ -37344,7 +37344,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed, T3/4) Chained Smite",
-            "ru": "(без укрытия, T3/4) цепная кара"
+            "ru": "(Без укрытия, T3/4) Цепная кара"
           },
           "description": {
             "en": "Spend 2 Fear for a massive bolt of lightning to fork among all targets in the scene. All creatures must succeed on an Agility or Instinct Reaction Roll or take Td6 direct magic damage and become Stunned. Stunned PCs are Restrained and Vulnerable until they clear a HP. Those who succeed take half damage and are not Stunned.",
@@ -37359,7 +37359,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) Are You Grounded?",
-            "ru": "(в укрытии) вы заземлены?"
+            "ru": "(В укрытии) Вы заземлены?"
           },
           "description": {
             "en": "Spend a Fear to strike the shelter with a powerful lightning bolt which ripples electricity throughout the space. Any flammable material not on the PCs begins to smoke and burn. Activate a Progress Countdown (3) for the PCs to extinguish the fire. If they fail or roll with Fear twice before completing it, however, the fire burns out of control and the shelter must be abandoned.",
@@ -37482,7 +37482,7 @@
           "type": "passive",
           "name": {
             "en": "(Exposed) No Fly Zone",
-            "ru": "(без укрытия) зона запрета полётов"
+            "ru": "(Без укрытия) Зона запрета полётов"
           },
           "description": {
             "en": "The strong winds make it nearly impossible to fly in the storm. Flying PCs must succeed on a Strength Roll with disadvantage to move any distance. PCs who fail are flung randomly to Far range and are Disoriented as they spin helplessly in the air. Disoriented PCs are Vulnerable and must reach the ground or some other stable platform and mark 2 Stress to clear the condition.",
@@ -37497,7 +37497,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Was That a Cow?",
-            "ru": "(без укрытия) это что, корова?"
+            "ru": "(Без укрытия) Это что, корова?"
           },
           "description": {
             "en": "Spend 2 Fear to introduce a funnel cloud at a point in the scene. Creatures within Far range are swept up in the twister, take Td10 physical damage and are Disoriented unless they have something solid to hold on to. PCs who are holding on to something must succeed on a Strength Reaction Roll or succumb to the twister as above.",
@@ -37512,7 +37512,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) Blow the Roof Off",
-            "ru": "(в укрытии) сорвать крышу"
+            "ru": "(В укрытии) Сорвать крышу"
           },
           "description": {
             "en": "Spend a Fear to rattle the structure the PCs have chosen for shelter with extreme gusts, tearing sections loose. Each PC inside must succeed on an Instinct Reaction Roll to find something sturdy to grab onto. PCs who fail must mark a Stress, are flung to Close range outside the shelter, take Td6 physical damage, and are Exposed.",
@@ -37635,7 +37635,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Wanton Destruction",
-            "ru": "(без укрытия) бессмысленное разрушение"
+            "ru": "(Без укрытия) Бессмысленное разрушение"
           },
           "description": {
             "en": "Spend up to (T) Fear to fire a bolt of energy for each Fear spent at points you choose in the scene. All creatures within Very Close range must mark a Stress and make an Agility Reaction Roll.\n- **On a failure,** creatures take Td12 magic damage.\n- **On a success,** creatures take half damage.\nYou can spend tokens from the Pool to add damage dice, one for one.",
@@ -37650,7 +37650,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) Chaos Bomb",
-            "ru": "(в укрытии) бомба хаоса"
+            "ru": "(В укрытии) Бомба хаоса"
           },
           "description": {
             "en": "Spend a Fear to blast the PCs’ shelter with destructive energy. Each PC inside must mark a Stress and succeed on a Presence Reaction Roll or become Vulnerable until they gain a Hope.",
@@ -37928,7 +37928,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Acid Rain",
-            "ru": "(без укрытия) кислотный дождь"
+            "ru": "(Без укрытия) Кислотный дождь"
           },
           "description": {
             "en": "Spend a Fear and choose a point in the scene where a corrosive rain begins to fall. All creatures within Far range must mark an Armor Slot without receiving its benefits and succeed on an Agility Reaction Roll or take Td6+4 physical damage. PCs who succeed take half damage.",
@@ -38070,7 +38070,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed) Bow Before the Light!",
-            "ru": "(без укрытия) склонитесь перед светом!"
+            "ru": "(Без укрытия) Склонитесь перед светом!"
           },
           "description": {
             "en": "Once per scene, spend 2 Fear to summon (T)x2 BP of Tier-appropriate adversaries from the Potential Adversaries list which command everyone in the scene to bow. All PCs gain a Hope and must succeed on a Presence Reaction Roll or become Penitent. Penitent PCs are Restrained in a kneeling position until they spend or lose Hope, which clears the condition. On a success, PCs must mark a Stress as they become the subject of the adversaries’ ire.",
@@ -38085,7 +38085,7 @@
           "type": "action",
           "name": {
             "en": "(Exposed, T3/4) The Light, It Burns!",
-            "ru": "(без укрытия, T3/4) свет жжёт!"
+            "ru": "(Без укрытия, T3/4) Свет жжёт!"
           },
           "description": {
             "en": "Spend a Fear and choose a point in the scene to be blasted with burning radiance. All creatures within Close range must succeed on an Agility or Strength Reaction Roll or take Td10+6 direct magic damage. Targets who succeed take half damage. Vulnerable PCs take double damage.",
@@ -38100,7 +38100,7 @@
           "type": "action",
           "name": {
             "en": "(Sheltered) You Cannot Shut Out the Light",
-            "ru": "(в укрытии) свет не заслонить"
+            "ru": "(В укрытии) Свет не заслонить"
           },
           "description": {
             "en": "Spend a Fear to bathe the PCs’ shelter in a warm, comforting light which permeates the very soul. Each PC inside gains a Hope and must succeed on a Presence Reaction Roll or immediately move a Close distance to leave the shelter.",
@@ -38249,7 +38249,7 @@
           "type": "action",
           "name": {
             "en": "(T4) Location, Location, Location",
-            "ru": "(T4) место, место, место"
+            "ru": "(T4) Место, место, место"
           },
           "description": {
             "en": "Spend a Fear and choose a point in the scene where a rift opens to a completely different place in the world. All creatures within Close range must succeed on an Agility or Instinct Reaction Roll or find themselves in this new place.",
@@ -38946,7 +38946,7 @@
           "type": "action",
           "name": {
             "en": "(L) Missed it by That Much",
-            "ru": "(Г) чуть-чуть не успели"
+            "ru": "(Г) Чуть-чуть не успели"
           },
           "description": {
             "en": "The PCs come across the scene of a crime that happened a few minutes ago. Each PC at the scene must mark a Stress.",
@@ -38961,7 +38961,7 @@
           "type": "action",
           "name": {
             "en": "(L) Hit ’Em Where They Ain’t",
-            "ru": "(Г) бей туда, где их нет"
+            "ru": "(Г) Бей туда, где их нет"
           },
           "description": {
             "en": "Spend a Fear and the PCs hear a scream from several blocks away. Each PC loses a Hope. If they seek out the source of the sound, use the “Missed it by That Much” feature.",
@@ -38976,7 +38976,7 @@
           "type": "action",
           "name": {
             "en": "(Q) Real Crime",
-            "ru": "(Т) настоящее преступление"
+            "ru": "(Т) Настоящее преступление"
           },
           "description": {
             "en": "Spend a Fear and the PCs turn a corner to see a crime being committed at Close range. Use adversaries of BP equal to the number of PCs + 4.",
@@ -38991,7 +38991,7 @@
           "type": "action",
           "name": {
             "en": "(Q) Spotting the Spotter",
-            "ru": "(Т) заметить наблюдателя"
+            "ru": "(Т) Заметить наблюдателя"
           },
           "description": {
             "en": "The PCs notice someone hiding in the shadows of an alleyway or the window of a building. This is a lookout for the Shamblers. Use the Common Ruffian stat block if necessary.",
