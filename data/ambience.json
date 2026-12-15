@@ -1434,7 +1434,7 @@
    "tags": [
     "action",
     "city",
-    "intrigue",
+    "combat",
     "tense"
    ]
   },
@@ -2442,8 +2442,8 @@
    "min": 68,
    "kind": "music",
    "tags": [
-    "action",
     "underdark",
+    "combat",
     "tense"
    ]
   },
