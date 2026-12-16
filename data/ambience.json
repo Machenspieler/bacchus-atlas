@@ -14098,6 +14098,97 @@
    "crypt",
    "castle",
    "dread"
+  ],
+  "arden-floating-market": [
+   "market",
+   "river",
+   "city"
+  ],
+  "coral-palace-ambush": [
+   "ship",
+   "haunted",
+   "combat",
+   "tense"
+  ],
+  "glasswork-hollow": [
+   "city",
+   "market",
+   "arcane"
+  ],
+  "flame-and-glass": [
+   "city",
+   "fire",
+   "combat",
+   "tense"
+  ],
+  "scholars-enclave": [
+   "library",
+   "arcane",
+   "city"
+  ],
+  "greyhook": [
+   "city",
+   "tavern",
+   "market"
+  ],
+  "riverside-glen": [
+   "city",
+   "intrigue"
+  ],
+  "castle-heights": [
+   "city",
+   "castle",
+   "intrigue"
+  ],
+  "the-warrens": [
+   "city",
+   "intrigue",
+   "tense"
+  ],
+  "guild-headquarters": [
+   "city",
+   "market"
+  ],
+  "forgotten-sewers": [
+   "sewer",
+   "dungeon",
+   "tense"
+  ],
+  "booby-trapped-corridor": [
+   "sewer",
+   "dungeon",
+   "tense"
+  ],
+  "submerged-sewer-section": [
+   "sewer",
+   "underwater",
+   "tense"
+  ],
+  "murktooths-den": [
+   "sewer",
+   "cave",
+   "dread"
+  ],
+  "guarded-corridors": [
+   "sewer",
+   "dungeon",
+   "tense"
+  ],
+  "the-sewers-maw": [
+   "sewer",
+   "cave",
+   "tense"
+  ],
+  "waterway-ambush": [
+   "sewer",
+   "combat",
+   "eerie"
+  ],
+  "temple-of-the-drowned": [
+   "temple",
+   "crypt",
+   "ritual",
+   "dread"
   ]
  },
  "skipped": [

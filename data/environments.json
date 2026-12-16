@@ -47199,6 +47199,1483 @@
         "underground"
       ],
       "source": "Resting Dagger"
+    },
+    {
+      "id": "arden-floating-market",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 10,
+      "name": {
+        "en": "Arden Floating Market",
+        "ru": "Плавучий рынок Ардена"
+      },
+      "lore": {
+        "en": "The Arden Floating Market is a place of endless bartering and trade that teems with those fueled by profit...",
+        "ru": "Плавучий рынок Ардена — место бесконечного торга и купли-продажи, где кишит народ, движимый жаждой наживы…"
+      },
+      "impulses": {
+        "en": [
+          "Shop ’til you drop",
+          "everything you need"
+        ],
+        "ru": [
+          "Покупать до упаду",
+          "найти всё необходимое"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Thornshard Enforcer",
+          "Undead Mass"
+        ],
+        "ru": [
+          "Головорез Терновых Осколков",
+          "Масса Нежити"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Unexpected Find",
+            "ru": "Неожиданная находка"
+          },
+          "description": {
+            "en": "Reveal to the PCs that one of the merchants has something they want or need, such as food from their home, a rare book, magical components, a dubious treasure map, or a magical key.",
+            "ru": "Покажите персонажам, что у одного из торговцев есть то, чего они хотят или в чём нуждаются: например, еда из их родных мест, редкая книга, магические компоненты, сомнительная карта сокровищ или магический ключ."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Unending Auction",
+            "ru": "Бесконечный аукцион"
+          },
+          "description": {
+            "en": "The Unending Auction is the beating heart of the Floating Market and a constant source of excitement. The auction house itself is built atop the former deck of a large galleon beached on the edge of the Lendymirl River. Its walls are adorned with rare finds from all over the world, and nearly anything you could want can be found inside…",
+            "ru": "Бесконечный аукцион — бьющееся сердце Плавучего рынка и неиссякаемый источник азарта. Сам аукционный дом выстроен на бывшей палубе большого галеона, выброшенного на берег реки Лендимирл. Его стены увешаны редкими находками со всего света, а внутри можно найти почти всё, что душе угодно…"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Coral Palace Curios",
+            "ru": "Лавка диковин «Коралловый дворец»"
+          },
+          "description": {
+            "en": "A mysterious shop where the most esoteric of items can be found. Its shelves are lined with arcane objects that hum with latent magic. Visitors find themselves surrounded by an eclectic collection of trinkets from strange compasses that point towards booze to broken glass that shows distant images.",
+            "ru": "Загадочная лавка, где можно найти самые эзотерические предметы. Её полки уставлены тайными вещицами, которые гудят скрытой магией. Посетители оказываются среди пёстрой коллекции безделушек — от странных компасов, указывающих на выпивку, до битого стекла, показывающего далёкие картины."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Traders’ Grotto",
+            "ru": "Грот торговцев"
+          },
+          "description": {
+            "en": "The Traders’ Grotto is a large tavern that has been converted to look like the owner’s previous transport ship. The tavern is famed for its collection of spirits, and for its signature pastime, Merchant’s Mettle: a mug-based market manipulation game played by many of the regulars of the tavern.",
+            "ru": "Грот торговцев — большая таверна, обустроенная так, чтобы напоминать прежний грузовой корабль владельца. Таверна славится коллекцией крепких напитков и фирменным развлечением — «Купеческой сноровкой»: игрой с кружками, где можно манипулировать рынком; в неё играет множество завсегдатаев."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Emerald Bridge",
+            "ru": "Изумрудный мост"
+          },
+          "description": {
+            "en": "A bridge that spans the Lendymirl River, serving as the primary connection of the Floating Market to the rest of Ardenfell. The bridge is made of a combination of stone and glasswork, adorned with hand-carved designs that sparkle like jewels in the mid-day sun.",
+            "ru": "Мост через реку Лендимирл — главная связь Плавучего рынка с остальным Арденфеллом. Он построен из камня и стекла и украшен резными узорами, которые искрятся, как драгоценные камни, в лучах полуденного солнца."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Floating Gardens",
+            "ru": "Плавучие сады"
+          },
+          "description": {
+            "en": "A series of gardens and botanical wonders that float on rafts bound to the edges of the Lendymirl River, and are occasionally untethered to allow for sightseeing of the entire Floating Market. Visitors who can get tickets enjoy strolling along the garden paths, and taking in the unique scents and sounds as they peacefully move with the flowing waters.",
+            "ru": "Череда садов и ботанических чудес на плотах, привязанных к берегам реки Лендимирл; время от времени плоты отвязывают, чтобы можно было осмотреть весь Плавучий рынок. Посетители, сумевшие достать билеты, гуляют по садовым дорожкам и наслаждаются необычными запахами и звуками, мирно плывя по течению."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement",
+        "aquatic"
+      ],
+      "source": "Arden Floating Market"
+    },
+    {
+      "id": "coral-palace-ambush",
+      "tier": 1,
+      "type": "event",
+      "difficulty": 11,
+      "name": {
+        "en": "Coral Palace Ambush",
+        "ru": "Засада в Коралловом дворце"
+      },
+      "lore": {
+        "en": "The Coral Palace Curios has a strange air about it as an undead horde descends upon Magda’s shop...",
+        "ru": "В «Коралловом дворце» витает странная атмосфера: на лавку Магды надвигается орда нежити…"
+      },
+      "impulses": {
+        "en": [
+          "Kill the witch",
+          "overwhelm the living"
+        ],
+        "ru": [
+          "Убить ведьму",
+          "одолеть живых"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Sunken Skeletons",
+          "Undead Mass"
+        ],
+        "ru": [
+          "Затонувшие Скелеты",
+          "Масса Нежити"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Unending Horde",
+            "ru": "Бесконечная орда"
+          },
+          "description": {
+            "en": "The dead can only be halted through Magda’s ritual being completed. After a horde of Sunken Skeletons has been defeated, the GM can Spend a Fear in order to summon two more Sunken Skeletons who rise from the dark waters and begin boarding the deck of Magda’s ship.",
+            "ru": "Мёртвых можно остановить лишь завершением ритуала Магды. После того как орда Затонувших Скелетов повержена, Мастер может потратить Страх, чтобы призвать ещё двух Затонувших Скелетов, которые поднимаются из тёмных вод и начинают взбираться на палубу корабля Магды."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dark Waters",
+            "ru": "Тёмные воды"
+          },
+          "description": {
+            "en": "The waters around Magda’s shop are dark and turbulent as dozens of summoned undead thrash just beneath the surface as they try to get above deck and to Magda. Creatures that fall in the water or choose to enter it should be considered Restrained, and will take 1d4+2 physical damage until they end the condition.",
+            "ru": "Воды вокруг лавки Магды тёмные и бурные: десятки призванных мертвецов бьются у самой поверхности, пытаясь выбраться на палубу и добраться до Магды. Существа, упавшие в воду или решившие в неё войти, считаются Обездвиженными и получают 1d4+2 физического урона, пока не прекратят это состояние."
+          }
+        }
+      ],
+      "biomes": [
+        "aquatic",
+        "settlement"
+      ],
+      "source": "Arden Floating Market"
+    },
+    {
+      "id": "glasswork-hollow",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 11,
+      "name": {
+        "en": "Glasswork Hollow",
+        "ru": "Стеклянная лощина"
+      },
+      "lore": {
+        "en": "Many of Cealla’s greatest artisans got their starts in one of the many cramped basements of the neighborhood’s many makeshift workshops...",
+        "ru": "Многие величайшие мастера Сеаллы начинали в одном из множества тесных подвалов, где ютились самодельные мастерские этого района…"
+      },
+      "impulses": {
+        "en": [
+          "Make your mark",
+          "craft something new"
+        ],
+        "ru": [
+          "Оставить свой след",
+          "создать что-то новое"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Molten Glass Elemental"
+        ],
+        "ru": [
+          "Элементаль Расплавленного Стекла"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Unrelenting Excellence",
+            "ru": "Неустанное совершенство"
+          },
+          "description": {
+            "en": "Once per scene, each PC can mark a Stress in order to turn a result with Fear into a result with Hope.",
+            "ru": "Раз за сцену каждый персонаж может отметить Стресс, чтобы превратить результат со Страхом в результат с Надеждой."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Artisan’s Cathedral",
+            "ru": "Собор Мастеров"
+          },
+          "description": {
+            "en": "A shared guild hall for the city’s largest guilds and most skilled artisans. It represents Ardenfell’s dedication to artistry with its imposing size and design, and is one of the most well-known architectural features in the city by those who visit or have studied the city.",
+            "ru": "Общий зал для крупнейших гильдий города и самых искусных мастеров. Своими внушительными размерами и обликом он олицетворяет преданность Арденфелла искусству и является одной из самых известных архитектурных достопримечательностей города среди тех, кто его посещает или изучает."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Glassworks",
+            "ru": "Стекольные мастерские"
+          },
+          "description": {
+            "en": "A chaotic sprawl of workshops and boutique crafting halls, the Glassworks is where every one of the city’s greatest crafters got their start in one way or another. No one leaves the Glassworks without getting some sand underneath their fingernails.",
+            "ru": "Хаотичное скопление мастерских и небольших ремесленных залов — именно здесь так или иначе начинал каждый из величайших мастеров города. Никто не уходит из Стекольных мастерских, не набрав под ногти немного песка."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Stained Market",
+            "ru": "Витражный рынок"
+          },
+          "description": {
+            "en": "The seamless transition space that connects the Floating Market to the Glasswork Hollow. It’s here that vendors proudly display the works of their friend or client-crafters, their voices melding into a cacophony of intense bartering and unbeatable deals.",
+            "ru": "Плавное пространство перехода, соединяющее Плавучий рынок со Стеклянной лощиной. Здесь торговцы с гордостью выставляют работы своих друзей и клиентов-мастеров, а их голоса сливаются в какофонию яростного торга и невероятных скидок."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Glisten Street",
+            "ru": "Блестящая улица"
+          },
+          "description": {
+            "en": "Where the neighborhood’s artisans and locals come to unwind, or try their hand at other kinds of artistry. It trades taverns for cafes and unique eateries, and is a favorite place for performers and cooks who are dedicated to their craft to share their artistic stylings.",
+            "ru": "Место, где ремесленники и местные жители отдыхают или пробуют свои силы в других видах искусства. Вместо таверн здесь кафе и необычные закусочные, и это любимое место артистов и поваров, преданных своему делу, которые делятся здесь своим мастерством."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Hollow’s Inn",
+            "ru": "Трактир «Лощина»"
+          },
+          "description": {
+            "en": "A surprisingly sleepy tavern that is lodged between Greyhook and the Hollow. It was once something of a favored tavern in the neighborhood, though it has recently fallen on hard times after being acquired by a former adventurer.",
+            "ru": "Удивительно сонная таверна, затесавшаяся между Грейхуком и Лощиной. Когда-то она была излюбленным заведением района, но недавно пришла в упадок после того, как её приобрёл бывший искатель приключений."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Glasswork Hollow"
+    },
+    {
+      "id": "flame-and-glass",
+      "tier": 1,
+      "type": "event",
+      "difficulty": 13,
+      "name": {
+        "en": "Flame & Glass",
+        "ru": "Пламя и стекло"
+      },
+      "lore": {
+        "en": "The source of Emberheart’s ailment has been outed, and now there is nothing left to do but burn it all down...",
+        "ru": "Источник недуга Эмберхарт раскрыт, и теперь не остаётся ничего, кроме как сжечь всё дотла…"
+      },
+      "impulses": {
+        "en": [
+          "Burn it down",
+          "keep them guessing"
+        ],
+        "ru": [
+          "Сжечь всё дотла",
+          "держать их в неведении"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Molten Glass Elemental",
+          "Molten Tendrils"
+        ],
+        "ru": [
+          "Элементаль Расплавленного Стекла",
+          "Расплавленные Щупальца"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hot-Headed Ally",
+            "ru": "Вспыльчивая союзница"
+          },
+          "description": {
+            "en": "Though Emberheart is in a weakened state, she can still prove to be a potent ally if properly empowered. PCs may mark a Stress in order to stoke the Sacred Kiln and increase her Heat Clock by 1. When her Heat Clock is 4 or higher, she can reduce her heat by no more than 3, and can raise the Molten Glass Elemental’s Heat Clock by an equal amount. She begins the encounter at Heat Clock 3 with a maximum of 6, but if Emberheart’s clock falls to 0, her life flame is snuffed out and she passes on. However, if the party doesn’t stoke her flames while they have the spotlight, her Heat Clock will decrease by 1 instead.",
+            "ru": "Хотя Эмберхарт ослаблена, она может стать мощной союзницей, если её должным образом подпитать. Персонажи могут отметить Стресс, чтобы раздуть Священную печь и повысить её Шкалу Жара на 1. Когда её Шкала Жара равна 4 или выше, она может снизить свой жар не более чем на 3 и поднять Шкалу Жара Элементаля Расплавленного Стекла на такую же величину. Она начинает схватку со Шкалой Жара 3 при максимуме 6, но если шкала Эмберхарт опускается до 0, её жизненное пламя гаснет, и она умирает. Однако если отряд не подпитывает её пламя, пока у него есть Активация, её Шкала Жара уменьшается на 1."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "We Didn’t Start the Fire",
+            "ru": "Это не мы разожгли огонь"
+          },
+          "description": {
+            "en": "The workshop has mechanisms for fire safety and mitigation in the forms of sand bags and water hoses which can be used by the party to quell the Molten Glass Elemental’s rage.\n\nPCs can leverage the sand bag cranes to reduce the Molten Glass Elemental’s Heat Clock by 1. PCs will need to make a Finesse Roll (13) in order to hit a creature with a sand bag. However, should the PCs succeed with Fear, a Molten Tendril is spawned within Close range of the Molten Glass Elemental.\n\nPCs can leverage the water hoses to reduce the Heat Clock of the Molten Glass Elemental by 2. PCs will need to make a Strength Roll (13) in order to spray the elemental with the water hose. However, should the PCs succeed with Fear, the elemental will explode in a shroud of hot steam dealing 1d10+2 magic damage to everyone within Very Close range.",
+            "ru": "В мастерской есть приспособления для противопожарной защиты — мешки с песком и водяные шланги, — которые отряд может использовать, чтобы унять ярость Элементаля Расплавленного Стекла.\n\nПерсонажи могут задействовать краны для мешков с песком, чтобы уменьшить Шкалу Жара Элементаля Расплавленного Стекла на 1. Чтобы попасть мешком с песком по существу, нужен Бросок Искусности (13). Однако если персонажи преуспевают со Страхом, на Средней дистанции от Элементаля Расплавленного Стекла появляется Расплавленное Щупальце.\n\nПерсонажи могут использовать водяные шланги, чтобы уменьшить Шкалу Жара Элементаля Расплавленного Стекла на 2. Чтобы окатить элементаля водой из шланга, нужен Бросок Силы (13). Однако если персонажи преуспевают со Страхом, элементаль взрывается облаком горячего пара, нанося 1d10+2 магического урона всем в пределах Близкой дистанции."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Glasswork Hollow"
+    },
+    {
+      "id": "scholars-enclave",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "Scholar’s Enclave",
+        "ru": "Анклав учёных"
+      },
+      "lore": {
+        "en": "Varied storefronts line the cobblestone streets, drawing your eye to window displays containing an almost dizzying array of arcane instruments...",
+        "ru": "Разнообразные витрины выстроились вдоль мощёных улиц, притягивая взгляд головокружительным множеством тайных приборов…"
+      },
+      "impulses": {
+        "en": [
+          "Make your mark",
+          "craft something new"
+        ],
+        "ru": [
+          "Оставить свой след",
+          "создать что-то новое"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Molten Glass Elemental"
+        ],
+        "ru": [
+          "Элементаль Расплавленного Стекла"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Centuries of Knowledge",
+            "ru": "Вековые знания"
+          },
+          "description": {
+            "en": "A PC can investigate the library and laboratory and make a Knowledge Roll to learn information related to arcana, local history, and the Draugr Court’s plans.",
+            "ru": "Персонаж может изучить библиотеку и лабораторию и совершить Бросок Знания, чтобы узнать сведения о тайных искусствах, местной истории и планах Двора Драугров."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Alchemy Row",
+            "ru": "Алхимический ряд"
+          },
+          "description": {
+            "en": "A wide cobblestone street that borders the neighborhood of Greyhook. It is home to the city’s best alchemists, with dozens of shops selling every kind of potion, reagent, or component available.",
+            "ru": "Широкая мощёная улица, граничащая с районом Грейхук. Здесь живут лучшие алхимики города: десятки лавок торгуют всевозможными зельями, реагентами и компонентами."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Haslothanen",
+            "ru": "Хаслотанен"
+          },
+          "description": {
+            "en": "Founded two centuries ago by prior Lieltin College scholars, Haslothanen is a college that is focused on the fusion of magic and crafting. The campus borders the Glasswork Hollow, the two sharing many buildings, workshops, and other amenities.",
+            "ru": "Основанный два века назад учёными прежнего Колледжа Лилтин, Хаслотанен — колледж, посвящённый слиянию магии и ремесла. Его кампус граничит со Стеклянной лощиной, и они делят множество зданий, мастерских и прочих удобств."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ghelidrimar",
+            "ru": "Гелидримар"
+          },
+          "description": {
+            "en": "A large observatory that sits atop the highest point of Ardenfell, it is one of Cealla’s preeminent facilities studying astronomy. It is also popular among the locals as a romantic getaway.",
+            "ru": "Огромная обсерватория на самой высокой точке Арденфелла — один из ведущих центров изучения астрономии в Сеалле. Она также любима местными жителями как место для романтических свиданий."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Annex Tavern",
+            "ru": "Таверна «Пристройка»"
+          },
+          "description": {
+            "en": "Owned by a Haslothanen ‘dropout’, it is located just outside the college campus. The Annex is a popular watering hole for students and (select) staff alike, and is well known for its rotating tap of magically infused beers brewed by the owner and friends.",
+            "ru": "Принадлежит «бросившему учёбу» студенту Хаслотанена и находится сразу за территорией колледжа. «Пристройка» — популярное место сбора студентов и (избранных) преподавателей, известное сменным краном с магически насыщенным пивом, которое варят хозяин и его друзья."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Burkle’s Wands",
+            "ru": "Палочки Бёркла"
+          },
+          "description": {
+            "en": "Burkle’s is a well-respected shop focused on the repair and sale of every kind of arcane focus. Burkle is known as an expert wandsmith, and crafts many of the city’s best wands and other foci.",
+            "ru": "Лавка Бёркла — уважаемая мастерская, занимающаяся ремонтом и продажей любых магических фокусировок. Бёркл известен как мастер-палочник и делает многие из лучших палочек и других фокусировок города."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ardenfell Campaign Frame"
+    },
+    {
+      "id": "greyhook",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "Greyhook",
+        "ru": "Грейхук"
+      },
+      "lore": {
+        "en": "Every tavern, shop, and inn is vying for your attention the moment you step foot in Greyhook...",
+        "ru": "Едва вы ступаете на землю Грейхука, как каждая таверна, лавка и постоялый двор начинают бороться за ваше внимание…"
+      },
+      "impulses": {
+        "en": [
+          "Let’s grab a drink",
+          "outfit for adventure"
+        ],
+        "ru": [
+          "Выпить по кружке",
+          "снарядиться для приключений"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "City Guard"
+        ],
+        "ru": [
+          "Городская Стража"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "What’s the Talk of the Town?",
+            "ru": "О чём говорит город?"
+          },
+          "description": {
+            "en": "A PC can ask the bartender, staff, or patrons about local events, rumors, and potential work with a Presence Roll.\n- **On a success,** they can pick two of the below details to learn—or three if they critically succeed.\n- **On a failure,** they can pick one and mark a Stress as the local carries on about something irrelevant.\n\n- A fascinating rumor with a connection to a PC’s background\n- A promising job for the party involving a nearby threat\n- Local folklore that relates to something they’ve seen\n- Town gossip that hints at a community problem",
+            "ru": "Персонаж может расспросить бармена, персонал или посетителей о местных событиях, слухах и возможной работе, совершив Бросок Влияния.\n- **При успехе** он может выбрать две из перечисленных ниже деталей — или три, если успех критический.\n- **При неудаче** он может выбрать одну и отмечает Стресс, пока местный увлечённо рассказывает о чём-то несущественном.\n\n- Увлекательный слух, связанный с предысторией персонажа\n- Многообещающая работа для отряда, связанная с угрозой неподалёку\n- Местный фольклор, связанный с тем, что они уже видели\n- Городские сплетни, намекающие на проблему общины"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hammerbräu Tavern",
+            "ru": "Таверна «Хаммерброй»"
+          },
+          "description": {
+            "en": "One of the oldest taverns in the city, and the originator of the Forgenfest celebration, it is easily the most well-known tavern in all of Ardenfell. It is famed for its amazing selection of beers, all of which are brewed in-house and are not distributed to any taverns outside of the city.",
+            "ru": "Одна из старейших таверн города и родоначальница праздника Форгенфест — по праву самая известная таверна во всём Арденфелле. Она славится великолепным выбором пива, которое варят прямо на месте и не поставляют ни в одну таверну за пределами города."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Tarnished Pauldron",
+            "ru": "Потускневший наплечник"
+          },
+          "description": {
+            "en": "A well-known armory in the heart of Greyhook, they gained notoriety by landing the contract to craft the armor for the Ardenfell Guard. They specialize in crafting custom armor pieces, but do sell both magical and non-magical armor as well.",
+            "ru": "Известная оружейная в самом сердце Грейхука; она прославилась, получив контракт на изготовление доспехов для Стражи Арденфелла. Мастера специализируются на доспехах на заказ, но продают и магические, и обычные доспехи."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Old Oak Inn",
+            "ru": "Постоялый двор «Старый дуб»"
+          },
+          "description": {
+            "en": "Owned and operated by an old adventuring group, they cater to travelers specifically by offering humble accommodations and low prices. In addition, the owners of the inn offer semi-guided tours to first-timers in the city, aiding them in finding what they are looking for however they can.",
+            "ru": "Принадлежит старой группе искателей приключений и обслуживает именно путешественников: скромные комнаты и низкие цены. Кроме того, хозяева постоялого двора устраивают для новичков в городе полуэкскурсионные прогулки, помогая найти то, что им нужно, как только могут."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Bristling Boar",
+            "ru": "Щетинистый кабан"
+          },
+          "description": {
+            "en": "A self-described ‘dueling smithy’, this blacksmith’s shop is known for its cantankerous owners and highly sought-after weapons. Those that pique their interest may end up learning firsthand how a ‘dueling smithy’ actually works.",
+            "ru": "Кузница, называющая себя «дуэльной», известна вздорными хозяевами и очень востребованным оружием. Тем, кто вызовет их интерес, возможно, придётся на собственном опыте узнать, как на самом деле работает «дуэльная кузница»."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Silvered Ladle",
+            "ru": "Посеребрённый половник"
+          },
+          "description": {
+            "en": "Resting at the edge of Riverside Glen, the Silvered Ladle is often said to serve the best food in all of the city. Reservations are booked out months in advance, but those with the right connections may be able to get themselves a seat.",
+            "ru": "Расположенный на краю Речной долины «Посеребрённый половник», как часто говорят, подаёт лучшую еду во всём городе. Столики бронируют за месяцы вперёд, но тем, у кого есть нужные связи, возможно, удастся занять место."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ardenfell Campaign Frame"
+    },
+    {
+      "id": "riverside-glen",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "Riverside Glen",
+        "ru": "Речная долина"
+      },
+      "lore": {
+        "en": "You can’t help but marvel at the semi-public miniature gardens framed in perfectly manicured hedges that match the residents...",
+        "ru": "Невозможно не восхититься полуобщественными миниатюрными садами в рамке безупречно подстриженных живых изгородей, которые так подходят их обитателям…"
+      },
+      "impulses": {
+        "en": [
+          "Treat yourself",
+          "turn a blind eye"
+        ],
+        "ru": [
+          "Побаловать себя",
+          "закрыть глаза"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Draugr Court Assassin"
+        ],
+        "ru": [
+          "Убийца Двора Драугров"
+        ]
+      },
+      "features": [
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Eyes Everywhere",
+            "ru": "Глаза повсюду"
+          },
+          "description": {
+            "en": "On a result with Fear, you can spend a Fear to have someone loyal to the Courtiers overhear the party’s plans to defeat them. A PC must succeed on an Instinct Reaction Roll to notice that the group has been overheard so they can try to intercept the witness before the PCs are exposed.",
+            "ru": "При результате со Страхом вы можете потратить Страх, чтобы кто-то, преданный Придворным, подслушал планы отряда по их разгрому. Персонаж должен преуспеть в Броске Реакции на Инстинкт, чтобы заметить, что отряд подслушали, и попытаться перехватить свидетеля, пока персонажи не разоблачены."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Riverside Gallery",
+            "ru": "Речная галерея"
+          },
+          "description": {
+            "en": "The city’s oldest and most beloved art gallery, which is known for its massive glasswork atrium and well-curated collections. The Riverside Gallery features works by the most renowned artists in Ardenfell, many of which are available for purchase by those well funded and eager enough.",
+            "ru": "Старейшая и самая любимая художественная галерея города, известная огромным стеклянным атриумом и тщательно подобранными коллекциями. В Речной галерее выставлены работы самых прославленных художников Арденфелла, и многие из них можно купить — если хватит средств и желания."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Fountain-on-the-Glen",
+            "ru": "Фонтан в Долине"
+          },
+          "description": {
+            "en": "A large shopping plaza that surrounds one of the city’s most historic parks, Arden’s Glen. Everything from high-end fashion to boutique cafes can be found here, including apartments above the various shops to serve as ‘temporary accommodations’ for those visiting Ardenfell for a short time.",
+            "ru": "Большая торговая площадь, окружающая один из самых исторических парков города — Долину Ардена. Здесь есть всё: от дорогой моды до уютных кафе, а над магазинами расположены квартиры, служащие «временным жильём» для тех, кто ненадолго приезжает в Арденфелл."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Arden Fine Arts Academy",
+            "ru": "Академия изящных искусств Ардена"
+          },
+          "description": {
+            "en": "One of the most prestigious schools for crafters and artisans. It is known to attract students and faculty alike from all over Cealla, and coordinates apprenticeships with leaders of both the Artisan’s Cathedral and the Glassworks.",
+            "ru": "Одна из самых престижных школ для мастеров и ремесленников. Она привлекает студентов и преподавателей со всей Сеаллы и организует стажировки у руководителей Собора Мастеров и Стекольных мастерских."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Artisan’s Crown",
+            "ru": "Корона Мастеров"
+          },
+          "description": {
+            "en": "A large, luxury hotel that offers opulent rooms and suites, high-end amenities, fine dining options, and impeccable service to their very wealthy clientele. It is also known for its high-end shopping, with an impressive collection of luxury goods hand-picked from all over Ardenfell.",
+            "ru": "Большой роскошный отель с богатыми номерами и люксами, первоклассными удобствами, изысканной кухней и безупречным обслуживанием для очень состоятельной клиентуры. Он также известен элитными магазинами с впечатляющим собранием предметов роскоши, отобранных вручную со всего Арденфелла."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Venderwall Theater",
+            "ru": "Театр Вендервола"
+          },
+          "description": {
+            "en": "A grand theater that showcases a wide variety of plays, musicals, and performances from the city’s most talented performers. Recently renovated, the theater is known for its modern architecture and the ever-changing marquee made from newly commissioned pieces for each show.",
+            "ru": "Великолепный театр, где идут самые разные пьесы, мюзиклы и представления талантливейших артистов города. Недавно отремонтированный, театр известен современной архитектурой и постоянно меняющейся афишей-вывеской, собранной из новых работ, заказанных для каждого спектакля."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ardenfell Campaign Frame"
+    },
+    {
+      "id": "castle-heights",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "Castle Heights",
+        "ru": "Замковые высоты"
+      },
+      "lore": {
+        "en": "Austere buildings of pale stone line the streets of Castle Heights, brought painstakingly from the Plowhyrst quarry in honor of the city’s origins...",
+        "ru": "Строгие здания из бледного камня выстроились вдоль улиц Замковых высот; камень кропотливо доставляли из карьера Плаухирст в честь истоков города…"
+      },
+      "impulses": {
+        "en": [
+          "Judge the guilty",
+          "bury in bureaucracy"
+        ],
+        "ru": [
+          "Судить виновных",
+          "похоронить в бюрократии"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Burrow King",
+          "City Guard"
+        ],
+        "ru": [
+          "Король Нор",
+          "Городская Стража"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Someone Comes to Town",
+            "ru": "В город приезжает кто-то"
+          },
+          "description": {
+            "en": "Introduce a significant NPC who wants to hire the party for something or who relates to a PC’s background.",
+            "ru": "Введите важного неигрового персонажа, который хочет нанять отряд для какого-то дела или связан с предысторией одного из персонажей."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Arden Council Chambers",
+            "ru": "Палаты Совета Ардена"
+          },
+          "description": {
+            "en": "The seat of the city’s political power, and the building where the Council of Elders passes laws and makes decisions regarding the city’s future. The second-largest building in Castle Heights, nearly half of the city’s government employees work out of this single building.",
+            "ru": "Резиденция политической власти города и здание, где Совет Старейшин принимает законы и решает судьбу города. Это второе по величине здание в Замковых высотах, и в нём одном работает почти половина городских служащих."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Lehr – City Records",
+            "ru": "Лер — городские архивы"
+          },
+          "description": {
+            "en": "A two-story building that houses the Office of Ardenfell Records, the Chamber of City Planning, and the infamous Lehr Archives. It serves as a single location for citizens to handle all of their administrative issues.",
+            "ru": "Двухэтажное здание, где расположены Управление записей Арденфелла, Палата городского планирования и печально известные Архивы Лера. Оно служит единым местом, где горожане решают все свои административные вопросы."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Citadel",
+            "ru": "Цитадель"
+          },
+          "description": {
+            "en": "Built during the Warren Wars, it was constructed to replace the previous prison known as the Lehr, also located in Castle Heights. Though it is considered the most secure location in the city, there are many rumors about the Burrow King’s movements in and out of the prison.",
+            "ru": "Построена во времена Войн Нор на смену прежней тюрьме, известной как Лер и тоже находящейся в Замковых высотах. Хотя она считается самым надёжным местом в городе, о передвижениях Короля Нор в тюрьму и из неё ходит много слухов."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Hall of Justice",
+            "ru": "Дворец правосудия"
+          },
+          "description": {
+            "en": "With its back to the Citadel, the Hall of Justice is of similar design to the Arden Council Chambers. It’s here where laws are both established and enforced, and where the power struggle between the Office of the High Magistrate and the Council of Elders can be felt the most.",
+            "ru": "Задней стороной обращённый к Цитадели, Дворец правосудия по облику схож с Палатами Совета Ардена. Именно здесь законы и устанавливаются, и применяются, и именно здесь острее всего чувствуется борьба за власть между Канцелярией Верховного Магистрата и Советом Старейшин."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Diplomat’s Quarter",
+            "ru": "Квартал дипломатов"
+          },
+          "description": {
+            "en": "The northernmost section of the neighborhood, it is perfectly nestled between the Floating Market and the Harborfront, giving its visitors access to the heart of the city. By design this affords trade-focused diplomats with an honest view of what comes out of Ardenfell and its superior quality.",
+            "ru": "Самая северная часть района, идеально расположенная между Плавучим рынком и Портовой набережной, что даёт её обитателям доступ к сердцу города. Благодаря такому расположению дипломаты, занимающиеся торговлей, видят честную картину того, что вывозится из Арденфелла, и его превосходное качество."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ardenfell Campaign Frame"
+    },
+    {
+      "id": "the-warrens",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "The Warrens",
+        "ru": "Норы"
+      },
+      "lore": {
+        "en": "The Warrens are a cluster of slums located between the Harborfront and Castle Heights, and are notorious for both their poverty and crime...",
+        "ru": "Норы — скопление трущоб между Портовой набережной и Замковыми высотами, печально известное нищетой и преступностью…"
+      },
+      "impulses": {
+        "en": [
+          "Watch your back",
+          "trust no one"
+        ],
+        "ru": [
+          "Беречь спину",
+          "никому не доверять"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Iron Knuckle Pits Fighter"
+        ],
+        "ru": [
+          "Боец Ям «Железный кулак»"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "It’d Be a Shame If Something Happened to Your Store",
+            "ru": "Жаль будет, если с вашей лавкой что-нибудь случится"
+          },
+          "description": {
+            "en": "The PCs witness as enforcers of the Thornshard Syndicate shake down a local general goods store.",
+            "ru": "Персонажи становятся свидетелями того, как головорезы Синдиката Терновых Осколков вытрясают деньги из местной лавки товаров повседневного спроса."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Rose Garter",
+            "ru": "Розовая подвязка"
+          },
+          "description": {
+            "en": "A popular club that is nestled deep in the heart of the Warrens, run by the ruthless Thornshard Syndicate. The Rose Garter caters to a select group of wealthy and powerful individuals from Ardenfell’s upper echelons who seek to indulge in their illicit pleasures away from any prying eyes.",
+            "ru": "Популярный клуб в самом сердце Нор, которым заправляет безжалостный Синдикат Терновых Осколков. «Розовая подвязка» обслуживает избранный круг богатых и влиятельных людей из высших слоёв Арденфелла, которые хотят предаться запретным удовольствиям вдали от посторонних глаз."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Grifter’s Black Market",
+            "ru": "Чёрный рынок Мошенника"
+          },
+          "description": {
+            "en": "Everything from stolen artifacts to illegal weapons can be found here, and the market’s proprietors are known for their discretion. If you’re looking for something banned, illegal, or both, you’ll most likely find it here.",
+            "ru": "Здесь можно найти всё — от краденых артефактов до незаконного оружия, а владельцы рынка славятся своей скрытностью. Если вам нужно что-то запрещённое, незаконное или и то и другое, скорее всего, вы найдёте это здесь."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Rat’s Nest",
+            "ru": "Крысиное гнездо"
+          },
+          "description": {
+            "en": "This ramshackle building is a popular hangout for the unaffiliated thieves, assassins, and smugglers in Ardenfell. The Rat’s Nest has survived longer than any other establishment in the Warrens, and is the place where every rogue in the city first cuts their teeth.",
+            "ru": "Эта обветшалая постройка — популярное место сбора независимых воров, убийц и контрабандистов Арденфелла. «Крысиное гнездо» просуществовало дольше любого другого заведения в Норах, и именно здесь каждый плут города впервые набивает руку."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Serpentine Kiss",
+            "ru": "Змеиный поцелуй"
+          },
+          "description": {
+            "en": "Tucked away in the darkest part of the Warrens, the Serpentine Kiss is an assassins’ alchemy shop, catering to those with a proclivity for poisons and murder. Few speak of the Serpentine Kiss openly, if at all. Those that seek it out carelessly can easily find themselves in danger from both the guard and criminals alike.",
+            "ru": "Спрятанный в самой тёмной части Нор «Змеиный поцелуй» — алхимическая лавка убийц, обслуживающая тех, кто питает пристрастие к ядам и убийствам. Мало кто говорит о ней открыто, да и то лишь изредка. Тем, кто ищет её неосторожно, легко оказаться в опасности как от стражи, так и от преступников."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Iron Knuckle Pits",
+            "ru": "Ямы «Железный кулак»"
+          },
+          "description": {
+            "en": "Resting comfortably along the waterfront of the Warrens, the Iron Knuckle Pits is where Ardenfell’s deadliest, or most desperate, meet to challenge other fighters and beasts for gold and glory. Though be wary, as more than a few contenders have last been seen here, only to later be found dead.",
+            "ru": "Расположенные у самой воды на окраине Нор, Ямы «Железный кулак» — место, где самые смертоносные или самые отчаянные жители Арденфелла сражаются с другими бойцами и зверями за золото и славу. Но будьте осторожны: не один соперник был в последний раз замечен здесь, а позже найден мёртвым."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ardenfell Campaign Frame"
+    },
+    {
+      "id": "guild-headquarters",
+      "tier": 3,
+      "type": "social",
+      "difficulty": 17,
+      "name": {
+        "en": "Guild Headquarters",
+        "ru": "Штаб-квартира гильдии"
+      },
+      "impulses": {
+        "en": [
+          "Make your mark",
+          "craft something new"
+        ],
+        "ru": [
+          "Оставить свой след",
+          "создать что-то новое"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Another Man’s Treasure",
+            "ru": "Чужое сокровище"
+          },
+          "description": {
+            "en": "A PC who is a member of the guild can spend a Handful of Gold to search the guild’s donation bins for useful ingredients. Have them roll a d10:\n- **1–4:** They find nothing of use.\n- **5–7:** They find a Common Key Ingredient.\n- **8–9:** They find an Uncommon Key Ingredient.\n- **10:** They find a Key Ingredient needed for a current or planned crafting project.\n\nThis feature can only be used once per Long Rest.",
+            "ru": "Персонаж, состоящий в гильдии, может потратить Горсть Золота, чтобы порыться в ящиках для пожертвований гильдии в поисках полезных ингредиентов. Пусть бросит d10:\n- **1–4:** ничего полезного не находится.\n- **5–7:** находится Обычный ключевой ингредиент.\n- **8–9:** находится Необычный ключевой ингредиент.\n- **10:** находится ключевой ингредиент, нужный для текущего или планируемого проекта крафта.\n\nЭту способность можно использовать только один раз за Продолжительный Отдых."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Guild Job Board",
+            "ru": "Доска заказов гильдии"
+          },
+          "description": {
+            "en": "You can spend a Fear to have a job posting be posted that ties to a PC’s backstory; either requesting them specifically or from an individual who has wronged them or the party in the past.",
+            "ru": "Вы можете потратить Страх, чтобы на доске появилось объявление о работе, связанное с предысторией персонажа: либо с прямой просьбой именно к нему, либо от человека, который в прошлом обидел его или отряд."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Unrivaled Talent",
+            "ru": "Непревзойдённый талант"
+          },
+          "description": {
+            "en": "When a PC rolls a Critical Success on a Crafting Action Roll they make twice as much progress as they would on a regular success. The Progress Countdown associated with this crafting project ticks down by two instead of one.",
+            "ru": "Когда персонаж выбрасывает Критический успех при броске действия на ремесло, он добивается вдвое большего прогресса, чем при обычном успехе. Отсчёт Прогресса, связанный с этим проектом, уменьшается на два вместо одного."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Insider Trading",
+            "ru": "Инсайдерская торговля"
+          },
+          "description": {
+            "en": "PCs who succeed on a Presence Roll (17) can choose to acquire a new Item Recipe of their choice, or learn about a Key Ingredient with a Property of their choice.",
+            "ru": "Персонажи, преуспевшие в Броске Влияния (17), могут выбрать: получить новый рецепт предмета по своему выбору или узнать о ключевом ингредиенте с выбранным ими свойством."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ardenfell Campaign Frame"
+    },
+    {
+      "id": "forgotten-sewers",
+      "tier": 2,
+      "type": "traversal",
+      "difficulty": 15,
+      "name": {
+        "en": "Forgotten Sewers",
+        "ru": "Забытая канализация"
+      },
+      "lore": {
+        "en": "A long-forgotten section of the city’s sewers that twist and wind in a dizzying number of directions...",
+        "ru": "Давно забытый участок городской канализации, петляющий и извивающийся в головокружительном множестве направлений…"
+      },
+      "impulses": {
+        "en": [
+          "Make them lost",
+          "disgust explorers",
+          "swallow them whole"
+        ],
+        "ru": [
+          "Заставить заблудиться",
+          "вызвать отвращение у исследователей",
+          "проглотить целиком"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Giant Rat",
+          "Skeleton Dredge"
+        ],
+        "ru": [
+          "Гигантская Крыса",
+          "Скелет Гниль"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Tenebrous",
+            "ru": "Непроглядная тьма"
+          },
+          "description": {
+            "en": "No light sources exist within the forgotten sewer tunnels. PCs will need to create their own light sources if they wish to navigate through the dark unimpeded. Without a light source, PCs will need to make action and reaction rolls with Disadvantage.",
+            "ru": "В тоннелях забытой канализации нет источников света. Персонажам придётся создать собственные источники света, если они хотят пройти сквозь темноту без помех. Без источника света персонажи совершают броски действий и реакций с Помехой."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Winding Tunnels",
+            "ru": "Извилистые тоннели"
+          },
+          "description": {
+            "en": "In order to successfully navigate the tunnels, the party will need to succeed on an Instinct Roll in order to reach the next Junction. Each time a PC fails the roll, they will be turned around and will end up back where they started after 15 minutes. Each time a PC rolls with Fear they will pass by one of the following:\n- Three Giant Rats gnawing on the corpse of a sewer worker\n- The top half of a Skeleton Dredge that’s been half-eaten and poses little threat, but wails quite loudly\n- A long-abandoned storage room filled with rusted tools\n- A burst pipe that is spewing sewage out from a wall and making passage difficult… and disgusting",
+            "ru": "Чтобы успешно пройти по тоннелям, отряду нужно преуспеть в Броске Инстинкта и добраться до следующей Развилки. Каждый раз, когда персонаж проваливает бросок, отряд сбивается с пути и через 15 минут оказывается там, откуда начал. Каждый раз, когда персонаж выбрасывает результат со Страхом, отряд проходит мимо одного из следующего:\n- Трёх Гигантских Крыс, грызущих труп работника канализации\n- Верхней половины Скелета Гнили, наполовину съеденного и почти безопасного, но очень громко стенающего\n- Давно заброшенной кладовой, полной ржавых инструментов\n- Лопнувшей трубы, из которой в стену хлещут нечистоты, затрудняя проход… и вызывая отвращение"
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "booby-trapped-corridor",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 15,
+      "name": {
+        "en": "Booby Trapped Corridor",
+        "ru": "Коридор-ловушка"
+      },
+      "lore": {
+        "en": "A trapped corridor within the sewers which waits for anyone unlucky or inattentive enough to spring it...",
+        "ru": "Коридор-ловушка в канализации, подстерегающий любого достаточно неудачливого или невнимательного, чтобы её задеть…"
+      },
+      "impulses": {
+        "en": [
+          "Lure them in",
+          "avoid suspicion",
+          "burn them all"
+        ],
+        "ru": [
+          "Заманить",
+          "избежать подозрений",
+          "сжечь всех"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Sewer Gas Explosive Trap",
+            "ru": "Взрывная ловушка из канализационного газа"
+          },
+          "description": {
+            "en": "When your PCs fail to identify that the corridor is trapped, you may Spend a Fear to have them trigger one of the pressure plates, and activate the trap. Have everyone in the corridor make an Agility Reaction Roll (15) to try and avoid or outrun the explosion.\n- **On a failure,** PCs will take 2d8+5 physical (fire) damage and gain the On Fire condition, taking an additional 2d6 physical (fire) damage every few moments until they mark a Stress.\n- **On a success,** PCs will take half as much damage, and will not be considered On Fire.",
+            "ru": "Когда персонажи не замечают, что коридор заминирован, вы можете потратить Страх, чтобы они задели одну из нажимных плит и сработала ловушка. Пусть все, кто находится в коридоре, совершат Бросок Реакции на Проворность (15), чтобы избежать взрыва или убежать от него.\n- **При неудаче** персонажи получают 2d8+5 физического урона (огонь) и состояние «Горит»: каждые несколько мгновений они получают ещё 2d6 физического урона (огонь), пока не отметят Стресс.\n- **При успехе** персонажи получают вдвое меньше урона и не считаются горящими."
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "submerged-sewer-section",
+      "tier": 2,
+      "type": "traversal",
+      "difficulty": 15,
+      "name": {
+        "en": "Submerged Sewer Section",
+        "ru": "Затопленный участок канализации"
+      },
+      "lore": {
+        "en": "A sub-section of the sewers which has fallen into disrepair, with large chunks of brick and debris which can only be bypassed underwater...",
+        "ru": "Часть канализации, пришедшая в негодность: огромные глыбы кирпича и обломки здесь можно обойти только под водой…"
+      },
+      "impulses": {
+        "en": [
+          "Confuse them",
+          "grab them",
+          "drown them"
+        ],
+        "ru": [
+          "Сбить с толку",
+          "схватить",
+          "утопить"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Undertow",
+            "ru": "Подводное течение"
+          },
+          "description": {
+            "en": "The water in the sunken passage isn’t still, and its unexpected currents will pull PCs deeper into the waters. Have PCs attempting to move through this section make a Strength Reaction Roll (15).\n- **On a success,** PCs will be able to continue through the submerged sewer.\n- **On a failure,** PCs will gain the Drowning temporary condition and will not be able to continue on.\n\nWhile Drowning, PCs must mark a Stress for every future action or reaction roll they make. This condition can be ended by breathing fresh air.",
+            "ru": "Вода в затопленном проходе не стоит на месте, и её неожиданные течения затягивают персонажей всё глубже. Пусть персонажи, пытающиеся пройти этот участок, совершат Бросок Реакции на Силу (15).\n- **При успехе** персонажи смогут продолжить путь по затопленной канализации.\n- **При неудаче** персонажи получают временное состояние Утопление и не могут продолжить путь.\n\nПока персонаж тонет, он обязан отмечать Стресс за каждый последующий бросок действия или реакции. Это состояние снимается, если вдохнуть свежего воздуха."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Sewer Debris",
+            "ru": "Обломки в канализации"
+          },
+          "description": {
+            "en": "The majority of the collapsed sewer debris blocks the path, requiring a feat of strength or finesse to get through. PCs may make either a Strength Roll (15) to move some larger pieces of stone out of the way, or a Finesse Roll (15) to deftly slip through the tighter gaps.\n- **On a success,** PCs will be able to reach the other side, clearing the Drowning condition if they have it.\n- **On a failure,** PCs will gain the Drowning temporary condition and will need to try again.\n\nWhile Drowning, PCs must mark a Stress for every future action or reaction roll they make. This condition can be ended by breathing fresh air.",
+            "ru": "Основная часть обрушившихся обломков перегораживает путь, и чтобы пробраться, нужны сила или ловкость. Персонажи могут совершить либо Бросок Силы (15), чтобы сдвинуть крупные куски камня, либо Бросок Искусности (15), чтобы ловко проскользнуть в узкие щели.\n- **При успехе** персонажи доберутся до другой стороны и снимут состояние Утопление, если оно у них есть.\n- **При неудаче** персонажи получают временное состояние Утопление и должны попробовать снова.\n\nПока персонаж тонет, он обязан отмечать Стресс за каждый последующий бросок действия или реакции. Это состояние снимается, если вдохнуть свежего воздуха."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dark Waters",
+            "ru": "Тёмные воды"
+          },
+          "description": {
+            "en": "The waters in this submerged section are dirty and contain no light source and can’t be seen through. PCs will need some form of waterproof light source to navigate the waters unimpeded. Without a light source, PCs will need to make action and reaction rolls with Disadvantage.",
+            "ru": "Вода на этом затопленном участке грязная, в ней нет света, а сквозь неё ничего не видно. Чтобы пройти по воде без помех, персонажам понадобится какой-нибудь водонепроницаемый источник света. Без источника света персонажи совершают броски действий и реакций с Помехой."
+          }
+        }
+      ],
+      "biomes": [
+        "underground",
+        "aquatic"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "murktooths-den",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 14,
+      "name": {
+        "en": "Murktooth’s Den",
+        "ru": "Логово Мракозуба"
+      },
+      "lore": {
+        "en": "A blocked section of overflow piping that has become the domain of Ardenfell’s most infamous reptile...",
+        "ru": "Заблокированный участок переливной трубы, ставший владением самой печально известной рептилии Арденфелла…"
+      },
+      "impulses": {
+        "en": [
+          "Lure them in",
+          "I’m watching you",
+          "ambush them"
+        ],
+        "ru": [
+          "Заманить",
+          "я слежу за вами",
+          "устроить засаду"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Murktooth"
+        ],
+        "ru": [
+          "Мракозуб"
+        ]
+      },
+      "features": [
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Slick Terrain",
+            "ru": "Скользкая поверхность"
+          },
+          "description": {
+            "en": "The walkway around Murktooth’s Den is both slick and angled slightly downward, making it easy for unsuspecting PCs to slip and fall. Anyone who moves to inspect the waters will need to succeed on a Finesse Reaction Roll (14) or slip forward, moving into Melee range of Murktooth, activating his Dark Waters Ambush.",
+            "ru": "Дорожка вокруг логова Мракозуба скользкая и слегка наклонена вниз, поэтому ничего не подозревающие персонажи легко могут поскользнуться и упасть. Любой, кто подойдёт осмотреть воду, должен преуспеть в Броске Реакции на Искусность (14), иначе поскользнётся и окажется вплотную к Мракозубу, запустив его «Засаду в тёмных водах»."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dark Waters",
+            "ru": "Тёмные воды"
+          },
+          "description": {
+            "en": "The waters in this submerged section are dirty and contain no light source and can’t be seen through. PCs will need some form of waterproof light source to navigate the waters unimpeded. Without a light source, PCs will need to make action and reaction rolls with Disadvantage.",
+            "ru": "Вода на этом затопленном участке грязная, в ней нет света, а сквозь неё ничего не видно. Чтобы пройти по воде без помех, персонажам понадобится какой-нибудь водонепроницаемый источник света. Без источника света персонажи совершают броски действий и реакций с Помехой."
+          }
+        }
+      ],
+      "biomes": [
+        "underground",
+        "aquatic"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "guarded-corridors",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 14,
+      "name": {
+        "en": "Guarded Corridors",
+        "ru": "Охраняемые коридоры"
+      },
+      "lore": {
+        "en": "One of the least-traveled sections of sewers in the city, these corridors are believed to also be some of the oldest in the city...",
+        "ru": "Один из наименее посещаемых участков городской канализации; считается, что эти коридоры также одни из старейших в городе…"
+      },
+      "impulses": {
+        "en": [
+          "Confuse travelers",
+          "burst the pipes",
+          "rattle loudly"
+        ],
+        "ru": [
+          "Сбить путников с толку",
+          "прорвать трубы",
+          "громко греметь"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Undead Sentries"
+        ],
+        "ru": [
+          "Нежить-Часовые"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Bursting Pipes",
+            "ru": "Лопающиеся трубы"
+          },
+          "description": {
+            "en": "You can Spend a Fear to cause a pipe to burst as a PC moves near. The PC must succeed on an Agility Reaction Roll (14) or the shock will cause them to wince in pain, decreasing the Tactical Espionage Countdown by 2.",
+            "ru": "Вы можете потратить Страх, чтобы труба лопнула, когда персонаж проходит рядом. Персонаж должен преуспеть в Броске Реакции на Проворность (14), иначе от неожиданности поморщится от боли, и Отсчёт Тактического шпионажа уменьшится на 2."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Bonebag Back-up",
+            "ru": "Подкрепление костяных мешков"
+          },
+          "description": {
+            "en": "If one of the two groups of Undead Sentries is engaged in combat, the other group of Undead Sentries will converge on their position and join in on the fight.",
+            "ru": "Если одна из двух групп Нежити-Часовых вступает в бой, другая группа Нежити-Часовых стягивается к их позиции и присоединяется к схватке."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Sealed Pipe Path",
+            "ru": "Запечатанный трубный путь"
+          },
+          "description": {
+            "en": "A sealed bulkhead that is locked, requiring a key to open. It can only be opened with either a Finesse Roll (20) or by pickpocketing the key off of one of the Undead Sentries with a separate Finesse Roll (14). Failure to pick the lock, or to steal the key from the Undead Sentry decreases the Tactical Espionage Countdown by 2.",
+            "ru": "Запечатанная переборка заперта и требует ключа. Её можно открыть либо Броском Искусности (20), либо стащив ключ у одного из Нежити-Часовых отдельным Броском Искусности (14). Если не удалось взломать замок или украсть ключ у Часового, Отсчёт Тактического шпионажа уменьшается на 2."
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "the-sewers-maw",
+      "tier": 2,
+      "type": "traversal",
+      "difficulty": 15,
+      "name": {
+        "en": "The Sewer’s Maw",
+        "ru": "Пасть канализации"
+      },
+      "impulses": {
+        "en": [
+          "Make them lost",
+          "disgust explorers",
+          "swallow them whole"
+        ],
+        "ru": [
+          "Заставить заблудиться",
+          "вызвать отвращение у исследователей",
+          "проглотить целиком"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Murktooth"
+        ],
+        "ru": [
+          "Мракозуб"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Call to the Void",
+            "ru": "Зов бездны"
+          },
+          "description": {
+            "en": "You may Spend a Fear to cause a PC to lose their grip and begin to fall. If they aren’t saved by a Strength Roll (15) on the next action, they will fall into the chasm, entering a large outflow pipe and being deposited into Murktooth’s Den. Have them make a Duality Dice roll. If they roll with Hope, Murktooth will be out of his den hunting for food. If they roll with Fear, Murktooth will be in his den waiting for them…",
+            "ru": "Вы можете потратить Страх, чтобы персонаж потерял хватку и начал падать. Если его не спасёт Бросок Силы (15) следующим же действием, он упадёт в пропасть, попадёт в большую сточную трубу и окажется в логове Мракозуба. Пусть он совершит бросок Костей Дуальности. Если выпадет Надежда, Мракозуб будет вне логова — охотиться за пищей. Если выпадет Страх, Мракозуб будет ждать его в логове…"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "A Pipe Dream",
+            "ru": "Трубные грёзы"
+          },
+          "description": {
+            "en": "Climbing along the grime-covered pipes works off of a Crossing Countdown (12) which ticks down based on the outcome of the PC’s action roll made to climb the pipes:\n- **Critical Success:** Decrease by 3\n- **Success with Hope:** Decrease by 2\n- **Success with Fear:** Decrease by 1\n- **Failure with Hope:** No change\n- **Failure with Fear:** Increase by 2\n\nWhen the countdown reaches 0, the party makes it to the other side of the chasm.",
+            "ru": "Лазание по покрытым грязью трубам идёт через Отсчёт Перехода (12), который уменьшается в зависимости от результата броска действия персонажа при лазании по трубам:\n- **Критический успех:** уменьшить на 3\n- **Успех с Надеждой:** уменьшить на 2\n- **Успех со Страхом:** уменьшить на 1\n- **Неудача с Надеждой:** без изменений\n- **Неудача со Страхом:** увеличить на 2\n\nКогда отсчёт достигает 0, отряд оказывается на другой стороне пропасти."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Tied Off Anchors",
+            "ru": "Страховочные якоря"
+          },
+          "description": {
+            "en": "If a PC has taken the additional precaution of tying themselves off to parts of the piping as they go, or to one another, allow them to mark a Stress instead of increasing the countdown on a failed action roll.",
+            "ru": "Если персонаж принял дополнительную меру предосторожности и привязался к частям труб по мере продвижения или к другим персонажам, позвольте ему отметить Стресс вместо увеличения отсчёта при проваленном броске действия."
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "waterway-ambush",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 15,
+      "name": {
+        "en": "Waterway Ambush",
+        "ru": "Засада на водном пути"
+      },
+      "impulses": {
+        "en": [
+          "Lure them in",
+          "I’m watching you",
+          "ambush them"
+        ],
+        "ru": [
+          "Заманить",
+          "я слежу за вами",
+          "устроить засаду"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Undead Sentries"
+        ],
+        "ru": [
+          "Нежить-Часовые"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Diligence in Death",
+            "ru": "Усердие после смерти"
+          },
+          "description": {
+            "en": "Two of the six Undead Sentries have been tasked with guarding the door that leads to the Temple of the Drowned. If the party attacks the Undead Sentries, you may Spend a Fear to move the guards into Melee range and activate their Lumbering Grab on up to two PCs.",
+            "ru": "Двоим из шести Нежити-Часовых поручено охранять дверь, ведущую в Храм Утопленников. Если отряд нападает на Нежить-Часовых, вы можете потратить Страх, чтобы переместить стражей вплотную и активировать их «Неуклюжий захват» против не более чем двух персонажей."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Barrel of Bones",
+            "ru": "Бочка с костями"
+          },
+          "description": {
+            "en": "Before combat begins, you may Spend a Fear to hide one of the Undead Sentries inside an empty barrel. While in the barrel it gains the Hidden condition, and will focus on surprising backline or isolated characters during the encounter.",
+            "ru": "Перед началом боя вы можете потратить Страх, чтобы спрятать одного из Нежити-Часовых в пустой бочке. Пока он в бочке, он получает состояние Скрыт и во время схватки сосредоточится на том, чтобы застать врасплох персонажей в тылу или оказавшихся в одиночестве."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ominous Chanting",
+            "ru": "Зловещее пение"
+          },
+          "description": {
+            "en": "The volume and potency of the chanting swells, causing all PCs who can hear it to gain the Demoralized condition. While Demoralized, PCs cannot gain Hope on a result until they pass a Presence Reaction Roll (15) or at the end of the encounter.",
+            "ru": "Громкость и мощь пения нарастают, и все персонажи, которые его слышат, получают состояние Деморализован. Пока персонаж Деморализован, он не может получать Надежду от результата броска, пока не преуспеет в Броске Реакции на Влияние (15) или пока не закончится схватка."
+          }
+        }
+      ],
+      "biomes": [
+        "underground",
+        "aquatic"
+      ],
+      "source": "The Coming Storm"
+    },
+    {
+      "id": "temple-of-the-drowned",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 15,
+      "name": {
+        "en": "Temple of the Drowned",
+        "ru": "Храм Утопленников"
+      },
+      "lore": {
+        "en": "A section of the sewer that has been connected to the ancient Lablange Crypts, to facilitate an ancient and malevolent ritual...",
+        "ru": "Участок канализации, соединённый с древними Склепами Лабланжей, чтобы совершить древний и злой ритуал…"
+      },
+      "impulses": {
+        "en": [
+          "Fill with mist",
+          "corrupt the dead",
+          "complete the ritual"
+        ],
+        "ru": [
+          "Наполнить туманом",
+          "осквернить мёртвых",
+          "завершить ритуал"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Candlemaker",
+          "Draugr",
+          "Cultists"
+        ],
+        "ru": [
+          "Свечник",
+          "Драугры",
+          "Культисты"
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Renewed Chanting",
+            "ru": "Возобновлённое пение"
+          },
+          "description": {
+            "en": "You may Spend a Fear to have the Candlemaker pull from his already Exhausted Cultists, refilling any gaps that have been created in the mist. If this feature is used more than once, roll a 1d6 for each successive use. On a roll of 4 or less, one of the Exhausted Cultists will be killed in the process.",
+            "ru": "Вы можете потратить Страх, чтобы Свечник вытянул силы из своих уже Измождённых Культистов и заполнил бреши в тумане. Если эту способность используют более одного раза, бросайте 1d6 при каждом следующем использовании. При результате 4 или меньше один из Измождённых Культистов погибает."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Mist of the Damned",
+            "ru": "Туман проклятых"
+          },
+          "description": {
+            "en": "An obscuring mist which is maintained by the Exhausted Cultists while the Candlemaker has shifted his attention in order to deal with the party. It originates from the center crimson pool in the middle of the room, and extends outward in a circle to Far range. If a single Exhausted Cultist is killed, the range of the mist will decrease to Close, and dissipate completely if they are both killed. While an Exhausted Cultist, the Candlemaker, or a Draugr is in the mist they gain the Hidden condition, and are able to see through it clearly. PCs can make an Instinct Reaction Roll (15) while in the mist, and if successful are able to identify the closest Hidden adversary.",
+            "ru": "Непроглядный туман поддерживают Измождённые Культисты, пока Свечник переключил внимание на борьбу с отрядом. Он исходит от багрового бассейна в центре комнаты и расходится кругом до Далёкой дистанции. Если погибает один из Измождённых Культистов, радиус тумана сокращается до Средней дистанции, а если погибают оба — туман полностью рассеивается. Пока Измождённый Культист, Свечник или Драугр находятся в тумане, они получают состояние Скрыт и ясно видят сквозь него. Персонажи, находясь в тумане, могут совершить Бросок Реакции на Инстинкт (15), и при успехе способны определить ближайшего Скрытого противника."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dedication to the Court",
+            "ru": "Преданность Двору"
+          },
+          "description": {
+            "en": "If the Exhausted Cultists are killed, the mist will be dispelled as the Candlemaker will be unable to complete the ritual on his own. Alternatively, if the Candlemaker is killed, the Exhausted Cultists will give up on the ritual and view any remaining Draugr as potential enemies, causing the cultists to try and flee.",
+            "ru": "Если Измождённые Культисты убиты, туман рассеивается, поскольку Свечник не сможет завершить ритуал в одиночку. Если же убит Свечник, Измождённые Культисты бросают ритуал и начинают считать всех оставшихся Драугров потенциальными врагами, из-за чего культисты пытаются бежать."
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "The Coming Storm"
     }
   ]
 }
