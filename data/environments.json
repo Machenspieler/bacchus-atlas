@@ -46626,7 +46626,7 @@
         "aquatic",
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "lucent-river-rapids",
@@ -47305,7 +47305,7 @@
         "settlement",
         "aquatic"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "coral-palace-ambush",
@@ -47368,7 +47368,7 @@
         "aquatic",
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "glasswork-hollow",
@@ -47472,7 +47472,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "flame-and-glass",
@@ -47534,7 +47534,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "scholars-enclave",
@@ -47638,7 +47638,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "greyhook",
@@ -47742,7 +47742,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "riverside-glen",
@@ -47846,7 +47846,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "castle-heights",
@@ -47952,7 +47952,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "the-warrens",
@@ -48056,7 +48056,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "guild-headquarters",
@@ -48134,7 +48134,7 @@
       "biomes": [
         "settlement"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "forgotten-sewers",
@@ -48198,7 +48198,7 @@
       "biomes": [
         "underground"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "booby-trapped-corridor",
@@ -48249,7 +48249,7 @@
       "biomes": [
         "underground"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "submerged-sewer-section",
@@ -48323,7 +48323,7 @@
         "underground",
         "aquatic"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "murktooths-den",
@@ -48386,7 +48386,7 @@
         "underground",
         "aquatic"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "guarded-corridors",
@@ -48459,7 +48459,7 @@
       "biomes": [
         "underground"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "the-sewers-maw",
@@ -48528,7 +48528,7 @@
       "biomes": [
         "underground"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "waterway-ambush",
@@ -48598,7 +48598,7 @@
         "underground",
         "aquatic"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     },
     {
       "id": "temple-of-the-drowned",
@@ -48675,7 +48675,7 @@
       "biomes": [
         "underground"
       ],
-      "source": "Ardenfell THE CITY OF GLASS"
+      "source": "Ardenfell: The City of Glass"
     }
   ]
 }
