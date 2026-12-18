@@ -48676,6 +48676,126 @@
         "underground"
       ],
       "source": "Ardenfell: The City of Glass"
+    },
+    {
+      "id": "lair-of-the-lava-lord",
+      "tier": 3,
+      "type": "event",
+      "difficulty": 16,
+      "name": {
+        "en": "Lair of the Lava Lord",
+        "ru": "Логово Лорда Лавы"
+      },
+      "lore": {
+        "en": "Etched dark passageways into the caldera lead to the ritual lair of an otherworldly foe.",
+        "ru": "Высеченные в камне тёмные проходы ведут в кальдеру, к ритуальному логову потустороннего врага."
+      },
+      "impulses": {
+        "en": [
+          "Crack open the world",
+          "let the lava flow free",
+          "ascend the Lava Lord"
+        ],
+        "ru": [
+          "Расколоть мир",
+          "выпустить лаву на свободу",
+          "вознести Лорда Лавы"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Elemental Spark",
+          "Phoenix",
+          "Deep Dweller"
+        ],
+        "ru": [
+          "Стихийная Искра",
+          "Феникс",
+          "Глубинный Обитатель"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Forces of the Lava Lord",
+            "ru": "Силы Лорда Лавы"
+          },
+          "description": {
+            "en": "The Lava Lord (a Deep Dweller) has mastered and manipulated the elements; they are served by 4 Phoenixes and 10 Elemental Sparks. If all of the Phoenixes are destroyed, the Countdown ticks up 1, and the Lava Lord can spend 2 Fear to summon 1d4 more.",
+            "ru": "Лорд Лавы (Глубинный Обитатель) овладел стихиями и подчинил их себе; ему служат 4 Феникса и 10 Стихийных Искр. Если все Фениксы уничтожены, Отсчёт увеличивается на 1, а Лорд Лавы может потратить 2 Страха, чтобы призвать ещё 1d4."
+          },
+          "prompt": {
+            "en": "Is the Dweller using their psychic powers to manipulate the elements, or have they tapped into some related magical force?",
+            "ru": "Использует ли Обитатель свои психические силы, чтобы управлять стихиями, или он обратился к какой-то родственной магической силе?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Lava Lord’s Ritual",
+            "ru": "Ритуал Лорда Лавы"
+          },
+          "description": {
+            "en": "Countdown (10). When the PCs arrive, the Lava Lord begins using its psychic powers to manipulate volcanic activity. The countdown advances every time it spotlights. At the halfway mark, the world visibly cracks, and localized lava fissures cause wildfires; when it triggers, the region is plunged into seismic activity and volcanic eruptions that knock all to their feet and leave them Vulnerable.",
+            "ru": "Отсчёт (10). Когда персонажи прибывают, Лорд Лавы начинает использовать свои психические силы, чтобы управлять вулканической активностью. Отсчёт продвигается каждый раз, когда Лорд Лавы получает Активацию. На полпути мир на глазах трескается, а местные лавовые разломы вызывают природные пожары; когда отсчёт срабатывает, регион погружается в сейсмическую активность и вулканические извержения, которые сбивают всех с ног и делают их Уязвимыми."
+          },
+          "prompt": {
+            "en": "How can the party slow this down?",
+            "ru": "Как отряд может замедлить это?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Mastery Over Lava",
+            "ru": "Власть над лавой"
+          },
+          "description": {
+            "en": "Spend a Fear and highlight the Lava Lord to cast a red-hot beam of lava over part of the lair. All within Very Close range suffer 3d8+3 physical damage; it drains over the sides.",
+            "ru": "Потратьте Страх и сделайте так, чтобы Лорд Лавы немедленно получил Активацию, — он выпускает раскалённый луч лавы по части логова. Все в пределах Близкой дистанции получают 3d8+3 физического урона; лава стекает по краям."
+          },
+          "prompt": {
+            "en": "How can the party dodge this? What counteracts this superheated liquid stone?",
+            "ru": "Как отряду уклониться от этого? Что способно противостоять этому перегретому жидкому камню?"
+          }
+        }
+      ],
+      "story_seeds": [
+        {
+          "title": {
+            "en": "“Have You Seen the Lava’s Light?”",
+            "ru": "«Вы видели свет лавы?»"
+          },
+          "body": {
+            "en": "Strange cultic activities related to no known deity have spread regionally. Obsession with the volcanic caldera recurs, but proponents are moving farther and farther away as they speak of the “Coming Ascension.” People worry they may be trying to trigger an eruption from the caldera.",
+            "ru": "По региону распространились странные культовые практики, не связанные ни с одним известным божеством. Одержимость вулканической кальдерой возникает снова и снова, но её приверженцы уходят всё дальше и дальше, говоря о «Грядущем Вознесении». Люди опасаются, что те пытаются вызвать извержение кальдеры."
+          },
+          "prompt": {
+            "en": "How can the party investigate the problem? If they go particularly quickly, can they prevent the ritual from beginning at all?",
+            "ru": "Как отряд может расследовать эту проблему? Если действовать особенно быстро, можно ли вообще не дать ритуалу начаться?"
+          }
+        },
+        {
+          "title": {
+            "en": "Sick Vision from the Stars",
+            "ru": "Больное видение со звёзд"
+          },
+          "body": {
+            "en": "The PCs have been wracked with terrible dreams of the caldera exploding and a powerful Deep Dweller emerging who commands fire elementals. They have investigated and attempted magical means of protecting their dreams, to no avail.",
+            "ru": "Персонажей мучают ужасные сны о взрыве кальдеры и о появлении могущественного Глубинного Обитателя, повелевающего огненными элементалями. Они пытались разобраться в происходящем и защитить свои сны магией, но безуспешно."
+          },
+          "prompt": {
+            "en": "Are these visions from a deity? Premonitions from their own powers? A rival Deep Dweller looking for expendable minions?",
+            "ru": "Эти видения посланы божеством? Это предчувствия, рождённые их собственными силами? Или соперничающий Глубинный Обитатель ищет расходных приспешников?"
+          }
+        }
+      ],
+      "biomes": [
+        "badlands",
+        "underground"
+      ],
+      "source": "Resting Dagger"
     }
   ]
 }

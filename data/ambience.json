@@ -17451,6 +17451,12 @@
    "crypt",
    "ritual",
    "dread"
+  ],
+  "lair-of-the-lava-lord": [
+   "volcano",
+   "fire",
+   "ritual",
+   "tense"
   ]
  },
  "skipped": [
