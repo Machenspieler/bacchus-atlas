@@ -34,7 +34,7 @@ js/potential-adversary-utils.js — Potential Adversaries parser + Prep recommen
 js/freshcutgrass-utils.js — FreshCutGrass encounter-URL encoder + supported-adversary gate (shared by env detail + Prep); loads after potential-adversary-utils.js, which it requires — the payload is pure ASCII (non-ASCII as JSON `\uXXXX` escapes) because FreshCutGrass decodes it as Latin-1; raw UTF-8 broke Will-O’-The-Wisps and Jack-O’-Lantern (2026-12-07)
 js/battle-points.js     — Battle Points arithmetic (pure)
 js/battle-points-ui.js  — Battle Points summary + popover in the Prep Adversaries header
-js/soundboard-manifest.js — the twelve bundled sound effects + stored-level normalization (pure)
+js/soundboard-manifest.js — the thirteen bundled sound effects + stored-level normalization (pure)
 js/soundboard-icons.js  — the soundboard's inline SVG icons (pure)
 js/soundboard-engine.js — shared Web Audio engine (context injected, so testable)
 js/soundboard-ui.js     — global soundboard panel + header trigger
@@ -1010,7 +1010,7 @@ rule stays in one place.
 
 ## Global soundboard
 
-A compact, non-modal panel of twelve one-shot sound effects, available on every
+A compact, non-modal panel of thirteen one-shot sound effects, available on every
 route. A GM plays them over music they run elsewhere; the app never plays,
 pauses or ducks music. Product rules: [PD-011](product-decisions.md).
 
@@ -1060,9 +1060,9 @@ pauses or ducks music. Product rules: [PD-011](product-decisions.md).
   built with `new URL(src, document.baseURI)`, so they resolve under the GitHub
   Pages project base path. They are not content-hashed (only css/js/data are).
 
-- **Icons and sliders:** the twelve sound icons are traced from approved artwork
+- **Icons and sliders:** the thirteen sound icons are traced from approved artwork
   (sheets kept in `img/soundboard-icons-source/`, excluded from `dist/`; the owl,
-  bonfire and bells from their own two-layer source SVGs there, traced by the
+  bonfire, bells and creaking door from their own two-layer source SVGs there, traced by the
   dev-only `scripts/trace-soundboard-icon.js`, which uses `sharp`): each is
   a filled silhouette at 0.22 opacity under a solid line-work layer, both
   `currentColor`, fill-rule `evenodd`, inside a 21px box on the 24px grid
@@ -1090,7 +1090,7 @@ The panel is sorted by meaning: each row of four is one group, and the row is
 the only grouping UI (no headings, dividers or captions — icons stay
 caption-free, PD-011). Today: row 1 fire and blasts (torch, bonfire, distant
 blast, blast with debris), row 2 creatures (golem, hawk, crows, owl), row 3
-surroundings and signals (thunder, church bells, door knock, footsteps). A new
+signals and doors (thunder, church bells, door knock, door creak), row 4 the footsteps that outgrew row 3 (an incomplete last row is fine: the grid fills in manifest order). A new
 sound is inserted into its group, never appended; when a group outgrows its row
 the rows are regrouped (stored levels are keyed by `id`, so reordering never
 touches saved volumes). `tests/soundboard.test.js` pins the order by icon.

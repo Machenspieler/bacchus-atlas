@@ -41,6 +41,7 @@
     { id: 'distant-thunder-explosion', src: 'sound/distant-thunder-explosion.wav', icon: 'thunder', nameKey: 'sb_sound_distant_thunder_explosion', defaultVolume: 1 },
     { id: 'church-bells', src: 'sound/church-bells.mp3', icon: 'bells', nameKey: 'sb_sound_church_bells', defaultVolume: 1 },
     { id: 'knocking-on-a-thick-wooden-door', src: 'sound/knocking-on-a-thick-wooden-door.wav', icon: 'door', nameKey: 'sb_sound_knocking_on_a_thick_wooden_door', defaultVolume: 1 },
+    { id: 'creaking-wooden-door', src: 'sound/creaking-wooden-door.mp3', icon: 'doorCreak', nameKey: 'sb_sound_creaking_wooden_door', defaultVolume: 1 },
     { id: 'footsteps-in-a-tunnel-loop', src: 'sound/footsteps-in-a-tunnel-loop.wav', icon: 'footsteps', nameKey: 'sb_sound_footsteps_in_a_tunnel_loop', defaultVolume: 1 },
   ];
 
