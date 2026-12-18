@@ -314,8 +314,8 @@ test('the sailing-ship channel lists only ships and harbours; its ghost ship rea
   assert.ok(reach('realm-of-the-dead').includes(ghost));
   ['ocean-voyage', 'beach-day', 'the-skyship-windfall', 'horizon-lake'].forEach(id => assert.ok(!reach(id).includes(ghost), id));
   assert.equal(reach('the-harborfront')[0].title, 'Coming into Port in a Pirate Republic');
-  // four equally fitting ship recordings (no extra place, weather or mood) are ordered by the stable jitter
-  assert.ok(reach('ocean-voyage').slice(0, 5).some(t => t.ch === 'p'));
+  // equally fitting ship recordings (no extra place, weather or mood) are ordered by the stable jitter
+  assert.ok(reach('ocean-voyage').slice(0, 6).some(t => t.ch === 'p'));
 });
 
 test('the magic channel lists only magic and temple scenes; its battles are combat and its jungle temples stay in the jungle', () => {
@@ -325,8 +325,9 @@ test('the magic channel lists only magic and temple scenes; its battles are comb
   assert.ok(t.every(x => ['arcane', 'library', 'temple'].some(y => x.tags.includes(y))), t.map(x => x.title).join(' | '));
   assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === 'ZLj5zhjhSC8')), 'Mage Duel Battle Music');
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
-  assert.equal(reach('eternal-observatory')[0].title, "Wizard's Observatory Above the Sleeping City");
-  assert.ok(reach('archmages-tower').slice(0, 3).every(x => x.ch === 't'));
+  // an observatory opens on an observatory (CritCadence's mysterious one, then Tavern Musicbox's calm one)
+  assert.deepEqual(reach('eternal-observatory').slice(0, 2).map(x => x.title), ['Arcane Observatory', "Wizard's Observatory Above the Sleeping City"]);
+  assert.ok(reach('archmages-tower').slice(0, 3).filter(x => x.ch === 't').length >= 2);
   ['chapel-of-st-brenna', 'hallowed-cathedral', 'divine-audience'].forEach(id => {
     assert.ok(!reach(id).some(x => x.ch === 't' && x.tags.includes('jungle')), id);
   });
@@ -517,11 +518,15 @@ test('pace: a chase, a race or an escape gets fast music, never a slow, sad or f
   // a sunny, cheerful horse race is for a race, never a stampede; a mysterious energetic piece is for a heist
   assert.ok(!Ambience.candidates(data, envs.find(e => e.id === 'stampede')).some(t => t.title.startsWith('Galloping Glory')));
   assert.ok(Ambience.candidates(data, envs.find(e => e.id === 'heist')).some(t => t.title === 'Hot Pursuit'));
-  // six channels were added for chase pieces only: every recording of theirs is action
-  ['e', 'q', 'v', 'i', 'k', 'z'].forEach(k => {
+  // seven channels came in for their chase pieces; the rest of each was classified later (2026-12-18):
+  // every video is listed or skipped, the chases are still action, and nothing shorter than half an hour is listed
+  // (Songs of Dice and Fire's one piece, Hot Pursuit, is the heist music above, not a run)
+  ['e', 'q', 'v', 'i', 'j', 'k', 'z'].forEach(k => {
     const own = data.tracks.filter(t => t.ch === k);
-    assert.ok(own.length >= 1 && own.every(t => Ambience.isAction(t) && t.min >= 30), k);
+    assert.ok((k === 'j' || own.some(t => Ambience.isAction(t))) && own.every(t => t.min >= 30), k);
   });
+  const reported = new Set([...data.tracks, ...data.skipped].map(t => t.id));
+  assert.ok(['8297dMX9isQ', 'ZIucxKGQrx0', 'ygjmrR91VZQ', 'QOt813EhUOM', 'pdYMEbHRzd8', 'q2El_a5DJIo', 'lDzmQqMbAjQ', 'OevmV9bxuhM'].every(id => reported.has(id)));
 });
 
 test('pace: running music is opt-in too; a stealthy or tense scene never opens on it (PD-134)', () => {

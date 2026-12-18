@@ -11941,6 +11941,566 @@
    ]
   },
   {
+   "id": "ZIucxKGQrx0",
+   "ch": "e",
+   "title": "Void of Ancient Echoes",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "planar",
+    "dread"
+   ]
+  },
+  {
+   "id": "Q5b57w1L5mU",
+   "ch": "e",
+   "title": "Bustling Medieval City",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "city",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "q4MOTtEm3Fw",
+   "ch": "e",
+   "title": "Colors That Never Were",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "wasteland",
+    "dread"
+   ]
+  },
+  {
+   "id": "yCQsGBe14uM",
+   "ch": "e",
+   "title": "A Song by the Dying Fire",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "z_eSoHPImvE",
+   "ch": "e",
+   "title": "The Lion's Jig",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "pHZx0qiH--U",
+   "ch": "e",
+   "title": "Amber & Embers",
+   "min": 68,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "MBU5UvnmeoI",
+   "ch": "e",
+   "title": "Busy Medieval Tavern",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "tavern"
+   ]
+  },
+  {
+   "id": "IubAu-FmAnI",
+   "ch": "e",
+   "title": "Cloaked in Shadows",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "dread",
+    "eerie"
+   ]
+  },
+  {
+   "id": "NEmupRoveLM",
+   "ch": "e",
+   "title": "Smile of the Cat",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "planar",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "NK-fm0a_2xg",
+   "ch": "e",
+   "title": "Whispers of the Old World",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "YnT3UwG9bUw",
+   "ch": "e",
+   "title": "Lies Upon Lies",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "mysterious",
+    "tense"
+   ]
+  },
+  {
+   "id": "_ydAHNVZIRY",
+   "ch": "e",
+   "title": "Reign of Chaos",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "ntV-9dBVjRw",
+   "ch": "e",
+   "title": "Drums of the Wild",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "1kxHD7d0vAM",
+   "ch": "e",
+   "title": "The Abyssal Trench",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "eerie"
+   ]
+  },
+  {
+   "id": "5mulCxlPIZw",
+   "ch": "e",
+   "title": "Arcane Observatory",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "cosmic",
+    "mysterious",
+    "tense"
+   ]
+  },
+  {
+   "id": "ImadXdetGTY",
+   "ch": "e",
+   "title": "Embers of Duty",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "ruins",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "6iFSeIGixso",
+   "ch": "e",
+   "title": "Smile of Ruin",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "haunted",
+    "intrigue",
+    "eerie"
+   ]
+  },
+  {
+   "id": "phIyTLj_73o",
+   "ch": "e",
+   "title": "Mirage of Destiny",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "heroic",
+    "wonder"
+   ]
+  },
+  {
+   "id": "slQKbWtkMMI",
+   "ch": "e",
+   "title": "Forging Destiny",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "gjS6xvAAIjQ",
+   "ch": "e",
+   "title": "Massive Cave Echoes",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "underdark",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "NgRPvlFS6fc",
+   "ch": "e",
+   "title": "The Bandit King's Swagger",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "road",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "XUObykXz0fI",
+   "ch": "e",
+   "title": "Peaceful Daytime Forest",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "s5h2SRVBfD0",
+   "ch": "e",
+   "title": "Cozy Campfire & Night Forest Winds",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "zI3gHM_dw8s",
+   "ch": "e",
+   "title": "The Eerie Little Shop",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "market",
+    "arcane",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "8Se8NkhIHyA",
+   "ch": "e",
+   "title": "Whispers of Enchanted Secrets",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "mysterious",
+    "wonder"
+   ]
+  },
+  {
+   "id": "RLgUhZLsWRU",
+   "ch": "e",
+   "title": "The Glorious One",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "Lju4mjjwnTw",
+   "ch": "e",
+   "title": "The Calm Before the Storm",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "tense",
+    "heroic"
+   ]
+  },
+  {
+   "id": "arXa1gexGfk",
+   "ch": "e",
+   "title": "Rise of the Vampire Lord",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "ncqFUIiRzGc",
+   "ch": "e",
+   "title": "Winds of Wonder",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "11i-0Ud5qUo",
+   "ch": "e",
+   "title": "Winter Solstice Festival",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "festival",
+    "tavern"
+   ]
+  },
+  {
+   "id": "HXsYS_xD-4Q",
+   "ch": "e",
+   "title": "Peaceful Village Morning",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "0exQAByODIQ",
+   "ch": "e",
+   "title": "Footsteps in the Labyrinth",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "dread",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "zBpiJGTkeP0",
+   "ch": "e",
+   "title": "Whispers of the Forgotten Ruins",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "dPBpvRJBOvQ",
+   "ch": "e",
+   "title": "Glory of the Fallen Kingdom",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "VbNLaGj4ImA",
+   "ch": "e",
+   "title": "Sudden Ambush in the Sands",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "LOTr1pyZt48",
+   "ch": "e",
+   "title": "The Harvest Feast",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "yd7JFHxWfdM",
+   "ch": "e",
+   "title": "The Stoic Great Hall",
+   "min": 73,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "frozen",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "ZQzJUh0lAsA",
+   "ch": "e",
+   "title": "The Grand Bazaar",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "market",
+    "city"
+   ]
+  },
+  {
+   "id": "wIdSOSictUk",
+   "ch": "e",
+   "title": "Giant Spider Battle",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "AfdBYCvSbM0",
+   "ch": "e",
+   "title": "The Faceless Trial",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "eerie",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "hUkCQntfvbA",
+   "ch": "e",
+   "title": "The Vampire Court's Ball",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "haunted",
+    "festival"
+   ]
+  },
+  {
+   "id": "S_UL07V7PdU",
+   "ch": "e",
+   "title": "Arrival at the Gilded Gates",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "city",
+    "wonder"
+   ]
+  },
+  {
+   "id": "B0pJ6oUEsWI",
+   "ch": "e",
+   "title": "The Bustling Capital City",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "city",
+    "castle"
+   ]
+  },
+  {
+   "id": "91UEXchibAY",
+   "ch": "e",
+   "title": "Ambush in the Wildwood",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "road",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "T3UCQcpXS64",
+   "ch": "e",
+   "title": "Melody of the Village",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "village",
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "KItMggQqCPQ",
+   "ch": "e",
+   "title": "The Sunken Arcane Oasis",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "cave",
+    "wonder"
+   ]
+  },
+  {
+   "id": "QVXpZN2hjPM",
+   "ch": "e",
+   "title": "The Adventurer's Rest",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "city",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "KmFtmqCN1rQ",
+   "ch": "e",
+   "title": "Ethereal Elven Woods",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "fey",
+    "mysterious"
+   ]
+  },
+  {
    "id": "uKBwtvItkZI",
    "ch": "q",
    "title": "Galloping Glory — Horse Race",
@@ -11961,6 +12521,559 @@
     "action",
     "road",
     "plains"
+   ]
+  },
+  {
+   "id": "ygjmrR91VZQ",
+   "ch": "q",
+   "title": "Demonic Greed",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "dungeon",
+    "dread"
+   ]
+  },
+  {
+   "id": "niymUd0Bx2U",
+   "ch": "q",
+   "title": "Silent Archives",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "library",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "mGj63TKZl1Y",
+   "ch": "q",
+   "title": "Campfire Respite",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "TPaGKJLIElA",
+   "ch": "q",
+   "title": "Cultist Zeal",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "ritual",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "y7yobB1N7Lc",
+   "ch": "q",
+   "title": "Divine Eldritch",
+   "min": 181,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "cosmic",
+    "ritual",
+    "dread"
+   ]
+  },
+  {
+   "id": "O-BaL3xD5hw",
+   "ch": "q",
+   "title": "Divine Winter",
+   "min": 181,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "frozen",
+    "ritual"
+   ]
+  },
+  {
+   "id": "2ev4WlJtHIk",
+   "ch": "q",
+   "title": "Tavern Brawl",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
+   "id": "EzoaQcf3y9g",
+   "ch": "q",
+   "title": "Bog Hag",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "swamp",
+    "eerie",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "tKUUc0ToTfs",
+   "ch": "q",
+   "title": "Noble Banquet",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "festival",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "OiHwEfvOg9E",
+   "ch": "q",
+   "title": "Shadow Ledger",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "city",
+    "tense"
+   ]
+  },
+  {
+   "id": "Mkdr6_aYNN4",
+   "ch": "q",
+   "title": "Harpies Assault",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "sky",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "4GiNeXM-7X4",
+   "ch": "q",
+   "title": "Divine Healing",
+   "min": 183,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "fey",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "N3G5OilFNGA",
+   "ch": "q",
+   "title": "Divine Vanguard",
+   "min": 181,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "heroic"
+   ]
+  },
+  {
+   "id": "KrfnCpNLP8Q",
+   "ch": "q",
+   "title": "Medieval City",
+   "min": 182,
+   "kind": "music",
+   "tags": [
+    "city",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "UIcy8tGag9E",
+   "ch": "q",
+   "title": "Hidden March",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "dungeon",
+    "tense"
+   ]
+  },
+  {
+   "id": "c4QXyAATnIk",
+   "ch": "q",
+   "title": "Verdant Floodplain",
+   "min": 182,
+   "kind": "music",
+   "tags": [
+    "plains",
+    "river",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "A1_0bNN2uAk",
+   "ch": "q",
+   "title": "Divine Love",
+   "min": 182,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "romantic",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "KoKcCOhhGdc",
+   "ch": "q",
+   "title": "Cursed Mist",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "eerie"
+   ]
+  },
+  {
+   "id": "F56UZFqolqg",
+   "ch": "q",
+   "title": "First Sabbath",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "ritual",
+    "eerie"
+   ]
+  },
+  {
+   "id": "iN9fj1hTPME",
+   "ch": "q",
+   "title": "Endless Dunes",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "CAqXqepKC0Y",
+   "ch": "q",
+   "title": "Imperial Throne",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "WetitjJD-qs",
+   "ch": "q",
+   "title": "Demonic Discord",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "intrigue",
+    "tense"
+   ]
+  },
+  {
+   "id": "FlHs6hIDggY",
+   "ch": "q",
+   "title": "Voodoo Spirits",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "ritual",
+    "eerie"
+   ]
+  },
+  {
+   "id": "ElAospCynu4",
+   "ch": "q",
+   "title": "Imperial Skirmish",
+   "min": 91,
+   "kind": "music",
+   "tags": [
+    "city",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "7PR7HnWv7Os",
+   "ch": "q",
+   "title": "Candlelit Séance",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "ritual",
+    "eerie"
+   ]
+  },
+  {
+   "id": "jBgEs9LaKo0",
+   "ch": "q",
+   "title": "Divine Tides",
+   "min": 183,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "sea",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "O5Ig-_KFJ2g",
+   "ch": "q",
+   "title": "Hollow Swamp",
+   "min": 181,
+   "kind": "music",
+   "tags": [
+    "swamp",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "c-6KXd-Uxbk",
+   "ch": "q",
+   "title": "Jungle Witches",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "ritual",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "G4dP67TBa_c",
+   "ch": "q",
+   "title": "Demonic Undeath",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "dread"
+   ]
+  },
+  {
+   "id": "ByllQqP3s2A",
+   "ch": "q",
+   "title": "Nomadic Joy",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "festival",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "KjLGXbTHqr0",
+   "ch": "q",
+   "title": "Heroes’ Departure",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "road",
+    "heroic",
+    "wonder"
+   ]
+  },
+  {
+   "id": "lMPHoKcOd-A",
+   "ch": "q",
+   "title": "Divine Death",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "sorrowful"
+   ]
+  },
+  {
+   "id": "rk45hWfyOXc",
+   "ch": "q",
+   "title": "Alchemist’s Workshop",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "CqZGLQPzwr0",
+   "ch": "q",
+   "title": "Demonic Desire",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "intrigue",
+    "dread"
+   ]
+  },
+  {
+   "id": "3vjp3gm6k-8",
+   "ch": "q",
+   "title": "Jungle Port",
+   "min": 184,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "jungle",
+    "town",
+    "intrigue"
+   ]
+  },
+  {
+   "id": "_rVPtBzRQ_g",
+   "ch": "q",
+   "title": "Imperial Wedding",
+   "min": 90,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "festival",
+    "romantic"
+   ]
+  },
+  {
+   "id": "T8GuBLP1kT0",
+   "ch": "q",
+   "title": "Ancient Forest",
+   "min": 181,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "mysterious",
+    "wonder"
+   ]
+  },
+  {
+   "id": "XrVN_px0XsI",
+   "ch": "q",
+   "title": "Eternal Mountains",
+   "min": 180,
+   "kind": "music",
+   "tags": [
+    "mountain",
+    "peaceful",
+    "wonder"
+   ]
+  },
+  {
+   "id": "RtJZE2kHqjA",
+   "ch": "q",
+   "title": "Druid Circle",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "ritual",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "bHvbiYaZ2H4",
+   "ch": "q",
+   "title": "Imperial Legions",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "heroic",
+    "tense"
+   ]
+  },
+  {
+   "id": "FI3bz4-JJ-w",
+   "ch": "q",
+   "title": "Witch Dance",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "ritual",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "hvoxJytjYiQ",
+   "ch": "q",
+   "title": "Imperial Festivities",
+   "min": 183,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "city"
+   ]
+  },
+  {
+   "id": "-7CUaeRAYn8",
+   "ch": "q",
+   "title": "Imperial Countryside",
+   "min": 186,
+   "kind": "music",
+   "tags": [
+    "village",
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "MydDZS3gvwk",
+   "ch": "q",
+   "title": "Riding Adventure",
+   "min": 93,
+   "kind": "music",
+   "tags": [
+    "road",
+    "plains",
+    "heroic"
+   ]
+  },
+  {
+   "id": "sdVT4www5-I",
+   "ch": "q",
+   "title": "Imperial Arena",
+   "min": 92,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "urLHYTEM-G0",
+   "ch": "q",
+   "title": "Imperial City",
+   "min": 182,
+   "kind": "music",
+   "tags": [
+    "city",
+    "castle",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "2phdxCgjifo",
+   "ch": "q",
+   "title": "Regatta Winds",
+   "min": 94,
+   "kind": "music",
+   "tags": [
+    "ship",
+    "sea",
+    "festival"
    ]
   },
   {
@@ -11987,6 +13100,686 @@
    ]
   },
   {
+   "id": "QOt813EhUOM",
+   "ch": "v",
+   "title": "Psionic Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "Iw7DYvm-Zf4",
+   "ch": "v",
+   "title": "Forest Roleplay",
+   "min": 73,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Wg5Eda-ymSc",
+   "ch": "v",
+   "title": "The Shadow Realm",
+   "min": 42,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "eerie"
+   ]
+  },
+  {
+   "id": "ZAiM8kto__4",
+   "ch": "v",
+   "title": "Dark Mage Battle",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "rlG_JjJZO2Y",
+   "ch": "v",
+   "title": "Starlit Campfire",
+   "min": 566,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "iAwFnU7s-8E",
+   "ch": "v",
+   "title": "The Memory-Eater",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "eerie",
+    "dread"
+   ]
+  },
+  {
+   "id": "vdklZy76sWI",
+   "ch": "v",
+   "title": "Elven City",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "city",
+    "fey",
+    "wonder"
+   ]
+  },
+  {
+   "id": "fLERkyTRFi8",
+   "ch": "v",
+   "title": "Memory-Eater Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "Tp2wh_Mwsco",
+   "ch": "v",
+   "title": "Necromancer Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "i7BWXgBzOCQ",
+   "ch": "v",
+   "title": "Boss Battle",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "TJX8AxnC6RA",
+   "ch": "v",
+   "title": "Shopping",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "market",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "-uGMcj5bhk8",
+   "ch": "v",
+   "title": "Hag Battle",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "WqZkpddfbl4",
+   "ch": "v",
+   "title": "The Hag House",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "swamp",
+    "eerie"
+   ]
+  },
+  {
+   "id": "U1WJmvTfB98",
+   "ch": "v",
+   "title": "Werewolf Encounter",
+   "min": 58,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "tense",
+    "dread"
+   ]
+  },
+  {
+   "id": "VZGON0yIkTI",
+   "ch": "v",
+   "title": "Stealth Mission",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "tense"
+   ]
+  },
+  {
+   "id": "V7lEgxlpBto",
+   "ch": "v",
+   "title": "Bandit Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "road",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "FN4ZLP_fxMA",
+   "ch": "v",
+   "title": "Dragon Lair",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "tense"
+   ]
+  },
+  {
+   "id": "DZRU_jPTbv4",
+   "ch": "v",
+   "title": "Ancient Ruins",
+   "min": 58,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "RV1CLLhE-Qg",
+   "ch": "v",
+   "title": "Golem Battle",
+   "min": 32,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "KaCbu6Lygkc",
+   "ch": "v",
+   "title": "Combat Music Playlist",
+   "min": 120,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "mGnu5dcKoIw",
+   "ch": "v",
+   "title": "Wizard Duel",
+   "min": 59,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "6gWPAAwBc00",
+   "ch": "v",
+   "title": "Orc Battle",
+   "min": 35,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "vg1_XAbBFkM",
+   "ch": "v",
+   "title": "Kraken Battle",
+   "min": 37,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "rBDoa9bHMJU",
+   "ch": "v",
+   "title": "Lich Battle",
+   "min": 36,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "SIe-jJoeyic",
+   "ch": "v",
+   "title": "Ice Cavern",
+   "min": 30,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "cave",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "GbpvfeExkdI",
+   "ch": "v",
+   "title": "Aberration Battle",
+   "min": 44,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "o_j6vPCZBJg",
+   "ch": "v",
+   "title": "Calm Tavern",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "xEWryKpd-bs",
+   "ch": "v",
+   "title": "Devil Battle",
+   "min": 31,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "SyX3Y0LXN-0",
+   "ch": "v",
+   "title": "Woods",
+   "min": 119,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "Iw3gJE69i9A",
+   "ch": "v",
+   "title": "Siege",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "CEjz43bhkPU",
+   "ch": "v",
+   "title": "Gnoll Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "wasteland",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "yaWz-YvO45g",
+   "ch": "v",
+   "title": "Lizardfolk Battle",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "swamp",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "FPFqz7Oel1w",
+   "ch": "v",
+   "title": "Haunted Encounter",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "eerie",
+    "dread"
+   ]
+  },
+  {
+   "id": "-jcBrBKdssw",
+   "ch": "v",
+   "title": "City",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "city"
+   ]
+  },
+  {
+   "id": "NHuRniA3F6s",
+   "ch": "v",
+   "title": "Cult Battle",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "ritual",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "iY7Pg_IcIVc",
+   "ch": "v",
+   "title": "Wolf Battle",
+   "min": 40,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "gaSmPdWNXY8",
+   "ch": "v",
+   "title": "Cave Exploration",
+   "min": 119,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "F0pTsCfc7EE",
+   "ch": "v",
+   "title": "Giant Spider Battle",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "irI64fcjRUM",
+   "ch": "v",
+   "title": "Dungeon Exploration",
+   "min": 122,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "mysterious",
+    "tense"
+   ]
+  },
+  {
+   "id": "CVEJYXpYVZc",
+   "ch": "v",
+   "title": "Desert Adventure",
+   "min": 120,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "wonder"
+   ]
+  },
+  {
+   "id": "3zGT-BJaL34",
+   "ch": "v",
+   "title": "Celestial Battle",
+   "min": 122,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "3ehpAEsNsiA",
+   "ch": "v",
+   "title": "Regal Castle",
+   "min": 120,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "f0GuV7GYxBA",
+   "ch": "v",
+   "title": "Elemental Battle",
+   "min": 50,
+   "kind": "music",
+   "tags": [
+    "planar",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "LRAZZS1j0IQ",
+   "ch": "v",
+   "title": "Countryside",
+   "min": 120,
+   "kind": "music",
+   "tags": [
+    "village",
+    "plains",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "BqqpQmop73g",
+   "ch": "v",
+   "title": "The Nine Hells",
+   "min": 121,
+   "kind": "music",
+   "tags": [
+    "infernal",
+    "dread"
+   ]
+  },
+  {
+   "id": "aciJFroQcrc",
+   "ch": "v",
+   "title": "Undead",
+   "min": 48,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "FoSBodR5OrU",
+   "ch": "v",
+   "title": "Vampire Battle",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "castle",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "5_Iw-6xDrJM",
+   "ch": "v",
+   "title": "Underdark",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "HcXRRpxjD0U",
+   "ch": "v",
+   "title": "Reef & Ocean",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "underwater",
+    "wonder"
+   ]
+  },
+  {
+   "id": "ox31hETbqfw",
+   "ch": "v",
+   "title": "Dragon Battle",
+   "min": 33,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "J-fDUSXTitc",
+   "ch": "v",
+   "title": "Happy Village",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "m2hLfgJG6qw",
+   "ch": "v",
+   "title": "Dark Wetlands",
+   "min": 31,
+   "kind": "music",
+   "tags": [
+    "swamp",
+    "eerie"
+   ]
+  },
+  {
+   "id": "hBpRPGDY2t4",
+   "ch": "v",
+   "title": "The Fey Realm",
+   "min": 32,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "wonder",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "gtMMnsvCrnc",
+   "ch": "v",
+   "title": "Goblin Battle",
+   "min": 33,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Qol8YsZALfE",
+   "ch": "v",
+   "title": "Seaside",
+   "min": 58,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "sea",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "ifzcyedK0Zc",
+   "ch": "v",
+   "title": "Horror & Dark Fantasy",
+   "min": 43,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "eerie",
+    "dread"
+   ]
+  },
+  {
+   "id": "7OAR0IrVngE",
+   "ch": "v",
+   "title": "Fantasy Travel",
+   "min": 32,
+   "kind": "music",
+   "tags": [
+    "road",
+    "wonder"
+   ]
+  },
+  {
+   "id": "n_-Op9_oxnw",
+   "ch": "v",
+   "title": "Tavern Songs",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "Urv8bSb0ZQ4",
+   "ch": "v",
+   "title": "Tavern Brawl",
+   "min": 34,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "combat",
+    "festival"
+   ]
+  },
+  {
    "id": "BC-SCz07SHQ",
    "ch": "i",
    "title": "Last Minute Run — High Intensity Chase",
@@ -11995,6 +13788,256 @@
    "tags": [
     "action",
     "tense"
+   ]
+  },
+  {
+   "id": "pdYMEbHRzd8",
+   "ch": "i",
+   "title": "Wayfarer's Village",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "village",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "27ziQuZFBHk",
+   "ch": "i",
+   "title": "Wayfarer's Town",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "town",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "L1xmH3ifE0Q",
+   "ch": "i",
+   "title": "Blightwood",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "darkwood",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "NHfgm7S0-bI",
+   "ch": "i",
+   "title": "The Traveler's Dance",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "festival"
+   ]
+  },
+  {
+   "id": "hwCIMBP9i9Y",
+   "ch": "i",
+   "title": "Dark Cavern",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "cave",
+    "mysterious",
+    "tense"
+   ]
+  },
+  {
+   "id": "EMiDuP1PcMo",
+   "ch": "i",
+   "title": "Uncharted Wilds",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "wonder"
+   ]
+  },
+  {
+   "id": "XGwfSLj-E4c",
+   "ch": "i",
+   "title": "City of Crowns",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "city",
+    "wonder"
+   ]
+  },
+  {
+   "id": "l-vpJVMWUvk",
+   "ch": "i",
+   "title": "Unveiling Secrets",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "intrigue",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "sDEEfnqDF_U",
+   "ch": "i",
+   "title": "Legion's March",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "UayLA54xJ18",
+   "ch": "i",
+   "title": "Distant Shores",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "coast",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "gxP3e4jeaSc",
+   "ch": "i",
+   "title": "Ambush in the Wilds",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "road",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "QfsiOUsZSLg",
+   "ch": "i",
+   "title": "Tendrils of Doubt",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "mysterious",
+    "eerie"
+   ]
+  },
+  {
+   "id": "_b8dSlFMJ1g",
+   "ch": "i",
+   "title": "Nightfall",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "6D56PrDmXGA",
+   "ch": "i",
+   "title": "From the Depths",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "Gamp5s9h0VA",
+   "ch": "i",
+   "title": "Gentle Ruins",
+   "min": 68,
+   "kind": "music",
+   "tags": [
+    "ruins",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "nTcUCzv8jFw",
+   "ch": "i",
+   "title": "Echoes of the Wild",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "BXOXnv1o57A",
+   "ch": "i",
+   "title": "Aberration Encounter",
+   "min": 68,
+   "kind": "music",
+   "tags": [
+    "underdark",
+    "cosmic",
+    "dread"
+   ]
+  },
+  {
+   "id": "vdTD0BIKsMQ",
+   "ch": "i",
+   "title": "A New Adventure",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "road",
+    "heroic",
+    "wonder"
+   ]
+  },
+  {
+   "id": "tB82NWiZyAc",
+   "ch": "i",
+   "title": "Adventurer's First Battle",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "GMrZfIIVra8",
+   "ch": "i",
+   "title": "Peaceful Journey",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "road",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "X-7c_sMeLT8",
+   "ch": "i",
+   "title": "Tense Expedition",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "road",
+    "tense",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "RQJiDxIiWAc",
+   "ch": "i",
+   "title": "Wildlands Wanderings",
+   "min": 71,
+   "kind": "music",
+   "tags": [
+    "plains",
+    "wonder"
    ]
   },
   {
@@ -12010,6 +14053,169 @@
    ]
   },
   {
+   "id": "q2El_a5DJIo",
+   "ch": "j",
+   "title": "We Got Trouble",
+   "min": 69,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Ux_5nIJIz6I",
+   "ch": "j",
+   "title": "Death and Axes",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "lgQ9ctyWt6I",
+   "ch": "j",
+   "title": "Grim Idol",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "g6aRCl1OW8g",
+   "ch": "j",
+   "title": "Unholy Knight",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "yZRodeZqfPo",
+   "ch": "j",
+   "title": "Burnt Spirit",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "fire",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "3gyjKrIMsUc",
+   "ch": "j",
+   "title": "Strength of Titans",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "okbLg9ToklE",
+   "ch": "j",
+   "title": "Obliteration",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "2lrC-0_mnxs",
+   "ch": "j",
+   "title": "Volatile Reaction",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "-n1-c7SJj-U",
+   "ch": "j",
+   "title": "Movement Proposition",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "mAD0yrFK-dc",
+   "ch": "j",
+   "title": "Darkling",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "combat",
+    "eerie"
+   ]
+  },
+  {
+   "id": "7wrxRVX2k7o",
+   "ch": "j",
+   "title": "Crossing the Chasm",
+   "min": 64,
+   "kind": "music",
+   "tags": [
+    "mountain",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "k5f-G-0NH5c",
+   "ch": "j",
+   "title": "Five Armies",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "fYjSCb5pUhU",
+   "ch": "j",
+   "title": "Failing Defense",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "z7wTt5Hz--M",
+   "ch": "j",
+   "title": "Exotic Battle",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "jungle",
+    "combat",
+    "tense"
+   ]
+  },
+  {
    "id": "NzF_uHgycVo",
    "ch": "k",
    "title": "Forest Chase",
@@ -12022,6 +14228,402 @@
    ]
   },
   {
+   "id": "lDzmQqMbAjQ",
+   "ch": "k",
+   "title": "Sands of Conflict",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "-a0HlBJTDGU",
+   "ch": "k",
+   "title": "Desert City",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "desert",
+    "city"
+   ]
+  },
+  {
+   "id": "JVvVglAtf_8",
+   "ch": "k",
+   "title": "Goblin Raid",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "village",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "Gz0Wzu06LqI",
+   "ch": "k",
+   "title": "Goblin Ambush",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "r1cH7kBDFzM",
+   "ch": "k",
+   "title": "Frost Giant Battle",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "bBequywIR8Y",
+   "ch": "k",
+   "title": "Town Festival",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "town"
+   ]
+  },
+  {
+   "id": "CX3OMj2fpSk",
+   "ch": "k",
+   "title": "Valkyrie's Warsong",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "TnRpiZpLyaE",
+   "ch": "k",
+   "title": "Champions of the North",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "bkhQZi9pY9A",
+   "ch": "k",
+   "title": "Mysterious Forest",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "mysterious"
+   ]
+  },
+  {
+   "id": "3S5YdZCT_gk",
+   "ch": "k",
+   "title": "Fountain of Youth",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "fey",
+    "wonder",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "77Mfr-1Ogh0",
+   "ch": "k",
+   "title": "City of Clouds",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "sky",
+    "city",
+    "wonder"
+   ]
+  },
+  {
+   "id": "Axez4D-4Lxw",
+   "ch": "k",
+   "title": "Sanctum of the Sun",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "wonder"
+   ]
+  },
+  {
+   "id": "_hhE9RBSkhM",
+   "ch": "k",
+   "title": "Coastal City",
+   "min": 66,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "city"
+   ]
+  },
+  {
+   "id": "_7sTyDG3Lig",
+   "ch": "k",
+   "title": "Pirate's Cove",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "ship"
+   ]
+  },
+  {
+   "id": "jtIdhmb8vXY",
+   "ch": "k",
+   "title": "Island Exploration",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "coast",
+    "jungle",
+    "wonder"
+   ]
+  },
+  {
+   "id": "0r53d5-yHKo",
+   "ch": "k",
+   "title": "Gladiator Arena",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "festival",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "CHdo8dK6mAo",
+   "ch": "k",
+   "title": "Storm at Sea",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "storm",
+    "tense"
+   ]
+  },
+  {
+   "id": "2VJDbC-3GEM",
+   "ch": "k",
+   "title": "Against All Odds",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "WWN8hzp--IM",
+   "ch": "k",
+   "title": "Seven Seas",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "sea",
+    "ship",
+    "heroic"
+   ]
+  },
+  {
+   "id": "HjNdPYFtKA4",
+   "ch": "k",
+   "title": "Seaside Tavern",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "coast"
+   ]
+  },
+  {
+   "id": "pdp0SC-ehV4",
+   "ch": "k",
+   "title": "Castle Siege",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "ldXK_cNpqLQ",
+   "ch": "k",
+   "title": "Faith and Steel",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "temple",
+    "combat",
+    "heroic"
+   ]
+  },
+  {
+   "id": "aYAdBND5PXc",
+   "ch": "k",
+   "title": "Haunted Crypt",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "haunted",
+    "dread"
+   ]
+  },
+  {
+   "id": "v5VYRKkNtzs",
+   "ch": "k",
+   "title": "Royal Banquet",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "castle",
+    "festival",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "sLAgX5lpkMA",
+   "ch": "k",
+   "title": "Death Knight's Domain",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "haunted",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "i4UZJlqPezw",
+   "ch": "k",
+   "title": "Army of the Dead",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "combat",
+    "dread"
+   ]
+  },
+  {
+   "id": "X4eiq3eq6fk",
+   "ch": "k",
+   "title": "Rise of the Undead",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "crypt",
+    "dread"
+   ]
+  },
+  {
+   "id": "E4YjOZ17TkM",
+   "ch": "k",
+   "title": "Huntsman's Tavern",
+   "min": 60,
+   "kind": "music",
+   "tags": [
+    "tavern",
+    "forest",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "sZl0eJ7QcwE",
+   "ch": "k",
+   "title": "Thrill of the Hunt",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "combat",
+    "tense"
+   ]
+  },
+  {
+   "id": "wIz1aB3crnU",
+   "ch": "k",
+   "title": "The Great Hunt",
+   "min": 68,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "tense"
+   ]
+  },
+  {
+   "id": "FcF2p3f9xXM",
+   "ch": "k",
+   "title": "The Necromancer's Curse",
+   "min": 62,
+   "kind": "music",
+   "tags": [
+    "dungeon",
+    "crypt",
+    "dread"
+   ]
+  },
+  {
+   "id": "H3mBA1XvU8U",
+   "ch": "k",
+   "title": "Winter Forest — Campfire at Night",
+   "min": 67,
+   "kind": "music",
+   "tags": [
+    "frozen",
+    "forest",
+    "camp",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "jvopzSpUO2c",
+   "ch": "k",
+   "title": "Fantasy Forest",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "forest",
+    "wonder"
+   ]
+  },
+  {
+   "id": "1ZgYEG_yi-0",
+   "ch": "k",
+   "title": "Deep Space Exploration",
+   "min": 61,
+   "kind": "music",
+   "tags": [
+    "space",
+    "mysterious"
+   ]
+  },
+  {
    "id": "UUzz9f8frsI",
    "ch": "z",
    "title": "The Chase",
@@ -12030,6 +14632,28 @@
    "tags": [
     "action",
     "tense"
+   ]
+  },
+  {
+   "id": "W9W2nYIi8iA",
+   "ch": "z",
+   "title": "Journey's End",
+   "min": 63,
+   "kind": "music",
+   "tags": [
+    "road",
+    "peaceful"
+   ]
+  },
+  {
+   "id": "YvkFUaCLWDA",
+   "ch": "z",
+   "title": "Forest Ambience",
+   "min": 64,
+   "kind": "ambience",
+   "tags": [
+    "forest",
+    "peaceful"
    ]
   }
  ],
@@ -32885,6 +35509,496 @@
   {
    "id": "lXcGeAL9Vr4",
    "ch": "d",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ouORp9fddCU",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nfBclLvcReo",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "rjMtqSUyTgY",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YFayMxovZx0",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "E4rp5D4c2R0",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "SRNY77nfvdk",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "EAAsVqBmaGg",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "eP6EeJqHIXc",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KpjPVz4oxSY",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "aduLzO1cYrE",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Qht8NULgeo0",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ClHYQfF9SCU",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZXxE9HGky1Q",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "37VjlUGFxm8",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "oACzIZYZRF0",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9sDvJksrDIs",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Jjp2PAMxJQ8",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9zwwJyUvRPE",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "dWEhSiDlFVM",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "NIoS_c-nlWY",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "yooAbSJ0QOY",
+   "ch": "e",
+   "reason": "out of scope"
+  },
+  {
+   "id": "b2m1pQVxnRg",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RHrs03Mum_o",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "KomLNvVATpk",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pLH0nc57FOI",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "aSpB1iO13Lg",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UFtYeqBBggA",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YDyZRfXIAeU",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RKlavXWIqY4",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ZNswO9ft9iw",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "sZ9AIuy1_KM",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "mKz3kHhs7pk",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kEsKwRYqhw8",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "IuenZ8xZoZc",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RKiwL_ySZyE",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ccC6wR468WY",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "it0pnncs3h4",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2vU_japxE5g",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "coQYZ82RdbI",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "zPhCjo44TvQ",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4RBGRXx0Cus",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9jokKmyyK04",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Hsso3TTAuR8",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "AzIflRSVPkY",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Vw1BY4doMBQ",
+   "ch": "q",
+   "reason": "out of scope"
+  },
+  {
+   "id": "YQAeVbwWw3k",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "scs-Zf-l3MM",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fp_BDppXSm4",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Uvi96AP5ByY",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "GpFMRP8ub60",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4QIVJybqxIY",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "37CFJvxOFS4",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6HeGNcRqivE",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "6xRgK0nbxAg",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "JZzMU5vdzB0",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "wRQZ9cBVoz8",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PcTDdkqYoiE",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "DJFI3TPfPMs",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "jfY-Gcx_E3o",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "V14tW0snNiQ",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PkFKN_qh3Nc",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_i3xwytHN74",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Pmiv5lZSpfg",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "UJqwBUpunfc",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "e1_Y083Ay84",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "ImA-ofnlgUQ",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Fi3v2lUcXQ8",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "8aOpP9YrhBk",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4KPQm9he-4Y",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "2eV3x8Deuy4",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "BbUksXoaFik",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "gcCCbci3Kmw",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "QBqolzM2iOw",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "t94ONo2kRMA",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1Sj-sHTmEHM",
+   "ch": "v",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Zh-vsygHYWk",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "21XAcS6iTmQ",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "qjrNflmHyhA",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "fIH24cYfQCw",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "uacaeKm-RP8",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PJwo1sNT4cU",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "9ayXJ7KWMnk",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "RZALOt5ba1Y",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "TZuTwgd-KH0",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "1EfN_XzKvag",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "bDqIrALKdfY",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "pul0I60h8dQ",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "G8WDp-j_7aw",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "v3Ldwxjzv8s",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "4OTuVAva8pc",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "PDja4iyvFPI",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OXR0H1-BEEI",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "0pqW4KUmYBs",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "h5WRBWYws68",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "kH5O_unDFTQ",
+   "ch": "i",
+   "reason": "out of scope"
+  },
+  {
+   "id": "Z1rlAW32rP0",
+   "ch": "k",
+   "reason": "out of scope"
+  },
+  {
+   "id": "_lXOBQdVG_4",
+   "ch": "k",
+   "reason": "out of scope"
+  },
+  {
+   "id": "OevmV9bxuhM",
+   "ch": "z",
    "reason": "out of scope"
   }
  ]
