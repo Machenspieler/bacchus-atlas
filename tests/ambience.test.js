@@ -180,7 +180,8 @@ test('the nature channel lists only nature soundscapes; its horror is opt-in by 
   assert.ok(g.length >= 100);
   assert.ok(g.every(t => t.kind === 'ambience' && t.min >= 30), 'hour-long ambience only');
   // settlements only from its "settlement in trouble" scenes (panic, riot, raid, plague, ruin): never a calm one
-  const settlement = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'library', 'intrigue'];
+  // (its libraries, listed 2026-12-18 for the thin library scenes, are rooms, not settlements)
+  const settlement = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'intrigue'];
   const troubled = g.filter(t => settlement.includes(t.tags[0]) && !Ambience.isCombat(t));
   assert.deepEqual(troubled.map(t => t.title).sort(), ['Angry Crowd', 'Collapsing City', 'Darkwood Village', 'Evening in the City', 'Panicking Crowd', 'Plague', 'Raided Village', 'Ruined Town']);
   assert.ok(troubled.every(t => !t.tags.includes('peaceful') && t.tags.some(x => ['tense', 'sorrowful', 'dread', 'eerie'].includes(x))), 'no settlements');
@@ -225,7 +226,8 @@ test('the D&D channel lists only its sea and storm scenes and its Nine Hells; it
   assert.equal(data.channels.s.handle, '@SwordCoastSoundscapes');
   const s = data.tracks.filter(t => t.ch === 's' && !Ambience.isCombat(t));
   assert.ok(s.length >= 10);
-  assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater', 'infernal'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
+  // since 2026-12-18 also its sewer, camps and forts and fires (thin scenes)
+  assert.ok(s.every(t => ['sea', 'ship', 'coast', 'storm', 'underwater', 'infernal', 'sewer', 'camp', 'castle', 'fire'].some(x => t.tags.includes(x))), s.map(t => t.title).join(' | '));
   assert.equal(s.filter(t => t.tags[0] === 'infernal').length, 10, 'nine circles and the Great Abyss');
   assert.ok(Ambience.isCombat(data.tracks.find(x => x.id === '_-ck4DAGtzs')), 'Naval Battle');
   const voyage = Ambience.candidates(data, envs.find(e => e.id === 'ocean-voyage'));
@@ -246,7 +248,8 @@ test('the cave channel lists only caves, dungeons and crypts; its horror pieces 
   assert.ok(!data.channels.a.dark);
   const a = data.tracks.filter(t => t.ch === 'a' && !Ambience.isCombat(t));
   assert.ok(a.length >= 20);
-  assert.ok(a.every(t => ['cave', 'dungeon', 'underdark', 'crypt'].includes(t.tags[0])), a.map(t => t.title).join(' | '));
+  // since 2026-12-18 also an orc camp, a desert wasteland, two libraries and a wizard's tower (thin scenes)
+  assert.ok(a.every(t => ['cave', 'dungeon', 'underdark', 'crypt', 'camp', 'desert', 'library', 'arcane'].includes(t.tags[0])), a.map(t => t.title).join(' | '));
   const cthulhu = a.find(t => t.title === 'Cave of Cthulhu');
   assert.ok(Ambience.isHorror(cthulhu, data));
   const wonder = Ambience.candidates(data, envs.find(e => e.id === 'aetherstone-grove'));
@@ -273,7 +276,8 @@ test('the town channel lists only towns, taverns, courts and temples; its brawls
   assert.ok(!data.channels.c.dark);
   const c = data.tracks.filter(t => t.ch === 'c' && !Ambience.isCombat(t));
   assert.ok(c.length >= 30);
-  const places = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'castle', 'temple', 'library', 'sewer', 'dungeon', 'camp', 'haunted', 'coast', 'fire'];
+  // since 2026-12-18 also its camps, wastes, fires, a volcano and a witch's hut (thin scenes)
+  const places = ['tavern', 'town', 'city', 'market', 'village', 'festival', 'castle', 'temple', 'library', 'sewer', 'dungeon', 'camp', 'haunted', 'coast', 'fire', 'wasteland', 'volcano', 'darkwood'];
   // its war pieces that are not fights: a march, a defeat, the field after a battle
   const war = ['Battle March', 'Lost War / Return of the Defeated'];
   assert.deepEqual(c.filter(t => !places.includes(t.tags[0])).map(t => t.title).sort(), war.slice().sort());
@@ -293,7 +297,8 @@ test('the desert and mountain channel lists only deserts, mountains and snow; a 
   assert.equal(data.channels.u.handle, '@MartiasMuses');
   const u = data.tracks.filter(t => t.ch === 'u');
   assert.ok(u.length >= 10);
-  assert.ok(u.every(t => ['desert', 'mountain', 'frozen'].some(x => t.tags.includes(x))), u.map(t => t.title).join(' | '));
+  // since 2026-12-18 also a haunted library, a dark wizards' castle and cursed lands (thin scenes)
+  assert.ok(u.every(t => ['desert', 'mountain', 'frozen', 'library', 'castle', 'wasteland'].some(x => t.tags.includes(x))), u.map(t => t.title).join(' | '));
   const temple = Ambience.candidates(data, envs.find(e => e.id === 'moonlight-temple'))[0];
   assert.equal(temple.title, 'Desert Temple');
   const pass = Ambience.candidates(data, envs.find(e => e.id === 'mountain-pass'))[0];
@@ -337,8 +342,9 @@ test('the magic channel lists only magic and temple scenes; its battles are comb
 test('the sanctum channel lists only its two sanctums; the calm water sanctum never reaches a dark temple', () => {
   assert.equal(data.channels.o.handle, '@TheSoundingRealm');
   const o = data.tracks.filter(x => x.ch === 'o' && !Ambience.isCombat(x));
-  assert.deepEqual(o.map(x => x.id).sort(), ['TQt1d54ilIM', 'XNxk0Fy_C1Y']);
-  assert.ok(o.every(x => x.tags[0] === 'temple'));
+  // its two sanctums, and since 2026-12-18 its two dark alchemy labs (one recording had opened every dark lab)
+  assert.deepEqual(o.filter(x => x.tags[0] === 'temple').map(x => x.id).sort(), ['TQt1d54ilIM', 'XNxk0Fy_C1Y']);
+  assert.deepEqual(o.filter(x => x.tags[0] !== 'temple').map(x => x.title).sort(), ['Do Not Drink!', 'Unstable Potions']);
   const reach = id => Ambience.candidates(data, envs.find(e => e.id === id));
   assert.equal(reach('drowned-sanctum')[0].id, 'TQt1d54ilIM');
   ['darkened-temple', 'unhallowed-ground'].forEach(id => assert.ok(!reach(id).some(x => x.id === 'TQt1d54ilIM'), id));
@@ -443,7 +449,7 @@ test('fire is a place: a fire opens on a fire, and no forest that is not burning
   assert.ok(data.vocabulary.places.includes('fire'));
   const best = id => Ambience.best(data, envs.find(e => e.id === id));
   ['raging-fire', 'forest-wildfire', 'burning-heart-of-the-woods', 'burnin-settlement'].forEach(id => assert.equal(best(id).tags[0], 'fire', id));
-  assert.equal(best('burnin-settlement').title, 'Village Fire');
+  assert.ok(['Town in Flames', 'Village Fire'].includes(best('burnin-settlement').title), 'a burning settlement opens on a burning settlement');
   ['root-rush-rescue', 'blade-root-sanctum', 'war-of-the-woods', 'hunter-or-hunted'].forEach(id => {
     assert.ok(!Ambience.candidates(data, envs.find(e => e.id === id)).some(t => t.tags.includes('fire')), id);
   });
@@ -455,7 +461,7 @@ test('a settlement in trouble opens on a settlement in trouble, never on a calm 
   assert.equal(best('occupied-town').title, 'Angry Crowd');
   assert.equal(best('raging-fire').title, 'Building on Fire');
   assert.equal(best('ghost-town').title, 'Ruined Town');
-  assert.equal(best('burnin-settlement').title, 'Village Fire');
+  assert.ok(['Town in Flames', 'Village Fire'].includes(best('burnin-settlement').title));
   assert.equal(best('bandit-attack').title, 'Battle In City', 'a gang raiding a settlement: a fight in the streets');
   ['bandit-attack', 'occupied-town', 'practice-makes-perfect', 'burnin-settlement'].forEach(id => {
     const list = Ambience.candidates(data, envs.find(e => e.id === id));
