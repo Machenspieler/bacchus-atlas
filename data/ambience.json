@@ -8912,6 +8912,19 @@
    ]
   },
   {
+   "id": "LjY5B2hq6hw",
+   "ch": "p",
+   "title": "Royal Navy Warship in a Winter Storm, 1805",
+   "min": 481,
+   "kind": "ambience",
+   "tags": [
+    "ship",
+    "sea",
+    "storm",
+    "frozen"
+   ]
+  },
+  {
    "id": "aAYUY7b2IWk",
    "ch": "t",
    "title": "Ancient Magical Library",
@@ -11876,6 +11889,18 @@
     "action",
     "city",
     "tense"
+   ]
+  },
+  {
+   "id": "jgD86LVPpH0",
+   "ch": "t",
+   "title": "Alchemy Laboratory",
+   "min": 65,
+   "kind": "music",
+   "tags": [
+    "arcane",
+    "wonder",
+    "peaceful"
    ]
   },
   {
@@ -24773,6 +24798,21 @@
    "reason": "out of scope"
   },
   {
+   "id": "oJHOLRD0O-o",
+   "ch": "n",
+   "reason": "out of scope"
+  },
+  {
+   "id": "nbFlKL4_sOc",
+   "ch": "n",
+   "reason": "out of scope"
+  },
+  {
+   "id": "CiU9AKLoMu0",
+   "ch": "n",
+   "reason": "out of scope"
+  },
+  {
    "id": "b0IKXV_xrNk",
    "ch": "s",
    "reason": "out of scope"
@@ -29023,6 +29063,11 @@
    "reason": "out of scope"
   },
   {
+   "id": "gbpjuMGEMbg",
+   "ch": "c",
+   "reason": "out of scope"
+  },
+  {
    "id": "WprnPY-dmiQ",
    "ch": "u",
    "reason": "out of scope"
@@ -30299,6 +30344,11 @@
   },
   {
    "id": "-4qVWkDyZeI",
+   "ch": "h",
+   "reason": "out of scope"
+  },
+  {
+   "id": "t4IVB8q45rE",
    "ch": "h",
    "reason": "out of scope"
   },
