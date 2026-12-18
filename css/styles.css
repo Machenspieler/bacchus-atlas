@@ -3317,7 +3317,10 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   font-family: var(--font-display); font-weight: 400;
   font-size: var(--fs-md); letter-spacing: var(--tracking-display); color: var(--parchment);
 }
-.adv-art-copy { --ib-size: 28px; }
+.adv-art-copy, .adv-art-caption .adv-music { --ib-size: 28px; }
+/* The one fight recording of an adversary (PD-140): quiet like the copy button; on a selected row it sits left of Remove. */
+.adv-music { text-decoration: none; }
+.prep-sel--row .adv-music { --ib-size: var(--pc-remove); }
 
 /* ---- central preparation: environments / adversaries / items ----
    A compact prep manifest built from one shared selected-entity

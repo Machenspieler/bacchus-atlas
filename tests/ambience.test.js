@@ -547,3 +547,26 @@ test('pace: running music is opt-in too; a stealthy or tense scene never opens o
   assert.ok(Ambience.clashes(['sorrowful'], ['action', 'road']));
   assert.ok(!Ambience.clashes(['sorrowful'], ['action', 'sorrowful']));
 });
+
+test('every Prep adversary has exactly one fight recording, skeletons wear Skeleton Battle (PD-140)', () => {
+  const prep = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/prep.json'), 'utf8')).adversaries;
+  prep.forEach(adv => {
+    const track = Ambience.adversaryTrack(data, adv.id);
+    assert.ok(track, adv.id + ' has a recording');
+    assert.ok(Ambience.isCombat(track), adv.id + ' gets fight music');
+  });
+  assert.equal(Object.keys(data.adversaries).length, prep.length);
+  prep.filter(a => a.id.startsWith('skeleton-')).forEach(a => assert.equal(Ambience.adversaryTrack(data, a.id).title, 'Skeleton Battle'));
+  assert.equal(Ambience.adversaryTrack(data, 'nobody'), null);
+});
+
+test('the validator rejects an unknown adversary and a recording that is not fight music', () => {
+  const bad = JSON.parse(JSON.stringify(data));
+  bad.adversaries.ghost = bad.tracks.find(t => Ambience.isCombat(t)).id;
+  bad.adversaries.bear = bad.tracks.find(t => !Ambience.isCombat(t)).id;
+  const diagnostics = [];
+  validateAmbience(bad, 'x', diagnostics, envIds, new Set(['bear']));
+  const messages = diagnostics.filter(d => d.severity === 'error').map(d => d.message).join('\n');
+  assert.match(messages, /Unknown adversary id "ghost"/);
+  assert.match(messages, /tagged combat/);
+});

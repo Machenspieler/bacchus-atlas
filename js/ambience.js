@@ -181,6 +181,16 @@
     return pool[Math.min(pool.length - 1, Math.floor((rng || Math.random)() * pool.length))];
   }
 
+  /** The one fight recording chosen for an adversary (data.adversaries[id] -> a track id), or null. Curated by hand
+   * (PD-140): its own soundtrack when there is one (skeletons -> Skeleton Battle), else the character of the creature's
+   * place, else a generic fight (Low Level Combat for a tier 1-2 creature that is neither Solo nor Leader). */
+  function adversaryTrack(data, advId) {
+    var id = data && data.adversaries && data.adversaries[advId];
+    if (!id || !data.tracks) return null;
+    for (var i = 0; i < data.tracks.length; i++) if (data.tracks[i].id === id) return data.tracks[i];
+    return null;
+  }
+
   /** A recording's length for the list: minutes up to an hour and a half, whole hours beyond ("175" -> "3 h", "601" -> "10 h"). */
   function lengthLabel(min, t) {
     if (min >= 90) return t('ambience_hours').replace('{n}', String(Math.round(min / 60)));
@@ -193,5 +203,5 @@
   }
 
   return { WEIGHTS: WEIGHTS, MIN_SCORE: MIN_SCORE, MAX_CANDIDATES: MAX_CANDIDATES, fallbackTags: fallbackTags,
-    envTags: envTags, clashes: clashes, isHorror: isHorror, isCombat: isCombat, isAction: isAction, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, pickRandom: pickRandom, youtubeUrl: youtubeUrl, lengthLabel: lengthLabel };
+    envTags: envTags, clashes: clashes, isHorror: isHorror, isCombat: isCombat, isAction: isAction, isDark: isDark, MOOD_CONFLICTS: MOOD_CONFLICTS, candidates: candidates, best: best, adversaryTrack: adversaryTrack, pickRandom: pickRandom, youtubeUrl: youtubeUrl, lengthLabel: lengthLabel };
 });

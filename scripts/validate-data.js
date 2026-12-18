@@ -1652,7 +1652,7 @@ function validateRepositoryData(rootPath) {
   if (fs.existsSync(path.join(rootPath, AMBIENCE_FILE))) {
     const ambience = readJsonFile(path.join(rootPath, AMBIENCE_FILE), AMBIENCE_FILE, diagnostics);
     if (ambience !== null) {
-      ambienceSummary = validateAmbience(ambience, AMBIENCE_FILE, diagnostics, envFacts.ids);
+      ambienceSummary = validateAmbience(ambience, AMBIENCE_FILE, diagnostics, envFacts.ids, prepFacts.adversaryIds);
       const envList = loaded.environments && Array.isArray(loaded.environments.environments) ? loaded.environments.environments : [];
       envList.forEach(env => {
         if (isPlainObject(env) && typeof env.id === 'string' && Array.isArray(ambience.tracks) && Ambience.candidates(ambience, env).length < 3) {
@@ -1715,7 +1715,7 @@ const AMBIENCE_SKIP_REASONS = ['combat', 'off-theme', 'not a track', 'out of sco
 
 /** The ambience list (PD-124): tracks and environment profiles share one fixed tag vocabulary; every id is real, no
  * recording is listed twice, and an environment with no listed profile is only a warning (the matcher derives one). */
-function validateAmbience(data, file, diagnostics, envIds) {
+function validateAmbience(data, file, diagnostics, envIds, adversaryIds) {
   const err = (p, message, id) => diagnostics.push({ severity: 'error', file, path: p, message, id });
   const warn = (p, message, id) => diagnostics.push({ severity: 'warning', file, path: p, message, id });
   if (!isPlainObject(data)) { err('$', 'Must be an object.'); return null; }
@@ -1773,11 +1773,21 @@ function validateAmbience(data, file, diagnostics, envIds) {
     if (!channels[s.ch]) err(p + '.ch', 'Unknown channel "' + s.ch + '".', s.id);
     if (!AMBIENCE_SKIP_REASONS.includes(s.reason)) err(p + '.reason', 'Must be one of ' + AMBIENCE_SKIP_REASONS.join(', ') + '.', s.id);
   });
+  // One fight recording per adversary (PD-140): ids are real Prep adversaries, tracks are listed fight music.
+  const advTracks = isPlainObject(data.adversaries) ? data.adversaries : {};
+  const combatIds = new Set((Array.isArray(data.tracks) ? data.tracks : []).filter(t => isPlainObject(t) && Array.isArray(t.tags) && t.tags.includes('combat')).map(t => t.id));
+  Object.entries(advTracks).forEach(([id, trackId]) => {
+    if (adversaryIds && adversaryIds.size && !adversaryIds.has(id)) err('$.adversaries.' + id, 'Unknown adversary id "' + id + '" (not in data/prep.json).', id);
+    if (!combatIds.has(trackId)) err('$.adversaries.' + id, 'Must name a listed recording tagged combat, got "' + trackId + '".', id);
+  });
+  if (adversaryIds && adversaryIds.size && Object.keys(advTracks).length) {
+    adversaryIds.forEach(id => { if (!advTracks[id]) warn('$.adversaries', 'Adversary "' + id + '" has no fight recording yet.', id); });
+  }
   let unlisted = 0;
   envIds.forEach(id => {
     if (!profiles[id]) { unlisted++; warn('$.environments', 'Environment "' + id + '" has no ambience profile yet (a profile is derived from its biomes and type).', id); }
   });
-  return { tracks: trackIds.size, profiles: Object.keys(profiles).length, skipped: skippedIds.size, unlisted };
+  return { adversaries: Object.keys(advTracks).length, tracks: trackIds.size, profiles: Object.keys(profiles).length, skipped: skippedIds.size, unlisted };
 }
 
 /* ---------------- CLI ---------------- */

@@ -807,6 +807,7 @@ const ICON_BOOKMARK = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><
 const ICON_MUSIC = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="15.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>`;
 // The one close glyph: dismiss, clear-value and remove-entry controls all use it
 // (the semantic role is carried by the button's class/hover, not by a different glyph).
+const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 const ICON_CLOSE = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const ICON_PLUS = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 const ICON_MORE = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor"/></svg>`;
@@ -4729,6 +4730,7 @@ async function openAdversaryArtOverlay(advId, fromEl = null) {
         <span>${escapeHtml(name)}</span>
         <button type="button" class="icon-btn icon-btn--utility adv-art-copy" data-copy-adv-art
                 data-tip="${escapeAttr(t('copy_image'))}" aria-label="${escapeAttr(t('copy_image'))}">${ITEM_IMAGE_ICON}</button>
+        ${advMusicHtml(adv.id)}
       </p>
     </div>`;
   let teardown = () => {};
@@ -4756,6 +4758,7 @@ async function openAdversaryArtOverlay(advId, fromEl = null) {
     morphThrough(overlay.querySelector('.adv-art-media'), () => { overlay.remove(); teardown(); }, () => thumb);
   }
 
+  fillAdvMusic(overlay);
   overlay.querySelector('.adv-art-close').addEventListener('click', close);
   overlay.querySelector('.adv-art-copy').addEventListener('click', () => copyItemImage(adv.art.full, name));
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
@@ -5408,7 +5411,7 @@ function centralThumbHtml(kind, src, action = null, srcset = '', artId = '') {
  *    centralThumbHtml()), a `.prep-sel-main` <a> (`link`: {href, label,
  *    tip}) to FreshCutGrass with a secondary external-link icon, and the remove button.
  * DOM order is the tab order: primary action, external link, remove. */
-function selectedEntityHtml({ layout, id, thumb, name, meta, removeAttr, removeLabel, removeTip, openAttr = '', openLabel = '', link = null, attrs = '' }) {
+function selectedEntityHtml({ layout, id, thumb, name, meta, removeAttr, removeLabel, removeTip, openAttr = '', openLabel = '', link = null, attrs = '', extraHtml = '' }) {
   const text = `
         <span class="prep-sel-body">
           <span class="prep-sel-title">
@@ -5433,6 +5436,7 @@ function selectedEntityHtml({ layout, id, thumb, name, meta, removeAttr, removeL
   return `
     <li class="prep-sel prep-sel--${layout}" data-sel-id="${escapeAttr(id)}"${attrs}>
       ${main}
+      ${extraHtml}
       <button type="button" class="icon-btn icon-btn--danger prep-sel-remove" ${removeAttr}="${escapeAttr(id)}"
               data-tip="${escapeAttr(removeTip)}" aria-label="${escapeAttr(removeLabel)}">${ICON_CLOSE}</button>
     </li>`;
@@ -5614,6 +5618,7 @@ function centralAdvListHtml(prep) {
         label: encounterLinkTip(name),
         tip: encounterLinkTip(name),
       },
+      extraHtml: advMusicHtml(adv.id),
       removeAttr: 'data-sp-remove-adv',
       removeLabel: t('prep_remove_adversary_named').replace('{name}', name),
       removeTip: t('prep_tip_remove_adversary'),
@@ -5676,7 +5681,7 @@ function refreshFreshCutGrassLink() {
 function refreshCentralAdversaries() {
   const prep = activePrep();
   const list = document.getElementById('prep-central-adv-list');
-  if (list) list.innerHTML = centralAdvListHtml(prep);
+  if (list) { list.innerHTML = centralAdvListHtml(prep); fillAdvMusic(list); }
   setCentralCount('prep-central-adv-count', prep.adversaryIds.length, null);
   refreshClearAllSlot('adversaries', prep.adversaryIds.length);
   const warning = document.getElementById('prep-central-adv-warning');
@@ -7245,6 +7250,7 @@ function renderPrepPage() {
   initPrepItemNav(activeItemGridId());
   applyPrepChromeDom();
   BattlePointsUI.mount();
+  fillAdvMusic(document.getElementById('prep-central-adv-list') || document);
   syncCentralTruncationTips();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncCentralTruncationTips);
 }
@@ -7504,6 +7510,27 @@ function ambienceData() {
     state.ambienceLoad = getJSON(versionedDataUrl('data/ambience.json')).catch(err => { state.ambienceLoad = null; throw err; });
   }
   return state.ambienceLoad;
+}
+
+/** An adversary's one fight recording (PD-140): a small Play link that opens YouTube in a new tab, like every Ambience link
+ * (no player, no embed). It is rendered hidden and filled by fillAdvMusic() once the lazily fetched list is in, so a creature
+ * with no mapped recording simply shows nothing. Used on the selected-adversary row and in the art overlay. */
+function advMusicHtml(advId) {
+  return `<a class="icon-btn icon-btn--utility adv-music" data-adv-music="${escapeAttr(advId)}" hidden target="_blank" rel="noopener noreferrer">${ICON_PLAY}</a>`;
+}
+function fillAdvMusic(root = document) {
+  if (!root.querySelector('[data-adv-music]')) return;
+  ambienceData().then(data => {
+    root.querySelectorAll('[data-adv-music]').forEach(el => {
+      const track = Ambience.adversaryTrack(data, el.dataset.advMusic);
+      if (!track) return;
+      const tip = t('adv_music_tip').replace('{title}', () => track.title);
+      el.href = Ambience.youtubeUrl(track);
+      el.setAttribute('aria-label', tip);
+      el.dataset.tip = tip;
+      el.hidden = false;
+    });
+  }).catch(err => { console.error('adversary music:', err); });
 }
 
 /** Fills an environment card's Ambience block: the best recording, a random one and the full list of matches, all plain
