@@ -48718,21 +48718,6 @@
         {
           "type": "passive",
           "name": {
-            "en": "Forces of the Lava Lord",
-            "ru": "Силы Лорда Лавы"
-          },
-          "description": {
-            "en": "The Lava Lord (a Deep Dweller) has mastered and manipulated the elements; they are served by 4 Phoenixes and 10 Elemental Sparks. If all of the Phoenixes are destroyed, the Countdown ticks up 1, and the Lava Lord can spend 2 Fear to summon 1d4 more.",
-            "ru": "Лорд Лавы (Глубинный Обитатель) овладел стихиями и подчинил их себе; ему служат 4 Феникса и 10 Стихийных Искр. Если все Фениксы уничтожены, Отсчёт увеличивается на 1, а Лорд Лавы может потратить 2 Страха, чтобы призвать ещё 1d4."
-          },
-          "prompt": {
-            "en": "Is the Dweller using their psychic powers to manipulate the elements, or have they tapped into some related magical force?",
-            "ru": "Использует ли Обитатель свои психические силы, чтобы управлять стихиями, или он обратился к какой-то родственной магической силе?"
-          }
-        },
-        {
-          "type": "passive",
-          "name": {
             "en": "Lava Lord’s Ritual",
             "ru": "Ритуал Лорда Лавы"
           },
@@ -48743,6 +48728,21 @@
           "prompt": {
             "en": "How can the party slow this down?",
             "ru": "Как отряд может замедлить это?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Forces of the Lava Lord",
+            "ru": "Силы Лорда Лавы"
+          },
+          "description": {
+            "en": "The Lava Lord (a Deep Dweller) has mastered and manipulated the elements; they are served by 4 Phoenixes and 10 Elemental Sparks. If all of the Phoenixes are destroyed, the Countdown ticks up 1, and the Lava Lord can spend 2 Fear to summon 1d4 more.",
+            "ru": "Лорд Лавы (Глубинный Обитатель) овладел стихиями и подчинил их себе; ему служат 4 Феникса и 10 Стихийных Искр. Если все Фениксы уничтожены, Отсчёт увеличивается на 1, а Лорд Лавы может потратить 2 Страха, чтобы призвать ещё 1d4."
+          },
+          "prompt": {
+            "en": "Is the Dweller using their psychic powers to manipulate the elements, or have they tapped into some related magical force?",
+            "ru": "Использует ли Обитатель свои психические силы, чтобы управлять стихиями, или он обратился к какой-то родственной магической силе?"
           }
         },
         {

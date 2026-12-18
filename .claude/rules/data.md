@@ -68,6 +68,12 @@ for the environment schema in full before editing `data/environments.json`.
   entry, a reference to a feature that doesn't exist (Prophetic Nightmare's
   "Recurring Dream" is "Once More, With Feeling"): split, move or retarget,
   keeping both languages aligned.
+- **A feature that starts a Countdown comes before the features that
+  refer to it** (owner decision, 2026-12-18): when a later feature in the
+  source sets up "the Countdown" that an earlier one ticks, move the
+  setting-up feature first (Lair of the Lava Lord: "Lava Lord’s Ritual"
+  before "Forces of the Lava Lord"). Report the reorder; the text itself
+  is unchanged.
 - **A countdown's size is stated once per feature.** If the header says
   `Countdown (#PCs + 2)`, the body says "activate the Countdown", not a
   second size (Dark Forest Revel had +2 and +1). When the two disagree, the
