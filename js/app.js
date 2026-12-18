@@ -5618,7 +5618,6 @@ function centralAdvListHtml(prep) {
         label: encounterLinkTip(name),
         tip: encounterLinkTip(name),
       },
-      extraHtml: advMusicHtml(adv.id),
       removeAttr: 'data-sp-remove-adv',
       removeLabel: t('prep_remove_adversary_named').replace('{name}', name),
       removeTip: t('prep_tip_remove_adversary'),
@@ -5678,15 +5677,60 @@ function refreshFreshCutGrassLink() {
   if (wrap) wrap.innerHTML = prep ? freshCutGrassLinkHtml(prep) : '';
 }
 
+/** "Battle music" (PD-141): one ♫ button in the Adversaries header that opens a menu with the one fight recording of each
+ * selected adversary, in the GM's own order (PD-012). Every row is a plain link that opens YouTube in a new tab (nothing is
+ * played or embedded). Built once `data/ambience.json` (lazy, cached) is in; absent while no adversary has a recording. */
+let battleMusicMenu = null;
+let battleMusicToken = 0;
+function refreshBattleMusic() {
+  const slot = document.getElementById('prep-music-slot');
+  if (!slot) return;
+  if (battleMusicMenu && battleMusicMenu.isOpen()) battleMusicMenu.close();
+  battleMusicMenu = null;
+  const prep = activePrep();
+  const ids = prep ? prep.adversaryIds.slice() : [];
+  slot.innerHTML = '';
+  if (!ids.length) return;
+  const token = ++battleMusicToken;
+  ambienceData().then(data => {
+    if (token !== battleMusicToken || !slot.isConnected) return;
+    const rows = ids.map(id => {
+      const adv = state.prepCatalog.adversaryById.get(id);
+      const track = adv && Ambience.adversaryTrack(data, id);
+      return track ? { name: spName(adv), track } : null;
+    }).filter(Boolean);
+    if (!rows.length) return;
+    const label = t('adv_music_menu_tip');
+    const items = rows.map(r => {
+      const aria = `${r.name}: ${r.track.title}. ${t('ambience_open_tip')}`;
+      return `<a class="prep-menu-item prep-music-item" role="menuitem" tabindex="-1" href="${escapeAttr(Ambience.youtubeUrl(r.track))}"
+                 target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(aria)}">
+          <span class="prep-music-text"><span class="prep-music-adv">${escapeHtml(r.name)}</span><span class="prep-music-track">${escapeHtml(r.track.title)}</span></span>${extIconHtml('prep-sel-ext')}</a>`;
+    }).join('');
+    slot.innerHTML = `<span class="prep-music-wrap">
+      <button type="button" class="icon-btn icon-btn--utility prep-music-btn" id="prep-music-btn" aria-haspopup="menu" aria-expanded="false"
+              aria-controls="prep-music-menu" aria-label="${escapeAttr(label)}" data-tip="${escapeAttr(label)}">${ICON_MUSIC}</button>
+      <div class="prep-menu prep-music-menu" id="prep-music-menu" role="menu" hidden aria-labelledby="prep-music-btn">
+        <div class="prep-menu-heading" id="prep-music-heading">${escapeHtml(t('adv_music_menu'))}</div>
+        <div class="prep-menu-list" role="group" aria-labelledby="prep-music-heading">${items}</div>
+      </div></span>`;
+    const wrap = slot.querySelector('.prep-music-wrap');
+    const menu = slot.querySelector('#prep-music-menu');
+    battleMusicMenu = bindPrepMenu({ root: wrap, trigger: slot.querySelector('#prep-music-btn'), panel: menu });
+    menu.addEventListener('click', e => { if (e.target.closest('.prep-music-item')) closeActivePrepMenu(true); });
+  }).catch(err => { console.error('battle music:', err); });
+}
+
 function refreshCentralAdversaries() {
   const prep = activePrep();
   const list = document.getElementById('prep-central-adv-list');
-  if (list) { list.innerHTML = centralAdvListHtml(prep); fillAdvMusic(list); }
+  if (list) list.innerHTML = centralAdvListHtml(prep);
   setCentralCount('prep-central-adv-count', prep.adversaryIds.length, null);
   refreshClearAllSlot('adversaries', prep.adversaryIds.length);
   const warning = document.getElementById('prep-central-adv-warning');
   if (warning) warning.innerHTML = advWarningHtml(prep);
   refreshFreshCutGrassLink();
+  refreshBattleMusic();
   refreshRecommendBulkAction();
   BattlePointsUI.refresh();
   syncCentralTruncationTips();
@@ -5942,7 +5986,7 @@ function centralSectionHtml(prep) {
           countHtml: centralCountHtml('prep-central-adv-count', prep.adversaryIds.length, null),
           clearHtml: clearAllSlotHtml('adversaries', prep.adversaryIds.length),
           midHtml: BattlePointsUI.slotHtml(),
-          actionHtml: `<span class="prep-central-actions"><span class="prep-recommend-wrap" id="prep-recommend-wrap">${recommendBulkHtml(prep)}</span><span class="prep-freshcutgrass-wrap" id="prep-freshcutgrass-wrap">${freshCutGrassLinkHtml(prep)}</span></span>` })}
+          actionHtml: `<span class="prep-central-actions"><span class="prep-recommend-wrap" id="prep-recommend-wrap">${recommendBulkHtml(prep)}</span><span class="prep-music-slot" id="prep-music-slot"></span><span class="prep-freshcutgrass-wrap" id="prep-freshcutgrass-wrap">${freshCutGrassLinkHtml(prep)}</span></span>` })}
         <div id="prep-central-adv-warning">${advWarningHtml(prep)}</div>
         <div class="prep-central-body" id="prep-central-adv-list">${centralAdvListHtml(prep)}</div>
       </section>
@@ -7250,7 +7294,7 @@ function renderPrepPage() {
   initPrepItemNav(activeItemGridId());
   applyPrepChromeDom();
   BattlePointsUI.mount();
-  fillAdvMusic(document.getElementById('prep-central-adv-list') || document);
+  refreshBattleMusic();
   syncCentralTruncationTips();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncCentralTruncationTips);
 }
@@ -7512,7 +7556,7 @@ function ambienceData() {
   return state.ambienceLoad;
 }
 
-/** An adversary's one fight recording (PD-140): a small Play link that opens YouTube in a new tab, like every Ambience link
+/** An adversary's one fight recording (PD-141): a small Play link that opens YouTube in a new tab, like every Ambience link
  * (no player, no embed). It is rendered hidden and filled by fillAdvMusic() once the lazily fetched list is in, so a creature
  * with no mapped recording simply shows nothing. Used on the selected-adversary row and in the art overlay. */
 function advMusicHtml(advId) {

@@ -182,7 +182,7 @@
   }
 
   /** The one fight recording chosen for an adversary (data.adversaries[id] -> a track id), or null. Curated by hand
-   * (PD-140): its own soundtrack when there is one (skeletons -> Skeleton Battle), else the character of the creature's
+   * (PD-141): its own soundtrack when there is one (skeletons -> Skeleton Battle), else the character of the creature's
    * place, else a generic fight (Low Level Combat for a tier 1-2 creature that is neither Solo nor Leader). */
   function adversaryTrack(data, advId) {
     var id = data && data.adversaries && data.adversaries[advId];

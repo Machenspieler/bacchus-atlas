@@ -3318,9 +3318,26 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   font-size: var(--fs-md); letter-spacing: var(--tracking-display); color: var(--parchment);
 }
 .adv-art-copy, .adv-art-caption .adv-music { --ib-size: 28px; }
-/* The one fight recording of an adversary (PD-140): quiet like the copy button; on a selected row it sits left of Remove. */
+/* The one fight recording of an adversary (PD-141): quiet like the copy button, in the art overlay's caption. */
 .adv-music { text-decoration: none; }
-.prep-sel--row .adv-music { --ib-size: var(--pc-remove); }
+/* Battle music (PD-141): one ♫ button in the Adversaries header, a menu of the selected adversaries' recordings under it.
+   Same menu family as the session and actions menus; right-aligned to the button like the actions menu. */
+.prep-music-slot { flex: none; }
+.prep-music-slot:empty { display: none; }
+.prep-music-wrap { position: relative; display: inline-flex; }
+.prep-music-btn { --ib-size: var(--h-sm); }
+/* The section headers are sticky (z-index 1) and each is its own stacking context: without this the next section's header
+   (Items) paints over the bottom of an open menu. Only while the menu is open. */
+.prep-central-head:has(.prep-music-menu:not([hidden])) { z-index: 3; }
+.prep-music-menu { left: auto; right: 0; min-width: 280px; }
+.prep-music-item { text-decoration: none; }
+.prep-music-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.prep-music-adv, .prep-music-track { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prep-music-adv { color: var(--parchment); }
+.prep-music-track { font-size: var(--fs-xs); color: var(--muted); }
+.prep-music-item .prep-sel-ext { flex: none; }
+.prep-music-item:hover .prep-sel-ext, .prep-music-item:focus-visible .prep-sel-ext { opacity: 1; color: var(--hope-soft); }
+@media (max-width: 760px), (pointer: coarse) { .prep-music-btn { --ib-size: var(--h-tap); } }
 
 /* ---- central preparation: environments / adversaries / items ----
    A compact prep manifest built from one shared selected-entity

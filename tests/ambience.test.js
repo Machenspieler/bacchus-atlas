@@ -548,7 +548,7 @@ test('pace: running music is opt-in too; a stealthy or tense scene never opens o
   assert.ok(!Ambience.clashes(['sorrowful'], ['action', 'sorrowful']));
 });
 
-test('every Prep adversary has exactly one fight recording, skeletons wear Skeleton Battle (PD-140)', () => {
+test('every Prep adversary has exactly one fight recording, skeletons wear Skeleton Battle (PD-141)', () => {
   const prep = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/prep.json'), 'utf8')).adversaries;
   prep.forEach(adv => {
     const track = Ambience.adversaryTrack(data, adv.id);

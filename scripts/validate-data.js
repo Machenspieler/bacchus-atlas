@@ -1773,7 +1773,7 @@ function validateAmbience(data, file, diagnostics, envIds, adversaryIds) {
     if (!channels[s.ch]) err(p + '.ch', 'Unknown channel "' + s.ch + '".', s.id);
     if (!AMBIENCE_SKIP_REASONS.includes(s.reason)) err(p + '.reason', 'Must be one of ' + AMBIENCE_SKIP_REASONS.join(', ') + '.', s.id);
   });
-  // One fight recording per adversary (PD-140): ids are real Prep adversaries, tracks are listed fight music.
+  // One fight recording per adversary (PD-141): ids are real Prep adversaries, tracks are listed fight music.
   const advTracks = isPlainObject(data.adversaries) ? data.adversaries : {};
   const combatIds = new Set((Array.isArray(data.tracks) ? data.tracks : []).filter(t => isPlainObject(t) && Array.isArray(t.tags) && t.tags.includes('combat')).map(t => t.id));
   Object.entries(advTracks).forEach(([id, trackId]) => {
