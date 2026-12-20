@@ -21,8 +21,8 @@ const SafeStorage = require('../js/safe-storage.js');
 
 const ROOT = path.join(__dirname, '..');
 /* Rows of four = groups (PD-011): fire and blasts, creatures, signals and doors,
- * then the one that outgrew row 3 (footsteps). A new sound goes in its group, so
- * this order is the contract. */
+ * then something approaching (footsteps, portal hum). A new sound goes in its group,
+ * so this order is the contract. */
 const EXPECTED_ORDER = [
   'big-fire-burning',
   'blazing-fire',
@@ -37,11 +37,12 @@ const EXPECTED_ORDER = [
   'knocking-on-a-thick-wooden-door',
   'creaking-wooden-door',
   'footsteps-in-a-tunnel-loop',
+  'portal-hum',
 ];
 
 /* ---------------- manifest ---------------- */
 
-test('manifest lists the thirteen sounds in the specified order', () => {
+test('manifest lists the fourteen sounds in the specified order', () => {
   assert.deepEqual(Manifest.SOUNDS.map(s => s.id), EXPECTED_ORDER);
 });
 
@@ -50,7 +51,7 @@ test('each row of four is one group: no row mixes fire, creatures and signals', 
     ['torch', 'bonfire', 'explosion', 'explosionDebris'],
     ['golem', 'hawk', 'crows', 'owl'],
     ['thunder', 'bells', 'door', 'doorCreak'],
-    ['footsteps'],
+    ['footsteps', 'portal'],
   ];
   GROUPS.forEach((icons, row) => {
     assert.deepEqual(Manifest.SOUNDS.slice(row * 4, row * 4 + 4).map(s => s.icon), icons, `row ${row + 1}`);
@@ -240,13 +241,13 @@ test('load fetches every sound once; a retry refetches only the failures', async
   const { engine, events, failing } = makeEngine({ failing: [bad] });
   await engine.load();
   let s = engine.getState().sounds;
-  assert.equal(events.fetched.length, 13);
+  assert.equal(events.fetched.length, 14);
   assert.equal(s['hawk-call-squawk'].status, 'failed');
-  assert.equal(Object.values(s).filter(x => x.status === 'ready').length, 12, 'one failure does not block the rest');
+  assert.equal(Object.values(s).filter(x => x.status === 'ready').length, 13, 'one failure does not block the rest');
   failing.delete(bad);
   await engine.load();
   s = engine.getState().sounds;
-  assert.equal(events.fetched.length, 14, 'only the failed file is requested again');
+  assert.equal(events.fetched.length, 15, 'only the failed file is requested again');
   assert.equal(s['hawk-call-squawk'].status, 'ready');
 });
 

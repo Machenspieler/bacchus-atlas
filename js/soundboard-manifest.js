@@ -42,7 +42,12 @@
     { id: 'church-bells', src: 'sound/church-bells.mp3', icon: 'bells', nameKey: 'sb_sound_church_bells', defaultVolume: 1 },
     { id: 'knocking-on-a-thick-wooden-door', src: 'sound/knocking-on-a-thick-wooden-door.wav', icon: 'door', nameKey: 'sb_sound_knocking_on_a_thick_wooden_door', defaultVolume: 1 },
     { id: 'creaking-wooden-door', src: 'sound/creaking-wooden-door.mp3', icon: 'doorCreak', nameKey: 'sb_sound_creaking_wooden_door', defaultVolume: 1 },
+    /* Something approaching */
     { id: 'footsteps-in-a-tunnel-loop', src: 'sound/footsteps-in-a-tunnel-loop.wav', icon: 'footsteps', nameKey: 'sb_sound_footsteps_in_a_tunnel_loop', defaultVolume: 1 },
+    /* 3 s of pure sub-bass (44–82 Hz, low-passed at 140 Hz, swelling in and
+     * dying away) for a portal trying to open — on small laptop speakers it is
+     * barely audible by design. */
+    { id: 'portal-hum', src: 'sound/portal-hum.mp3', icon: 'portal', nameKey: 'sb_sound_portal_hum', defaultVolume: 1 },
   ];
 
   var DEFAULT_MASTER_VOLUME = 0.35;

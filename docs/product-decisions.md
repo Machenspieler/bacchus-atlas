@@ -385,7 +385,7 @@ what it explicitly rules out, and — when identifiable — what it replaced.
 ## PD-011: The soundboard is a global, icon-only, one-shot effects panel
 
 - **Decision:** one soundboard, reachable from the header on every route,
-  with thirteen bundled effects. It plays *effects only*, over whatever music
+  with fourteen bundled effects. It plays *effects only*, over whatever music
   the GM runs elsewhere — no music, uploads, playlists, looping, ordering,
   per-session sound sets, hotkeys or output-device handling.
 - **Icon-only:** a sound button shows an icon and nothing else — no caption,
@@ -395,7 +395,10 @@ what it explicitly rules out, and — when identifiable — what it replaced.
   group — fire and blasts, creatures, signals and doors. The order is the
   manifest order; a new sound joins its group rather than the end. Amended
   2026-12-18: the creaking door (13th) joins the door knock, so footsteps moved
-  to an incomplete fourth row. No visible
+  to an incomplete fourth row. Amended 2026-12-20: the fourth row is `something
+  approaching` — footsteps and the portal hum (14th: 3 s of pure sub-bass, 44–82 Hz,
+  swelling in and dying away, for a Fear countdown that opens portals; cut from a
+  27.5 s Pixabay recording, it is deliberately near-silent on laptop speakers). No visible
   headings or dividers: grouping is by position only, so icons stay caption-free.
 - **Every sound is a one-shot,** including `footsteps-in-a-tunnel-loop` and
   `big-fire-burning`: a filename never implies looping.
