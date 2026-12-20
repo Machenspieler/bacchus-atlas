@@ -397,8 +397,10 @@ what it explicitly rules out, and — when identifiable — what it replaced.
   2026-12-18: the creaking door (13th) joins the door knock, so footsteps moved
   to an incomplete fourth row. Amended 2026-12-20: the fourth row is `something
   approaching` — footsteps and the portal hum (14th: 3 s of pure sub-bass, 44–82 Hz,
-  swelling in and dying away, for a Fear countdown that opens portals; cut from a
-  27.5 s Pixabay recording, it is deliberately near-silent on laptop speakers). No visible
+  ONE swell — about 1 s in, then dying away — for a Fear countdown that opens portals; cut
+  from a 27.5 s Pixabay recording whose close low tones beat about twice a second, so the
+  beating is flattened by an envelope follower before the swell is laid on: one pulse,
+  never five. Deliberately near-silent on laptop speakers). No visible
   headings or dividers: grouping is by position only, so icons stay caption-free.
 - **Every sound is a one-shot,** including `footsteps-in-a-tunnel-loop` and
   `big-fire-burning`: a filename never implies looping.

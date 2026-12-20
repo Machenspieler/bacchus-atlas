@@ -44,9 +44,9 @@
     { id: 'creaking-wooden-door', src: 'sound/creaking-wooden-door.mp3', icon: 'doorCreak', nameKey: 'sb_sound_creaking_wooden_door', defaultVolume: 1 },
     /* Something approaching */
     { id: 'footsteps-in-a-tunnel-loop', src: 'sound/footsteps-in-a-tunnel-loop.wav', icon: 'footsteps', nameKey: 'sb_sound_footsteps_in_a_tunnel_loop', defaultVolume: 1 },
-    /* 3 s of pure sub-bass (44–82 Hz, low-passed at 140 Hz, swelling in and
-     * dying away) for a portal trying to open — on small laptop speakers it is
-     * barely audible by design. */
+    /* 3 s of pure sub-bass (44–82 Hz, low-passed at 140 Hz) for a portal trying to
+     * open: the recording's beating is flattened and ONE swell laid on (PD-011) —
+     * on small laptop speakers it is barely audible by design. */
     { id: 'portal-hum', src: 'sound/portal-hum.mp3', icon: 'portal', nameKey: 'sb_sound_portal_hum', defaultVolume: 1 },
   ];
 
