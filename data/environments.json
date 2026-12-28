@@ -49456,6 +49456,645 @@
         "settlement"
       ],
       "source": "Tales from Jinglewood"
+    },
+    {
+      "id": "black-rain",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 14,
+      "name": {
+        "en": "Black Rain",
+        "ru": "Чёрный дождь"
+      },
+      "lore": {
+        "en": "Icy storms the color of old oil roll across the broken land, soaking everything they touch in grief that was never yours to carry.",
+        "ru": "Ледяные бури цвета старого масла катятся по разорённой земле, пропитывая всё, чего касаются, скорбью, которую вам никогда не было суждено нести."
+      },
+      "impulses": {
+        "en": [
+          "Flood the land with grief",
+          "call the dead to answer",
+          "reveal hidden things",
+          "leave nothing untouched"
+        ],
+        "ru": [
+          "Затоплять землю скорбью",
+          "призывать мёртвых к ответу",
+          "обнажать сокрытое",
+          "не оставлять ничего нетронутым"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Chatterers",
+          "Egregores",
+          "Demons",
+          "Kerevanths",
+          "Sackheads",
+          "Xenagogs"
+        ],
+        "ru": [
+          "Клацуны",
+          "Эгрегоры",
+          "Демоны",
+          "Кереванты",
+          "Мешкоголовые",
+          "Ксенагоги"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Barbaric Squall",
+            "ru": "Варварский шквал"
+          },
+          "description": {
+            "en": "When a creature caught in the Black Rain without shelter receives the Spotlight, they make an Instinct or Presence Reaction Roll (14), becoming Enraged if they fail. When an Enraged creature fails a roll, they must mark a Stress or immediately make a standard attack on the closest creature, friend or foe.",
+            "ru": "Когда существо, застигнутое Чёрным дождём без укрытия, получает Активацию, оно совершает Бросок Реакции на Инстинкт или Влияние (14) и при неудаче становится Разъярённым. Когда Разъярённое существо проваливает бросок, оно должно отметить Стресс или немедленно совершить обычную атаку по ближайшему существу — другу или врагу."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Black Lightning",
+            "ru": "Чёрная молния"
+          },
+          "description": {
+            "en": "Spend a Fear to strike a target within Far range with a bolt of black lightning; they make an Agility Reaction Roll (14) or take 2d10 magic damage and become Vulnerable, the strike leaving them seeing flashes of a stranger’s worst memory.",
+            "ru": "Потратьте Страх, чтобы поразить цель в пределах Далёкой дистанции разрядом чёрной молнии; она совершает Бросок Реакции на Проворность (14), иначе получает 2d10 магического урона и становится Уязвимой: после удара перед её глазами вспыхивают обрывки худшего воспоминания незнакомца."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Revealing Landslide",
+            "ru": "Обнажающий оползень"
+          },
+          "description": {
+            "en": "Spend a Fear to have the storm loosen a cliffside, structure, or wreckage pile; all creatures in the scene make an Agility Reaction Roll (14), taking 1d8 physical damage and becoming Restrained if they fail. Something valuable, dangerous, or both is exposed during the collapse.",
+            "ru": "Потратьте Страх, чтобы буря подмыла склон утёса, постройку или груду обломков; все существа в сцене совершают Бросок Реакции на Проворность (14) и при неудаче получают 1d8 физического урона и становятся Обездвиженными. При обрушении обнажается нечто ценное, опасное или и то и другое."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Storm Called",
+            "ru": "Зов бури"
+          },
+          "description": {
+            "en": "Spend a Fear to introduce new adversaries, which appear already Enraged (see Barbaric Squall above).",
+            "ru": "Потратьте Страх, чтобы ввести новых противников, которые появляются уже Разъярёнными (см. «Варварский шквал» выше)."
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "tags": [
+        "storm"
+      ],
+      "source": "Graveheart"
+    },
+    {
+      "id": "concrete-meadows",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 11,
+      "name": {
+        "en": "Concrete Meadows",
+        "ru": "Бетонные луга"
+      },
+      "lore": {
+        "en": "A sunlit courtyard buried deep in the Slab’s sprawl, where asphodel still blooms through cracked concrete and rusted rebar, its sweet scent thick enough to make you forget why you came.",
+        "ru": "Залитый солнцем двор глубоко в лабиринте Плиты, где сквозь потрескавшийся бетон и ржавую арматуру всё ещё цветёт асфодель, а её сладкий аромат так густ, что заставляет забыть, зачем вы пришли."
+      },
+      "impulses": {
+        "en": [
+          "Offer sanctuary from chaos",
+          "blur memory and pain",
+          "reveal what’s been forgotten, at a cost"
+        ],
+        "ru": [
+          "Дарить убежище от хаоса",
+          "размывать память и боль",
+          "открывать забытое — за свою цену"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Slabbers",
+          "Cyberus Circle",
+          "Petty Noble",
+          "Merchant",
+          "Courtier",
+          "Sellsword",
+          "Jagged Knife Bandits",
+          "Tangle Bramble"
+        ],
+        "ru": [
+          "Плитовики",
+          "Круг Киберуса",
+          "Мелкий Аристократ",
+          "Торговец",
+          "Придворный",
+          "Наёмник",
+          "Бандиты из «Зазубренного Ножа»",
+          "Колючий Тёрн"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Asphodel’s Mercy",
+            "ru": "Милость асфоделей"
+          },
+          "description": {
+            "en": "Any creature who rests within the Concrete Meadows may take an extra Downtime Move, the flowers softening the weight of what they’ve been carrying. However, until they leave the Meadows, they cannot spend Hope to use an Experience, their memories dulled along with the pain.",
+            "ru": "Любое существо, отдыхающее в Бетонных лугах, может совершить дополнительный Ход Отдыха: цветы облегчают тяжесть того, что оно несло. Однако, пока оно не покинет Луга, оно не может тратить Надежду, чтобы использовать Опыт, — его воспоминания притуплены вместе с болью."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Sunlit Sanctuary",
+            "ru": "Залитое солнцем убежище"
+          },
+          "description": {
+            "en": "While within the Meadows, creatures cannot be tracked, scried, or magically located by anyone outside them, the light and flowers creating a magically separated liminal space.",
+            "ru": "Пока существа находятся в Лугах, никто снаружи не может их выследить, увидеть ясновидением или найти с помощью магии: свет и цветы создают магически обособленное пограничное пространство."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Strangely Familiar Face",
+            "ru": "Странно знакомое лицо"
+          },
+          "description": {
+            "en": "When a PC succeeds on a roll made to search, investigate, or ask around within the Meadows, spend a Fear to have them recognize someone they shouldn’t, a soul thought lost, forgotten, or long since moved on.",
+            "ru": "Когда персонаж преуспевает в броске, совершённом, чтобы обыскать место, расследовать или расспросить людей в Лугах, потратьте Страх, чтобы он узнал того, кого узнать не должен, — душу, которую считали потерянной, забытой или давно ушедшей дальше."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Graveheart"
+    },
+    {
+      "id": "flesheating-skyworm-storm",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 13,
+      "name": {
+        "en": "Flesheating Skyworm Storm",
+        "ru": "Буря плотоядных небесных червей"
+      },
+      "lore": {
+        "en": "Pale carnivorous worms writhe and fall as drifts of glowing, silvery Bonesilk pile up in the streets below, already drawing a crowd.",
+        "ru": "Бледные плотоядные черви извиваются и падают с неба, а на улицах внизу копятся сугробы светящегося серебристого Костешёлка, уже собирая толпу."
+      },
+      "impulses": {
+        "en": [
+          "Reward the bold",
+          "punish the greedy",
+          "feast on flesh"
+        ],
+        "ru": [
+          "Вознаграждать смелых",
+          "наказывать жадных",
+          "пировать плотью"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Elysians",
+          "Jagged Knife Bandits",
+          "Merchant",
+          "Slabbers",
+          "Sackheads"
+        ],
+        "ru": [
+          "Элизийцы",
+          "Бандиты из «Зазубренного Ножа»",
+          "Торговец",
+          "Плитовики",
+          "Мешкоголовые"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Bonesilk Drift",
+            "ru": "Сугробы Костешёлка"
+          },
+          "description": {
+            "en": "Bonesilk gathers wherever the worms fall. Start a Progress Countdown (12). A PC who spends an action gathering it makes an Action Roll (13), ticking it down with the following criteria:\n- **Critical Success:** Tick down 3\n- **Success with Hope:** Tick down 2\n- **Success with Fear:** Tick down 1\n- **Failure with Hope:** No advancement\n- **Failure with Fear:** Tick up 1\n\nWhen the countdown triggers, they have collected enough to make one Bonesilk item (GM’s discretion). Reset the Countdown.",
+            "ru": "Костешёлк скапливается везде, куда падают черви. Запустите Отсчёт Прогресса (12). Персонаж, который тратит действие на сбор Костешёлка, совершает бросок действия (13) и продвигает отсчёт по следующим критериям:\n- **Критический успех:** Уменьшить на 3\n- **Успех с Надеждой:** Уменьшить на 2\n- **Успех со Страхом:** Уменьшить на 1\n- **Неудача с Надеждой:** Без изменений\n- **Неудача со Страхом:** Увеличить на 1\n\nКогда отсчёт срабатывает, собрано достаточно, чтобы изготовить один предмет из Костешёлка (на усмотрение Мастера). Сбросьте Отсчёт."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Gridlock",
+            "ru": "Затор"
+          },
+          "description": {
+            "en": "Movement is limited to Very Close range, instead of Close, for the duration of the scene. Moving more requires an Agility or Strength Reaction Roll (13).",
+            "ru": "До конца сцены передвижение ограничено Близкой дистанцией вместо Средней. Чтобы переместиться дальше, нужен Бросок Реакции на Проворность или Силу (13)."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Rain of Tiny Teeth",
+            "ru": "Дождь крошечных зубов"
+          },
+          "description": {
+            "en": "When a creature without shelter receives the Spotlight, they make a Strength or Instinct Reaction Roll (13), taking 2d4+2 physical damage and marking a Stress if they fail, as tiny worms bite and burrow into them.",
+            "ru": "Когда существо без укрытия получает Активацию, оно совершает Бросок Реакции на Силу или Инстинкт (13) и при неудаче получает 2d4+2 физического урона и отмечает Стресс: крошечные черви кусают его и вгрызаются в плоть."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Crowd Rush",
+            "ru": "Паника толпы"
+          },
+          "description": {
+            "en": "Spend a Fear to have crowds of Slabbers or animals stampede through the scene; all creatures outside of shelter make an Agility or Presence Reaction Roll (13), taking 2d8+2 physical damage and marking a Stress if they fail.",
+            "ru": "Потратьте Страх, чтобы толпы Плитовиков или животных в панике пронеслись через сцену; все существа вне укрытия совершают Бросок Реакции на Проворность или Влияние (13) и при неудаче получают 2d8+2 физического урона и отмечают Стресс."
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "tags": [
+        "storm"
+      ],
+      "source": "Graveheart"
+    },
+    {
+      "id": "grasping-tundra",
+      "tier": 3,
+      "type": "traversal",
+      "difficulty": 16,
+      "name": {
+        "en": "Grasping Tundra",
+        "ru": "Цепкая тундра"
+      },
+      "lore": {
+        "en": "Endless flats of ice cracked over shapes that might be rocks, or might be ancient souls trapped for eternity, starving for any touch of life.",
+        "ru": "Бесконечные ледяные равнины, растрескавшиеся над очертаниями, которые могут оказаться камнями — а могут и древними душами, навеки заточёнными во льду и изголодавшимися по малейшему прикосновению жизни."
+      },
+      "impulses": {
+        "en": [
+          "Feed on warmth and life",
+          "freeze lost souls"
+        ],
+        "ru": [
+          "Питаться теплом и жизнью",
+          "замораживать заблудшие души"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Rotshells",
+          "Chatterers",
+          "Frost Giant",
+          "Frost Spiders",
+          "Glasshound",
+          "Winter Wolf",
+          "Nachzehrer"
+        ],
+        "ru": [
+          "Гнилые Оболочки",
+          "Клацуны",
+          "Морозный Великан",
+          "Морозные Пауки",
+          "Стеклопёс",
+          "Зимний Волк",
+          "Нахцерер"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Long March",
+            "ru": "Долгий переход"
+          },
+          "description": {
+            "en": "When the PCs enter the Tundra, start a Progress Countdown (12) to cross the Tundra. The PCs make action rolls to battle the ice, terrain, and grasping dead to tick it down.",
+            "ru": "Когда персонажи входят в Тундру, запустите Отсчёт Прогресса (12) для её пересечения. Персонажи совершают броски действия, чтобы бороться со льдом, местностью и цепкими мертвецами, и так уменьшают отсчёт."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Rites of Passage",
+            "ru": "Обряды перехода"
+          },
+          "description": {
+            "en": "A PC who performs a genuine act of mourning, remembrance, or respect for the frozen dead (GM’s discretion) makes a Presence Action Roll, lowering the Tundra’s Difficulty by 1 on a success, down to a minimum of 12.",
+            "ru": "Персонаж, который искренне скорбит по замёрзшим мертвецам, чтит их память или выказывает им уважение (на усмотрение Мастера), совершает бросок действия на Влияние; при успехе Сложность Тундры снижается на 1, но не ниже 12."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Wailing Grief",
+            "ru": "Скорбный плач"
+          },
+          "description": {
+            "en": "Distant, wordless keening carries across the Tundra. A PC may make an Instinct or Knowledge Action Roll to parse fragments of meaning from it, revealed as secrets about NPCs, the Underworld, or even the PCs themselves.",
+            "ru": "Над Тундрой разносится далёкое бессловесное причитание. Персонаж может совершить бросок действия на Инстинкт или Знание, чтобы уловить в нём обрывки смысла, — они открываются тайнами о неигровых персонажах, о Подземном мире или даже о самих персонажах."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Grasping Dead",
+            "ru": "Цепкие мертвецы"
+          },
+          "description": {
+            "en": "Spend a Fear to have frozen souls reach out and cling to the PCs; they must make a Strength or Presence Reaction Roll, becoming Vulnerable and losing 1 Hope if they fail.",
+            "ru": "Потратьте Страх, чтобы замёрзшие души потянулись к персонажам и вцепились в них; персонажи должны совершить Бросок Реакции на Силу или Влияние и при неудаче становятся Уязвимыми и теряют 1 Надежду."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Desperate Ambush",
+            "ru": "Отчаянная засада"
+          },
+          "description": {
+            "en": "Spend a Fear to introduce a group of new adversaries. The PCs make a group Instinct Reaction Roll against the Tundra’s current Difficulty; spotlight 1d4 adversaries for free if they fail.",
+            "ru": "Потратьте Страх, чтобы ввести группу новых противников. Персонажи совершают групповой Бросок Реакции на Инстинкт против текущей Сложности Тундры; при неудаче 1d4 противника бесплатно получают Активацию."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Best Served Cold",
+            "ru": "Блюдо, которое подают холодным"
+          },
+          "description": {
+            "en": "When a PC fails a roll with Fear, they mark a Stress; ask them to describe how a long-forgotten enemy or rival thaws from the ice to cry haunting lamentations and accusations in an icy scream at them before freezing again.",
+            "ru": "Когда персонаж проваливает бросок со Страхом, он отмечает Стресс; попросите игрока описать, как давно забытый враг или соперник оттаивает изо льда и ледяным криком обрушивает на персонажа жуткие стенания и обвинения, прежде чем снова замёрзнуть."
+          }
+        }
+      ],
+      "biomes": [
+        "frozen"
+      ],
+      "source": "Graveheart"
+    },
+    {
+      "id": "tartexan-screaming-haboob",
+      "tier": 4,
+      "type": "event",
+      "difficulty": 18,
+      "name": {
+        "en": "Tartexan Screaming Haboob",
+        "ru": "Тартексанский воющий хабуб"
+      },
+      "lore": {
+        "en": "Fire-veined tornadoes tear across the badlands ahead of a wall of hidden claws and shrieking wind, fueled by the imprisoned Titans’ fury.",
+        "ru": "Смерчи в огненных прожилках несутся по бесплодным землям впереди стены из скрытых когтей и пронзительного ветра, питаемые яростью заточённых Титанов."
+      },
+      "impulses": {
+        "en": [
+          "Blot out sight and sound with wrath",
+          "judge every soul caught in its path",
+          "tear down the walls of the world"
+        ],
+        "ru": [
+          "Затмевать зрение и слух яростью",
+          "судить каждую душу на своём пути",
+          "рушить стены мира"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Demons",
+          "Fire Elemental",
+          "Fire Giants",
+          "Golems",
+          "Kerevanths",
+          "Petrobytes",
+          "Regulators",
+          "Sackheads"
+        ],
+        "ru": [
+          "Демоны",
+          "Огненный Элементаль",
+          "Огненные Великаны",
+          "Големы",
+          "Кереванты",
+          "Петробайты",
+          "Регуляторы",
+          "Мешкоголовые"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Primordial Revenge",
+            "ru": "Первородное возмездие"
+          },
+          "description": {
+            "en": "Start a Progress Countdown (4d4). Each time a creature within the storm marks its last Hit Point, tick the countdown down 1. When it triggers, the storm ends.",
+            "ru": "Запустите Отсчёт Прогресса (4d4). Каждый раз, когда существо внутри бури отмечает свою последнюю Рану, уменьшайте отсчёт на 1. Когда он срабатывает, буря стихает."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Shrieking Winds",
+            "ru": "Пронзительные ветры"
+          },
+          "description": {
+            "en": "The Haboob deafens and blinds with its ferocity. All creatures caught in it have Disadvantage on any rolls relying on sight or hearing. In addition, Rest Moves cannot be taken until the storm has passed.",
+            "ru": "Хабуб оглушает и ослепляет своей свирепостью. Все существа, застигнутые им, совершают с Помехой любые броски, зависящие от зрения или слуха. Кроме того, пока буря не пройдёт, нельзя совершать Ходы Отдыха."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Trial by Storm",
+            "ru": "Испытание бурей"
+          },
+          "description": {
+            "en": "Spend a Fear to have the storm test a PC you target. Ask the other players at the table to secretly write down in 5 words or less the worst thing the target PC has done. Then ask the target player to guess what’s written. Then reveal all the guesses. If the target player guessed close to even one, they pass. If they don’t, they fail and become Judged by the Storm.",
+            "ru": "Потратьте Страх, чтобы буря испытала выбранного вами персонажа. Попросите остальных игроков за столом тайно записать не более чем 5 словами худший поступок этого персонажа. Затем попросите его игрока угадать, что написано. Затем раскройте все догадки. Если игрок угадал хотя бы одну достаточно близко, персонаж проходит испытание. Если нет, он проваливает его и становится Осуждённым Бурей."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Devil Claws",
+            "ru": "Дьявольские когти"
+          },
+          "description": {
+            "en": "Spend a Fear to have dozens of eldritch claws attack from within the storm, targeting any Judged PC; they make an Agility or Presence Reaction Roll with Disadvantage, taking 2d12+6 existential damage if they fail.",
+            "ru": "Потратьте Страх, чтобы десятки жутких когтей атаковали из глубины бури, нацеливаясь на любого Осуждённого персонажа; он совершает Бросок Реакции на Проворность или Влияние с Помехой и при неудаче получает 2d12+6 экзистенциального урона."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Dust in the Wind",
+            "ru": "Прах на ветру"
+          },
+          "description": {
+            "en": "Spend a Fear to have all Judged PCs make a Strength or Instinct Reaction Roll with Disadvantage, losing 1 Fetter or item randomly selected (or GM’s choice) if they fail. The item is lost deep in the storm; recovery could take days of searching and digging.",
+            "ru": "Потратьте Страх, чтобы все Осуждённые персонажи совершили Бросок Реакции на Силу или Инстинкт с Помехой; при неудаче каждый теряет одни Оковы или один предмет, выбранные случайно (или по выбору Мастера). Предмет теряется в глубине бури — на его поиски и раскопки могут уйти дни."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Fire Tornadoes",
+            "ru": "Огненные смерчи"
+          },
+          "description": {
+            "en": "Spend a Fear to have a flaming vortex roar through the area. All creatures within the area make a Reaction Roll, taking 3d10+3 magic damage if they fail. If the targets are within strong fireproof shelters, they have Advantage on this roll.",
+            "ru": "Потратьте Страх, чтобы через область с рёвом пронёсся пылающий вихрь. Все существа в этой области совершают Бросок Реакции и при неудаче получают 3d10+3 магического урона. Если цели находятся в прочных огнеупорных укрытиях, они совершают этот бросок с Преимуществом."
+          }
+        }
+      ],
+      "biomes": [
+        "badlands",
+        "drylands"
+      ],
+      "tags": [
+        "storm"
+      ],
+      "source": "Graveheart"
+    },
+    {
+      "id": "whisperwood-grove",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "Whisperwood Grove",
+        "ru": "Шепчущая роща"
+      },
+      "lore": {
+        "en": "A stand of thin, pallid saplings clustered too close together, bark the color of old bone, every branch covered in veils and trembling faintly.",
+        "ru": "Заросль тонких бледных саженцев, растущих слишком тесно, с корой цвета старой кости; каждая ветка укутана вуалями и едва заметно дрожит."
+      },
+      "impulses": {
+        "en": [
+          "Lure in the curious",
+          "drone and murmur",
+          "drain memories"
+        ],
+        "ru": [
+          "Заманивать любопытных",
+          "гудеть и бормотать",
+          "высасывать воспоминания"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Rotshells",
+          "Chatterers",
+          "Bog Witch",
+          "Corpse Flower",
+          "Tangle Bramble Swarm",
+          "Nyxleth",
+          "Will-O’-The-Wisps"
+        ],
+        "ru": [
+          "Гнилые Оболочки",
+          "Клацуны",
+          "Болотная Ведьма",
+          "Трупный Цветок",
+          "Рой Колючих Тёрнов",
+          "Никслет",
+          "Блуждающие Огоньки"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Rootbound Paths",
+            "ru": "Опутанные корнями тропы"
+          },
+          "description": {
+            "en": "The Whisperwood’s paths shift and double back the deeper someone travels. A creature attempting to travel through the Grove must succeed on an Instinct or Knowledge Reaction Roll or find themselves back where they started.",
+            "ru": "Тропы Шепчущей рощи смещаются и петляют тем сильнее, чем глубже в неё заходишь. Существо, пытающееся пройти через Рощу, должно преуспеть в Броске Реакции на Инстинкт или Знание, иначе окажется там, откуда начало путь."
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Old Wound",
+            "ru": "Старая рана"
+          },
+          "description": {
+            "en": "Every Whisperwood exists because of a Reason, some event that happened to instill an extra level of horror upon this land. The GM should determine the Reason in advance and write it down in 5 words or less. If a PC guesses this Reason close enough, they have Advantage on all Reaction Rolls against it.",
+            "ru": "Каждая Шепчущая роща существует по Причине — из-за некоего события, наделившего эту землю особым ужасом. Мастер должен заранее определить Причину и записать её не более чем 5 словами. Если персонаж достаточно близко угадывает эту Причину, он совершает с Преимуществом все Броски Реакции против неё."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Pale Bloom",
+            "ru": "Бледное цветение"
+          },
+          "description": {
+            "en": "Spend a Fear to introduce adversaries.",
+            "ru": "Потратьте Страх, чтобы ввести противников."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Carved Names",
+            "ru": "Вырезанные имена"
+          },
+          "description": {
+            "en": "When one PC says another PC’s name while within the Grove, they see it carved into a nearby tree. The named PC becomes Vulnerable until they leave the Grove.",
+            "ru": "Когда персонаж произносит имя другого персонажа, находясь в Роще, он видит это имя вырезанным на ближайшем дереве. Названный персонаж становится Уязвимым, пока не покинет Рощу."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Growing Chorus",
+            "ru": "Нарастающий хор"
+          },
+          "description": {
+            "en": "Each time a creature becomes Vulnerable within the area, the Grove’s Difficulty increases by 1 for the remainder of the scene, up to a maximum of 18.",
+            "ru": "Каждый раз, когда существо в этой области становится Уязвимым, Сложность Рощи до конца сцены повышается на 1, но не выше 18."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Whispering Rebirth",
+            "ru": "Шепчущее перерождение"
+          },
+          "description": {
+            "en": "When a creature dies in the Whisperwood, spend a Fear to spawn a new Rotshell or Chatterer of your choice matching the PCs’ average Tier from the body.",
+            "ru": "Когда существо умирает в Шепчущей роще, потратьте Страх, чтобы из его тела появилась новая Гнилая Оболочка или Клацун на ваш выбор, соответствующие среднему рангу персонажей."
+          }
+        }
+      ],
+      "biomes": [
+        "forest"
+      ],
+      "source": "Graveheart"
     }
   ]
 }

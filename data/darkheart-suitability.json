@@ -267,6 +267,9 @@
   },
   "festive-tree-reclamation-effort": {
    "tags": ["wild", "hard"]
+  },
+  "whisperwood-grove": {
+   "tags": ["haunted", "uncanny", "tragic", "dark"]
   }
  },
  "exclusions": [

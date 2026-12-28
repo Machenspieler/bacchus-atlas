@@ -17489,6 +17489,40 @@
    "village",
    "festival",
    "wonder"
+  ],
+  "black-rain": [
+   "storm",
+   "dread",
+   "sorrowful"
+  ],
+  "concrete-meadows": [
+   "city",
+   "peaceful",
+   "sorrowful",
+   "mysterious"
+  ],
+  "flesheating-skyworm-storm": [
+   "city",
+   "storm",
+   "tense"
+  ],
+  "grasping-tundra": [
+   "frozen",
+   "haunted",
+   "dread",
+   "sorrowful"
+  ],
+  "tartexan-screaming-haboob": [
+   "desert",
+   "fire",
+   "storm",
+   "dread"
+  ],
+  "whisperwood-grove": [
+   "darkwood",
+   "haunted",
+   "eerie",
+   "sorrowful"
   ]
  },
  "skipped": [
