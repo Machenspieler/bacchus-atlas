@@ -17523,6 +17523,50 @@
    "haunted",
    "eerie",
    "sorrowful"
+  ],
+  "long-journey": [
+   "road",
+   "peaceful"
+  ],
+  "magical-wastes": [
+   "wasteland",
+   "arcane",
+   "eerie"
+  ],
+  "mapmaking": [
+   "road",
+   "wonder",
+   "mysterious"
+  ],
+  "ruins-of-a-forgotten-empire": [
+   "ruins",
+   "mysterious",
+   "wonder"
+  ],
+  "the-dream-realm": [
+   "planar",
+   "mysterious",
+   "eerie"
+  ],
+  "madame-poppys-house-of-delights": [
+   "city",
+   "intrigue",
+   "mysterious"
+  ],
+  "violent-coup": [
+   "castle",
+   "intrigue",
+   "tense"
+  ],
+  "occupied-town-factions": [
+   "town",
+   "sorrowful",
+   "tense"
+  ],
+  "the-esoteric-archives": [
+   "library",
+   "underdark",
+   "dread"
   ]
  },
  "skipped": [

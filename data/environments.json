@@ -50095,6 +50095,917 @@
         "forest"
       ],
       "source": "Graveheart"
+    },
+    {
+      "id": "long-journey",
+      "tier": 1,
+      "type": "traversal",
+      "difficulty": 11,
+      "name": {
+        "en": "Long Journey",
+        "ru": "Долгий путь"
+      },
+      "lore": {
+        "en": "Easy travel in the back of a wagon can drag if you don’t know how to pass the time.",
+        "ru": "Лёгкое путешествие в кузове повозки может тянуться бесконечно, если не знаешь, как скоротать время."
+      },
+      "impulses": {
+        "en": [
+          "Find ways to pass the time",
+          "keep a steady pace"
+        ],
+        "ru": [
+          "Находить способы скоротать время",
+          "держать ровный темп"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Highwayfolk (Assassins, Jagged Knives, Guards, Soldiers)",
+          "Pit Trap"
+        ],
+        "ru": [
+          "Дорожные Разбойники (Убийцы, «Зазубренные Ножи», Стражники, Солдаты)",
+          "Яма-ловушка"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Are We There Yet?",
+            "ru": "Долго ещё?"
+          },
+          "description": {
+            "en": "Start a Countdown equal to the number of days until the PCs reach their next destination. It ticks down at the beginning of each day and when it triggers, the PCs reach their destination.",
+            "ru": "Запустите Отсчёт, равный числу дней до следующего пункта назначения персонажей. Он уменьшается в начале каждого дня, и когда срабатывает, персонажи добираются до места."
+          },
+          "prompt": {
+            "en": "What features of the landscape do the PCs get to enjoy? What annoyances persist during the journey? What’s a game the PCs can play to kill time?",
+            "ru": "Какими видами пейзажа наслаждаются персонажи? Какие неудобства преследуют их в пути? Во что персонажи могут сыграть, чтобы убить время?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Projects",
+            "ru": "Проекты"
+          },
+          "description": {
+            "en": "Over the course of the trip, each PC can take a number of Project Downtime moves equal to half the number of days the journey will take (rounded down). If all PCs choose to forgo one of these moves, the “Are We There Yet?” Countdown ticks down 2, to a minimum of 1.",
+            "ru": "За время поездки каждый персонаж может совершить столько Ходов Отдыха «Работа над Проектом», сколько составляет половина числа дней пути (с округлением вниз). Если все персонажи откажутся от одного из таких ходов, Отсчёт «Долго ещё?» уменьшается на 2, но не ниже 1."
+          },
+          "prompt": {
+            "en": "What projects does each PC focus on? How do they work in a trundling wagon? What does it look like for the group to rush?",
+            "ru": "Над какими проектами работает каждый персонаж? Как заниматься ими в трясущейся повозке? Как выглядит попытка группы поторопиться?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Friendly Passersby",
+            "ru": "Дружелюбные попутчики"
+          },
+          "description": {
+            "en": "Another traveler or group comes from the road ahead or passes the PCs’ wagon. Ask your players:",
+            "ru": "Навстречу или рядом с повозкой персонажей проезжает другой путник или группа. Спросите игроков:"
+          },
+          "prompt": {
+            "en": "What kind of vehicle do they drive? Do they seem rushed or leisurely? What news do they bring of the road ahead or behind? What do they leave the PCs with as they part?",
+            "ru": "На каком транспорте они едут? Спешат они или не торопятся? Какие новости они везут о дороге впереди или позади? Что оставляют персонажам на прощание?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Block in the Road",
+            "ru": "Завал на дороге"
+          },
+          "description": {
+            "en": "Spend a Fear to introduce a block in the road, a fallen tree or broken bridge. Where the players can’t see, roll Duality Dice.\n- **On a roll with Hope,** the blockage is only an accident.\n- **On a roll with Fear,** a group of adversaries are hidden nearby.",
+            "ru": "Потратьте Страх, чтобы создать на дороге завал — упавшее дерево или обрушившийся мост. Втайне от игроков бросьте Кости Дуальности.\n- **При броске с Надеждой** завал — всего лишь случайность.\n- **При броске со Страхом** неподалёку прячется группа противников."
+          },
+          "prompt": {
+            "en": "What weather might explain the blockage? What unique thing do highwayfolk here want? What beast could have caused the block?",
+            "ru": "Какая погода могла вызвать завал? Чего хотят здешние дорожные разбойники? Какой зверь мог устроить завал?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "magical-wastes",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "Magical Wastes",
+        "ru": "Магические пустоши"
+      },
+      "lore": {
+        "en": "A catastrophic magical event tore the nature of the land asunder, leaving behind only scars and remnants of a mysterious event.",
+        "ru": "Катастрофическое магическое событие разорвало самую природу земли, оставив лишь шрамы и обломки таинственного происшествия."
+      },
+      "impulses": {
+        "en": [
+          "Leech energy",
+          "mutate the wild",
+          "slowly expand"
+        ],
+        "ru": [
+          "Высасывать энергию",
+          "мутировать дикую природу",
+          "медленно расширяться"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Battle Box",
+          "Minor Chaos Elemental",
+          "Minor Fire Elemental",
+          "Gobstalker"
+        ],
+        "ru": [
+          "Боевой Куб",
+          "Малый Элементаль Хаоса",
+          "Малый Огненный Элементаль",
+          "Гобсталкер"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Nature of Destruction",
+            "ru": "Природа разрушения"
+          },
+          "description": {
+            "en": "The event which left the wastes behind utilized a particular signature of magic. Adversaries native to the Wastes gain one of the following passive features:\n- **Bathed in Fire:** The adversary wreathes its body in flame and deals an extra 2d6 magic damage with its standard attack.\n- **Life Draining Aura:** When a PC would clear HP while in Close range of the adversary, they mark a HP instead.\n- **Unstable Energy:** The adversary does and does not occupy the space it is seen in. When it is targeted by a PC, roll a d6. On a 5 or 6, it is within Very Close range of where the PC thought it was.",
+            "ru": "Событие, оставившее после себя пустоши, использовало особую магическую сигнатуру. Противники, обитающие в Пустошах, получают одну из следующих пассивных способностей:\n- **Охваченный огнём:** Противник окутан пламенем и наносит дополнительные 2d6 магического урона своей стандартной атакой.\n- **Аура высасывания жизни:** Когда персонаж должен снять Раны, находясь на Средней дистанции от противника, он отмечает Рану вместо этого.\n- **Нестабильная энергия:** Противник одновременно находится и не находится там, где его видят. Когда персонаж выбирает его целью, бросьте d6. При 5 или 6 противник находится в пределах Близкой дистанции от того места, где персонаж его увидел."
+          },
+          "prompt": {
+            "en": "What other physical features change in the local creatures? How does the nature of the magic manifest in the land?",
+            "ru": "Как ещё меняются физические особенности местных существ? Как природа магии проявляется в земле?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Arcane Bleed",
+            "ru": "Магическое просачивание"
+          },
+          "description": {
+            "en": "When the PCs discover the Wastes, they find it is slowly expanding into a nearby settlement. Start a Long-Term Countdown (5). When it triggers, an important monument or temple in the town gets destroyed by the Wastes and the residents abandon the town.",
+            "ru": "Когда персонажи обнаруживают Пустоши, они видят, что те медленно расползаются к соседнему поселению. Запустите Долгосрочный Отсчёт (5). Когда он срабатывает, важный монумент или храм города разрушается Пустошами, и жители покидают город."
+          },
+          "prompt": {
+            "en": "What does the monument mean to the town? What effects are the Wastes having on the settlement’s people and homes? How can the PCs mitigate the effects or stop the Wastes?",
+            "ru": "Что этот монумент значит для города? Как Пустоши влияют на людей и дома в поселении? Как персонажи могут смягчить последствия или остановить Пустоши?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Charged",
+            "ru": "Заряжено"
+          },
+          "description": {
+            "en": "When a PC makes a Spellcast Roll, roll a d6. On a 6, leftover magical radiation surges around the PC, dealing 2d6 magic damage to the PC.",
+            "ru": "Когда персонаж совершает Бросок Заклинания, бросьте d6. При результате 6 остаточное магическое излучение вспыхивает вокруг персонажа и наносит ему 2d6 магического урона."
+          },
+          "prompt": {
+            "en": "How does the energy differ from the PCs’ magic? Where does the latent energy draw from? Can this radiation be dispelled?",
+            "ru": "Чем эта энергия отличается от магии персонажей? Откуда берётся скрытая энергия? Можно ли рассеять это излучение?"
+          }
+        }
+      ],
+      "biomes": [
+        "badlands"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "mapmaking",
+      "tier": 1,
+      "type": "event",
+      "name": {
+        "en": "Mapmaking",
+        "ru": "Составление карт"
+      },
+      "lore": {
+        "en": "A strange new land lies uncharted. The PCs aim to fix that.",
+        "ru": "Неизведанная новая земля лежит неотмеченной на карте. Персонажи намерены это исправить."
+      },
+      "impulses": {
+        "en": [
+          "Chart",
+          "discover",
+          "survey"
+        ],
+        "ru": [
+          "Наносить на карту",
+          "открывать",
+          "изучать"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Any"
+        ],
+        "ru": [
+          "Любые"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Relative Difficulty",
+            "ru": "Относительная Сложность"
+          },
+          "description": {
+            "en": "The Difficulty of this environment equals that of the environment that is being mapped.",
+            "ru": "Сложность этого окружения равна Сложности окружения, которое наносят на карту."
+          },
+          "prompt": {
+            "en": "Is the environment Urban or Wilderness? What physical features pose an obstacle to mapping the area? What creatures make this region home?",
+            "ru": "Это городское окружение или дикая местность? Какие физические особенности мешают составить карту местности? Какие существа считают этот регион своим домом?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Chart the Environment",
+            "ru": "Нанесение окружения на карту"
+          },
+          "description": {
+            "en": "Progress Countdown (Varies). When a PC starts to map the environment, start the Countdown at a number depending on the environment’s Tier (4, 6, 8, or 10). When the Countdown triggers, the PCs gain a map of the area that gives Advantage on rolls to navigate the environment. The map can be duplicated as a Downtime move as long as the PCs have a copy of the map. Ask your players, what interesting pattern emerges now that the map is complete? What physical landmark did they find that they did not see before? What hidden paths were revealed?",
+            "ru": "Отсчёт Прогресса (варьируется). Когда персонаж начинает составлять карту окружения, запустите Отсчёт со значением в зависимости от Ранга окружения (4, 6, 8 или 10). Когда Отсчёт срабатывает, персонажи получают карту местности, дающую Преимущество на броски для навигации по окружению. Карту можно скопировать в качестве Хода Отдыха, пока у персонажей есть её копия. Спросите игроков, какой интересный узор проявляется теперь, когда карта готова? Какую физическую достопримечательность они нашли, которую не видели раньше? Какие скрытые тропы открылись?"
+          },
+          "prompt": {
+            "en": "How much of the area are the PCs trying to map? What is the point of the map: general navigation, a route to a particular destination, characteristics of the landscape, or something else?",
+            "ru": "Какую часть местности персонажи пытаются нанести на карту? Для чего нужна карта: общая навигация, маршрут к определённому месту, особенности ландшафта или что-то иное?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Obfuscating Weather",
+            "ru": "Затуманивающая погода"
+          },
+          "description": {
+            "en": "Spend a Fear to have a sudden rolling fog, torrential rain, smoke, or other visually obscuring weather appear. The weather gives Disadvantage on rolls to progress the “Chart the Environment” Countdown.",
+            "ru": "Потратьте Страх, чтобы внезапно появились стелющийся туман, проливной дождь, дым или иная погода, закрывающая обзор. Эта погода даёт Помеху на броски, продвигающие Отсчёт «Нанесение окружения на карту»."
+          },
+          "prompt": {
+            "en": "How long will it take to pass? Is the weather natural or did an event trigger it, like an eruption or magic? Are there opportunities to work around the weather?",
+            "ru": "Сколько времени она продлится? Эта погода естественная или её вызвало событие, например извержение или магия? Есть ли способы обойти погоду?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "ruins-of-a-forgotten-empire",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "Ruins of a Forgotten Empire",
+        "ru": "Руины забытой империи"
+      },
+      "lore": {
+        "en": "Time has buried the remains of a long dead civilization. Its history and artifacts are forgotten just beneath the surface of the land.",
+        "ru": "Время погребло остатки давно погибшей цивилизации. Её история и артефакты забыты и лежат прямо под поверхностью земли."
+      },
+      "impulses": {
+        "en": [
+          "Give warnings from history",
+          "stay forgotten",
+          "tempt the curious"
+        ],
+        "ru": [
+          "Давать предостережения из истории",
+          "оставаться забытыми",
+          "манить любопытных"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Damaged Vault Guardians",
+          "Ghosts",
+          "Highwayfolk (Assassins, Jagged Knives, Guards, Soldiers)"
+        ],
+        "ru": [
+          "Повреждённые Стражи Хранилища",
+          "Призраки",
+          "Дорожные Разбойники (Убийцы, «Зазубренные Ножи», Стражники, Солдаты)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Left Behind",
+            "ru": "Оставленное позади"
+          },
+          "description": {
+            "en": "The land here is dotted with small crumbling ruins that still peek from the ground. Local towns sometimes use these ruins as foundations to new buildings. Some ruins make easy refuge in the wild.",
+            "ru": "Земля здесь усеяна небольшими разрушающимися руинами, всё ещё выглядывающими из-под земли. Местные города иногда используют эти руины как фундамент новых зданий. Некоторые руины служат удобным убежищем в глуши."
+          },
+          "prompt": {
+            "en": "What can the ruins tell of history forgotten? What devices do locals use with an unknown original purpose?",
+            "ru": "Что руины могут рассказать о забытой истории? Какие устройства используют местные, не зная их изначального назначения?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "It’s Just a Story",
+            "ru": "Это всего лишь легенда"
+          },
+          "description": {
+            "en": "A local NPC shares a legend from the supposed history of the land. Begin the story of an ancient hero, monster, or battle and have each player contribute a fact about the subject. For each fact shared, roll Duality Dice where the players cannot see. The fact is true on a roll with Hope and false on a roll with Fear. Write down these facts and whether or not they are true for PCs to encounter in the surrounding landscape.",
+            "ru": "Местный NPC рассказывает легенду из предполагаемой истории этих земель. Начните историю о древнем герое, чудовище или битве, и пусть каждый игрок добавит по одному факту о предмете рассказа. За каждый названный факт бросайте Кости Дуальности втайне от игроков. Факт истинен при броске с Надеждой и ложен при броске со Страхом. Запишите эти факты и то, истинны ли они, чтобы персонажи могли встретить их в окружающем ландшафте."
+          },
+          "prompt": {
+            "en": "Does the local believe their own tale? What is the tone of this story; a warning, a potential prize, or both?",
+            "ru": "Верит ли местный в собственный рассказ? Каков тон этой истории: предостережение, возможная награда или и то и другое?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Lingering Protections",
+            "ru": "Сохранившиеся защиты"
+          },
+          "description": {
+            "en": "Spend a Fear to have nearby ancient ruins suddenly become active. Damaged Vault Guardian adversaries (-2 Difficulty, -2 HP, -1 Stress, -1 Damage Dice) emerge from the dirt and attack the PCs. Nearby, a mysterious door opens to a dangerous dungeon below.",
+            "ru": "Потратьте Страх, чтобы ближайшие древние руины внезапно ожили. Повреждённые Стражи Хранилища (-2 к Сложности, -2 к Ранам, -1 к Стрессу, -1 Кость Урона) вырываются из земли и нападают на персонажей. Неподалёку открывается таинственная дверь, ведущая в опасное подземелье."
+          },
+          "prompt": {
+            "en": "Why would Guardians persist outside of this ruin? What does the construction of the Guardians say about the society that made them? What lies below?",
+            "ru": "Почему Стражи существуют вне этих руин? Что конструкция Стражей говорит об обществе, которое их создало? Что лежит внизу?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "New Residents",
+            "ru": "Новые жильцы"
+          },
+          "description": {
+            "en": "When the PCs explore or make camp in a ruin, describe signs of an adversary or group of NPCs which has taken up residence in this ruin. A PC can make a Knowledge or Instinct Roll to determine the nature of the residents. Spend a Fear to have the adversaries or NPCs return.",
+            "ru": "Когда персонажи исследуют руины или устраивают в них лагерь, опишите признаки того, что в этих руинах поселился противник или группа NPC. Персонаж может совершить Бросок Знания или Инстинкта, чтобы определить природу жильцов. Потратьте Страх, чтобы противники или NPC вернулись."
+          },
+          "prompt": {
+            "en": "What leftover scraps of food signal the new denizens? Why didn’t the PCs notice right away?",
+            "ru": "Какие остатки еды выдают новых обитателей? Почему персонажи не заметили этого сразу?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "the-dream-realm",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "The Dream Realm",
+        "ru": "Царство Снов"
+      },
+      "lore": {
+        "en": "The realm of Dream connects all those who sleep. Those who walk in it may step into slumbering minds. One must remember, walking in Dream is not the same as visiting it in sleep.",
+        "ru": "Царство Сна соединяет всех, кто спит. Тот, кто бродит по нему, может шагнуть в спящие умы. Нужно помнить: бродить по Сну — не то же самое, что посещать его во сне."
+      },
+      "impulses": {
+        "en": [
+          "Connect the sleeping",
+          "manifest fantasy",
+          "represent psyche"
+        ],
+        "ru": [
+          "Соединять спящих",
+          "воплощать фантазии",
+          "отражать психику"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Dreamweavers",
+          "Nightmares",
+          "Figments",
+          "Manifestations of Any Adversary"
+        ],
+        "ru": [
+          "Ткачи Снов",
+          "Кошмары",
+          "Видения",
+          "Воплощения Любого Противника"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Subconscious Tethers",
+            "ru": "Подсознательные нити"
+          },
+          "description": {
+            "en": "The Realm between dreamers is a misty expanse with ethereal lines connecting dreamers in sleep. PCs can attempt a Group Action Roll in order to find and enter the dream of a sleeping target. Each PC makes their roll with Disadvantage if they are unfamiliar with the target and with Advantage if they have a personal connection with the target. The outcome depends on the following criteria:\n- **Success with Hope:** The PCs enter the target’s dream.\n- **Success with Fear:** The PCs each mark a Stress and enter the target’s dream.\n- **Failure with Hope:** The PCs each mark a Stress and must each spend a Hope to attempt the Group Roll again.\n- **Failure with Fear:** The PCs each mark 1d4 Stress and are forced out of the Dream Realm to where they entered it.",
+            "ru": "Царство между спящими — туманная ширь с эфирными нитями, соединяющими спящих. Персонажи могут совершить Групповой бросок, чтобы найти и войти в сон спящей цели. Каждый персонаж совершает бросок с Помехой, если не знаком с целью, и с Преимуществом, если у него есть личная связь с целью. Результат зависит от следующих условий:\n- **Успех с Надеждой:** Персонажи входят в сон цели.\n- **Успех со Страхом:** Каждый персонаж отмечает Стресс и входит в сон цели.\n- **Неудача с Надеждой:** Каждый персонаж отмечает Стресс и должен потратить Надежду, чтобы повторить Групповой бросок.\n- **Неудача со Страхом:** Каждый персонаж отмечает 1d4 Стресса и вытесняется из Царства Снов туда, где вошёл в него."
+          },
+          "prompt": {
+            "en": "What ritual do the PCs need to undergo to enter the Dream Realm? How does the space shift as the PCs approach an active dream?",
+            "ru": "Какой ритуал должны совершить персонажи, чтобы войти в Царство Снов? Как меняется пространство по мере приближения персонажей к активному сну?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "In Dream",
+            "ru": "Во сне"
+          },
+          "description": {
+            "en": "Consequence Countdown (8). Start the Countdown when the PCs enter a target’s dream. While in a dream, the space becomes a representation of the target’s psyche. The target exists in the dream, Figments of people they know might appear, and their thoughts and ideas might manifest as objects. The environment’s Difficulty changes to that of the dreamer. A PC can mark a Stress to stop the Countdown from ticking down. If the target is killed in the dream or when the Countdown triggers, the target wakes up and the PCs are forced out of the Dream Realm to where they entered it.",
+            "ru": "Отсчёт Последствий (8). Запустите Отсчёт, когда персонажи входят в сон цели. Пока они во сне, пространство становится отражением психики цели. Цель присутствует во сне, могут появляться Видения знакомых ей людей, а её мысли и идеи могут воплощаться в предметы. Сложность окружения меняется на Сложность видящего сон. Персонаж может отметить Стресс, чтобы остановить уменьшение Отсчёта. Если цель погибает во сне или когда Отсчёт срабатывает, цель просыпается, а персонажи вытесняются из Царства Снов туда, где вошли в него."
+          },
+          "prompt": {
+            "en": "What unique obstacles exist based on the dreamer? Is the dreamer aware they are dreaming? What form do the dreamer’s secrets take?",
+            "ru": "Какие уникальные препятствия возникают из-за видящего сон? Осознаёт ли он, что спит? Какую форму принимают его тайны?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Intrusive Thoughts",
+            "ru": "Навязчивые мысли"
+          },
+          "description": {
+            "en": "Spend a Fear to have a PC make an Instinct Reaction Roll. The PC must describe a brief intrusive thought that enters their mind. On a failure, the thought manifests within Far range.",
+            "ru": "Потратьте Страх, чтобы персонаж совершил Бросок Реакции на Инстинкт. Персонаж должен описать краткую навязчивую мысль, возникшую в его голове. При неудаче эта мысль воплощается в пределах Далёкой дистанции."
+          },
+          "prompt": {
+            "en": "How is the PC’s fear warped by the dream they’re visiting? What does the PC do to minimize their intrusive thought on a success?",
+            "ru": "Как страх персонажа искажается сном, который он посещает? Что персонаж делает, чтобы приглушить свою навязчивую мысль при успехе?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Pain Manifested",
+            "ru": "Воплощённая боль"
+          },
+          "description": {
+            "en": "Whenever a PC marks a Stress or HP, a Figment appears in Close range. It looks like someone who is top of mind for the PC. If a PC marks their last Stress, a Nightmare appears instead.",
+            "ru": "Всякий раз, когда персонаж отмечает Стресс или Рану, на Средней дистанции появляется Видение. Оно выглядит как человек, о котором персонаж сейчас думает. Если персонаж отмечает свой последний Стресс, вместо этого появляется Кошмар."
+          },
+          "prompt": {
+            "en": "How does pain differ in Dream? Who does the Figment appear as? Does the Figment linger, run, harry the PC, or simply watch?",
+            "ru": "Чем боль отличается во Сне? Как выглядит Видение? Оно задерживается, убегает, донимает персонажа или просто наблюдает?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "madame-poppys-house-of-delights",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 14,
+      "name": {
+        "en": "Madame Poppy’s House of Delights",
+        "ru": "Дом Наслаждений мадам Поппи"
+      },
+      "lore": {
+        "en": "Dealing in entertainment, alchemy, psychic readings and many other talents, the Dreamweavers use this place as a front for their coven.",
+        "ru": "Торгуя развлечениями, алхимией, психическими гаданиями и множеством других талантов, Ткачи Снов используют это место как прикрытие для своего ковена."
+      },
+      "impulses": {
+        "en": [
+          "Cure what ails you",
+          "make fantasies reality",
+          "trap abusers"
+        ],
+        "ru": [
+          "Исцелять недуги",
+          "претворять фантазии в реальность",
+          "ловить обидчиков в ловушку"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Dreamweavers",
+          "Courtesan",
+          "Merchant Baron",
+          "Spy"
+        ],
+        "ru": [
+          "Ткачи Снов",
+          "Куртизанка",
+          "Торговый Барон",
+          "Шпион"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Beguiling Incense",
+            "ru": "Чарующие благовония"
+          },
+          "description": {
+            "en": "Burning incense and perfumes create smells that permeate the House and intoxicate its guests. All creatures not in the Dreamweaver coven have Disadvantage on rolls to determine if they’re being lied to.",
+            "ru": "Горящие благовония и духи создают запахи, пропитывающие Дом и дурманящие его гостей. Все существа, не входящие в ковен Ткачей Снов, совершают с Помехой броски, чтобы определить, лгут ли им."
+          },
+          "prompt": {
+            "en": "How does it smell differently to each PC? What thoughts fog your better judgment?",
+            "ru": "Чем пахнет для каждого персонажа по-разному? Какие мысли затуманивают ваше здравое суждение?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Goods and Services",
+            "ru": "Товары и услуги"
+          },
+          "description": {
+            "en": "PCs can acquire certain consumables and enchanted items here. The Dreamweavers do not request money, however, and purchases must be made with personal items, stories, or sometimes even locks of hair or blood.",
+            "ru": "Персонажи могут приобрести здесь некоторые расходуемые предметы и зачарованные вещи. Однако Ткачи Снов не просят денег: плата принимается личными вещами, историями, а иногда даже прядями волос или кровью."
+          },
+          "prompt": {
+            "en": "What does each witch request differently? How do the witches intend to use the payment? What items are available?",
+            "ru": "Чего по-разному просит каждая ведьма? Как ведьмы собираются использовать плату? Какие предметы доступны?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Captivating Performance",
+            "ru": "Завораживающее представление"
+          },
+          "description": {
+            "en": "A group of Dreamweaver Acrobats put on an aerial show. All creatures who can see the performance must make an Instinct Reaction Roll or become Captivated, completely unable to act, until the performance ends or they can no longer see it. Spend a Fear to have a Dreamweaver steal something from a Captivated PC.",
+            "ru": "Группа Акробатов-Ткачей Снов устраивает воздушное шоу. Все существа, видящие представление, должны совершить Бросок Реакции на Инстинкт, иначе становятся Заворожёнными и совершенно неспособными действовать, пока представление не закончится или они больше не смогут его видеть. Потратьте Страх, чтобы Ткач Снов украл что-нибудь у Заворожённого персонажа."
+          },
+          "prompt": {
+            "en": "Who unexpected is in the audience? What story is the performance telling?",
+            "ru": "Кто неожиданный сидит среди зрителей? Какую историю рассказывает представление?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Safehouse",
+            "ru": "Убежище"
+          },
+          "description": {
+            "en": "When a creature not a part of the Dreamweavers would draw a weapon or commit to violence, enchantments immediately target the creature. They must succeed on an Instinct Reaction Roll or become Drowsy. Drowsy creatures make all rolls with Disadvantage until they mark HP.",
+            "ru": "Когда существо, не принадлежащее к Ткачам Снов, собирается обнажить оружие или прибегнуть к насилию, чары мгновенно поражают это существо. Оно должно преуспеть в Броске Реакции на Инстинкт, иначе становится Сонным. Сонные существа совершают все броски с Помехой, пока не отметят Рану."
+          },
+          "prompt": {
+            "en": "What is the source of the enchantment? How do the Dreamweavers react when violence is threatened?",
+            "ru": "Каков источник чар? Как реагируют Ткачи Снов, когда им угрожает насилие?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "violent-coup",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 14,
+      "name": {
+        "en": "Violent Coup",
+        "ru": "Насильственный переворот"
+      },
+      "lore": {
+        "en": "A violent force makes a grab for power by targeting royalty in a public setting.",
+        "ru": "Жестокая сила пытается захватить власть, нацелившись на королевских особ в публичном месте."
+      },
+      "impulses": {
+        "en": [
+          "Change the status quo",
+          "destabilize the idea of safety",
+          "kill those in power"
+        ],
+        "ru": [
+          "Менять статус-кво",
+          "подрывать ощущение безопасности",
+          "убивать власть имущих"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Assassins",
+          "Traitors (Guards, Elite Soldier, Knight of the Realm)"
+        ],
+        "ru": [
+          "Убийцы",
+          "Предатели (Стражники, Элитный Солдат, Рыцарь Короны)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Targets",
+            "ru": "Цели"
+          },
+          "description": {
+            "en": "Consequence Countdown (Loop 1d6). Start the Countdown when the attackers make themselves known. The attackers are targeting 3 NPCs in the scene. Each time the Countdown triggers, one of the NPCs is killed. The Coup succeeds if all 3 NPCs die.",
+            "ru": "Отсчёт Последствий (Цикл 1d6). Запустите Отсчёт, когда нападающие обнаруживают себя. Нападающие охотятся за 3 NPC в сцене. Каждый раз, когда Отсчёт срабатывает, один из NPC погибает. Переворот удаётся, если погибают все 3 NPC."
+          },
+          "prompt": {
+            "en": "Who are the attackers? Who are the targets? What strategic advantage did the attackers make for themselves? How many attackers are traitors to the targets?",
+            "ru": "Кто нападающие? Кто цели? Какое стратегическое преимущество нападающие обеспечили себе? Сколько нападающих — предатели по отношению к целям?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "They Weren’t Expecting Us",
+            "ru": "Они нас не ждали"
+          },
+          "description": {
+            "en": "Countdown (8). The Coup can be thwarted if the attackers are defeated or if at least one target can be saved. Start the Countdown when the Coup starts. It ticks down each time an attacking adversary is defeated (a single horde or 5 minions count for one adversary). It also ticks down for each action that succeeds with Hope to protect or extract one of the targets. The Coup fails when the Countdown triggers.",
+            "ru": "Отсчёт (8). Переворот можно сорвать, если нападающие побеждены или если удалось спасти хотя бы одну цель. Запустите Отсчёт, когда переворот начинается. Он уменьшается каждый раз, когда побеждён нападающий противник (одна орда или 5 миньонов считаются за одного противника). Он также уменьшается за каждое действие, успешное с Надеждой, чтобы защитить или вывести одну из целей. Переворот проваливается, когда Отсчёт срабатывает."
+          },
+          "prompt": {
+            "en": "How do the PCs know who the targets are? What options do the PCs have to extract the targets? What makes identifying attackers difficult?",
+            "ru": "Как персонажи узнают, кто цели? Какие у них есть варианты вывести цели из-под удара? Что затрудняет опознание нападающих?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Traitor in Our Midst",
+            "ru": "Предатель в наших рядах"
+          },
+          "description": {
+            "en": "Spend a Fear to have an NPC the PCs thought was an ally reveal themself as a traitor. The traitor is spotlighted and either makes an attack with Advantage against a PC or ticks down the “Targets” Countdown by 2.",
+            "ru": "Потратьте Страх, чтобы NPC, которого персонажи считали союзником, раскрылся как предатель. Предатель получает Активацию и либо совершает атаку с Преимуществом против персонажа, либо уменьшает Отсчёт «Цели» на 2."
+          },
+          "prompt": {
+            "en": "What clues were there that the NPC was a turncoat? Were they always a traitor, or did something change their motivation? How do the PCs feel about attacking their former ally?",
+            "ru": "Какие признаки указывали на то, что NPC — перебежчик? Всегда ли он был предателем или что-то изменило его мотивацию? Что чувствуют персонажи, нападая на бывшего союзника?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Chaos Abounds",
+            "ru": "Хаос повсюду"
+          },
+          "description": {
+            "en": "Innocent bystanders at the event run in terror as violence breaks out. When a PC makes an action roll, you may spend a Fear to give the roll Disadvantage. If the PC fails that roll, they must mark a Stress.",
+            "ru": "Невинные зрители события в ужасе разбегаются, когда начинается насилие. Когда персонаж совершает бросок действия, вы можете потратить Страх, чтобы дать этому броску Помеху. Если персонаж проваливает бросок, он должен отметить Стресс."
+          },
+          "prompt": {
+            "en": "What was the event? What kind of people were in attendance? How bad is the collateral damage? Do the PCs accidentally hurt anyone?",
+            "ru": "Что это было за событие? Какие люди присутствовали? Насколько велик побочный ущерб? Не причиняют ли персонажи случайно кому-нибудь вред?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "occupied-town-factions",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 14,
+      "name": {
+        "en": "Occupied Town",
+        "ru": "Оккупированный город"
+      },
+      "lore": {
+        "en": "A town of farmers and artisans is being lorded over by abusive oppressors. The people fear to speak out against those in power.",
+        "ru": "Город земледельцев и ремесленников находится под властью жестоких угнетателей. Люди боятся выступать против власть имущих."
+      },
+      "impulses": {
+        "en": [
+          "Don’t speak up",
+          "escape punishment",
+          "hope for a better future"
+        ],
+        "ru": [
+          "Не высказываться",
+          "избегать наказания",
+          "надеяться на лучшее будущее"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Enforcer",
+          "Executioner",
+          "Guards",
+          "Snitch",
+          "Spy"
+        ],
+        "ru": [
+          "Громила",
+          "Палач",
+          "Стражники",
+          "Доносчик",
+          "Шпион"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hesitant of Newcomers",
+            "ru": "Настороженность к чужакам"
+          },
+          "description": {
+            "en": "The locals know that newcomers often bring the ire of their oppressors. Actions aimed at gathering information from or befriending locals are made with Disadvantage.",
+            "ru": "Местные знают, что чужаки часто навлекают гнев их угнетателей. Действия, направленные на получение сведений от местных или на дружбу с ними, совершаются с Помехой."
+          },
+          "prompt": {
+            "en": "How much do the locals hold back? Do they even say that they’re scared? Do they lie or outright avoid the PCs?",
+            "ru": "Как много местные утаивают? Признаются ли они вообще, что боятся? Лгут ли они персонажам или откровенно их избегают?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Foment Rebellion",
+            "ru": "Разжигание мятежа"
+          },
+          "description": {
+            "en": "Progress Countdown (5). The locals will not rise up against their oppressors unless they see that power can have weakness. Start the Countdown when the PCs begin to act against the oppressors. It ticks down each time a local NPC witnesses an act of rebellion successfully carried out by a PC. When it triggers, a group of locals will organize and join the PCs in toppling their oppressors.",
+            "ru": "Отсчёт Прогресса (5). Местные не восстанут против угнетателей, пока не увидят, что у власти есть слабое место. Запустите Отсчёт, когда персонажи начинают действовать против угнетателей. Он уменьшается каждый раз, когда местный NPC становится свидетелем успешно совершённого персонажем акта мятежа. Когда Отсчёт срабатывает, группа местных организуется и присоединяется к персонажам, чтобы свергнуть угнетателей."
+          },
+          "prompt": {
+            "en": "What unique abuse do these locals face? What resources do the oppressors guard to keep the locals down? What NPC’s loyalty inspires others to join?",
+            "ru": "С какими особыми притеснениями сталкиваются эти местные? Какие ресурсы угнетатели охраняют, чтобы держать местных в подчинении? Чья верность вдохновляет других присоединиться?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Counter Rebellion",
+            "ru": "Контрмятеж"
+          },
+          "description": {
+            "en": "Spend a Fear to have a group of Bladed Guards and Enforcers make an example of a local NPC. If the NPC is killed or seriously hurt, the “Foment Rebellion” Countdown ticks up. If the PCs do not intervene, it ticks up again.",
+            "ru": "Потратьте Страх, чтобы группа Стражников-Мечников и Громил устроила показательную расправу над местным NPC. Если NPC убит или серьёзно ранен, Отсчёт «Разжигание мятежа» увеличивается. Если персонажи не вмешиваются, он увеличивается снова."
+          },
+          "prompt": {
+            "en": "What local gets targeted? Who is the face of the toughs that the locals fear most? Why might the PCs not intervene?",
+            "ru": "Кого из местных выбирают целью? Кто лицо головорезов, которых местные боятся больше всего? Почему персонажи могут не вмешаться?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Informant",
+            "ru": "Информатор"
+          },
+          "description": {
+            "en": "Spend a Fear to introduce an NPC to the rebellion that’s secretly an informant for the oppressors (a Spy or Snitch). If the informant communicates plans to thwart the oppressors to their masters, that plan becomes sabotaged and the “Foment Rebellion” Countdown ticks up.",
+            "ru": "Потратьте Страх, чтобы ввести в ряды мятежников NPC, который тайно является информатором угнетателей (Шпион или Доносчик). Если информатор передаёт хозяевам планы по противодействию угнетателям, этот план срывается, а Отсчёт «Разжигание мятежа» увеличивается."
+          },
+          "prompt": {
+            "en": "Why is the informant someone the locals trusted? How do they communicate to the oppressors? How do they react if they get caught?",
+            "ru": "Почему информатор — тот, кому доверяли местные? Как он связывается с угнетателями? Как он реагирует, если его поймают?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Let’s Make a Deal",
+            "ru": "Давайте договоримся"
+          },
+          "description": {
+            "en": "When the “Foment Rebellion” Countdown reaches 3, a representative of the oppressors reaches out to the PCs to negotiate for them to leave, abandoning the town.",
+            "ru": "Когда Отсчёт «Разжигание мятежа» достигает 3, представитель угнетателей выходит на связь с персонажами, чтобы договориться об их уходе — оставлении города."
+          },
+          "prompt": {
+            "en": "What does the representative offer? What might entice the PCs specifically? How did they know what the PCs want?",
+            "ru": "Что предлагает представитель? Что могло бы заинтересовать именно этих персонажей? Откуда он узнал, чего хотят персонажи?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Factions"
+    },
+    {
+      "id": "the-esoteric-archives",
+      "tier": 4,
+      "type": "exploration",
+      "difficulty": 18,
+      "name": {
+        "en": "The Esoteric Archives",
+        "ru": "Эзотерические Архивы"
+      },
+      "lore": {
+        "en": "An unfathomable complex, crawling with dark secrets history forgot. Denizens of the uncountable chambers scour for secrets the Archives whisper into their subconscious.",
+        "ru": "Необъятный комплекс, кишащий тёмными тайнами, о которых забыла история. Обитатели бесчисленных залов ищут тайны, которые Архивы нашёптывают им в подсознание."
+      },
+      "impulses": {
+        "en": [
+          "Bend and twist",
+          "confound",
+          "obscure dark secrets",
+          "unravel"
+        ],
+        "ru": [
+          "Искажать и скручивать",
+          "сбивать с толку",
+          "скрывать тёмные тайны",
+          "расплетать"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Goeteia",
+          "Page Crawlers",
+          "Libros",
+          "Sentient Tomes",
+          "Tomebound Warlock"
+        ],
+        "ru": [
+          "Гоэтия",
+          "Ползающие Страницы",
+          "Либрос",
+          "Разумные Фолианты",
+          "Колдун, Связанный с Фолиантом"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Descent",
+            "ru": "Спуск"
+          },
+          "description": {
+            "en": "Countdown (8). Activate the Countdown when the PCs enter the Archives. It ticks down whenever the PCs make a successful roll to navigate deeper into the Archives. When the Countdown reaches 1, the PCs reach the deepest level of the Archives. The Archives’ Difficulty increases by 1 at each odd number on the Countdown. The Countdown ticks up when the PCs make successful checks to leave the Archives. The PCs may only exit the Archives if the Countdown is at 8.",
+            "ru": "Отсчёт (8). Запустите Отсчёт, когда персонажи входят в Архивы. Он уменьшается всякий раз, когда персонажи успешно совершают бросок, чтобы пройти глубже в Архивы. Когда Отсчёт достигает 1, персонажи достигают самого глубокого уровня Архивов. Сложность Архивов увеличивается на 1 на каждом нечётном значении Отсчёта. Отсчёт увеличивается, когда персонажи успешно совершают проверки, чтобы выйти из Архивов. Персонажи могут покинуть Архивы, только если Отсчёт равен 8."
+          },
+          "prompt": {
+            "en": "How are the Archives accessed? By what means does one descend deeper into the Archives? How is the space lit?",
+            "ru": "Как попасть в Архивы? Какими средствами можно спуститься глубже? Чем освещено это пространство?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Dangerous Knowledge",
+            "ru": "Опасное знание"
+          },
+          "description": {
+            "en": "Use one of the following effects as the PCs search the Archives for information:\n- **Merely a Memory:** Spend a Fear, a target PC must succeed on a Knowledge Reaction Roll or gain the condition Fading. If a Fading PC takes a long rest in the Archives, they gain the Ghost Transformation, replacing “Unfinished Business” with “Manifested Memory: If there are no people in the world who still remember the PC, they vanish from existence.” The condition ends if the PC leaves the Archives before becoming a Ghost.\n- **Prophecy:** A PC finds a room of scrolls documenting how all creatures will die and must succeed on a Knowledge Reaction Roll or that PC sees a vision of their own death and loses all Hope.\n- **Book of Blood:** A PC finds a book filled with blank pages which only becomes legible if given blood to fill in the words. The PC must mark a HP in order to read the book for up to 10 minutes.\n- **Maddening Writing:** A wall is covered in the scrawlings of someone who went mad in these Archives. The PC that finds this must succeed on an Instinct Reaction Roll or mark 2 Stress.\n- **Painful Pleading:** Spend a Fear to have a PC discover a sword telepathically begging the PC to stab themself. The PC must make a Presence Reaction Roll or mark 3 HP and 3 Stress stabbing themself as the telepathic voice cackles uproariously.\n- **Delved Too Deep:** The PC must succeed on an Instinct Reaction Roll or find that they wandered too far and too deep by mistake. Set the Descent Countdown to 2 for that PC.",
+            "ru": "Используйте один из следующих эффектов, пока персонажи ищут в Архивах информацию:\n- **Всего лишь воспоминание:** Потратьте Страх: целевой персонаж должен преуспеть в Броске Реакции на Знание, иначе получает состояние Угасание. Если угасающий персонаж берёт продолжительный отдых в Архивах, он получает Превращение в Призрака, заменяя «Незавершённые дела» на «Воплощённое воспоминание: если в мире не осталось людей, помнящих персонажа, он исчезает из существования». Состояние заканчивается, если персонаж покидает Архивы до того, как станет Призраком.\n- **Пророчество:** Персонаж находит комнату со свитками, описывающими, как умрут все существа, и должен преуспеть в Броске Реакции на Знание, иначе увидит видение собственной смерти и потеряет всю Надежду.\n- **Книга крови:** Персонаж находит книгу с чистыми страницами, на которых проступают слова, только если напоить их кровью. Чтобы читать книгу до 10 минут, персонаж должен отметить Рану.\n- **Сводящие с ума письмена:** Стена исписана каракулями того, кто сошёл с ума в этих Архивах. Нашедший её персонаж должен преуспеть в Броске Реакции на Инстинкт, иначе отмечает 2 Стресса.\n- **Мучительные мольбы:** Потратьте Страх, чтобы персонаж обнаружил меч, телепатически умоляющий его заколоть себя. Персонаж должен совершить Бросок Реакции на Влияние, иначе отмечает 3 Раны и 3 Стресса, пронзая себя, пока телепатический голос оглушительно хохочет.\n- **Зашёл слишком глубоко:** Персонаж должен преуспеть в Броске Реакции на Инстинкт, иначе окажется, что он по ошибке забрёл слишком далеко и глубоко. Установите Отсчёт «Спуск» для этого персонажа на 2."
+          },
+          "prompt": {
+            "en": "Despite the effects, does the PC find what they were looking for? What dark knowledge do they find instead? What continues to draw them deeper into the Archives?",
+            "ru": "Несмотря на эффекты, находит ли персонаж то, что искал? Какое тёмное знание он находит вместо этого? Что продолжает тянуть его глубже в Архивы?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Twisted Space",
+            "ru": "Искажённое пространство"
+          },
+          "description": {
+            "en": "When a PC fails a roll to navigate the Archives, they must mark a Stress.",
+            "ru": "Когда персонаж проваливает бросок, чтобы пройти по Архивам, он должен отметить Стресс."
+          },
+          "prompt": {
+            "en": "What architectural features break logic? What evidence is there that this place was manifested and not constructed? How do the PCs mark progress?",
+            "ru": "Какие архитектурные особенности нарушают логику? Какие свидетельства говорят, что это место было проявлено, а не построено? Как персонажи отмечают продвижение?"
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "Factions"
     }
   ]
 }
