@@ -45024,9 +45024,12 @@
         4
       ],
       "type": "event",
-      "difficulty": {
-        "en": "See the table in the Tectonic Escalation feature",
-        "ru": "см. таблицу в особенности «Тектоническая эскалация»"
+      "difficulty": "10-12",
+      "difficulty_by_tier": {
+        "1": "10-12",
+        "2": "13-15",
+        "3": "16-18",
+        "4": "19-21"
       },
       "name": {
         "en": "Pangea’s Sundering",

@@ -82,7 +82,8 @@ backfill proactively.
   `difficulty` equals the lowest tier's number. A multi-tier environment whose
   source gives its Difficulty only as a table inside a feature may instead
   carry the bilingual text `difficulty` pointing at that table and no
-  `difficulty_by_tier` (`pangeas-sundering`; owner decision 2026-12-01, PD-116).
+  `difficulty_by_tier` (owner decision 2026-12-01, PD-116; `pangeas-sundering` used it until
+  2026-12-28 and now duplicates its table’s per-tier ranges in `difficulty_by_tier`, PD-142).
   A difficulty printed per tier as a range ("Difficulty 10-12 / 13-15 / 16-18 /
   19-21") keeps one `"low-high"` string per tier instead of a number:
   `difficulty: "10-12"`, `difficulty_by_tier: { "1": "10-12", "2": "13-15", ... }`
