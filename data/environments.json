@@ -54212,6 +54212,112 @@
         "universal"
       ],
       "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "haunted-house",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "Haunted House",
+        "ru": "Дом с привидениями"
+      },
+      "lore": {
+        "en": "An abandoned home where the veil between life and death is thin.",
+        "ru": "Заброшенный дом, где завеса между жизнью и смертью истончилась."
+      },
+      "impulses": {
+        "en": [
+          "Find resolution",
+          "return from the beyond",
+          "connect with the lost"
+        ],
+        "ru": [
+          "Искать завершения",
+          "возвращаться с того света",
+          "связываться с ушедшими"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Any ghost, specter, or spirit Adversary",
+          "Seizing Spirits (Trap)",
+          "Poisoned Food (Trap)",
+          "Forgery (Trap)"
+        ],
+        "ru": [
+          "Любые призраки, привидения или духи",
+          "Захватывающие Духи (ловушка)",
+          "Отравленная Еда (ловушка)",
+          "Подделка (ловушка)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ghostly Transference",
+            "ru": "Призрачный перенос"
+          },
+          "description": {
+            "en": "When a PC becomes Haunted by a ghost adversary with the Haunt ability, that PC gains the ability to mark a Stress to move up to Close range through solid objects.",
+            "ru": "Когда персонаж становится Преследуемым призраком-противником со свойством «Преследование», он получает возможность отметить Стресс, чтобы переместиться на дистанцию до Средней через твёрдые объекты."
+          },
+          "prompt": {
+            "en": "What does it feel like to use this ability? Does the ghost give this ability or is the PC taking it for their use?",
+            "ru": "Каково это — пользоваться этой способностью? Её даёт призрак, или персонаж берёт её для собственных нужд?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Projected Memories",
+            "ru": "Проецируемые воспоминания"
+          },
+          "description": {
+            "en": "A ghostly scene appears before the PCs, depicting a brief memory of a nearby ghost.",
+            "ru": "Перед персонажами возникает призрачная сцена — короткое воспоминание находящегося рядом призрака."
+          },
+          "prompt": {
+            "en": "What was the PC doing to trigger this memory? What Unfinished Business does this memory convey? Do multiple ghosts here share similar memories but from different perspectives?",
+            "ru": "Что делал персонаж, чтобы вызвать это воспоминание? О каких Неоконченных Делах оно говорит? Есть ли у нескольких здешних призраков похожие воспоминания, но увиденные с разных сторон?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Possession",
+            "ru": "Одержимость"
+          },
+          "description": {
+            "en": "When a PC who is Haunted marks their last Stress, you may spend a Fear for them to become Possessed. While a PC is Possessed, you may use a GM move to have that PC act under your control. The PC acts with the desires of the possessing ghost, attacking the living if they are Feral or otherwise attempting to resolve Unfinished Business. You roll for the PC’s moves, using their Primary Weapon to make basic attacks or spending Fear to use their Experiences. You may not use their Domain Cards or Class Abilities. A Possessed PC may still take the spotlight and either make a move as normal or attempt to end the possession with a successful Presence Roll against the adversary’s difficulty, expelling the ghost on a success.",
+            "ru": "Когда Преследуемый персонаж отмечает свой последний Стресс, вы можете потратить Страх, чтобы он стал Одержимым. Пока персонаж Одержим, вы можете использовать ход Мастера, чтобы он действовал под вашим контролем. Персонаж действует по желаниям вселившегося призрака: нападает на живых, если тот Одичавший, или иным образом пытается завершить Неоконченные Дела. Вы совершаете броски за ходы персонажа, используя его основное оружие для обычных атак или тратя Страх, чтобы применить его Опыт. Вы не можете использовать его карты Домена и классовые способности. Одержимый персонаж по-прежнему может получить Активацию и либо совершить ход как обычно, либо попытаться прекратить одержимость успешным Броском Влияния против сложности противника — при успехе призрак изгоняется."
+          },
+          "prompt": {
+            "en": "What goals do Ghosts have to possess the PCs? What feelings does the PC experience while possessed? Do they gain an understanding of the ghost’s Unfinished Business?",
+            "ru": "Какие цели у призраков, желающих вселиться в персонажей? Что чувствует персонаж, будучи одержимым? Начинает ли он понимать Неоконченные Дела призрака?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Unfinished Business",
+            "ru": "Неоконченные дела"
+          },
+          "description": {
+            "en": "Ghosts in this environment that are not Feral still maintain memories and linger due to some unresolved matters in their life. When a PC helps a ghost to resolve their Unfinished Business, by communicating new information, delivering an important heirloom, or promising to resolve it, the ghost finds peace and passes beyond the veil willfully.",
+            "ru": "Призраки в этом окружении, не являющиеся Одичавшими, сохраняют воспоминания и остаются здесь из-за нерешённых дел при жизни. Когда персонаж помогает призраку завершить его Неоконченные Дела — сообщив новые сведения, вернув важную семейную реликвию или пообещав всё уладить, — призрак обретает покой и по своей воле уходит за завесу."
+          },
+          "prompt": {
+            "en": "What is enough for a ghost to be satisfied? If a PC only promises, what happens if they fail to meet that promise? How might a PC learn what a ghost needs if they are hostile?",
+            "ru": "Чего достаточно, чтобы призрак остался доволен? Если персонаж лишь обещает, что случится, если он не сдержит слово? Как персонаж может узнать, что нужно призраку, если тот враждебен?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Ghosts"
     }
   ]
 }
