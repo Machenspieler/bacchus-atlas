@@ -48796,6 +48796,250 @@
         "underground"
       ],
       "source": "Resting Dagger"
+    },
+    {
+      "id": "the-moonmire",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "The Moonmire",
+        "ru": "Лунная Топь"
+      },
+      "lore": {
+        "en": "A secluded wetland teeming with strange and wonderful life.",
+        "ru": "Уединённое болото, кишащее странной и чудесной жизнью."
+      },
+      "impulses": {
+        "en": [
+          "Pull into the muck",
+          "ambush the unsuspecting",
+          "form peat",
+          "spread the mire"
+        ],
+        "ru": [
+          "Затягивать в трясину",
+          "нападать из засады на ничего не подозревающих",
+          "образовывать торф",
+          "расширять топь"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Peculiar Flora (Buzzerbloom, Cantankerous Palm, Floral Forgery, Manglegrove Tree, Peat Hag, Willow Wisp)",
+          "Unusual Fauna (Jeering Stork, Mirelark, Murkie Mahatma, Murkie Marine, Murkie Mirecaller, Murkie Mountie, Scorpion Mud Lobster)",
+          "Oozes (Green Ooze, Huge Green Ooze, Red Ooze, Tiny Green Ooze, Tiny Red Ooze)",
+          "Treants (Minor Treant, Oak Treant, Treant Sapling)",
+          "Zombies"
+        ],
+        "ru": [
+          "Диковинная флора (Жужжецвет, Сварливая Пальма, Цветочная Подделка, Мангровый Калечник, Торфяная Карга, Ивовый Огонёк)",
+          "Необычная фауна (Насмешливый Аист, Трясинный Старьёвщик, Мутник-Махатма, Мутник-Морпех, Мутник-Заклинатель Топи, Мутник-Наездник, Скорпионий Грязевой Омар)",
+          "Слизи (Зелёная Слизь, Огромная Зелёная Слизь, Алая Слизь, Крошечная Зелёная Слизь, Крошечная Алая Слизь)",
+          "Трэнты (Молодой Древень, Дубовый Трэнт, Трэнт Саженец)",
+          "Зомби"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dredging the Swamp",
+            "ru": "Прочёсывание болота"
+          },
+          "description": {
+            "en": "A PC can search for ancient relics buried in the mire by making an Instinct Roll.\n- **On a success,** they find something from below.\n- **On a failure,** something finds them instead.\n\n- **Bog Butter:** A waxy dairy substance wrapped up in a leather satchel.\n- **Bog Empress:** An ancient ruler waiting to be woken.\n- **Bog Iron Blade:** Clumps of fuzzy moss cling to pitted metal.\n- **Bogwich:** A very soggy sandwich.",
+            "ru": "Персонаж может искать древние реликвии, погребённые в топи, совершив Бросок Инстинкта.\n- **При успехе** он находит что-то из глубины.\n- **При неудаче** что-то находит его самого.\n\n- **Болотное Масло:** восковая молочная масса, завёрнутая в кожаную сумку.\n- **Болотная Императрица:** древняя правительница, ожидающая пробуждения.\n- **Клинок из Болотного Железа:** комья пушистого мха облепили изъеденный металл.\n- **Болотерброд:** очень раскисший бутерброд."
+          },
+          "prompt": {
+            "en": "Who buried these treasures, and why? What draws the PCs in search of them?",
+            "ru": "Кто закопал эти сокровища и зачем? Что заставляет персонажей отправиться на их поиски?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Quagmire",
+            "ru": "Трясина"
+          },
+          "description": {
+            "en": "With each step, the moss ripples and trees sway. A mat of floating bog-vegetation, several feet thick, covers a small lake that stretches beneath the party’s feet. Spend a Fear to have the mat give way beneath them. PCs must succeed on an Agility Reaction Roll or plunge into the murky water below, where a Huge Green Ooze lies in wait.",
+            "ru": "С каждым шагом мох идёт волнами, а деревья раскачиваются. Плавучий ковёр болотной растительности толщиной около метра покрывает небольшое озеро, раскинувшееся под ногами отряда. Потратьте Страх, чтобы ковёр провалился под ними. Персонажи должны преуспеть в Броске Реакции на Проворность, иначе рухнут в мутную воду внизу, где их поджидает Огромная Зелёная Слизь."
+          },
+          "prompt": {
+            "en": "What runs through the PC’s mind as they struggle in the lightless depths? What other creatures have fallen victim to the enterprising ooze?",
+            "ru": "Что проносится в голове у персонажа, пока он барахтается в непроглядной глубине? Какие ещё существа пали жертвой предприимчивой слизи?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Willow Wisp Bloom",
+            "ru": "Цветение Ивовых Огоньков"
+          },
+          "description": {
+            "en": "Spend a Fear to reveal a massive cloud of Willow Wisps lazily descending over the swamp. Crackles of lightning arc across the glowing mass, and resounding explosions can be heard as clusters of Willow Wisps detonate nearby. The party can complete a Progress Countdown (4) to escape the bloom.",
+            "ru": "Потратьте Страх, чтобы явить огромное облако Ивовых Огоньков, лениво опускающееся на болото. По светящейся массе с треском пробегают дуги молний, а неподалёку гремят взрывы — это детонируют скопления Ивовых Огоньков. Отряд может завершить Отсчёт Прогресса (4), чтобы спастись от цветения."
+          },
+          "prompt": {
+            "en": "How do the creatures of the swamp react to the danger? Where do the PCs end up?",
+            "ru": "Как обитатели болота реагируют на опасность? Где в итоге оказываются персонажи?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Scouting Party",
+            "ru": "Разведывательный отряд"
+          },
+          "description": {
+            "en": "The party crosses paths with a band of Murkies plotting an assault on the Witch’s Workshop; they seek to rescue some of their fellows being imprisoned there. The Murkies are suspicious of strangers and openly disdainful of anyone who associates with the Witch.",
+            "ru": "Отряд сталкивается с шайкой Мутников, замышляющих нападение на Мастерскую Ведьмы: они хотят спасти своих сородичей, которых держат там в плену. Мутники подозрительны к чужакам и открыто презирают всех, кто водится с Ведьмой."
+          },
+          "prompt": {
+            "en": "Are the PCs willing to aid the Murkies, at the risk of losing their coveted cure? Do the Murkies accept the party or see them as mere interlopers?",
+            "ru": "Готовы ли персонажи помочь Мутникам, рискуя лишиться столь желанного лекарства? Примут ли Мутники отряд или сочтут его всего лишь незваными гостями?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Tough Crowd",
+            "ru": "Суровая публика"
+          },
+          "description": {
+            "en": "When a PC fails an action roll, you can summon 1d4 Jeering Storks at Close range to heckle the PC about their poor attempt.",
+            "ru": "Когда персонаж проваливает бросок действия, вы можете призвать 1d4 Насмешливых Аистов на Средней дистанции, чтобы они освистали персонажа за неудачную попытку."
+          },
+          "prompt": {
+            "en": "How does the PC respond to the insults? What will it take to make the birds give it a rest?",
+            "ru": "Как персонаж отвечает на оскорбления? Что нужно, чтобы птицы наконец угомонились?"
+          }
+        }
+      ],
+      "story_seeds": [
+        {
+          "title": {
+            "en": "Inciting Incident",
+            "ru": "Завязка"
+          },
+          "body": {
+            "en": "A friend or family member of the PCs has received some terrible affliction in the form of a virulent illness or maleficent curse. Local healers have tried all they can, but the condition is worsening. The PCs have become desperate enough to set out in search of the legendary Witch of Moonmire. Rumors say the Witch’s potions can cure any ailment, cleanse any curse, and lift any sorrow. The Witch’s Workshop is nestled deep within a swampy peatland known as the Moonmire. Little is known of the mire or its denizens, as travelers take great pains to avoid the place, but it may be the party’s only hope of saving their friend.",
+            "ru": "Друга или родственника персонажей поразил страшный недуг — злая хворь или зловещее проклятие. Местные целители испробовали всё, что могли, но состояние лишь ухудшается. Персонажи дошли до такого отчаяния, что отправились на поиски легендарной Ведьмы Лунной Топи. Говорят, зелья Ведьмы исцеляют любую болезнь, снимают любое проклятие и развеивают любую печаль. Мастерская Ведьмы укрыта в глубине болотистого торфяника, известного как Лунная Топь. О топи и её обитателях известно мало: путники всеми силами обходят это место стороной, — но, возможно, это единственная надежда отряда спасти друга."
+          },
+          "prompt": {
+            "en": "What rumors have the PCs heard about the Witch of Moonmire? Are any of them true?",
+            "ru": "Какие слухи о Ведьме Лунной Топи доходили до персонажей? Есть ли среди них правдивые?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland",
+        "tropical"
+      ],
+      "source": "Bog Witch"
+    },
+    {
+      "id": "the-witchs-workshop",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "The Witch’s Workshop",
+        "ru": "Мастерская Ведьмы"
+      },
+      "lore": {
+        "en": "Dozens of candles throw soft light over an invitingly decorated abode. Leaves, stems, fronds, and flowers abound, as well as an assortment of esoteric instruments.",
+        "ru": "Десятки свечей заливают мягким светом уютно обставленное жилище. Повсюду листья, стебли, вайи и цветы, а также множество загадочных инструментов."
+      },
+      "impulses": {
+        "en": [
+          "Entice and unsettle",
+          "perform dubious experiments",
+          "provide a beacon in the bog"
+        ],
+        "ru": [
+          "Манить и тревожить",
+          "ставить сомнительные опыты",
+          "служить маяком посреди болота"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Jeering Storks",
+          "Peculiar Flora in planters (Buzzerbloom, Cantankerous Palm, Floral Forgery, Manglegrove Tree, Peat Hag, Willow Wisp)"
+        ],
+        "ru": [
+          "Насмешливые Аисты",
+          "Диковинная флора в кадках (Жужжецвет, Сварливая Пальма, Цветочная Подделка, Мангровый Калечник, Торфяная Карга, Ивовый Огонёк)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Potent Potions",
+            "ru": "Сильнодействующие зелья"
+          },
+          "description": {
+            "en": "A plethora of multi-hued liquids in unlabeled containers are stuffed into bookshelves, plant pots, and dusty corners. The Assistant will identify any potions brought to her, but does so correctly only half the time. A PC can identify a potion themselves with a successful Knowledge Roll. The potions can be purchased for 1d4 handfuls of gold each (the Assistant seems to be pricing them completely at random).",
+            "ru": "Множество разноцветных жидкостей в склянках без этикеток распихано по книжным полкам, цветочным горшкам и пыльным углам. Помощница опознает любое принесённое ей зелье, но верно — лишь в половине случаев. Персонаж может сам опознать зелье успешным Броском Знания. Зелья можно купить за 1d4 горсти золота каждое (похоже, Помощница назначает цены совершенно наугад)."
+          },
+          "prompt": {
+            "en": "Which strange elixir grabs the PC’s attention? What’s the punishment for potion theft?",
+            "ru": "Какой странный эликсир привлекает внимание персонажа? Какое наказание грозит за кражу зелий?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Alchemical Studies",
+            "ru": "Алхимические изыскания"
+          },
+          "description": {
+            "en": "Pages of hastily scribbled notes, vials of volatile extracts, and half-finished experiments cover every surface. A PC can study the Witch’s work by making a Knowledge Roll.\n- **Success with Hope:** The PC learns a random potion recipe and gains its required ingredient.\n- **Success with Fear:** The PC learns a random potion recipe.\n- **Failure with Hope:** The PC gains a random ingredient.\n- **Failure with Fear:** Some of the Witch’s work is truly revolting; the PC must mark a Stress.",
+            "ru": "Страницы торопливо исписанных заметок, флаконы с летучими экстрактами и незаконченные опыты покрывают каждую поверхность. Персонаж может изучить работы Ведьмы, совершив Бросок Знания.\n- **Успех с Надеждой:** персонаж узнаёт случайный рецепт зелья и получает нужный для него ингредиент.\n- **Успех со Страхом:** персонаж узнаёт случайный рецепт зелья.\n- **Неудача с Надеждой:** персонаж получает случайный ингредиент.\n- **Неудача со Страхом:** некоторые труды Ведьмы поистине омерзительны; персонаж должен отметить Стресс."
+          },
+          "prompt": {
+            "en": "What do the PCs discover about the Witch’s methods? What concoction has the Witch been struggling to perfect?",
+            "ru": "Что персонажи узнают о методах Ведьмы? Какое снадобье Ведьма никак не может довести до совершенства?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "The Witch’s Arrival",
+            "ru": "Прибытие Ведьмы"
+          },
+          "description": {
+            "en": "The Witch arrives atop their flying mortar. They set immediately to their work, tossing ingredients into the mortar as their heavy stone pestle pounds the mixture of its own accord. “I hear you need some manner of cure. Describe the symptoms.” If the PCs have acquired the needed ingredients from the note, the Witch will brew up the cure before demanding payment in the form of “life, laughter, or love.”\n- **Life:** The PC instantly ages by a fifth of their lifespan.\n- **Laughter:** The PC permanently loses the ability to understand any kind of humor.\n- **Love:** The PC’s feelings for a close friend or lover become inexplicably muted.",
+            "ru": "Ведьма прибывает верхом на летающей ступе. Она тут же принимается за работу, бросая ингредиенты в ступу, а тяжёлый каменный пест сам собой толчёт смесь. «Слыхала, вам нужно какое-то лекарство. Опишите симптомы». Если персонажи раздобыли ингредиенты, перечисленные в записке, Ведьма сварит лекарство, а затем потребует плату — «жизнью, смехом или любовью».\n- **Жизнь:** персонаж мгновенно стареет на пятую часть отпущенного ему срока.\n- **Смех:** персонаж навсегда теряет способность понимать любой юмор.\n- **Любовь:** чувства персонажа к близкому другу или возлюбленному необъяснимо притупляются."
+          },
+          "prompt": {
+            "en": "Who is willing to make the payment? Is there any way to reverse the effects? Could some other bargain be struck?",
+            "ru": "Кто готов заплатить? Можно ли как-то обратить последствия? Нельзя ли заключить иную сделку?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "The Witch’s Wrath",
+            "ru": "Гнев Ведьмы"
+          },
+          "description": {
+            "en": "When threatened or angered, the Witch calls the Assistant and a handful of Jeering Storks to their side. They use the Weald Witch stat block.",
+            "ru": "Когда Ведьме угрожают или её гневят, она призывает к себе Помощницу и горстку Насмешливых Аистов. Ведьма использует блок характеристик Лесной Ведьмы."
+          },
+          "prompt": {
+            "en": "Can the Witch still be reasoned with? How loyal is the Assistant? What is with these birds?",
+            "ru": "Можно ли ещё образумить Ведьму? Насколько верна Помощница? И что не так с этими птицами?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland"
+      ],
+      "source": "Bog Witch"
     }
   ]
 }

@@ -17457,6 +17457,17 @@
    "fire",
    "ritual",
    "tense"
+  ],
+  "the-moonmire": [
+   "swamp",
+   "mysterious",
+   "tense"
+  ],
+  "the-witchs-workshop": [
+   "arcane",
+   "swamp",
+   "eerie",
+   "mysterious"
   ]
  },
  "skipped": [
