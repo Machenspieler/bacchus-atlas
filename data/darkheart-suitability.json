@@ -377,6 +377,11 @@
    "envId": "perilous-cliff",
    "category": "terrain",
    "reason": "Coastal cliff above frigid water."
+  },
+  {
+   "envId": "uncanny-valley",
+   "category": "planar",
+   "reason": "A village inside the Plane of Fear, another plane of existence rather than a place the party can walk into from the forest."
   }
  ],
  "overrides": [

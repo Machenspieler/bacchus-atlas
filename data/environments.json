@@ -51006,6 +51006,3212 @@
         "underground"
       ],
       "source": "Factions"
+    },
+    {
+      "id": "cia-field-office",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 14,
+      "name": {
+        "en": "CIA Field Office",
+        "ru": "Полевой офис КМУ"
+      },
+      "lore": {
+        "en": "A regional hub for the Cosmic Interplanar Authority where agents coordinate and analyze intelligence to maintain the security of the Mortal Realm.",
+        "ru": "Региональный центр Космического Межпланарного Управления (КМУ), где агенты координируют работу и анализируют разведданные, чтобы поддерживать безопасность Мира Смертных."
+      },
+      "impulses": {
+        "en": [
+          "Cooperate with civilians",
+          "investigate leads",
+          "operate covertly"
+        ],
+        "ru": [
+          "Сотрудничать с гражданскими",
+          "отслеживать зацепки",
+          "действовать скрытно"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "CIA Agents"
+        ],
+        "ru": [
+          "Агенты КМУ"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Noteworthy Tip",
+            "ru": "Ценная наводка"
+          },
+          "description": {
+            "en": "PCs can gain Advantage on all Presence Rolls during this scene when they provide valuable information regarding an extraplanar entity.",
+            "ru": "Персонажи могут получить Преимущество на все Броски Влияния в этой сцене, если предоставят ценные сведения о внепланарной сущности."
+          },
+          "prompt": {
+            "en": "What do the PCs know that the CIA doesn’t? Can a PC provide false information?",
+            "ru": "Что персонажи знают такого, чего не знает КМУ? Может ли персонаж предоставить ложную информацию?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Resources",
+            "ru": "Ресурсы"
+          },
+          "description": {
+            "en": "If the PCs gain the CIA’s trust, they are given access to the records room where they can make Knowledge Rolls to learn trustworthy information.\n- **Critical Success:** Learn two major facts regarding future encounters. The PC can ask one follow-up question and get a truthful (if not always complete) answer.\n- **Success with Hope:** Learn two facts, at least one of which is relevant to a future encounter.\n- **Success with Fear:** Learn an alarming fact directly related to one of the PCs’ backgrounds.\n- **Any Failure:** The information is incomplete but the PC can mark a Stress to understand the data and receive one piece of unreliable information.",
+            "ru": "Если персонажи завоюют доверие КМУ, им откроют доступ в архив записей, где они смогут совершать Броски Знания, чтобы узнать достоверные сведения.\n- **Критический успех:** Узнайте два важных факта о будущих столкновениях. Персонаж может задать один уточняющий вопрос и получить правдивый (хотя и не всегда полный) ответ.\n- **Успех с Надеждой:** Узнайте два факта, хотя бы один из которых относится к будущему столкновению.\n- **Успех со Страхом:** Узнайте тревожный факт, напрямую связанный с предысторией одного из персонажей.\n- **Любая неудача:** Информация неполна, но персонаж может отметить Стресс, чтобы разобраться в данных и получить одно недостоверное сведение."
+          },
+          "prompt": {
+            "en": "What does the CIA know that the PCs don’t? What plot hooks can be found here?",
+            "ru": "Что знает КМУ такого, чего не знают персонажи? Какие зацепки для сюжета можно найти здесь?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Freelancers Needed",
+            "ru": "Требуются внештатники"
+          },
+          "description": {
+            "en": "Introduce a high-ranking CIA Agent who needs the PCs’ help investigating a report of an extraplanar anomaly.",
+            "ru": "Представьте высокопоставленного агента КМУ, которому нужна помощь персонажей в расследовании сообщения о внепланарной аномалии."
+          },
+          "prompt": {
+            "en": "What is the nature of the anomaly? Is it connected to the PCs in some way?",
+            "ru": "Какова природа аномалии? Связана ли она с персонажами?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Code Red",
+            "ru": "Красный код"
+          },
+          "description": {
+            "en": "When a PC rolls a failure with Fear, you can spend a Fear to have alarms ring out through the office. These alarms indicate an imminent extraplanar anomaly within the local region.",
+            "ru": "Когда персонаж совершает бросок с неудачей со Страхом, вы можете потратить Страх, чтобы по всему офису разнеслись сигналы тревоги. Они возвещают о неминуемой внепланарной аномалии в этом регионе."
+          },
+          "prompt": {
+            "en": "What about this anomaly creates urgency for the PCs? What is at risk if the PCs decide not to intervene?",
+            "ru": "Чем эта аномалия создаёт срочность для персонажей? Что поставлено на карту, если персонажи решат не вмешиваться?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "backrealms",
+      "tier": 1,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "traversal",
+      "difficulty": {
+        "en": "10-12 / 13-15 / 16-18 / 19-21",
+        "ru": "10-12 / 13-15 / 16-18 / 19-21"
+      },
+      "name": {
+        "en": "Backrealms",
+        "ru": "Закулисье"
+      },
+      "lore": {
+        "en": "A dangerous and physics-defying liminal crossroads that borders the veil of all the realms, allowing for discreet interdimensional travel.",
+        "ru": "Опасный, бросающий вызов физике пограничный перекрёсток у завесы всех миров, позволяющий незаметно путешествовать между измерениями."
+      },
+      "impulses": {
+        "en": [
+          "Create a maze",
+          "disorient",
+          "tempt deeper",
+          "induce panic and paranoia",
+          "lead to new worlds or back home"
+        ],
+        "ru": [
+          "Создавать лабиринт",
+          "дезориентировать",
+          "заманивать глубже",
+          "вызывать панику и паранойю",
+          "вести в новые миры или обратно домой"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Any"
+        ],
+        "ru": [
+          "Любые"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Where You Least Expect It",
+            "ru": "Там, где не ждёшь"
+          },
+          "description": {
+            "en": "A wormhole can appear in any realm that allows for travel into the Backrealms. It appears in many places that go unnoticed, like a stone wall that can be walked through, the back of a closet, or even off the edge of a cliff. Once in the Backrealms, other wormholes and doors can be found that lead to every other realm in a similar fashion.",
+            "ru": "Червоточина может появиться в любом мире, допускающем путь в Закулисье. Она возникает во многих незамеченных местах: в каменной стене, сквозь которую можно пройти, в глубине шкафа или даже за краем обрыва. Оказавшись в Закулисье, можно найти другие червоточины и двери, которые таким же образом ведут в любой другой мир."
+          },
+          "prompt": {
+            "en": "Where is the weirdest rumored entrance to the Backrealms? How can someone detect these wormholes?",
+            "ru": "Где находится самый странный из слухов о входе в Закулисье? Как можно обнаружить такие червоточины?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Existential Crisis",
+            "ru": "Экзистенциальный кризис"
+          },
+          "description": {
+            "en": "The Backrealms is a location of interwoven realms that can drive a person mad with its endlessly similar corridors and irrational architecture. There are pieces of the Mortal Realm with minor variations scattered throughout, stairways and crawlspaces on the ceilings, and hallways on the floor that drop like deep pits.",
+            "ru": "Закулисье — это место переплетённых миров, способное свести человека с ума бесконечно похожими коридорами и абсурдной архитектурой. Повсюду разбросаны фрагменты Мира Смертных с небольшими отличиями, лестницы и лазы на потолках и коридоры в полу, обрывающиеся глубокими ямами."
+          },
+          "prompt": {
+            "en": "What plane or realm does the party want to go to? What room or floor is the door on? Who roams there?",
+            "ru": "В какой план или мир хочет попасть отряд? В какой комнате или на каком этаже находится дверь? Кто там бродит?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Why Not?",
+            "ru": "Почему бы и нет?"
+          },
+          "description": {
+            "en": "When the PCs enter the Backrealms, determine the party’s goal and start two Dynamic Countdowns: a Progress Countdown (12) to represent the party’s work toward finding a way through the realm and a Consequence Countdown (10) to represent the rising risk of being discovered. Advance the Countdowns when the PCs make action rolls to traverse and get through the maze of confused logic and misremembered worlds that is manifesting in the Backrealms.\n- **Critical Success:** Progress ticks down 3.\n- **Success with Hope:** Progress ticks down 2.\n- **Success with Fear:** Progress ticks down 1, Consequence ticks down 1.\n- **Failure with Hope:** Consequence ticks down 2.\n- **Failure with Fear:** Consequence ticks down 3.\n\nIf the Progress Countdown triggers first, spotlight this environment to use the “Knock Knock” feature. If the Consequence Countdown triggers first, gain 1d4 Fear, spotlight this environment, and use the “Who’s There?” feature.",
+            "ru": "Когда персонажи входят в Закулисье, определите цель отряда и запустите два Динамических Отсчёта: Отсчёт Прогресса (12), отражающий усилия отряда по поиску пути через этот мир, и Отсчёт Последствий (10), отражающий растущий риск быть обнаруженными. Продвигайте Отсчёты, когда персонажи совершают броски действия, чтобы пройти через лабиринт спутанной логики и неверно запомненных миров, проявляющийся в Закулисье.\n- **Критический успех:** Прогресс уменьшается на 3.\n- **Успех с Надеждой:** Прогресс уменьшается на 2.\n- **Успех со Страхом:** Прогресс уменьшается на 1, Последствия уменьшаются на 1.\n- **Неудача с Надеждой:** Последствия уменьшаются на 2.\n- **Неудача со Страхом:** Последствия уменьшаются на 3.\n\nЕсли первым сработает Отсчёт Прогресса, дайте Активацию этому окружению и используйте особенность «Тук-тук». Если первым сработает Отсчёт Последствий, получите 1d4 Страха, дайте Активацию этому окружению и используйте особенность «Кто там?»."
+          },
+          "prompt": {
+            "en": "What is the party going after, and where is it located? What physics-defying rooms will they encounter? What illogical and oddly specific detail seems connected to a PC?",
+            "ru": "За чем идёт отряд и где это находится? С какими комнатами, бросающими вызов физике, они столкнутся? Какая нелогичная и странно конкретная деталь связана с одним из персонажей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "The Glitch",
+            "ru": "Сбой"
+          },
+          "description": {
+            "en": "An anomaly phases into the Backrealms from whatever reality they were in. It might be a school of fish that flops onto the carpet or a bird that flies into a wall. It could be a creature or person thrown completely into this new liminal space. Spend a Fear to have it become hostile and agitated.",
+            "ru": "Аномалия проникает в Закулисье из той реальности, в которой находилась. Это может быть косяк рыб, шлёпающийся на ковёр, или птица, врезающаяся в стену. Это может быть существо или человек, целиком заброшенный в это новое пограничное пространство. Потратьте Страх, чтобы оно стало враждебным и возбуждённым."
+          },
+          "prompt": {
+            "en": "What kinds of other useful, harmful or neutral things could appear? How does this unforeseen appearance alter the plot?",
+            "ru": "Какие ещё полезные, вредные или нейтральные вещи могут появиться? Как это непредвиденное появление меняет сюжет?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Knock Knock",
+            "ru": "Тук-тук"
+          },
+          "description": {
+            "en": "When the Progress Countdown triggers, the party has found their way through the Backrealms. As each PC exits the Backrealms, they can mark a Stress to gain a Hope.",
+            "ru": "Когда срабатывает Отсчёт Прогресса, отряд нашёл путь через Закулисье. Когда персонаж выходит из Закулисья, он может отметить Стресс, чтобы получить Надежду."
+          },
+          "prompt": {
+            "en": "What makes the Backrealms dangerous? What room or floor makes a mockery of all common sense and logic?",
+            "ru": "Чем опасно Закулисье? Какая комната или этаж насмехается над здравым смыслом и логикой?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Who’s There?",
+            "ru": "Кто там?"
+          },
+          "description": {
+            "en": "When the Consequence Countdown triggers, the party has discovered their goal only for it to be blocked. Summon a Tier-appropriate Solo that will likely view the PCs as hostile.",
+            "ru": "Когда срабатывает Отсчёт Последствий, отряд находит свою цель, но путь к ней перекрыт. Призовите Одиночку, подходящего по Рангу, который, скорее всего, будет считать персонажей враждебными."
+          },
+          "prompt": {
+            "en": "Does the adversary call this realm home or is it a visitor? What’s its motivation for blocking the party?",
+            "ru": "Этот противник считает этот мир своим домом или он здесь гость? Что им движет, когда он преграждает путь отряду?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "dreamscape",
+      "tier": 1,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "exploration",
+      "difficulty": {
+        "en": "10-12 / 13-15 / 16-18 / 19-21",
+        "ru": "10-12 / 13-15 / 16-18 / 19-21"
+      },
+      "name": {
+        "en": "Dreamscape",
+        "ru": "Страна Грёз"
+      },
+      "lore": {
+        "en": "A metaphysical layer of the Mortal Realm where a sleeping consciousness brushes against the edges of other realms.",
+        "ru": "Метафизический слой Мира Смертных, где спящее сознание соприкасается с границами других миров."
+      },
+      "impulses": {
+        "en": [
+          "Foreshadow",
+          "frighten or relax",
+          "reveal hidden truths"
+        ],
+        "ru": [
+          "Предвещать",
+          "пугать или расслаблять",
+          "раскрывать скрытые истины"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Any"
+        ],
+        "ru": [
+          "Любые"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Visions of Beyond",
+            "ru": "Видения Запредельного"
+          },
+          "description": {
+            "en": "A PC in the Dreamscape can make an Instinct or Spellcast Roll to impart their will and guide the dream.\n- **On a success,** the PC receives a clear vision and can ask the GM one question about any single location, entity or upcoming event that is answered cryptically by the dream.\n- **On a failure,** the dream actively deceives them without their knowledge, and you place a token on this card.",
+            "ru": "Персонаж в Стране Грёз может совершить Бросок Инстинкта или Бросок Заклинания, чтобы навязать сну свою волю и направить его.\n- **При успехе** персонаж получает ясное видение и может задать Мастеру один вопрос о любом одном месте, сущности или грядущем событии, на который сон ответит иносказательно.\n- **При неудаче** сон активно обманывает персонажа без его ведома, и вы кладёте жетон на эту карту."
+          },
+          "prompt": {
+            "en": "What does the space between realms look like as the focus of the dream shifts?",
+            "ru": "Как выглядит пространство между мирами, когда фокус сна смещается?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Clarity",
+            "ru": "Ясность"
+          },
+          "description": {
+            "en": "If the PC navigates the Dreamscape without rolling a failure with Fear, they can choose a third downtime move upon waking.",
+            "ru": "Если персонаж проходит через Страну Грёз без неудачи со Страхом, после пробуждения он может выбрать третий Ход Отдыха."
+          },
+          "prompt": {
+            "en": "What about the Dreamscape left them feeling relaxed and refreshed?",
+            "ru": "Что в Стране Грёз оставило у них ощущение расслабленности и бодрости?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Nightmare",
+            "ru": "Кошмар"
+          },
+          "description": {
+            "en": "Spend a Fear to violently shift the Dreamscape into a terrifying nightmare. The dreaming PC must make an Instinct Reaction Roll.\n- **On a success,** they exert control over the Dreamscape but their Hope Die becomes a d6 until they wake up.\n- **On a failure,** trigger the “Wake UP!” feature without spending a Fear.",
+            "ru": "Потратьте Страх, чтобы резко превратить Страну Грёз в ужасающий кошмар. Спящий персонаж должен совершить Бросок Реакции Инстинкта.\n- **При успехе** он берёт Страну Грёз под контроль, но его Кость Надежды становится d6 до пробуждения.\n- **При неудаче** запустите особенность «Проснись!» без траты Страха."
+          },
+          "prompt": {
+            "en": "What irrational fear from the PC’s past suddenly manifests?",
+            "ru": "Какой иррациональный страх из прошлого персонажа внезапно воплощается?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Wake UP!",
+            "ru": "Проснись!"
+          },
+          "description": {
+            "en": "Spend a Fear to abruptly end the dream with the PC waking up in a cold sweat. They must succeed on a Presence Reaction Roll or mark 1d4 Stress.",
+            "ru": "Потратьте Страх, чтобы резко оборвать сон: персонаж просыпается в холодном поту. Он должен преуспеть в Броске Реакции Влияния или отметить 1d4 Стресса."
+          },
+          "prompt": {
+            "en": "What about the Dreamscape left them feeling rattled?",
+            "ru": "Что в Стране Грёз оставило у них ощущение потрясения?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "I’m Awake",
+            "ru": "Я проснулся"
+          },
+          "description": {
+            "en": "When the PC wakes up, resolve Downtime Consequences. When you roll for Downtime Fear you can roll an additional d4 per token on this card and take the highest result.",
+            "ru": "Когда персонаж просыпается, разрешите Последствия Отдыха. Когда вы бросаете на Страх от Отдыха, вы можете бросить дополнительный d4 за каждый жетон на этой карте и взять наивысший результат."
+          },
+          "prompt": {
+            "en": "What about the Dreamscape left them feeling relaxed and refreshed?",
+            "ru": "Что в Стране Грёз оставило у них ощущение расслабленности и бодрости?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "planespire-station",
+      "tier": 1,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "exploration",
+      "difficulty": {
+        "en": "10-12 / 13-15 / 16-18 / 19-21",
+        "ru": "10-12 / 13-15 / 16-18 / 19-21"
+      },
+      "name": {
+        "en": "Planespire Station",
+        "ru": "Станция «Шпиль Планов»"
+      },
+      "lore": {
+        "en": "A bustling transit hub where interplanar travelers gather to depart for other realms.",
+        "ru": "Шумный транспортный узел, где межпланарные путешественники собираются, чтобы отправиться в другие миры."
+      },
+      "impulses": {
+        "en": [
+          "Enforce regulations",
+          "misplace luggage",
+          "process travelers"
+        ],
+        "ru": [
+          "Следить за соблюдением правил",
+          "терять багаж",
+          "оформлять путешественников"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Adudu",
+          "CIA Agent",
+          "Guards (Archer Guard, Bladed Guard, Head Guard)",
+          "Elite Soldier",
+          "Conscript",
+          "Knight of the Realm",
+          "Trespasser"
+        ],
+        "ru": [
+          "Адуду",
+          "Агент КМУ",
+          "Стражники (Стражник-Лучник, Стражник-Мечник, Капитан Стражи)",
+          "Элитный Солдат",
+          "Призывник",
+          "Рыцарь Короны",
+          "Нарушитель"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "From All Over",
+            "ru": "Отовсюду"
+          },
+          "description": {
+            "en": "The Planespire Station is full of visitors and employees from all across the cosmos. A PC can learn about the Station, travelers, planar events, or rumors with a successful Presence Roll.\n- **Critical Success:** Gain valuable information and a related useful item.\n- **Success with Hope:** Gain valuable information.\n- **Success with Fear:** Discover vague or incomplete information.\n- **Any Failure:** Mark a Stress to find a lead after an exhaustive search.",
+            "ru": "Станция «Шпиль Планов» полна посетителей и работников со всего космоса. Персонаж может узнать о Станции, путешественниках, межпланарных событиях или слухах, преуспев в Броске Влияния.\n- **Критический успех:** Получите ценную информацию и связанный с ней полезный предмет.\n- **Успех с Надеждой:** Получите ценную информацию.\n- **Успех со Страхом:** Узнайте расплывчатую или неполную информацию.\n- **Любая неудача:** Отметьте Стресс, чтобы найти зацепку после изнурительных поисков."
+          },
+          "prompt": {
+            "en": "What recent arrivals are walking through the station? Are there any cancellations or delays linked to current events?",
+            "ru": "Какие недавно прибывшие проходят по станции? Есть ли отмены или задержки рейсов, связанные с текущими событиями?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Random Screening",
+            "ru": "Выборочный досмотр"
+          },
+          "description": {
+            "en": "Station Security approaches the party for inspection. The party must succeed on a Group Finesse or Presence Roll to get through it without issues. On a failure, each PC loses a Hope and you can spend a Fear to take them into Station custody. If the party is found innocent, the Security escorts them to their departure portal of choice, bypassing “Now Departing”.",
+            "ru": "Охрана Станции подходит к отряду для проверки. Отряд должен преуспеть в Групповом броске Искусности или Влияния, чтобы пройти её без проблем. При неудаче каждый персонаж теряет Надежду, а вы можете потратить Страх, чтобы взять их под стражу Станции. Если отряд признают невиновным, охрана провожает его к выбранному порталу отправления в обход особенности «Идёт посадка»."
+          },
+          "prompt": {
+            "en": "What triggered the random inspection? How does the party’s choice of tactic affect their future travels? What happens if they are found guilty?",
+            "ru": "Что вызвало выборочный досмотр? Как выбор тактики отряда повлияет на их дальнейшие путешествия? Что будет, если их признают виновными?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Now Departing",
+            "ru": "Идёт посадка"
+          },
+          "description": {
+            "en": "Spend a Fear for the Station to announce that a portal to the party’s intended destination will be closing shortly. Activate a Progress Countdown (6) and a Consequence Countdown (6). Advance both according to the Dynamic Countdown Advancement Table (SRD 2.0 pg. 91) when the PCs make action rolls in the Station. If the Consequence Countdown triggers first, the gate closes and the party must find an alternate departure or means of travel.",
+            "ru": "Потратьте Страх, чтобы Станция объявила: портал в пункт назначения отряда скоро закроется. Запустите Отсчёт Прогресса (6) и Отсчёт Последствий (6). Продвигайте оба по Таблице продвижения Динамических Отсчётов (SRD 2.0, стр. 91), когда персонажи совершают броски действия на Станции. Если первым сработает Отсчёт Последствий, врата закрываются, и отряду придётся искать другой рейс или способ добраться."
+          },
+          "prompt": {
+            "en": "How long must the party wait until the next departure is available? What alternate travel method may be faster than waiting?",
+            "ru": "Сколько отряду ждать следующего рейса? Какой запасной способ путешествия может оказаться быстрее ожидания?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Baggage Claim",
+            "ru": "Выдача багажа"
+          },
+          "description": {
+            "en": "When the Progress Countdown triggers, the party leaps through the active portal. You can spend a Fear to force each PC to make a justified Reaction Roll to hold onto their items. On a failure, the PC loses 1d4 handfuls of gold or a minor unequipped item during the transit.",
+            "ru": "Когда срабатывает Отсчёт Прогресса, отряд прыгает в действующий портал. Вы можете потратить Страх, чтобы заставить каждого персонажа совершить обоснованный Бросок Реакции, чтобы удержать свои вещи. При неудаче персонаж теряет 1d4 горстей золота или один незначительный неэкипированный предмет во время перехода."
+          },
+          "prompt": {
+            "en": "Where do the lost items go? Can they be reclaimed later?",
+            "ru": "Куда деваются потерянные вещи? Можно ли вернуть их позже?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "abduction",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 14,
+      "name": {
+        "en": "Abduction",
+        "ru": "Похищение"
+      },
+      "lore": {
+        "en": "A blinding beam of violet light pulls the party up into an alien spaceship.",
+        "ru": "Ослепительный луч фиолетового света поднимает отряд на борт инопланетного корабля."
+      },
+      "impulses": {
+        "en": [
+          "Catalogue creatures",
+          "split the party",
+          "study the unusual"
+        ],
+        "ru": [
+          "Каталогизировать существ",
+          "разделять отряд",
+          "изучать необычное"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Abductor",
+          "Converted Lifeform",
+          "Constructed Mech",
+          "Captured Mortals"
+        ],
+        "ru": [
+          "Похититель",
+          "Преобразованная Форма Жизни",
+          "Сконструированный Мех",
+          "Пленённые Смертные"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Assessment",
+            "ru": "Оценка"
+          },
+          "description": {
+            "en": "When the environment first takes the spotlight, the party is pulled aboard the spaceship. As the Abductors psychically scan and classify them, each PC must make a justified Roll to determine their classification.\n- **Critical Success:** The PC is classified as a high-value guest. They have free rein to explore the ship and do so with Advantage.\n- **Success with Hope:** The PC is classified as a guest, and is allowed to freely roam the Observation Deck.\n- **Success with Fear:** The PC is classified as a specimen. They must mark a Stress and are isolated in the containment wing.\n- **Any Failure:** The PC is classified as a hostile prisoner. They take 2d6+3 direct magic damage and begin the next scene Restrained in the Brig.",
+            "ru": "Когда это окружение впервые получает Активацию, отряд затягивает на борт корабля. Пока Похитители психически сканируют и классифицируют персонажей, каждый должен совершить обоснованный бросок, чтобы определить свою классификацию.\n- **Критический успех:** Персонаж классифицирован как ценный гость. Он может свободно исследовать корабль и делает это с Преимуществом.\n- **Успех с Надеждой:** Персонаж классифицирован как гость, и ему позволено свободно бродить по Обзорной Палубе.\n- **Успех со Страхом:** Персонаж классифицирован как образец. Он должен отметить Стресс и изолирован в отсеке содержания.\n- **Любая неудача:** Персонаж классифицирован как враждебный пленник. Он получает 2d6+3 прямого магического урона и начинает следующую сцену Обездвижен в Камере."
+          },
+          "prompt": {
+            "en": "What questions do the overseers ask? Can a PC gain Advantage by cooperating?",
+            "ru": "Какие вопросы задают надзиратели? Может ли персонаж получить Преимущество, сотрудничая с ними?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Two-Way Mirror",
+            "ru": "Двустороннее зеркало"
+          },
+          "description": {
+            "en": "During the “Assessment”, any PC can spend 3 Hope to push back against the mental intrusion. The PC may ask one question about the ship, their captors or their destination and the GM must provide a truthful answer.",
+            "ru": "Во время «Оценки» любой персонаж может потратить 3 Надежды, чтобы дать отпор ментальному вторжению. Персонаж может задать один вопрос о корабле, своих пленителях или пункте назначения, и Мастер должен дать правдивый ответ."
+          },
+          "prompt": {
+            "en": "What images flash through the PC’s mind in response to their reverse probing?",
+            "ru": "Какие образы мелькают в сознании персонажа в ответ на его встречное зондирование?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Surfaced Secrets",
+            "ru": "Всплывшие секреты"
+          },
+          "description": {
+            "en": "Spend a Fear for the Abductor to pull a specific piece of intel from a PC’s mind. The Abductor learns a secret related to the PC’s background or a prominent piece of information about the Mortal Realm as that scene flashes through the PC’s mind.",
+            "ru": "Потратьте Страх, чтобы Похититель вытянул конкретный фрагмент сведений из разума персонажа. Похититель узнаёт тайну, связанную с предысторией персонажа, или важный факт о Мире Смертных, пока эта сцена проносится в сознании персонажа."
+          },
+          "prompt": {
+            "en": "What secret does the probing reveal? What is the worst-case scenario that could come to pass if the Abductor acts on this information?",
+            "ru": "Какую тайну раскрывает зондирование? Какой худший сценарий может осуществиться, если Похититель воспользуется этими сведениями?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Harbinger of Doom",
+            "ru": "Предвестник гибели"
+          },
+          "description": {
+            "en": "When a PC uses the “Two-Way Mirror”, you can spend a Fear to blast their psyche with a vision of the Gray Ones invading their home.",
+            "ru": "Когда персонаж использует «Двустороннее зеркало», вы можете потратить Страх, чтобы обрушить на его психику видение того, как Серые вторгаются в его дом."
+          },
+          "prompt": {
+            "en": "What is the scale of the invasion? Is this an empty threat or a vision of the future?",
+            "ru": "Каков масштаб вторжения? Это угроза на словах или видение будущего?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "And Away We Go",
+            "ru": "И поехали"
+          },
+          "description": {
+            "en": "Once every PC has been classified, they are escorted to their respective wings of the ship. Transition to the Alien Spaceship environment.",
+            "ru": "Когда все персонажи классифицированы, их сопровождают в соответствующие отсеки корабля. Перейдите к окружению «Корабль Пришельцев»."
+          },
+          "prompt": {
+            "en": "What do the PCs say to each other in the brief moments before they are separated?",
+            "ru": "Что персонажи говорят друг другу в краткие мгновения перед разлукой?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "alien-spaceship",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 15,
+      "name": {
+        "en": "Alien Spaceship",
+        "ru": "Корабль Пришельцев"
+      },
+      "lore": {
+        "en": "The biomechanical interior of an extraterrestrial vessel, sectioned off to separate the crew from their captives.",
+        "ru": "Биомеханическое нутро внеземного судна, разделённое на секции, чтобы отгородить экипаж от пленников."
+      },
+      "impulses": {
+        "en": [
+          "Isolate subjects",
+          "patrol corridors",
+          "study the cosmos"
+        ],
+        "ru": [
+          "Изолировать подопытных",
+          "патрулировать коридоры",
+          "изучать космос"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Abductor",
+          "Converted Lifeform",
+          "Constructed Mech",
+          "Captured Mortals"
+        ],
+        "ru": [
+          "Похититель",
+          "Преобразованная Форма Жизни",
+          "Сконструированный Мех",
+          "Пленённые Смертные"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Compartmentalized",
+            "ru": "Разделённый на отсеки"
+          },
+          "description": {
+            "en": "Each section of the spaceship holds information that can be acquired with a successful Knowledge Roll or appropriate roleplay.\n- **Control Room:** Learn about the ship’s mechanics and how to influence its systems.\n- **Observation Deck:** Discover the ship’s destination and knowledge about Outer Realms locations and previous test subjects.\n- **Containment and Brig:** Converse with captives to learn about the Abductor’s weaknesses, numbers, motives and tactics.",
+            "ru": "Каждая секция корабля хранит сведения, которые можно получить успешным Броском Знания или соответствующей игрой.\n- **Рубка управления:** Узнайте об устройстве корабля и о том, как влиять на его системы.\n- **Обзорная палуба:** Узнайте пункт назначения корабля и сведения о местах во Внешних Мирах и прежних подопытных.\n- **Отсек содержания и Камера:** Поговорите с пленниками, чтобы узнать о слабостях, численности, мотивах и тактике Похитителя."
+          },
+          "prompt": {
+            "en": "Who are the other captives? What planets or planes has this ship previously visited?",
+            "ru": "Кто остальные пленники? Какие планеты или планы этот корабль посещал раньше?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Override Protocols",
+            "ru": "Протоколы обхода"
+          },
+          "description": {
+            "en": "A PC in the control room can make a Knowledge or Finesse Roll to manipulate the ship’s controls.\n- **Critical Success:** Unlock PC and ally restraints, open all “Fleshy Bulkheads”, and establish a psychic link for the party.\n- **Success with Hope:** Unlock PC and ally restraints and establish a psychic link for the party.\n- **Success with Fear:** Unlock all restraints in the Brig (including potentially hostile or chaotic NPCs) and establish a psychic link for the party.\n- **Failure with Hope:** Unlock all restraints in the Brig (including potentially hostile or chaotic NPCs). The Abductors are alerted to the intrusion.\n- **Failure with Fear:** The PC takes 3d8+4 direct magic damage as they are violently rejected by the systems. The Abductors are alerted to the intrusion.",
+            "ru": "Персонаж в рубке управления может совершить Бросок Знания или Искусности, чтобы управлять системами корабля.\n- **Критический успех:** Снимите оковы с персонажей и союзников, откройте все «Плотные переборки» и установите психическую связь для отряда.\n- **Успех с Надеждой:** Снимите оковы с персонажей и союзников и установите психическую связь для отряда.\n- **Успех со Страхом:** Снимите все оковы в Камере (включая потенциально враждебных или хаотичных НПС) и установите психическую связь для отряда.\n- **Неудача с Надеждой:** Снимите все оковы в Камере (включая потенциально враждебных или хаотичных НПС). Похитители узнают о вторжении.\n- **Неудача со Страхом:** Персонаж получает 3d8+4 прямого магического урона, когда системы грубо отторгают его. Похитители узнают о вторжении."
+          },
+          "prompt": {
+            "en": "What happens when the NPCs are freed? Can the party lead a mutiny aboard the spaceship?",
+            "ru": "Что произойдёт, когда НПС окажутся на свободе? Может ли отряд поднять мятеж на борту корабля?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Fleshy Bulkheads",
+            "ru": "Плотные переборки"
+          },
+          "description": {
+            "en": "In order to open the locked doors that separate the sections of the ship, a PC must succeed on a justified Action Roll. On a failure, the door opens but the PC must mark 2 Stress from the exertion.",
+            "ru": "Чтобы открыть запертые двери, разделяющие секции корабля, персонаж должен преуспеть в обоснованном броске действия. При неудаче дверь открывается, но персонаж должен отметить 2 Стресса от напряжения."
+          },
+          "prompt": {
+            "en": "What other creative ways can a PC bypass a door? How can the NPCs help?",
+            "ru": "Какими ещё изобретательными способами персонаж может обойти дверь? Чем могут помочь НПС?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Roaming Patrols",
+            "ru": "Бродячие патрули"
+          },
+          "description": {
+            "en": "Spend a Fear to summon a horde of Converted Lifeforms within Far range of a PC. If the Converted Lifeforms learn that the PC is outside of their designated sector, they sound the alarm.",
+            "ru": "Потратьте Страх, чтобы призвать орду Преобразованных Форм Жизни в пределах Далёкой дистанции от персонажа. Если Преобразованные Формы Жизни узнают, что персонаж находится вне отведённого ему сектора, они поднимают тревогу."
+          },
+          "prompt": {
+            "en": "What grotesque sounds announce the patrol’s approach? What happens to the PC if the patrol knocks them unconscious?",
+            "ru": "Какие гротескные звуки возвещают о приближении патруля? Что случится с персонажем, если патруль собьёт его с ног?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "solar-forge",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 15,
+      "name": {
+        "en": "Solar Forge",
+        "ru": "Солнечная Кузня"
+      },
+      "lore": {
+        "en": "Home to a reclusive forge keeper, this colossal structure harnesses the intense heat of a dwarf star that the keeper uses to craft exotic wares.",
+        "ru": "Дом затворницы-кузнеца: колоссальное сооружение, использующее жар карликовой звезды, с помощью которого хранительница создаёт диковинные изделия."
+      },
+      "impulses": {
+        "en": [
+          "Harness energy",
+          "trade rare materials",
+          "respect the craft"
+        ],
+        "ru": [
+          "Укрощать энергию",
+          "торговать редкими материалами",
+          "уважать ремесло"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Constructed Mech",
+          "Slab",
+          "Pulsar Geist"
+        ],
+        "ru": [
+          "Сконструированный Мех",
+          "Плита",
+          "Дух Пульсара"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Bartering",
+            "ru": "Торг"
+          },
+          "description": {
+            "en": "The Keeper is a sucker for rare materials and exquisite items. A PC can gain Advantage on their next Presence Roll by offering one of these as a gift.",
+            "ru": "Хранительница падка на редкие материалы и изысканные предметы. Персонаж может получить Преимущество на свой следующий Бросок Влияния, предложив что-то из этого в дар."
+          },
+          "prompt": {
+            "en": "What would be considered rare to this space-dwelling forge keeper?",
+            "ru": "Что считается редкостью для этой хранительницы кузни, живущей в космосе?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Audience with the Keeper",
+            "ru": "Аудиенция у Хранительницы"
+          },
+          "description": {
+            "en": "The Keeper will only forge a piece of equipment or loot for someone they deem worthy. A PC must prove their worth by recounting one of their heroic deeds and making a Presence Roll.\n- **Critical Success:** The Keeper is impressed and grants the PC a free item.\n- **Success with Hope:** The Keeper agrees to the commission at a standard cost.\n- **Success with Fear:** The Keeper agrees to craft the item, but demands a high price or the completion of a dangerous favor.\n- **Any Failure:** The PC is deemed unworthy and must mark a Stress but can try one more time by recounting a different heroic deed.",
+            "ru": "Хранительница куёт снаряжение или добычу только тем, кого считает достойными. Персонаж должен доказать свою ценность, рассказав об одном из своих героических деяний, и совершить Бросок Влияния.\n- **Критический успех:** Хранительница впечатлена и дарит персонажу предмет бесплатно.\n- **Успех с Надеждой:** Хранительница берётся за заказ по обычной цене.\n- **Успех со Страхом:** Хранительница соглашается выковать предмет, но требует высокую цену или выполнения опасной услуги.\n- **Любая неудача:** Персонаж признан недостойным и должен отметить Стресс, но может попробовать ещё раз, рассказав о другом героическом деянии."
+          },
+          "prompt": {
+            "en": "What items are the PCs looking for? What happens if a PC fails when lying about a heroic deed?",
+            "ru": "Какие предметы ищут персонажи? Что случится, если персонаж провалится, солгав о героическом деянии?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Harness the Star",
+            "ru": "Укрощение звезды"
+          },
+          "description": {
+            "en": "Spend a Fear as an unforeseen complication arises during the forging process. A PC must succeed on a justified Action Roll or take 2d8+2 direct magic damage. Regardless of the roll, the item is crafted successfully.",
+            "ru": "Потратьте Страх: в процессе ковки возникает непредвиденное осложнение. Персонаж должен преуспеть в обоснованном броске действия или получить 2d8+2 прямого магического урона. Независимо от результата броска предмет создан успешно."
+          },
+          "prompt": {
+            "en": "How does this complication impact future use of the forge? What imperfection does the forged item have due to this complication?",
+            "ru": "Как это осложнение повлияет на дальнейшее использование кузни? Какой изъян появился у выкованного предмета из-за этого осложнения?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Temperamental",
+            "ru": "Вспыльчивость"
+          },
+          "description": {
+            "en": "When a PC insults the craftsmanship or rolls a failure with Fear, you can spend a Fear to have the Keeper halt all work in a fit of rage. In order to continue using the forge, the PC must succeed on a Presence Reaction Roll while issuing a profound apology. On a failure, they can reopen the forge by losing all of their Hope.",
+            "ru": "Когда персонаж оскорбляет мастерство или совершает бросок с неудачей со Страхом, вы можете потратить Страх, чтобы Хранительница в приступе ярости прекратила всю работу. Чтобы продолжить пользоваться кузней, персонаж должен преуспеть в Броске Реакции Влияния, принося глубокие извинения. При неудаче он может вновь открыть кузню, потеряв всю свою Надежду."
+          },
+          "prompt": {
+            "en": "How do you accidentally offend a cosmic craftsman?",
+            "ru": "Как случайно оскорбить космического мастера?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "uncharted-planet",
+      "tier": 2,
+      "type": "traversal",
+      "difficulty": 14,
+      "name": {
+        "en": "Uncharted Planet",
+        "ru": "Неизведанная Планета"
+      },
+      "lore": {
+        "en": "An undocumented world dominated by bizarre ecosystems and populated by alien lifeforms.",
+        "ru": "Незарегистрированный мир, где господствуют причудливые экосистемы и обитают чужеродные формы жизни."
+      },
+      "impulses": {
+        "en": [
+          "Encourage stealth",
+          "hide secrets",
+          "present danger"
+        ],
+        "ru": [
+          "Поощрять скрытность",
+          "прятать тайны",
+          "создавать опасность"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Anything native to the biome you choose"
+        ],
+        "ru": [
+          "Любые существа, обитающие в выбранном вами биоме"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Natural Habitat",
+            "ru": "Родная среда"
+          },
+          "description": {
+            "en": "Any adversary native to this planet gains +2 to their Difficulty.",
+            "ru": "Любой противник, обитающий на этой планете, получает +2 к Сложности."
+          },
+          "prompt": {
+            "en": "What evolutionary traits have these lifeforms gained that help them thrive here?",
+            "ru": "Какие эволюционные черты помогли этим формам жизни процветать здесь?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "A Way Home",
+            "ru": "Путь домой"
+          },
+          "description": {
+            "en": "Progress Countdown (12). Activate the countdown when the PCs attempt to find a way off the planet. When it triggers, they have successfully found a means of escape.",
+            "ru": "Отсчёт Прогресса (12). Активируйте отсчёт, когда персонажи пытаются найти способ покинуть планету. Когда он срабатывает, они успешно нашли путь к спасению."
+          },
+          "prompt": {
+            "en": "What do they find or use to get off the planet? How do the PCs successfully utilize this transportation?",
+            "ru": "Что они находят или используют, чтобы покинуть планету? Как персонажам удаётся воспользоваться этим транспортом?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Hostile Biome",
+            "ru": "Враждебный биом"
+          },
+          "description": {
+            "en": "Spend 2 Fear to subject the party to an unusual phenomenon. Each PC must succeed on a relevant Reaction Roll or take 2d20+4 physical or magic damage (GM’s choice) and mark 2 Stress.",
+            "ru": "Потратьте 2 Страха, чтобы подвергнуть отряд необычному явлению. Каждый персонаж должен преуспеть в соответствующем Броске Реакции или получить 2d20+4 физического или магического урона (по выбору Мастера) и отметить 2 Стресса."
+          },
+          "prompt": {
+            "en": "What phenomenon is unique to this planet? Why aren’t the locals affected?",
+            "ru": "Какое явление уникально для этой планеты? Почему местных оно не затрагивает?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Aliens!",
+            "ru": "Пришельцы!"
+          },
+          "description": {
+            "en": "Countdown (1d4). Activate the countdown when the party is discovered to be from another planet. When it triggers, summon 4 Battle Points worth of relevant adversaries within Far range of the party. The countdown ends without triggering if the party finds cover and succeeds on a Group Finesse Roll to hide.",
+            "ru": "Отсчёт (1d4). Активируйте отсчёт, когда обнаруживается, что отряд прибыл с другой планеты. Когда он срабатывает, призовите подходящих противников на 4 Боевых очка в пределах Далёкой дистанции от отряда. Отсчёт заканчивается без срабатывания, если отряд находит укрытие и преуспевает в Групповом броске Искусности, чтобы спрятаться."
+          },
+          "prompt": {
+            "en": "How does it feel when the tables are turned? Can the PCs blend in with the locals or do they have to rely on stealth?",
+            "ru": "Каково это, когда роли меняются местами? Могут ли персонажи слиться с местными или им придётся полагаться на скрытность?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "plane-of-knowledge",
+      "tier": 3,
+      "type": "exploration",
+      "difficulty": 18,
+      "name": {
+        "en": "Plane of Knowledge",
+        "ru": "План Знания"
+      },
+      "lore": {
+        "en": "A garden of knowledge that is a popular meet-up spot for planar travelers.",
+        "ru": "Сад знаний, популярное место встреч межпланарных путешественников."
+      },
+      "impulses": {
+        "en": [
+          "Expand universe",
+          "give time to think",
+          "show strange worlds and people",
+          "teleport to locations"
+        ],
+        "ru": [
+          "Расширять вселенную",
+          "давать время подумать",
+          "показывать странные миры и народы",
+          "телепортировать к местам"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Archivist of Knowledge",
+          "Scrolems",
+          "Rules Lawyer",
+          "Author",
+          "Plot Armor",
+          "Foreshadow",
+          "Spies"
+        ],
+        "ru": [
+          "Архивариус Знания",
+          "Свитколемы",
+          "Юрист по Правилам",
+          "Автор",
+          "Сюжетная Броня",
+          "Предвестник",
+          "Шпионы"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Planar Reststop",
+            "ru": "Межпланарный привал"
+          },
+          "description": {
+            "en": "When the PCs take a rest here, they gain an additional downtime move.",
+            "ru": "Когда персонажи отдыхают здесь, они получают дополнительный Ход Отдыха."
+          },
+          "prompt": {
+            "en": "Where does this rest occur? What other characters are here to stretch their legs?",
+            "ru": "Где происходит этот отдых? Какие ещё персонажи здесь разминают ноги?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Flea Market",
+            "ru": "Блошиный рынок"
+          },
+          "description": {
+            "en": "The Plane is filled with merchants offering a plethora of items, from the mundane to the fantastical, if you can find it. A PC seeking a particular item can make a justified Action Roll to try and find it at the marketplace. Most merchants will barter for other planar goods instead of gold.\n- **Critical Success:** The PC finds the item and the merchant that has it will trade for something the PC considers inconsequential.\n- **Success with Hope:** The PC finds the item, and can buy it for a normal price or can trade something equal in value.\n- **Success with Fear:** The PC finds the perfect item, but the merchant will only give it to the PC in exchange for something the party doesn’t have…yet.\n- **Any Failure:** The PC must mark a Stress as they go on a shopping montage but come up empty-handed for what they sought out. The PC can mark an additional Stress to change this result into a success with Fear.",
+            "ru": "План полон торговцев, предлагающих множество предметов — от обыденных до фантастических, если уметь их найти. Персонаж, ищущий определённый предмет, может совершить обоснованный бросок действия, чтобы попытаться найти его на рынке. Большинство торговцев предпочтут обмен на другие межпланарные товары, а не золото.\n- **Критический успех:** Персонаж находит предмет, и торговец согласен обменять его на то, что персонаж считает пустяком.\n- **Успех с Надеждой:** Персонаж находит предмет и может купить его по обычной цене или обменять на равноценную вещь.\n- **Успех со Страхом:** Персонаж находит идеальный предмет, но торговец отдаст его только в обмен на то, чего у отряда нет… пока.\n- **Любая неудача:** Персонаж должен отметить Стресс: он проводит серию покупок, но остаётся ни с чем. Персонаж может отметить дополнительный Стресс, чтобы превратить этот результат в успех со Страхом."
+          },
+          "prompt": {
+            "en": "What does a merchant from another realm demand instead of gold?",
+            "ru": "Чего вместо золота требует торговец из другого мира?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Pop Quiz",
+            "ru": "Внезапная викторина"
+          },
+          "description": {
+            "en": "The Plane of Knowledge poses a question to the party asking a detail about their story so far. The PCs must agree on one answer to give. On a failure, each PC must mark a Stress as the GM reminds them of the answer.",
+            "ru": "План Знания задаёт отряду вопрос о подробности их истории на данный момент. Персонажи должны договориться об одном ответе. При неудаче каждый персонаж должен отметить Стресс, пока Мастер напоминает им правильный ответ."
+          },
+          "prompt": {
+            "en": "What question can help guide the story forward? What do the PCs fondly remember?",
+            "ru": "Какой вопрос поможет продвинуть историю вперёд? Что персонажи вспоминают с теплотой?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Intergalactic Planetary",
+            "ru": "Межгалактический планетарный"
+          },
+          "description": {
+            "en": "Introduce a translocator that is offering a discount on their services of transporting between planes and realms. You can spend a Fear to add a complication when they open a portal.",
+            "ru": "Представьте транслокатора, предлагающего скидку на услуги по перевозке между планами и мирами. Вы можете потратить Страх, чтобы добавить осложнение, когда он открывает портал."
+          },
+          "prompt": {
+            "en": "What’s the translocator’s usual price? Where do they refuse to go?",
+            "ru": "Какова обычная цена транслокатора? Куда он отказывается ехать?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "archives",
+      "tier": 3,
+      "type": "exploration",
+      "difficulty": 18,
+      "name": {
+        "en": "Archives",
+        "ru": "Архивы"
+      },
+      "lore": {
+        "en": "A timeless cosmic library with endless bookshelves filled with tomes containing the knowledge of the universe.",
+        "ru": "Вневременная космическая библиотека с бесконечными книжными полками, заполненными томами со знаниями вселенной."
+      },
+      "impulses": {
+        "en": [
+          "Lore dump",
+          "point to quest hooks",
+          "reveal planar mysteries"
+        ],
+        "ru": [
+          "Вываливать знания",
+          "указывать на зацепки для заданий",
+          "раскрывать межпланарные тайны"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Archivist of Knowledge",
+          "Scrolems",
+          "Rules Lawyer",
+          "Author",
+          "Plot Armor",
+          "Foreshadow",
+          "Spy"
+        ],
+        "ru": [
+          "Архивариус Знания",
+          "Свитколемы",
+          "Юрист по Правилам",
+          "Автор",
+          "Сюжетная Броня",
+          "Предвестник",
+          "Шпион"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Knowledge Is Power",
+            "ru": "Знание — сила"
+          },
+          "description": {
+            "en": "Some of the universe’s greatest mysteries can be researched here with a Knowledge or Instinct Roll to explore the endless tomes.\n- **Critical Success:** Gain valuable information and a related useful item.\n- **Success with Hope:** Gain valuable information.\n- **Success with Fear:** Uncover vague or incomplete information.\n- **Any Failure:** Mark a Stress to find a lead after an exhaustive search.",
+            "ru": "Некоторые величайшие тайны вселенной можно изучить здесь с помощью Броска Знания или Инстинкта, исследуя бесконечные тома.\n- **Критический успех:** Получите ценную информацию и связанный с ней полезный предмет.\n- **Успех с Надеждой:** Получите ценную информацию.\n- **Успех со Страхом:** Раскройте расплывчатую или неполную информацию.\n- **Любая неудача:** Отметьте Стресс, чтобы найти зацепку после изнурительных поисков."
+          },
+          "prompt": {
+            "en": "Who wrote these tomes? What loose thread can be answered here?",
+            "ru": "Кто написал эти тома? На какую незавершённую нить здесь можно найти ответ?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Loser Ledger",
+            "ru": "Книга неудачников"
+          },
+          "description": {
+            "en": "Somewhere in the Vault hides a tome that is a compilation of untold stories, embarrassments, and secrets of anyone who has ever lost in the Planar Parlor Games. Once found, this massive book can be researched to find out secrets about a specific person who lost in the Parlor Games.",
+            "ru": "Где-то в Хранилище скрыт том, в котором собраны нерассказанные истории, позорные случаи и тайны всех, кто когда-либо проигрывал в Межпланарных Салонных Играх. Если его найти, в этой огромной книге можно изучить секреты конкретного человека, проигравшего в Салонных Играх."
+          },
+          "prompt": {
+            "en": "Can this book be checked out? Who is the sore loser that hid the tome?",
+            "ru": "Можно ли взять эту книгу на руки? Кто тот обиженный неудачник, что спрятал том?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Shrodengir’s Book",
+            "ru": "Книга Шродингира"
+          },
+          "description": {
+            "en": "Spend a Fear to have a piece of information being researched come to life out of the book. Summon an adversary that must be defeated in order to learn the lore.",
+            "ru": "Потратьте Страх, чтобы изучаемый фрагмент информации ожил и выбрался из книги. Призовите противника, которого необходимо победить, чтобы узнать сведения."
+          },
+          "prompt": {
+            "en": "How does this piece of information manifest? Is it hostile or social?",
+            "ru": "Как проявляется этот фрагмент информации? Он враждебен или настроен на общение?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Cosmic Cover-Up",
+            "ru": "Космическое сокрытие"
+          },
+          "description": {
+            "en": "When a PC attempts to research a critical piece of information, you can spend a Fear to have it be erased from the Archives’ all-encompassing grasp. A successful Knowledge or Presence Roll can reveal that only a God or deific power is capable of doing this to information within the Archives.",
+            "ru": "Когда персонаж пытается изучить критически важный фрагмент информации, вы можете потратить Страх, чтобы тот был стёрт из всеобъемлющей хватки Архивов. Успешный Бросок Знания или Влияния может выявить, что сделать такое с информацией внутри Архивов способны только Бог или божественная сила."
+          },
+          "prompt": {
+            "en": "What planar entity do the PCs think is involved? What plane will the PCs want to explore next?",
+            "ru": "Какую межпланарную сущность персонажи считают причастной? Какой план они захотят исследовать следующим?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "planar-parlor-games",
+      "tier": 3,
+      "type": "event",
+      "difficulty": 17,
+      "name": {
+        "en": "Planar Parlor Games",
+        "ru": "Межпланарные Салонные Игры"
+      },
+      "lore": {
+        "en": "A rousing night of games among interplanar teams hosted by the Rules Lawyer.",
+        "ru": "Зажигательная ночь игр между межпланарными командами, которую проводит Юрист по Правилам."
+      },
+      "impulses": {
+        "en": [
+          "Bring PCs together",
+          "hide the spy and gain PCs’ trust",
+          "host a party"
+        ],
+        "ru": [
+          "Сводить персонажей вместе",
+          "прятать шпиона и завоёвывать доверие персонажей",
+          "устраивать вечеринку"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Archivist of Knowledge",
+          "Rules Lawyer",
+          "Author",
+          "Plot Armor",
+          "Spy"
+        ],
+        "ru": [
+          "Архивариус Знания",
+          "Юрист по Правилам",
+          "Автор",
+          "Сюжетная Броня",
+          "Шпион"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ante Up",
+            "ru": "Ставка"
+          },
+          "description": {
+            "en": "The entry fee is for each participant to write down a truthful and secret piece of information about themselves to give to the Rules Lawyer. The losers of the Games have this information added to The Loser Ledger tome within the Archives.",
+            "ru": "Входная плата — каждый участник записывает правдивое секретное сведение о себе и отдаёт его Юристу по Правилам. Сведения проигравших в Играх добавляются в том «Книга неудачников» в Архивах."
+          },
+          "prompt": {
+            "en": "What secrets and truths are being written down? How protected are the secrets during the games?",
+            "ru": "Какие секреты и истины записываются? Насколько защищены секреты во время игр?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Games",
+            "ru": "Игры"
+          },
+          "description": {
+            "en": "This contest is a series of challenges that start with a game of Knowledge (like a trivia question, puzzle, etc.), then continue with a series of games using Traits that haven’t been used. Each team chooses a representative for each of these games to compete. A PC cannot participate in back-to-back games.",
+            "ru": "Это состязание — серия испытаний, которая начинается с игры на Знание (вроде вопроса викторины, головоломки и т. п.), а затем продолжается играми на Характеристики, которые ещё не использовались. Каждая команда выбирает представителя для каждой из этих игр. Персонаж не может участвовать в двух играх подряд."
+          },
+          "prompt": {
+            "en": "What are some of the realm’s favorite games? Can these be group games like tug of war?",
+            "ru": "Какие игры любимы в этом мире? Могут ли это быть групповые игры вроде перетягивания каната?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Contest",
+            "ru": "Состязание"
+          },
+          "description": {
+            "en": "The Contest utilizes a Progress Countdown (12) against Consequence (8) to determine the winners. When PCs make action rolls to compete, use their roll to advance the countdown as follows:\n- **Critical Success:** Progress ticks down 3. PCs choose the next Trait and game.\n- **Success with Hope:** Progress ticks down 2. PCs choose the next Trait and game.\n- **Success with Fear:** Progress ticks down 1, Consequence ticks down 1. PCs choose the next Trait and game.\n- **Failure with Hope:** Consequence ticks down 2. A rival team chooses the next Trait and game.\n- **Failure with Fear:** Consequence ticks down 3. A rival team chooses the next Trait and game.\n\nWhen the Progress Countdown triggers, the PCs have won the Games! Each PC gains a permanent Experience with a +3 modifier. When the Consequence Countdown triggers, the PCs have lost and their secret will have been added to The Loser Ledger.",
+            "ru": "В Состязании используются Отсчёт Прогресса (12) против Отсчёта Последствий (8), определяющие победителей. Когда персонажи совершают броски действия в состязании, используйте их результат для продвижения отсчёта следующим образом:\n- **Критический успех:** Прогресс уменьшается на 3. Персонажи выбирают следующую Характеристику и игру.\n- **Успех с Надеждой:** Прогресс уменьшается на 2. Персонажи выбирают следующую Характеристику и игру.\n- **Успех со Страхом:** Прогресс уменьшается на 1, Последствия уменьшаются на 1. Персонажи выбирают следующую Характеристику и игру.\n- **Неудача с Надеждой:** Последствия уменьшаются на 2. Команда соперников выбирает следующую Характеристику и игру.\n- **Неудача со Страхом:** Последствия уменьшаются на 3. Команда соперников выбирает следующую Характеристику и игру.\n\nКогда срабатывает Отсчёт Прогресса, персонажи выиграли Игры! Каждый персонаж получает постоянный Опыт с модификатором +3. Когда срабатывает Отсчёт Последствий, персонажи проиграли, и их секрет будет добавлен в «Книгу неудачников»."
+          },
+          "prompt": {
+            "en": "What secret by a rival demands follow-up? What information did a PC give up that can be used against them? What Experience does a PC gain? Is it the same Experience for every PC?",
+            "ru": "Какой секрет, выданный соперником, требует продолжения? Какие сведения, отданные персонажем, можно обратить против него? Какой Опыт получает персонаж? Одинаков ли этот Опыт для всех персонажей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Fault!",
+            "ru": "Нарушение!"
+          },
+          "description": {
+            "en": "Spend a Fear to tick down the Consequence Countdown by 1 as a rival team finds a loophole or a technicality that the Rules Lawyer is forced to honor.",
+            "ru": "Потратьте Страх, чтобы уменьшить Отсчёт Последствий на 1: команда соперников находит лазейку или формальность, которую Юрист по Правилам вынужден признать."
+          },
+          "prompt": {
+            "en": "What did the PC do that wasn’t allowed or unfair?",
+            "ru": "Что сделал персонаж такого, что было запрещено или нечестно?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Weakest Link",
+            "ru": "Слабое звено"
+          },
+          "description": {
+            "en": "Whenever a PC rolls a failure with Fear, each PC becomes Nervous. While Nervous, they suffer Disadvantage on action rolls and must mark a Stress whenever any PC takes an action until the Progress Countdown ticks down.",
+            "ru": "Всякий раз, когда персонаж совершает бросок с неудачей со Страхом, каждый персонаж становится Встревожен(а). Пока персонаж Встревожен(а), он совершает броски действия с Помехой и должен отмечать Стресс всякий раз, когда любой персонаж совершает действие, пока не уменьшится Отсчёт Прогресса."
+          },
+          "prompt": {
+            "en": "How do the PCs celebrate breaking out of the slump?",
+            "ru": "Как персонажи празднуют выход из затяжного провала?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "plane-of-justice",
+      "tier": 3,
+      "type": "social",
+      "difficulty": 17,
+      "name": {
+        "en": "Plane of Justice",
+        "ru": "План Правосудия"
+      },
+      "lore": {
+        "en": "A realm built upon the cosmic scales of justice. On one scale sits a grand courthouse that acts as the gathering hub for travelers and judiciary events and the planar prison sits on the other.",
+        "ru": "Мир, построенный на космических весах правосудия. На одной чаше стоит величественное здание суда — центр притяжения путешественников и судебных событий, а на другой — межпланарная тюрьма."
+      },
+      "impulses": {
+        "en": [
+          "Hold court",
+          "imprison lawbreakers",
+          "reveal information",
+          "test moral gray areas"
+        ],
+        "ru": [
+          "Вершить суд",
+          "сажать нарушителей закона в тюрьму",
+          "раскрывать информацию",
+          "проверять моральные серые зоны"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Tribunal",
+          "Trial Combatants (High Seraph, Hallowed Archer, Hallowed Choir, Hallowed Soldier)",
+          "CIA Agent",
+          "Rules Lawyer",
+          "Prisoner",
+          "Warden"
+        ],
+        "ru": [
+          "Трибунал",
+          "Бойцы Суда (Высший Серафим, Святой Лучник, Освящённый Хор, Святой Солдат)",
+          "Агент КМУ",
+          "Юрист по Правилам",
+          "Заключённый",
+          "Надзиратель"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Balanced Scales",
+            "ru": "Уравновешенные весы"
+          },
+          "description": {
+            "en": "Whenever the GM gains a Fear, the party can decide on one PC to gain a Hope.",
+            "ru": "Всякий раз, когда Мастер получает Страх, отряд может выбрать одного персонажа, который получит Надежду."
+          },
+          "prompt": {
+            "en": "What does this look like in the realm? What other things might demand balance?",
+            "ru": "Как это выглядит в этом мире? Что ещё может требовать равновесия?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Justice Is Blind",
+            "ru": "Правосудие слепо"
+          },
+          "description": {
+            "en": "A PC can make an Instinct, Presence or Knowledge Roll to discover information related to the realm, learn about inmates or investigate the specifics of a case. A PC with an appropriate background or Experience can make their rolls with Advantage and ask a follow-up question about the scene and get a truthful (if not always complete) answer.\n- **On a failure,** a PC can mark a Stress to learn a piece of information.\n- **On a critical success,** give the PC a Trial token they can use as evidence during a Trial.",
+            "ru": "Персонаж может совершить Бросок Инстинкта, Влияния или Знания, чтобы узнать информацию об этом мире, разузнать о заключённых или изучить подробности дела. Персонаж с подходящей предысторией или Опытом может совершать эти броски с Преимуществом и задать уточняющий вопрос о сцене, получив правдивый (хотя и не всегда полный) ответ.\n- **При неудаче** персонаж может отметить Стресс, чтобы узнать один фрагмент информации.\n- **При критическом успехе** дайте персонажу жетон Суда, который он сможет использовать как улику во время Суда."
+          },
+          "prompt": {
+            "en": "How does someone get sent to this realm for judgment? Will the PCs still earn Trial tokens if they take their research to the Archives?",
+            "ru": "Как человека отправляют в этот мир на суд? Будут ли персонажи по-прежнему получать жетоны Суда, если перенесут свои изыскания в Архивы?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Warden’s Inspection",
+            "ru": "Инспекция Надзирателя"
+          },
+          "description": {
+            "en": "Spend a Fear to have the Warden enter the court area to assess why the PCs are there and evaluate their business.",
+            "ru": "Потратьте Страх, чтобы Надзиратель вошёл в зону суда, чтобы выяснить, зачем здесь персонажи, и оценить их дела."
+          },
+          "prompt": {
+            "en": "What is the Warden’s reaction to outsiders walking through the court?",
+            "ru": "Как Надзиратель реагирует на чужаков, разгуливающих по суду?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Undercover Agent",
+            "ru": "Агент под прикрытием"
+          },
+          "description": {
+            "en": "An undercover CIA agent posing as a lawyer approaches the PCs looking for help on a case. The evidence they need is inside a ledger in the Warden’s private quarters within the Prison.",
+            "ru": "К персонажам подходит агент КМУ под прикрытием, выдающий себя за юриста, и просит помощи с делом. Нужные ему улики находятся в журнале в личных покоях Надзирателя внутри Тюрьмы."
+          },
+          "prompt": {
+            "en": "How much power does the Cosmic Interplanar Authority have?",
+            "ru": "Насколько велика власть Космического Межпланарного Управления?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Who Are You?",
+            "ru": "Кто вы такие?"
+          },
+          "description": {
+            "en": "When the PCs present the Tribunal with a defendant and evidence of a crime, transition to the Trial of Justice environment.",
+            "ru": "Когда персонажи представляют Трибуналу обвиняемого и улики преступления, перейдите к окружению «Суд Правосудия»."
+          },
+          "prompt": {
+            "en": "Who is being accused and for what crime? Do the PCs need a lawyer to help?",
+            "ru": "Кого обвиняют и в каком преступлении? Нужен ли персонажам юрист?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "trial-of-justice",
+      "tier": 3,
+      "type": "event",
+      "difficulty": 18,
+      "name": {
+        "en": "Trial of Justice",
+        "ru": "Суд Правосудия"
+      },
+      "lore": {
+        "en": "Legal proceedings to determine the judgment of a creature brought in front of the Tribunal.",
+        "ru": "Судебное разбирательство, определяющее приговор существу, представшему перед Трибуналом."
+      },
+      "impulses": {
+        "en": [
+          "Control the court",
+          "enforce cosmic justice",
+          "surprise PCs with twists",
+          "test morality"
+        ],
+        "ru": [
+          "Управлять залом суда",
+          "вершить космическое правосудие",
+          "удивлять персонажей поворотами",
+          "испытывать мораль"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Tribunal",
+          "Warden",
+          "Prisoner"
+        ],
+        "ru": [
+          "Трибунал",
+          "Надзиратель",
+          "Заключённый"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Do Not Even Try",
+            "ru": "Даже не пытайтесь"
+          },
+          "description": {
+            "en": "While court is in session, the Tribunal wraps the Trial in a pocket dimension where PCs are unable to use their features, abilities, or domain cards until the Trial is over.",
+            "ru": "Пока идёт заседание, Трибунал оборачивает Суд карманным измерением, где персонажи не могут использовать свои особенности, способности или карты Доменов, пока Суд не закончится."
+          },
+          "prompt": {
+            "en": "Who is on Trial? Who’s defending the accused?",
+            "ru": "Кто находится под судом? Кто защищает обвиняемого?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Evidence",
+            "ru": "Улики"
+          },
+          "description": {
+            "en": "Information gathering is vital to swaying the court. Supplying these details or evidence during the Trial gives Advantage on the roll to influence the Trial. If a PC makes an unsupported or speculative claim, their roll is made with Disadvantage. On a failure, the GM gains a Fear.",
+            "ru": "Сбор информации жизненно важен, чтобы повлиять на суд. Предоставление таких сведений или улик во время Суда даёт Преимущество на бросок, влияющий на Суд. Если персонаж выдвигает голословное или предположительное утверждение, его бросок совершается с Помехой. При неудаче Мастер получает Страх."
+          },
+          "prompt": {
+            "en": "Can the PCs request a recess or continuance to evaluate newly presented evidence? Can one PC filibuster while the others track down a smoking gun?",
+            "ru": "Могут ли персонажи потребовать перерыв или отложить заседание, чтобы изучить вновь представленные улики? Может ли один персонаж затягивать прения, пока остальные ищут неопровержимую улику?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Presenting the Evidence",
+            "ru": "Представление улик"
+          },
+          "description": {
+            "en": "The Trial utilizes a Progress Countdown (8) against a Consequence (8) to determine the verdict of the Trial. When PCs make action rolls to influence the Trial, use their roll to advance the countdown as follows:\n- **Critical Success:** Progress ticks down 3.\n- **Success with Hope:** Progress ticks down 2.\n- **Success with Fear:** Progress ticks down 1, Consequence ticks down 1.\n- **Failure with Hope:** Consequence ticks down 2.\n- **Failure with Fear:** Consequence ticks down 3.\n\nIf the Progress Countdown triggers, the PCs win the case. The Tribunal declares the prisoner innocent and they are free to return to their realm. If the Consequence Countdown triggers, the PCs lose the case and the Tribunal’s verdict is final. The prisoner will not be released, and there will be no chance to appeal for a decade.",
+            "ru": "В Суде используются Отсчёт Прогресса (8) против Отсчёта Последствий (8), определяющие приговор. Когда персонажи совершают броски действия, чтобы повлиять на Суд, используйте их результат для продвижения отсчёта следующим образом:\n- **Критический успех:** Прогресс уменьшается на 3.\n- **Успех с Надеждой:** Прогресс уменьшается на 2.\n- **Успех со Страхом:** Прогресс уменьшается на 1, Последствия уменьшаются на 1.\n- **Неудача с Надеждой:** Последствия уменьшаются на 2.\n- **Неудача со Страхом:** Последствия уменьшаются на 3.\n\nЕсли срабатывает Отсчёт Прогресса, персонажи выигрывают дело. Трибунал объявляет заключённого невиновным, и он может вернуться в свой мир. Если срабатывает Отсчёт Последствий, персонажи проигрывают дело, и вердикт Трибунала окончателен. Заключённый не будет освобождён, и в течение десяти лет не будет возможности подать апелляцию."
+          },
+          "prompt": {
+            "en": "Is it just the Tribunal judging? Who is representing the prosecution?",
+            "ru": "Судит ли только Трибунал? Кто представляет обвинение?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Smoking Gun",
+            "ru": "Неопровержимая улика"
+          },
+          "description": {
+            "en": "Remove any Trial tokens a PC gained from rolling a Critical Success while finding evidence in the Plane of Justice. The Trial’s Progress Countdown ticks down by that amount. This evidence can still be used during the Trial to influence the verdict.",
+            "ru": "Уберите все жетоны Суда, которые персонаж получил за критический успех при поиске улик в Плане Правосудия. Отсчёт Прогресса Суда уменьшается на это количество. Эти улики по-прежнему можно использовать во время Суда, чтобы повлиять на приговор."
+          },
+          "prompt": {
+            "en": "What evidence or game plan is brought to the Trial? What’s the most damning piece of evidence found? Is it in the PCs’ favor?",
+            "ru": "Какие улики или план действий приносят на Суд? Какая найденная улика самая изобличающая? Играет ли она на руку персонажам?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Surprise Witness",
+            "ru": "Неожиданный свидетель"
+          },
+          "description": {
+            "en": "Spend a Fear to call a witness to the stand that will hurt the PCs’ case unless they handle it properly.",
+            "ru": "Потратьте Страх, чтобы вызвать на свидетельскую трибуну свидетеля, который навредит делу персонажей, если они не справятся с ним должным образом."
+          },
+          "prompt": {
+            "en": "Who is this witness? What reason do they have to go against the PCs? Are the witness and prosecution in cahoots?",
+            "ru": "Кто этот свидетель? Почему он выступает против персонажей? Не в сговоре ли свидетель с обвинением?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Objection!",
+            "ru": "Протест!"
+          },
+          "description": {
+            "en": "Whenever the Progress Countdown ticks down, you can spend a Fear to have the prosecution loudly object. A PC chosen by the party must succeed on a Knowledge or Presence Reaction Roll or lose the advancement that was going to be made on the Progress Countdown.",
+            "ru": "Всякий раз, когда Отсчёт Прогресса уменьшается, вы можете потратить Страх, чтобы обвинение громко заявило протест. Персонаж, выбранный отрядом, должен преуспеть в Броске Реакции Знания или Влияния, иначе потеряет продвижение, которое должно было произойти в Отсчёте Прогресса."
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "planar-prison",
+      "tier": 3,
+      "type": "traversal",
+      "difficulty": 18,
+      "name": {
+        "en": "Planar Prison",
+        "ru": "Межпланарная Тюрьма"
+      },
+      "lore": {
+        "en": "A cosmic prison holding those who have been found guilty of crimes against the universe for eternity.",
+        "ru": "Космическая тюрьма, в которой навеки заключены те, кого признали виновными в преступлениях против вселенной."
+      },
+      "impulses": {
+        "en": [
+          "Enforce cosmic order",
+          "test morals",
+          "unveil secrets"
+        ],
+        "ru": [
+          "Поддерживать космический порядок",
+          "испытывать мораль",
+          "раскрывать тайны"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Warden",
+          "Sentinel",
+          "Tormentor",
+          "Escaped Prisoners Horde",
+          "Prison Shot Caller"
+        ],
+        "ru": [
+          "Надзиратель",
+          "Часовой",
+          "Мучитель",
+          "Орда Беглых Заключённых",
+          "Тюремный Главарь"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Bar Hopping",
+            "ru": "Тур по решёткам"
+          },
+          "description": {
+            "en": "Traveling through the Prison requires completing a Progress Countdown (8). When the PCs make an action roll to navigate the prison, find a specific prisoner or locate the Warden’s chambers, it ticks down according to the following criteria:\n- **Critical Success:** Tick down 3.\n- **Success with Hope:** Tick down 2.\n- **Success with Fear:** Tick down 1.\n- **Failure with Hope:** No advancement.\n- **Failure with Fear:** Tick up 1 and all PCs must mark a Stress.\n\nWhen the countdown triggers, the party has made it to their goal or found a way out of the Prison.",
+            "ru": "Для путешествия по Тюрьме необходимо завершить Отсчёт Прогресса (8). Когда персонажи совершают бросок действия, чтобы пройти по тюрьме, найти конкретного заключённого или отыскать покои Надзирателя, он уменьшается по следующим правилам:\n- **Критический успех:** Уменьшите на 3.\n- **Успех с Надеждой:** Уменьшите на 2.\n- **Успех со Страхом:** Уменьшите на 1.\n- **Неудача с Надеждой:** Нет продвижения.\n- **Неудача со Страхом:** Увеличьте на 1, и все персонажи должны отметить Стресс.\n\nКогда отсчёт срабатывает, отряд добрался до своей цели или нашёл выход из Тюрьмы."
+          },
+          "prompt": {
+            "en": "How does someone get sent to this realm for judgment? What godly ploys are so secret they frame innocents to be imprisoned forever?",
+            "ru": "Как человека отправляют в этот мир на суд? Какие божественные козни настолько секретны, что ради них невиновных подставляют и заточают навечно?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Cell Signal",
+            "ru": "Связь в камере"
+          },
+          "description": {
+            "en": "The prison cells are near inescapable but time ages all things. PCs are unable to use their domain cards and no magical effects can originate or exist within the confines of a Prison cell.",
+            "ru": "Тюремные камеры почти неприступны, но время старит всё. Персонажи не могут использовать свои карты Доменов, и никакие магические эффекты не могут возникать или существовать в пределах тюремной камеры."
+          },
+          "prompt": {
+            "en": "What happens to a magical consumable or item? Is its magic temporarily removed or permanently? How does the loss of identity affect the PC?",
+            "ru": "Что происходит с магическим расходником или предметом? Его магия исчезает временно или навсегда? Как потеря самоличности влияет на персонажа?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Innocent Fun",
+            "ru": "Невинное развлечение"
+          },
+          "description": {
+            "en": "Introduce a prisoner who shouts out claiming they’re innocent. Any PC within Close range that hears them must succeed on a Presence Reaction Roll or mark 1d4 Stress to avoid buying into their story.",
+            "ru": "Представьте заключённого, который выкрикивает, что он невиновен. Любой персонаж на Средней дистанции, услышавший его, должен преуспеть в Броске Реакции Влияния или отметить 1d4 Стресса, чтобы не поддаться его рассказу."
+          },
+          "prompt": {
+            "en": "What makes their story believable? Why are they imprisoned?",
+            "ru": "Что делает его историю правдоподобной? Почему он в заключении?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Visiting Times",
+            "ru": "Часы свиданий"
+          },
+          "description": {
+            "en": "When a PC rolls a failure with Fear, you can spend a Fear to summon a Tormentor near the closest prisoner. These are spirits of the criminal’s past victims sent to torture them. If possible, summon a Tormentor with a connection to a PC that reveals a prisoner here is tied directly to them.",
+            "ru": "Когда персонаж совершает бросок с неудачей со Страхом, вы можете потратить Страх, чтобы призвать Мучителя рядом с ближайшим заключённым. Это духи прошлых жертв преступника, посланные его терзать. По возможности призовите Мучителя, связанного с одним из персонажей, чтобы показать, что один из здешних заключённых напрямую связан с ним."
+          },
+          "prompt": {
+            "en": "Which PC would be surprised to learn this prisoner is alive? What secrets have these spirits seen? How vengeful are the victims?",
+            "ru": "Какой персонаж удивился бы, узнав, что этот заключённый жив? Какие секреты видели эти духи? Насколько мстительны жертвы?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Did My Time",
+            "ru": "Срок отбыт"
+          },
+          "description": {
+            "en": "Progress Countdown (3). Activate this countdown when a PC attempts to bypass a holding cell’s lock. When it triggers, the cell door is unlocked and immediately begins a Consequence Countdown (3). When it triggers, transition to the Prison Break environment.",
+            "ru": "Отсчёт Прогресса (3). Активируйте этот отсчёт, когда персонаж пытается обойти замок камеры предварительного заключения. Когда он срабатывает, дверь камеры отпирается и немедленно запускается Отсчёт Последствий (3). Когда он срабатывает, перейдите к окружению «Побег из тюрьмы»."
+          },
+          "prompt": {
+            "en": "What makeshift tool or method is being used to get past the lock? How do the other prisoners react when the door opens?",
+            "ru": "Какой самодельный инструмент или способ используется, чтобы обойти замок? Как реагируют остальные заключённые, когда дверь открывается?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "prison-break",
+      "tier": 3,
+      "type": "event",
+      "difficulty": 19,
+      "name": {
+        "en": "Prison Break",
+        "ru": "Побег из тюрьмы"
+      },
+      "lore": {
+        "en": "All-out chaos erupts as escaped inmates turn the prison into a warzone.",
+        "ru": "Вспыхивает полный хаос: сбежавшие заключённые превращают тюрьму в поле боя."
+      },
+      "impulses": {
+        "en": [
+          "Challenge morals",
+          "enforce order",
+          "let no one escape",
+          "sow chaos",
+          "trap inmates"
+        ],
+        "ru": [
+          "Бросать вызов морали",
+          "наводить порядок",
+          "никого не выпускать",
+          "сеять хаос",
+          "ловить заключённых"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Inmates (Prisoner, Escaped Prisoner, Escaped Gang, Shot Caller)",
+          "Guards (Sentinel, Warden)"
+        ],
+        "ru": [
+          "Заключённые (Заключённый, Беглый Заключённый, Банда Беглецов, Главарь)",
+          "Стража (Часовой, Надзиратель)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Alarming Malfunction",
+            "ru": "Тревожный сбой"
+          },
+          "description": {
+            "en": "Prison alarms are going off and instead of a lockdown, cell doors are seemingly opening on their own.",
+            "ru": "Тюремные сигналы тревоги воют, но вместо блокировки двери камер, похоже, открываются сами по себе."
+          },
+          "prompt": {
+            "en": "What is the goal to achieve during this chaos? Are PCs separated or within the same general area?",
+            "ru": "Какую цель нужно достичь посреди этого хаоса? Персонажи разделены или находятся примерно в одной области?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Cell Signal",
+            "ru": "Связь в камере"
+          },
+          "description": {
+            "en": "The prison cells are built by the gods. No magical effect can originate or exist within the boundaries of a cell. During a Prison Break, when a cell door closes and traps a creature within a cell, they become Restrained and Vulnerable until they break out with a successful justified Action Roll.",
+            "ru": "Тюремные камеры построены богами. Никакой магический эффект не может возникать или существовать в пределах камеры. Во время Побега из тюрьмы, когда дверь камеры захлопывается и запирает существо внутри, оно становится Обездвижено и Уязвимо, пока не вырвется с помощью успешного обоснованного броска действия."
+          },
+          "prompt": {
+            "en": "How quickly does a spellcaster regain the use of magic after breaking out? Are there residual effects when using magic?",
+            "ru": "Как быстро заклинатель снова получает возможность использовать магию после освобождения? Остаются ли какие-то последствия при использовании магии?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Pressure Cooker",
+            "ru": "Скороварка"
+          },
+          "description": {
+            "en": "A PC moving through tight hallways filled with chaos requires a successful Agility Roll to move at all, and can only go up to Close range on a success. If an adversary is within Melee range of them, they must mark a Stress to make an Agility Roll to move.",
+            "ru": "Чтобы персонаж мог вообще двигаться по тесным коридорам, полным хаоса, ему необходим успешный Бросок Проворности, и при успехе он может переместиться лишь до Средней дистанции. Если противник находится рядом с ним Вплотную, персонаж должен отметить Стресс, чтобы совершить Бросок Проворности для перемещения."
+          },
+          "prompt": {
+            "en": "What fights block your path? Who gets caught in the crossfire?",
+            "ru": "Какие драки преграждают вам путь? Кто попадает под перекрёстный огонь?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Don’t Drop the Hope",
+            "ru": "Не потеряй Надежду"
+          },
+          "description": {
+            "en": "Have an inmate seize a guard or another prisoner with bad intentions. A PC can save this person by succeeding on a justified Action Roll. On a failure, or if this complication is ignored when the PCs next act, the GM gains a Fear, and each PC must mark a Stress as they are unable to save the victim.",
+            "ru": "Пусть заключённый схватит стражника или другого заключённого со злыми намерениями. Персонаж может спасти этого человека, преуспев в обоснованном броске действия. При неудаче или если это осложнение игнорируется, когда персонажи в следующий раз действуют, Мастер получает Страх, а каждый персонаж должен отметить Стресс, поскольку не смог спасти жертву."
+          },
+          "prompt": {
+            "en": "Have you checked your table’s Lines and Veils? What do bad intentions translate to for your players?",
+            "ru": "Проверили ли вы «Линии и Вуали» вашего стола? Что означают злые намерения для ваших игроков?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Halls and Stairwells",
+            "ru": "Коридоры и лестницы"
+          },
+          "description": {
+            "en": "Spend a Fear to force the PCs to go through a close-quarters corridor that has an Escaped Gang blocking the way.",
+            "ru": "Потратьте Страх, чтобы заставить персонажей пройти через тесный коридор, путь по которому преграждает Банда Беглецов."
+          },
+          "prompt": {
+            "en": "What makeshift barricade have they built? What is the alternate and more dangerous route?",
+            "ru": "Какую самодельную баррикаду они построили? Каков обходной и более опасный путь?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Heavy Lockdown",
+            "ru": "Усиленная блокировка"
+          },
+          "description": {
+            "en": "Spend a Fear to have a portcullis slam down blocking the only way forward with a Sentinel to guard this path. The portcullis can be opened with a successful Strength or Knowledge Roll.",
+            "ru": "Потратьте Страх, чтобы опустилась решётка, преграждающая единственный путь вперёд, а этот путь охранял Часовой. Решётку можно открыть успешным Броском Силы или Знания."
+          },
+          "prompt": {
+            "en": "How do other prisoners react to this guard? Can they be used as a distraction?",
+            "ru": "Как другие заключённые реагируют на этого стража? Можно ли использовать их как отвлекающий манёвр?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Escape Route",
+            "ru": "Путь к бегству"
+          },
+          "description": {
+            "en": "Countdown (6). Activate the countdown at the start of the Prison Break. It ticks down whenever the GM gains a Fear. When it triggers, the PCs find themselves with the ability to leave the prison with escape in sight, but there is a Prison Shot Caller with 3d4 Escaped Prisoners in a standoff against 2 Sentinels and a horde of Prison Guards (use Escaped Gang).",
+            "ru": "Отсчёт (6). Активируйте отсчёт в начале Побега из тюрьмы. Он уменьшается всякий раз, когда Мастер получает Страх. Когда он срабатывает, у персонажей появляется возможность покинуть тюрьму — спасение уже виднеется, — но Тюремный Главарь с 3d4 Беглых Заключённых находится в противостоянии с 2 Часовыми и ордой Тюремных Стражников (используйте Банду Беглецов)."
+          },
+          "prompt": {
+            "en": "What is the PCs’ escape plan? Which group definitely doesn’t want to see the PCs escape?",
+            "ru": "Каков план побега персонажей? Какая группа определённо не хочет, чтобы персонажи сбежали?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "halls-of-hope",
+      "tier": 4,
+      "type": "social",
+      "difficulty": 20,
+      "name": {
+        "en": "Halls of Hope",
+        "ru": "Чертоги Надежды"
+      },
+      "lore": {
+        "en": "The Pope of Hope’s kingdom, overseen by a radiant watchtower that judges hopeborne by how dedicated they are. Tenets: Show courage and honor, speak truth, remove weakness and cowardice from the world.",
+        "ru": "Королевство Папы Надежды, над которым возвышается сияющая сторожевая башня, оценивающая рождённых Надеждой по степени их преданности. Заветы: проявлять мужество и честь, говорить правду, избавлять мир от слабости и трусости."
+      },
+      "impulses": {
+        "en": [
+          "Challenge morals",
+          "overwhelm with standards",
+          "punish going against the tenets"
+        ],
+        "ru": [
+          "Бросать вызов морали",
+          "подавлять стандартами",
+          "наказывать за нарушение заветов"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Pope of Hope",
+          "Paladin",
+          "Crusader",
+          "Zealot",
+          "Hopeless Beggar",
+          "Boastful Hero",
+          "High Seraph",
+          "Hallowed Archer",
+          "Hallowed Soldier"
+        ],
+        "ru": [
+          "Папа Надежды",
+          "Паладин",
+          "Крестоносец",
+          "Фанатик",
+          "Безнадёжный Попрошайка",
+          "Хвастливый Герой",
+          "Высший Серафим",
+          "Святой Лучник",
+          "Святой Солдат"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Fake It Til…",
+            "ru": "Притворяйся, пока…"
+          },
+          "description": {
+            "en": "The Halls are built on absolute loyalty and obedience to the God of Hope and the values the Halls are built on. Start an Alignment Countdown (6) that ticks down whenever a PC does something that does not fit with the Halls’ values or with the Pope’s plans. When it triggers, the party is immediately transported to the Test of Tenets to answer for their disturbance of the realm.",
+            "ru": "Чертоги построены на абсолютной преданности и повиновении Богу Надежды и ценностям, на которых они стоят. Запустите Отсчёт Согласованности (6), который уменьшается всякий раз, когда персонаж делает что-то, не соответствующее ценностям Чертогов или планам Папы. Когда он срабатывает, отряд немедленно переносится на Испытание Заветов, чтобы ответить за нарушение покоя этого мира."
+          },
+          "prompt": {
+            "en": "Can this directly summon the party to the God and skip the Test?",
+            "ru": "Может ли это напрямую призвать отряд к Богу в обход Испытания?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hallowed Promises",
+            "ru": "Священные обещания"
+          },
+          "description": {
+            "en": "PCs have Disadvantage on any action rolls that go against the Halls’ way of life or don’t support the Pope’s cause unless they spend a Hope when they make the roll.",
+            "ru": "Персонажи совершают с Помехой любые броски действия, идущие вразрез с укладом Чертогов или не поддерживающие дело Папы, если только не тратят Надежду при совершении броска."
+          },
+          "prompt": {
+            "en": "How do the Halls push back against actions that are misaligned with its tenets?",
+            "ru": "Как Чертоги отвечают на действия, не соответствующие их заветам?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hope Together",
+            "ru": "Надежда вместе"
+          },
+          "description": {
+            "en": "While within the Halls, PCs gain an additional Hope Slot and are able to give one of their Hope to another PC during their spotlight. Additionally, during their spotlight, a PC can spend a Hope to clear a Stress or spend 2 Hope to end a condition.",
+            "ru": "Пока персонажи находятся в Чертогах, они получают дополнительную Ячейку Надежды и могут отдать одну свою Надежду другому персонажу во время своей Активации. Кроме того, во время своей Активации персонаж может потратить Надежду, чтобы снять Стресс, или потратить 2 Надежды, чтобы прекратить состояние."
+          },
+          "prompt": {
+            "en": "What about the Halls of Hope emboldens the bonds between the PCs?",
+            "ru": "Что в Чертогах Надежды укрепляет узы между персонажами?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hope Overcomes",
+            "ru": "Надежда побеждает"
+          },
+          "description": {
+            "en": "When a PC rolls an action, reaction, or damage roll, any PC (including themself) can spend any amount of Hope to add +2 per Hope to the roll’s result after the roll is made.",
+            "ru": "Когда персонаж совершает бросок действия, реакции или урона, любой персонаж (включая его самого) может потратить любое количество Надежды, чтобы добавить +2 за каждую Надежду к результату броска после того, как бросок совершён."
+          },
+          "prompt": {
+            "en": "What does changing a failure into a success look like?",
+            "ru": "Как выглядит превращение неудачи в успех?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Overwhelming Hope",
+            "ru": "Всепоглощающая Надежда"
+          },
+          "description": {
+            "en": "A PC can spend 6 Hope to manifest a divine miracle that dramatically alters the current scene. Work with the player to determine how this miracle happens. The Pope of Hope is immune to any effects of this feature.",
+            "ru": "Персонаж может потратить 6 Надежды, чтобы явить божественное чудо, кардинально меняющее текущую сцену. Обсудите с игроком, как именно происходит это чудо. Папа Надежды невосприимчив к любым эффектам этой особенности."
+          },
+          "prompt": {
+            "en": "Who appears to carry this out? How are they perceived within the Halls?",
+            "ru": "Кто является, чтобы совершить это? Как его воспринимают в Чертогах?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Ego",
+            "ru": "Эго"
+          },
+          "description": {
+            "en": "Spend a Fear to summon a Boastful Hero or a Hopeless Beggar into the scene who is immediately spotlighted.",
+            "ru": "Потратьте Страх, чтобы призвать в сцену Хвастливого Героя или Безнадёжного Попрошайку, который немедленно получает Активацию."
+          },
+          "prompt": {
+            "en": "What absurd heroic story do they tell? Why do they need Hope?",
+            "ru": "Какую абсурдную героическую историю они рассказывают? Зачем им нужна Надежда?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Spread Our Light",
+            "ru": "Распространи наш свет"
+          },
+          "description": {
+            "en": "Shine a divine spotlight on a PC. They must recount a moment when they acted heroically and make a justified Action Roll.\n- **On a failure,** the PC must mark a Stress and the Alignment Countdown ticks down by 1.\n- **On a success,** the Halls sculpt this heroic deed being performed by the PC in the Statue Chamber. If the PC already has a statue, the PC’s statue advances a tier.",
+            "ru": "Направьте на персонажа божественный луч. Он должен рассказать о случае, когда поступил героически, и совершить обоснованный бросок действия.\n- **При неудаче** персонаж должен отметить Стресс, а Отсчёт Согласованности уменьшается на 1.\n- **При успехе** Чертоги высекают в Зале Статуй это героическое деяние, совершённое персонажем. Если у персонажа уже есть статуя, она поднимается на один Ранг."
+          },
+          "prompt": {
+            "en": "How do the denizens react to the new statue? Can a PC gain Advantage by recounting a past critical success?",
+            "ru": "Как обитатели реагируют на новую статую? Может ли персонаж получить Преимущество, рассказав о прошлом критическом успехе?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "statue-chamber",
+      "tier": 4,
+      "type": "traversal",
+      "difficulty": 19,
+      "name": {
+        "en": "Statue Chamber",
+        "ru": "Зал Статуй"
+      },
+      "lore": {
+        "en": "A magnificent colosseum of endless statues enshrined to those who have performed heroic acts of hope that the realm has immortalized.",
+        "ru": "Великолепный колизей бесконечных статуй, воздвигнутых в честь тех, кто совершил героические деяния Надежды, увековеченные этим миром."
+      },
+      "impulses": {
+        "en": [
+          "Block passage to those unworthy",
+          "create absurd and tragic heroic stories",
+          "ensure the understanding of the realm’s values",
+          "test morals and values"
+        ],
+        "ru": [
+          "Преграждать путь недостойным",
+          "создавать абсурдные и трагические героические истории",
+          "следить за пониманием ценностей этого мира",
+          "испытывать мораль и ценности"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Pope of Hope",
+          "Paladin",
+          "Crusader",
+          "Zealot",
+          "Hopeless Beggar",
+          "Boastful Hero",
+          "High Seraph",
+          "Hallowed Archer",
+          "Hallowed Soldier"
+        ],
+        "ru": [
+          "Папа Надежды",
+          "Паладин",
+          "Крестоносец",
+          "Фанатик",
+          "Безнадёжный Попрошайка",
+          "Хвастливый Герой",
+          "Высший Серафим",
+          "Святой Лучник",
+          "Святой Солдат"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Heroes Crowd",
+            "ru": "Толпа героев"
+          },
+          "description": {
+            "en": "Finding a way through the Statue Chamber requires completing a Progress Countdown (12). When the PCs make action rolls to navigate the Chamber or find a specific statue, it ticks down according to below:\n- **Critical Success:** Tick down 3.\n- **Success with Hope:** Tick down 2.\n- **Success with Fear:** Tick down 1.\n- **Failure with Hope:** No advancement.\n- **Failure with Fear:** Tick up 1 and all PCs must mark a Stress.\n\nWhen the countdown triggers, the party has made it to their goal or found a way through the Chamber.",
+            "ru": "Чтобы найти путь через Зал Статуй, необходимо завершить Отсчёт Прогресса (12). Когда персонажи совершают броски действия, чтобы пройти по Залу или найти конкретную статую, он уменьшается следующим образом:\n- **Критический успех:** Уменьшите на 3.\n- **Успех с Надеждой:** Уменьшите на 2.\n- **Успех со Страхом:** Уменьшите на 1.\n- **Неудача с Надеждой:** Нет продвижения.\n- **Неудача со Страхом:** Увеличьте на 1, и все персонажи должны отметить Стресс.\n\nКогда отсчёт срабатывает, отряд добрался до своей цели или нашёл путь через Зал."
+          },
+          "prompt": {
+            "en": "What specific statue might the PCs be looking for? What heroic statue shows the moral ineptitude of the hopeborne?",
+            "ru": "Какую именно статую могут искать персонажи? Какая героическая статуя показывает моральную несостоятельность рождённых Надеждой?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Righteous Return",
+            "ru": "Праведное возвращение"
+          },
+          "description": {
+            "en": "Spend a Fear to bring a statue to life. Summon a Paladin anywhere in the scene.",
+            "ru": "Потратьте Страх, чтобы оживить статую. Призовите Паладина в любом месте сцены."
+          },
+          "prompt": {
+            "en": "What heroic deeds were performed by this Paladin? Are they here to help or harm the PCs and why?",
+            "ru": "Какие героические деяния совершил этот Паладин? Он здесь, чтобы помочь персонажам или навредить им, и почему?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Structural Integrity",
+            "ru": "Структурная целостность"
+          },
+          "description": {
+            "en": "The Chamber accepts the deeds of more heroes. More statues are sculpted that shift the orientation of the pathways. The Progress Countdown ticks up by 2.",
+            "ru": "Зал принимает деяния новых героев. Высекаются новые статуи, меняющие расположение проходов. Отсчёт Прогресса увеличивается на 2."
+          },
+          "prompt": {
+            "en": "Do these new statues have a common bond of heroism? What was their act?",
+            "ru": "Связывает ли эти новые статуи общее героическое начало? Каков был их подвиг?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "House Rules",
+            "ru": "Домашние правила"
+          },
+          "description": {
+            "en": "When a PC spends Hope while making an action roll, regardless of the result, the GM can take the spotlight without spending a Fear to do so.",
+            "ru": "Когда персонаж тратит Надежду при совершении броска действия, независимо от результата Мастер может получить Активацию, не тратя на это Страх."
+          },
+          "prompt": {
+            "en": "What dangers or complications can this move introduce within the Halls?",
+            "ru": "Какие опасности или осложнения этот ход может внести в Чертоги?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Burden of Glory",
+            "ru": "Бремя славы"
+          },
+          "description": {
+            "en": "When a PC rolls a failure with Fear, the heroic deeds filling the Chamber physically weigh upon them. They must succeed on a Strength or Presence Reaction Roll or physically drop to their knees, becoming temporarily Restrained by their own shortcomings until any PC spends a Hope to free them.",
+            "ru": "Когда персонаж совершает бросок с неудачей со Страхом, героические деяния, наполняющие Зал, физически давят на него. Он должен преуспеть в Броске Реакции Силы или Влияния, иначе упадёт на колени, временно оказавшись Обездвижен собственными недостатками, пока любой персонаж не потратит Надежду, чтобы освободить его."
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "test-of-tenets",
+      "tier": 4,
+      "type": "event",
+      "difficulty": 18,
+      "name": {
+        "en": "Test of Tenets",
+        "ru": "Испытание Заветов"
+      },
+      "lore": {
+        "en": "A test of hopeborne tenets forced upon anyone seeking an audience with the Pope of Hope.",
+        "ru": "Испытание заветов рождённых Надеждой, навязываемое каждому, кто ищет аудиенции у Папы Надежды."
+      },
+      "impulses": {
+        "en": [
+          "Balance Hope for the God",
+          "demand acts of Hope",
+          "punish Hope hoarders",
+          "push boundaries of lawfulness"
+        ],
+        "ru": [
+          "Уравновешивать Надежду для Бога",
+          "требовать деяний Надежды",
+          "наказывать накопителей Надежды",
+          "расширять границы законности"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Pope of Hope",
+          "Paladin",
+          "Crusader",
+          "Zealot",
+          "Hopeless Beggar",
+          "Boastful Hero",
+          "High Seraph",
+          "Hallowed Archer",
+          "Hallowed Soldier"
+        ],
+        "ru": [
+          "Папа Надежды",
+          "Паладин",
+          "Крестоносец",
+          "Фанатик",
+          "Безнадёжный Попрошайка",
+          "Хвастливый Герой",
+          "Высший Серафим",
+          "Святой Лучник",
+          "Святой Солдат"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hope Toll",
+            "ru": "Пошлина Надежды"
+          },
+          "description": {
+            "en": "In order for the party to enter the Test, each PC must spend 2 Hope. If a PC enters the Test without any Hope after paying the toll, they gain 1d4 Hope.",
+            "ru": "Чтобы отряд мог войти в Испытание, каждый персонаж должен потратить 2 Надежды. Если персонаж входит в Испытание совсем без Надежды после уплаты пошлины, он получает 1d4 Надежды."
+          },
+          "prompt": {
+            "en": "How does the realm accept the PCs’ toll or how do they pay it?",
+            "ru": "Как этот мир принимает пошлину персонажей или как они её платят?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Acts of Hope",
+            "ru": "Деяния Надежды"
+          },
+          "description": {
+            "en": "Each PC must make a justified Action Roll as they display an act of Hope to gain entry. The acts are regarded as follows:\n- **Critical Success:** The Pope thinks highly of the PC. They have Advantage on social rolls against the Pope.\n- **Success with Hope:** The PC can either clear 1d4 Stress or gain an additional Hope.\n- **Success with Fear:** The PC must mark 2 Stress.\n- **Any Failure:** The PC must mark 2 Stress and the GM gains a Fear.\n\nRegardless of the results, the Pope has grown curious enough to grant an audience to the PCs.",
+            "ru": "Каждый персонаж должен совершить обоснованный бросок действия, демонстрируя деяние Надежды, чтобы получить допуск. Деяния оцениваются так:\n- **Критический успех:** Папа высоко ценит персонажа. Тот совершает социальные броски против Папы с Преимуществом.\n- **Успех с Надеждой:** Персонаж может снять 1d4 Стресса или получить дополнительную Надежду.\n- **Успех со Страхом:** Персонаж должен отметить 2 Стресса.\n- **Любая неудача:** Персонаж должен отметить 2 Стресса, а Мастер получает Страх.\n\nНезависимо от результатов Папа достаточно заинтригован, чтобы дать персонажам аудиенцию."
+          },
+          "prompt": {
+            "en": "How does the PC justify their hopeful act? How does the God prepare for the truth to come out?",
+            "ru": "Как персонаж обосновывает своё деяние Надежды? Как Бог готовится к тому, что правда выйдет наружу?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Hope Debt",
+            "ru": "Долг Надежды"
+          },
+          "description": {
+            "en": "Spend a Fear to force all PCs to succeed on a Presence Reaction Roll or become Hopeless. While Hopeless, a PC is unable to gain any Hope when they roll with Hope until the end of the scene.",
+            "ru": "Потратьте Страх, чтобы заставить всех персонажей преуспеть в Броске Реакции Влияния, иначе они становятся Лишены Надежды. Пока персонаж Лишён Надежды, он не может получать Надежду при бросках с Надеждой до конца сцены."
+          },
+          "prompt": {
+            "en": "Where does the Hope go when it should go to the PC?",
+            "ru": "Куда девается Надежда, которая должна достаться персонажу?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "plane-of-fear",
+      "tier": 4,
+      "type": "exploration",
+      "difficulty": 20,
+      "name": {
+        "en": "Plane of Fear",
+        "ru": "План Страха"
+      },
+      "lore": {
+        "en": "A horrifying, blood-red realm filled with nightmares and walking phobias terrorizing those trapped within. It is constantly being warped by the collective fears of the universe.",
+        "ru": "Ужасающий кроваво-красный мир, наполненный кошмарами и ходячими фобиями, терзающими всех, кто в нём заперт. Он постоянно искажается коллективными страхами вселенной."
+      },
+      "impulses": {
+        "en": [
+          "Drive mad",
+          "isolate travelers",
+          "reduce Hope",
+          "twist reality into personal nightmares"
+        ],
+        "ru": [
+          "Сводить с ума",
+          "изолировать путников",
+          "уменьшать Надежду",
+          "искажать реальность в личные кошмары"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Kazule",
+          "Corrupted Ranger",
+          "Crazed Hero",
+          "Dreadnought",
+          "Dream Stalker",
+          "Fallen Seraph",
+          "Frightform",
+          "Shadowknight",
+          "Skin Suit",
+          "Demons (Avarice, Despair, Hubris, Jealousy, Wrath)",
+          "Oracle of Doom",
+          "Outer Realms (Abomination, Corrupter, Thrall)"
+        ],
+        "ru": [
+          "Казуле",
+          "Падший Рейнджер",
+          "Обезумевший Герой",
+          "Дредноут",
+          "Сновидческий Охотник",
+          "Падший Серафим",
+          "Форма Страха",
+          "Теневой Рыцарь",
+          "Костюм из Кожи",
+          "Демоны (Алчности, Уныния, Гордыни, Зависти, Гнева)",
+          "Оракул Погибели",
+          "Внешние Миры (Мерзость, Растлитель, Прислужник)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Formed by Fear",
+            "ru": "Сотворённый Страхом"
+          },
+          "description": {
+            "en": "The realm’s appearance changes to the fears of those who venture within. When each PC makes their first action roll within the Plane, have them describe their greatest fear.",
+            "ru": "Облик этого мира меняется под страхи тех, кто в него вступает. Когда каждый персонаж совершает свой первый бросок действия в Плане, попросите его описать свой величайший страх."
+          },
+          "prompt": {
+            "en": "What sort of buildings are here? What does the landscape look like?",
+            "ru": "Какие здесь строения? Как выглядит ландшафт?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Fear Factor",
+            "ru": "Фактор Страха"
+          },
+          "description": {
+            "en": "The GM’s maximum Fear increases by 2 and when the GM gains a Fear, they gain an additional Fear. However, a PC can spend a Hope to cancel this additional Fear gain.",
+            "ru": "Максимум Страха Мастера увеличивается на 2, а когда Мастер получает Страх, он получает ещё один Страх. Однако персонаж может потратить Надежду, чтобы отменить это дополнительное получение Страха."
+          },
+          "prompt": {
+            "en": "How does Fear going to the GM manifest in the realm? What happens when the PCs don’t let it feed? How does the realm respond?",
+            "ru": "Как Страх, достающийся Мастеру, проявляется в этом мире? Что происходит, когда персонажи не дают ему питаться? Как реагирует мир?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Scavenger Hunted",
+            "ru": "Охота на мародёров"
+          },
+          "description": {
+            "en": "A PC can make an Instinct, Presence or Knowledge Roll to discover information related to the realm. On a success, they learn a detail about the realm. Any PC with an appropriate background or Experience can gain an additional detail. On a failure, a PC can mark a Stress and spend a Hope to learn a piece of information.",
+            "ru": "Персонаж может совершить Бросок Инстинкта, Влияния или Знания, чтобы узнать информацию об этом мире. При успехе он узнаёт одну подробность о мире. Любой персонаж с подходящей предысторией или Опытом может получить ещё одну подробность. При неудаче персонаж может отметить Стресс и потратить Надежду, чтобы узнать один фрагмент информации."
+          },
+          "prompt": {
+            "en": "How do the PCs use this information? What fears are shaping the realm at this moment in time?",
+            "ru": "Как персонажи используют эти сведения? Какие страхи формируют мир в данный момент?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Face Your Fears",
+            "ru": "Взгляни в лицо своим страхам"
+          },
+          "description": {
+            "en": "Spend a Fear to summon a Frightform within Close range of each PC. They immediately take the spotlight dealing half damage on any attacks.",
+            "ru": "Потратьте Страх, чтобы призвать Форму Страха на Средней дистанции от каждого персонажа. Они немедленно получают Активацию и наносят половинный урон любыми атаками."
+          },
+          "prompt": {
+            "en": "What fears are the PCs trying not to think about? What other ways can the PCs fight their literal fears?",
+            "ru": "О каких страхах персонажи стараются не думать? Какими ещё способами персонажи могут сражаться со своими буквальными страхами?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "For Realm and Glory!",
+            "ru": "За мир и славу!"
+          },
+          "description": {
+            "en": "Spend a Fear to have a group from the Halls of Hope break into the realm. Their hopeful heroism is quickly snuffed out by Fear’s monsters. Their spirits combine into a Fallen Seraph that begins to roam the area within Very Far range of the PCs.",
+            "ru": "Потратьте Страх, чтобы группа из Чертогов Надежды ворвалась в этот мир. Их полный надежд героизм быстро гасят монстры Страха. Их души сливаются в Падшего Серафима, который начинает бродить по местности в пределах Очень Далёкой дистанции от персонажей."
+          },
+          "prompt": {
+            "en": "What swarms the heroes before they change and transform? Is this an offering or a sacrifice to ensure cooperation?",
+            "ru": "Что накидывается на героев, прежде чем они меняются и преображаются? Это подношение или жертва, чтобы обеспечить сотрудничество?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Stage Fright",
+            "ru": "Боязнь сцены"
+          },
+          "description": {
+            "en": "Countdown (Loop 8). When the PCs enter the Plane, activate the countdown. When it triggers, all PCs must make a Presence Roll or be consumed by their fears. Targets who fail take 4d8+5 direct magic damage. Targets who succeed take half damage. If a PC takes Severe damage, they become Horrified. While Horrified, the next time the PC makes an action roll, the GM gains a Fear and the condition ends.",
+            "ru": "Отсчёт (Цикл 8). Когда персонажи входят в План, активируйте отсчёт. Когда он срабатывает, все персонажи должны совершить Бросок Влияния, иначе их поглотят собственные страхи. Цели, не справившиеся, получают 4d8+5 прямого магического урона. Цели, справившиеся, получают половину урона. Если персонаж получает Тяжёлый урон, он становится Охвачен(а) Ужасом. Пока персонаж Охвачен(а) Ужасом, при его следующем броске действия Мастер получает Страх, и состояние прекращается."
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "dreadkeep",
+      "tier": 4,
+      "type": "exploration",
+      "difficulty": 22,
+      "name": {
+        "en": "Dreadkeep",
+        "ru": "Крепость Ужаса"
+      },
+      "lore": {
+        "en": "A maze of catacombs and dungeons where the God of Fear sits on their throne emboldened by its ability to feed on fear.",
+        "ru": "Лабиринт катакомб и подземелий, где Бог Страха восседает на троне, ободряемый способностью питаться страхом."
+      },
+      "impulses": {
+        "en": [
+          "Empower the god",
+          "evoke unsettling paranoia",
+          "hide the throne room",
+          "hunt intruders",
+          "weaken and strengthen"
+        ],
+        "ru": [
+          "Усиливать бога",
+          "вызывать тревожную паранойю",
+          "прятать тронный зал",
+          "выслеживать нарушителей",
+          "ослаблять и укреплять"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Kazule",
+          "Corrupted Ranger",
+          "Dreadnought",
+          "Dream Stalker",
+          "Fallen Seraph",
+          "Frightform",
+          "Shadowknight",
+          "Skin Suit"
+        ],
+        "ru": [
+          "Казуле",
+          "Падший Рейнджер",
+          "Дредноут",
+          "Сновидческий Охотник",
+          "Падший Серафим",
+          "Форма Страха",
+          "Теневой Рыцарь",
+          "Костюм из Кожи"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Keep Overcoming",
+            "ru": "Крепость преодолевается"
+          },
+          "description": {
+            "en": "When the PCs roll a Critical Success or perform a Tag Team move, place a token on this card.",
+            "ru": "Когда персонажи совершают бросок с критическим успехом или выполняют Командный ход, положите жетон на эту карту."
+          },
+          "prompt": {
+            "en": "How does the architecture begin to remove itself as the tokens accumulate?",
+            "ru": "Как архитектура начинает разбирать себя по мере накопления жетонов?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Dreamwork",
+            "ru": "Работа мечты"
+          },
+          "description": {
+            "en": "Tag Team moves while in the Dreadkeep cost 4 Hope to initiate, but the cost can be split between the two PCs performing the Tag Team.",
+            "ru": "Командные ходы в Крепости Ужаса стоят 4 Надежды для начала, но эту цену могут разделить двое персонажей, выполняющих Командный ход."
+          },
+          "prompt": {
+            "en": "What complications are causing this burden? Is it physical or mental?",
+            "ru": "Какие осложнения создают это бремя? Оно физическое или умственное?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Home Owner Association",
+            "ru": "Товарищество собственников"
+          },
+          "description": {
+            "en": "Spend 3 Fear to remove a token from this environment and place it on Kazule’s stat block.",
+            "ru": "Потратьте 3 Страха, чтобы убрать жетон с этого окружения и положить его на карточку Казуле."
+          },
+          "prompt": {
+            "en": "How does this emboldening manifest from the castle to deity?",
+            "ru": "Как это ободрение передаётся от замка к божеству?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "The Patrols",
+            "ru": "Патрули"
+          },
+          "description": {
+            "en": "Spend a Fear to summon a Fallen Seraph and 2 Frightforms who appear at Close range of a chosen PC. Immediately spotlight one of these adversaries.",
+            "ru": "Потратьте Страх, чтобы призвать Падшего Серафима и 2 Форм Страха, которые появляются на Средней дистанции от выбранного персонажа. Немедленно дайте Активацию одному из этих противников."
+          },
+          "prompt": {
+            "en": "What situations can these patrols be put in? What rooms and valuables might they be guarding?",
+            "ru": "В какие ситуации могут попасть эти патрули? Какие комнаты и ценности они могут охранять?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Creeping Dreads",
+            "ru": "Подкрадывающийся ужас"
+          },
+          "description": {
+            "en": "Force two targets to become Vulnerable until they make any successful action roll with Hope.",
+            "ru": "Заставьте две цели стать Уязвимы, пока они не совершат любой успешный бросок действия с Надеждой."
+          },
+          "prompt": {
+            "en": "What feelings are unable to be pushed down causing this?",
+            "ru": "Какие чувства не удаётся подавить, вызывая это?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Harsh Recruitment",
+            "ru": "Жёсткий набор"
+          },
+          "description": {
+            "en": "When a PC fails an action roll, you can mark a Stress on any adversary in the scene to force that PC to mark a Stress.",
+            "ru": "Когда персонаж проваливает бросок действия, вы можете отметить Стресс любому противнику в сцене, чтобы заставить этого персонажа отметить Стресс."
+          },
+          "prompt": {
+            "en": "What does this Fearborne preach as they try to break them?",
+            "ru": "Что проповедует этот рождённый Страхом, пытаясь сломить персонажа?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Heroic Resolve",
+            "ru": "Героическая решимость"
+          },
+          "description": {
+            "en": "When this card gets 4 tokens, the Dreadkeep crumbles to nothing as the power in the realm begins to shift. This environment is removed from the scene.",
+            "ru": "Когда на этой карте оказывается 4 жетона, Крепость Ужаса рассыпается в прах, пока власть в этом мире начинает смещаться. Это окружение убирается из сцены."
+          },
+          "prompt": {
+            "en": "What difficulties come from castle walls coming down? What floor are the players on? What else in the plane is changing from the hope of heroes?",
+            "ru": "Какие трудности возникают, когда рушатся стены замка? На каком этаже находятся игроки? Что ещё в плане меняется от надежды героев?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "mist-of-misery",
+      "tier": 4,
+      "type": "event",
+      "difficulty": 20,
+      "name": {
+        "en": "Mist of Misery",
+        "ru": "Туман Страданий"
+      },
+      "lore": {
+        "en": "A thick nightmarish fog that manifests the greatest fears of those within it.",
+        "ru": "Густой кошмарный туман, воплощающий величайшие страхи тех, кто в нём находится."
+      },
+      "impulses": {
+        "en": [
+          "Break minds",
+          "cover a large area",
+          "make them question their reality",
+          "terrorize"
+        ],
+        "ru": [
+          "Ломать рассудок",
+          "покрывать большую область",
+          "заставлять сомневаться в реальности",
+          "терроризировать"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Corrupted Ranger",
+          "Crazed Hero",
+          "Dreadnought",
+          "Dream Stalker",
+          "Fallen Seraph",
+          "Frightform",
+          "Shadowknight",
+          "Skin Suit"
+        ],
+        "ru": [
+          "Падший Рейнджер",
+          "Обезумевший Герой",
+          "Дредноут",
+          "Сновидческий Охотник",
+          "Падший Серафим",
+          "Форма Страха",
+          "Теневой Рыцарь",
+          "Костюм из Кожи"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Cloudy Judgment",
+            "ru": "Затуманенное суждение"
+          },
+          "description": {
+            "en": "The dense fog makes it impossible to see beyond Close range. Anything outside of that area is considered Cloaked.",
+            "ru": "Густой туман не даёт видеть дальше Средней дистанции. Всё, что находится за её пределами, считается Скрыто."
+          },
+          "prompt": {
+            "en": "What vague silhouettes do the PCs hallucinate dancing in the mist?",
+            "ru": "Какие смутные силуэты, танцующие в тумане, мерещатся персонажам?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Shrouded Mind",
+            "ru": "Окутанный разум"
+          },
+          "description": {
+            "en": "While within the Mist, PCs are unable to use Experiences.",
+            "ru": "Пока персонажи находятся в Тумане, они не могут использовать Опыт."
+          },
+          "prompt": {
+            "en": "What memories tied to the PCs’ Experiences does the Mist shroud? How do PCs act differently without their Experiences?",
+            "ru": "Какие воспоминания, связанные с Опытом персонажей, окутывает Туман? Как персонажи действуют иначе без своего Опыта?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Be Afraid",
+            "ru": "Бойтесь"
+          },
+          "description": {
+            "en": "Spend a Fear to force all PCs to succeed on a Presence or Knowledge Reaction Roll or become Afraid. While Afraid, their Fear Die increases to a d20 until they spend a Hope to return it to normal.",
+            "ru": "Потратьте Страх, чтобы заставить всех персонажей преуспеть в Броске Реакции Влияния или Знания, иначе они становятся Напуганы. Пока персонаж Напуган(а), его Кость Страха увеличивается до d20, пока он не потратит Надежду, чтобы вернуть её в норму."
+          },
+          "prompt": {
+            "en": "How does their fear simultaneously attract more danger and make them more adept in their actions?",
+            "ru": "Как их страх одновременно притягивает новую опасность и делает их более ловкими в действиях?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Fearful Echoes",
+            "ru": "Эхо страха"
+          },
+          "description": {
+            "en": "Spend a Fear to manifest one of the PCs’ greatest fears. If a PC is Afraid, that fear physically attacks them and tries to drag them into the fog. They must succeed on a Strength or Agility Reaction Roll or lose 1d4 Hope and are separated from the rest of the PCs.",
+            "ru": "Потратьте Страх, чтобы воплотить один из величайших страхов персонажей. Если персонаж Напуган(а), этот страх физически нападает на него и пытается утащить в туман. Он должен преуспеть в Броске Реакции Силы или Проворности, иначе теряет 1d4 Надежды и оказывается отделён от остальных персонажей."
+          },
+          "prompt": {
+            "en": "What fear or phobia attacks from the fog? Could their fear be manipulative? What Reaction Rolls would they have to make?",
+            "ru": "Какой страх или фобия нападает из тумана? Может ли их страх манипулировать? Какие Броски Реакции им придётся совершить?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Crazy Knights Ahead",
+            "ru": "Впереди безумные рыцари"
+          },
+          "description": {
+            "en": "Introduce 1d4 Crazed Heroes who need help getting home. Assisting them with their ritual to open a portal requires the PCs to complete a Progress Countdown (6) before a Consequence Countdown (4). If the Consequence Countdown triggers first, the Crazed Heroes are permanently warped by the realm. They transform into Shadowknights, and immediately take the spotlight.",
+            "ru": "Представьте 1d4 Обезумевших Героев, которым нужна помощь, чтобы вернуться домой. Чтобы помочь им с ритуалом открытия портала, персонажи должны завершить Отсчёт Прогресса (6) до Отсчёта Последствий (4). Если первым сработает Отсчёт Последствий, Обезумевшие Герои навсегда искажаются этим миром. Они превращаются в Теневых Рыцарей и немедленно получают Активацию."
+          },
+          "prompt": {
+            "en": "Where is home for the Crazed Heroes? How does the Plane of Fear twist their beliefs against the PCs?",
+            "ru": "Где находится дом Обезумевших Героев? Как План Страха обращает их убеждения против персонажей?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "uncanny-valley",
+      "tier": 4,
+      "type": "exploration",
+      "difficulty": 18,
+      "name": {
+        "en": "Uncanny Valley",
+        "ru": "Зловещая Долина"
+      },
+      "lore": {
+        "en": "A small makeshift village nestled in a wooded valley where something isn’t quite right.",
+        "ru": "Небольшая наспех сколоченная деревня в лесистой долине, где что-то не так."
+      },
+      "impulses": {
+        "en": [
+          "Gaslight the suspicious",
+          "imperfectly mimic life",
+          "lure with incentives"
+        ],
+        "ru": [
+          "Манипулировать подозрительными",
+          "несовершенно подражать жизни",
+          "заманивать выгодой"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Adudu",
+          "Crazed Hero",
+          "Demon of Paralysis",
+          "Dream Stalker",
+          "Fallen Seraph",
+          "Frightform",
+          "Shadowknight",
+          "Skin Suit"
+        ],
+        "ru": [
+          "Адуду",
+          "Обезумевший Герой",
+          "Демон Паралича",
+          "Сновидческий Охотник",
+          "Падший Серафим",
+          "Форма Страха",
+          "Теневой Рыцарь",
+          "Костюм из Кожи"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "They Have What You Need",
+            "ru": "У них есть всё, что вам нужно"
+          },
+          "description": {
+            "en": "This place seems to offer exactly what the party desires most right now. It presents itself as a welcome respite of normalcy within the Plane of Fear in order to draw in victims. A PC who engages with the Valley’s offerings to find rest, supplies or answers can make an Instinct or Knowledge Roll to uncover the truth behind the mirage.\n- **Critical Success:** The PC finds an unexpectedly high-quality version of what they are looking for and notices the trap without tipping off the Valley.\n- **Success with Hope:** The PC finds exactly what they are seeking.\n- **Success with Fear:** The PC finds a lesser version of what they are seeking and notices that something is off but they are unsure of specifics. The Valley senses that the PC is on to the ruse and attempts to normalize the illusion. The Difficulty of this Environment increases by 2 (this can stack indefinitely).\n- **Any Failure:** The PC must mark a Stress as they do not find what they are looking for and end up isolated with a villager who asks a pointed, unnatural question.",
+            "ru": "Это место, кажется, предлагает именно то, чего отряд желает больше всего прямо сейчас. Оно выдаёт себя за желанную передышку нормальности посреди Плана Страха, чтобы заманить жертв. Персонаж, пользующийся предложениями Долины, чтобы найти отдых, припасы или ответы, может совершить Бросок Инстинкта или Знания, чтобы раскрыть правду о мираже.\n- **Критический успех:** Персонаж находит неожиданно качественную версию того, что ищет, и замечает ловушку, не выдав себя Долине.\n- **Успех с Надеждой:** Персонаж находит именно то, что ищет.\n- **Успех со Страхом:** Персонаж находит худшую версию того, что ищет, и замечает, что что-то не так, но не понимает, что именно. Долина чувствует, что персонаж раскусил обман, и пытается сделать иллюзию правдоподобнее. Сложность этого Окружения увеличивается на 2 (это может накапливаться бесконечно).\n- **Любая неудача:** Персонаж должен отметить Стресс: он не находит того, что ищет, и оказывается наедине с жителем, который задаёт пронзительный, неестественный вопрос."
+          },
+          "prompt": {
+            "en": "What specific comfort, resource or person did the Valley manifest to draw the party in? What small detail about it is fundamentally flawed?",
+            "ru": "Какое конкретное утешение, ресурс или человека явила Долина, чтобы заманить отряд? Какая мелкая деталь в этом принципиально неправильна?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Out of Place",
+            "ru": "Не на своём месте"
+          },
+          "description": {
+            "en": "Spend a Fear to have an element of the environment act in an unnatural way (e.g., a shadow moving independently, a smile stretching too wide, a voice out of sync with the speaker). Any PC within Close range of this oddity must succeed on an Instinct Reaction Roll or become Paranoid until another PC spends a Hope to settle them. When a Paranoid PC makes an action roll, regardless of the result, the GM gains a Fear and can make a GM Move without spending a Fear to interrupt the PCs. The PC still gains Hope on their rolls.",
+            "ru": "Потратьте Страх, чтобы какой-то элемент окружения повёл себя неестественно (например, тень, движущаяся сама по себе, слишком широко растянутая улыбка, голос, не совпадающий со словами говорящего). Любой персонаж на Средней дистанции от этой странности должен преуспеть в Броске Реакции Инстинкта, иначе он становится Охвачен(а) паранойей, пока другой персонаж не потратит Надежду, чтобы его успокоить. Когда персонаж, Охваченный паранойей, совершает бросок действия, независимо от результата Мастер получает Страх и может совершить Ход Мастера, не тратя Страх, чтобы прервать персонажей. Персонаж по-прежнему получает Надежду при своих бросках."
+          },
+          "prompt": {
+            "en": "What unnatural phenomenon occurs that plays off of the character’s fears? Do the unaffected PCs notice something wrong with their allies?",
+            "ru": "Какое неестественное явление играет на страхах персонажа? Замечают ли незатронутые персонажи, что с их союзниками что-то не так?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "They Know",
+            "ru": "Они знают"
+          },
+          "description": {
+            "en": "When a PC points out that something is unnatural, attempts to leave the Valley or acts aggressively toward a denizen, you can spend a Fear to have the Valley become hostile. Summon a Skin Suit within Close range of each PC.",
+            "ru": "Когда персонаж указывает на то, что что-то неестественно, пытается покинуть Долину или действует агрессивно по отношению к жителю, вы можете потратить Страх, чтобы Долина стала враждебной. Призовите Костюм из Кожи на Средней дистанции от каждого персонажа."
+          }
+        }
+      ],
+      "biomes": [
+        "forest",
+        "settlement"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "infinite-hourglass",
+      "tier": 4,
+      "type": "exploration",
+      "difficulty": 22,
+      "name": {
+        "en": "Infinite Hourglass",
+        "ru": "Бесконечные Песочные Часы"
+      },
+      "lore": {
+        "en": "A colossal cosmic hourglass that houses the realm of time, breaking the laws and rules of known reality.",
+        "ru": "Колоссальные космические песочные часы, вмещающие мир времени и нарушающие законы и правила известной реальности."
+      },
+      "impulses": {
+        "en": [
+          "Distort reality",
+          "pass time differently while here",
+          "show why Hope and Fear made their pact"
+        ],
+        "ru": [
+          "Искажать реальность",
+          "заставлять время течь иначе, пока вы здесь",
+          "показывать, почему Надежда и Страх заключили свой пакт"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Brutish Construct",
+          "Chronomancer",
+          "Clockwork Guardian",
+          "Clockwork Spider",
+          "Time Stitcher",
+          "Time Devourer",
+          "Time Lord",
+          "Time Vortex"
+        ],
+        "ru": [
+          "Грубый Конструкт",
+          "Хрономант",
+          "Заводной Страж",
+          "Заводной Паук",
+          "Сшиватель Времени",
+          "Пожиратель Времени",
+          "Повелитель Времени",
+          "Временной Вихрь"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Time Slippage",
+            "ru": "Сдвиг времени"
+          },
+          "description": {
+            "en": "While within the Plane of Time, each PC adds a d4 Time Die to their dice pool. All Duality Dice rules still apply, but when the Time Die matches either Duality Die, the GM and each PC receives a Time Token. The GM and each PC can only have one Time Token at a time.",
+            "ru": "Пока персонажи находятся в Плане Времени, каждый из них добавляет в свой пул костей d4 — Кость Времени. Все правила Костей Дуальности по-прежнему действуют, но когда Кость Времени совпадает с любой из Костей Дуальности, Мастер и каждый персонаж получают Жетон Времени. У Мастера и каждого персонажа может быть только один Жетон Времени одновременно."
+          },
+          "prompt": {
+            "en": "Is there a novel way to spend these tokens?",
+            "ru": "Есть ли новый способ потратить эти жетоны?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Rolling with Time",
+            "ru": "Бросок со Временем"
+          },
+          "description": {
+            "en": "When a PC makes an action roll resulting in their Time Die rolling higher than their Hope or Fear Die, it counts as a “Roll with Time” and is a critical success. If two action rolls occur back to back in this manner, the party can choose a past moment and transition to the Blast to the Past environment.",
+            "ru": "Когда персонаж совершает бросок действия, в котором его Кость Времени выпадает выше его Кости Надежды или Страха, это считается «Броском со Временем» и является критическим успехом. Если два броска действия подряд происходят таким образом, отряд может выбрать момент прошлого и перейти к окружению «Прыжок в Прошлое»."
+          },
+          "prompt": {
+            "en": "What moment would you give everything to try and change?",
+            "ru": "Какой момент вы бы отдали всё, чтобы попытаться изменить?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Time Titan",
+            "ru": "Титан Времени"
+          },
+          "description": {
+            "en": "The GM can remove a Time Token to do the following:\n- Force a PC to reroll.\n- Force Disadvantage on any action or reaction roll.\n- Spend in place of a Fear.",
+            "ru": "Мастер может убрать Жетон Времени, чтобы сделать одно из следующего:\n- Заставить персонажа перебросить.\n- Навязать Помеху на любой бросок действия или реакции.\n- Потратить вместо Страха."
+          },
+          "prompt": {
+            "en": "How would you feel if you were forced to reroll a critical success?",
+            "ru": "Что бы вы почувствовали, если бы вас заставили перебросить критический успех?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Minute Men",
+            "ru": "Минутемены"
+          },
+          "description": {
+            "en": "A PC can use a Time Token to do the following:\n- Change the result of any action roll by one step, up or down (failure with Fear -> success with Fear -> failure with Hope -> success with Hope). Multiple PCs can adjust the same roll.\n- Spend in place of a Hope.\n- Remove in place of marking a Stress, Armor Slot or HP.\n- Remove a condition.\n- Force the GM to reroll.",
+            "ru": "Персонаж может использовать Жетон Времени, чтобы сделать одно из следующего:\n- Изменить результат любого броска действия на одну ступень вверх или вниз (неудача со Страхом -> успех со Страхом -> неудача с Надеждой -> успех с Надеждой). Несколько персонажей могут корректировать один и тот же бросок.\n- Потратить вместо Надежды.\n- Убрать вместо отметки Стресса, Ячейки Брони или Раны.\n- Снять состояние.\n- Заставить Мастера перебросить."
+          },
+          "prompt": {
+            "en": "What alternate choice did a PC make during this time slip?",
+            "ru": "Какой иной выбор сделал персонаж во время этого сдвига времени?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Scattered",
+            "ru": "Рассеянные"
+          },
+          "description": {
+            "en": "When a PC makes an action roll and their Time Die result matches both Duality Dice, the roll becomes a critical success Tag Team move. The PC chooses an ally to perform the Tag Team with but after resolving the roll, they must make a Fate Roll using their Fear Die. If this Fate Roll also matches the Time Die, the PC crosses through the veil of death as they are atomized through the time stream, unless the Tag Team partner willingly takes a Scar to save them.",
+            "ru": "Когда персонаж совершает бросок действия и результат его Кости Времени совпадает с обеими Костями Дуальности, бросок становится Командным ходом с критическим успехом. Персонаж выбирает союзника для Командного хода, но после разрешения броска он должен совершить Бросок Судьбы своей Костью Страха. Если этот Бросок Судьбы тоже совпадает с Костью Времени, персонаж переходит через завесу смерти, будучи распылён во временном потоке, если только напарник по Командному ходу добровольно не примет Шрам, чтобы его спасти."
+          },
+          "prompt": {
+            "en": "What situation could require each PC to take a Scar? What cinematic event is affecting the PCs during this moment?",
+            "ru": "Какая ситуация могла бы потребовать, чтобы каждый персонаж получил Шрам? Какое кинематографичное событие затрагивает персонажей в этот момент?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Out of Time",
+            "ru": "Вне времени"
+          },
+          "description": {
+            "en": "Once per PC when they spend a Time Token, narrate an offscreen event that will impact the PC currently unfolding as a result of the leaking chrono magic.",
+            "ru": "Один раз для каждого персонажа, когда он тратит Жетон Времени, опишите происходящее за кадром событие, которое повлияет на персонажа и разворачивается из-за утечки хроно-магии."
+          },
+          "prompt": {
+            "en": "What anachronism is affecting who or what? Are these events actually happening or are they alternate timelines?",
+            "ru": "Какой анахронизм на кого или что влияет? Эти события происходят на самом деле или это альтернативные линии времени?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "clock-tower",
+      "tier": 4,
+      "type": "traversal",
+      "difficulty": 19,
+      "name": {
+        "en": "Clock Tower",
+        "ru": "Часовая Башня"
+      },
+      "lore": {
+        "en": "A gleaming tower of brass gears and moving parts capable of sending operators through the master timeline.",
+        "ru": "Сверкающая башня из латунных шестерён и движущихся частей, способная отправлять операторов по главной линии времени."
+      },
+      "impulses": {
+        "en": [
+          "Grind intruders to dust",
+          "offer opportunity",
+          "protect the timeline"
+        ],
+        "ru": [
+          "Стирать нарушителей в порошок",
+          "предлагать возможность",
+          "защищать линию времени"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Brutish Construct",
+          "Chronomancer",
+          "Clockwork Guardian",
+          "Clockwork Spider",
+          "Time Stitcher",
+          "Time Devourer",
+          "Time Vortex"
+        ],
+        "ru": [
+          "Грубый Конструкт",
+          "Хрономант",
+          "Заводной Страж",
+          "Заводной Паук",
+          "Сшиватель Времени",
+          "Пожиратель Времени",
+          "Временной Вихрь"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ascent",
+            "ru": "Подъём"
+          },
+          "description": {
+            "en": "Reaching the top of the Tower uses a Progress Countdown (9). It ticks down whenever the PCs make an action roll to get to the top. Once the countdown triggers, the PCs reach the top of the Tower.",
+            "ru": "Для достижения вершины Башни используется Отсчёт Прогресса (9). Он уменьшается всякий раз, когда персонажи совершают бросок действия, чтобы добраться до вершины. Когда отсчёт срабатывает, персонажи достигают вершины Башни."
+          },
+          "prompt": {
+            "en": "What does the interior of the Tower look like? Can its mechanisms be damaged?",
+            "ru": "Как выглядит внутреннее устройство Башни? Можно ли повредить её механизмы?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Tower Top",
+            "ru": "Вершина Башни"
+          },
+          "description": {
+            "en": "At the apex of the Tower sits the cosmic chronochamber. The GM can introduce the Time Stitcher guarding the access point to the “Hands of Time”.",
+            "ru": "На вершине Башни находится космическая хронокамера. Мастер может ввести Сшивателя Времени, охраняющего вход к «Стрелкам Времени»."
+          },
+          "prompt": {
+            "en": "What do the strands of time look like as they pass through this room?",
+            "ru": "Как выглядят нити времени, проходящие через эту комнату?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hands of Time",
+            "ru": "Стрелки Времени"
+          },
+          "description": {
+            "en": "Behind the chronochamber lies a glass dial overlooking the Realms. The party can attempt to alter the past by succeeding on a Group Action Roll of the GM’s choice.\n- **Critical Success:** Transition to the Blast to the Past environment, all rolls made while in the past have Advantage.\n- **Success with Hope:** Transition to the Blast to the Past environment.\n- **Success with Fear:** Transition to the Blast to the Past environment but the “Temporary Tether” feature of that environment starts at 6 instead of 8.\n- **Failure with Hope:** The party fails to transport and each PC takes 2d20 direct magic damage.\n- **Failure with Fear:** The PCs damage the Hands of Time and must complete a Progress Countdown (8) to repair it.",
+            "ru": "За хронокамерой находится стеклянный циферблат, выходящий на Миры. Отряд может попытаться изменить прошлое, совершив Групповой бросок по выбору Мастера.\n- **Критический успех:** Перейдите к окружению «Прыжок в Прошлое», все броски, совершаемые в прошлом, совершаются с Преимуществом.\n- **Успех с Надеждой:** Перейдите к окружению «Прыжок в Прошлое».\n- **Успех со Страхом:** Перейдите к окружению «Прыжок в Прошлое», но особенность «Временная привязь» этого окружения начинается с 6 вместо 8.\n- **Неудача с Надеждой:** Отряду не удаётся переместиться, и каждый персонаж получает 2d20 прямого магического урона.\n- **Неудача со Страхом:** Персонажи повреждают Стрелки Времени и должны завершить Отсчёт Прогресса (8), чтобы их починить."
+          },
+          "prompt": {
+            "en": "Where does the party intend to travel? What happens if the past begins to unravel?",
+            "ru": "Куда отряд намерен отправиться? Что произойдёт, если прошлое начнёт распадаться?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Watch Out!",
+            "ru": "Осторожно!"
+          },
+          "description": {
+            "en": "Spend a Fear to have a clockwork mechanism unpredictably shoot out towards a PC. That PC must succeed on an Agility Reaction Roll or take 4d6+6 physical damage.",
+            "ru": "Потратьте Страх, чтобы часовой механизм непредсказуемо выстрелил в сторону персонажа. Этот персонаж должен преуспеть в Броске Реакции Проворности или получить 4d6+6 физического урона."
+          },
+          "prompt": {
+            "en": "What kind of mechanism suddenly springs to life? Can the moving parts be disabled?",
+            "ru": "Какой механизм внезапно оживает? Можно ли вывести из строя движущиеся части?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "blast-to-the-past",
+      "tier": 4,
+      "type": "event",
+      "difficulty": {
+        "en": "Tier Appropriate for the Past Scene",
+        "ru": "соответствует Рангу сцены из прошлого"
+      },
+      "name": {
+        "en": "Blast to the Past",
+        "ru": "Прыжок в Прошлое"
+      },
+      "lore": {
+        "en": "A past moment with a small window to try and explore, extract or manipulate an already woven thread in the timeline.",
+        "ru": "Момент из прошлого с небольшим окном возможностей, чтобы исследовать, извлечь или изменить уже сотканную нить времени."
+      },
+      "impulses": {
+        "en": [
+          "Push complications when trying to drastically change the past",
+          "reveal unknown details"
+        ],
+        "ru": [
+          "Создавать осложнения при попытках кардинально изменить прошлое",
+          "раскрывать неизвестные подробности"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Any",
+          "Time Devourer"
+        ],
+        "ru": [
+          "Любые",
+          "Пожиратель Времени"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Temporary Tether",
+            "ru": "Временная привязь"
+          },
+          "description": {
+            "en": "When the scene begins, activate a Countdown (8) representing how long the party can remain in the past. It ticks down whenever a PC makes an action roll. When it triggers, the party is returned to the Clock Tower in the present timeline.",
+            "ru": "Когда сцена начинается, активируйте Отсчёт (8), показывающий, как долго отряд может оставаться в прошлом. Он уменьшается всякий раз, когда персонаж совершает бросок действия. Когда он срабатывает, отряд возвращается в Часовую Башню в настоящей линии времени."
+          },
+          "prompt": {
+            "en": "How does the environment change as the tether gets closer and closer to breaking?",
+            "ru": "Как меняется окружение по мере того, как привязь всё ближе к разрыву?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hindsight",
+            "ru": "Задним умом"
+          },
+          "description": {
+            "en": "When a PC makes an action roll to gather intel, eavesdrop or investigate a scene, they have Advantage if they have firsthand experience of how this event played out.",
+            "ru": "Когда персонаж совершает бросок действия, чтобы собрать сведения, подслушать или изучить сцену, он совершает его с Преимуществом, если у него есть личный опыт того, как это событие разворачивалось."
+          },
+          "prompt": {
+            "en": "What past event made you more prepared for this go-around?",
+            "ru": "Какое прошлое событие лучше подготовило вас к этому повторному заходу?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "You Shouldn’t Be Here",
+            "ru": "Вам здесь не место"
+          },
+          "description": {
+            "en": "Spend 2 Fear to summon 2 Time Devourers.",
+            "ru": "Потратьте 2 Страха, чтобы призвать 2 Пожирателей Времени."
+          },
+          "prompt": {
+            "en": "How do the Time Devourers actively push the party back towards the present?",
+            "ru": "Как Пожиратели Времени активно толкают отряд обратно в настоящее?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Time Wants to Happen",
+            "ru": "Время хочет случиться"
+          },
+          "description": {
+            "en": "When a PC makes an action roll to drastically change the past, you can spend a Fear to make that roll an automatic failure (Hope or Fear still apply as normal).",
+            "ru": "Когда персонаж совершает бросок действия, чтобы кардинально изменить прошлое, вы можете потратить Страх, чтобы этот бросок автоматически стал неудачей (Надежда или Страх по-прежнему действуют как обычно)."
+          },
+          "prompt": {
+            "en": "What strange twists of fate prevent your action from taking hold?",
+            "ru": "Какие странные повороты судьбы не дают вашему действию закрепиться?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
+    },
+    {
+      "id": "time-loop-fateweaver",
+      "tier": 1,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "event",
+      "difficulty": {
+        "en": "10-12 / 13-15 / 16-18 / 19-21",
+        "ru": "10-12 / 13-15 / 16-18 / 19-21"
+      },
+      "name": {
+        "en": "Time Loop",
+        "ru": "Временная петля"
+      },
+      "lore": {
+        "en": "An anomaly that traps those in an area within a repeating loop forced to replay the same scene over and over again.",
+        "ru": "Аномалия, запирающая всех в некоторой области в повторяющейся петле, заставляя разыгрывать одну и ту же сцену снова и снова."
+      },
+      "impulses": {
+        "en": [
+          "Gate the Plane of Time",
+          "confuse",
+          "create self-doubt",
+          "distress",
+          "induce panic and paranoia"
+        ],
+        "ru": [
+          "Охранять вход в План Времени",
+          "сбивать с толку",
+          "порождать сомнения в себе",
+          "причинять страдания",
+          "вызывать панику и паранойю"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Any"
+        ],
+        "ru": [
+          "Любые"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Timey Whimey",
+            "ru": "Временная неразбериха"
+          },
+          "description": {
+            "en": "The Time Loop can encompass any size area. It’s filled with an array of anomalies and confusing situations showing slight variations of the PCs’ choices as they go through the Loop. A PC can attempt to discern the Loop by making an Instinct or Knowledge Roll to discover secrets or details to break free. On a success, the PC becomes Attuned to the timeline and chooses another Trait that PCs can use to attempt to Attune themselves within the Loop.",
+            "ru": "Временная петля может охватывать область любого размера. Она наполнена множеством аномалий и запутанных ситуаций, показывающих небольшие вариации выбора персонажей по мере прохождения петли. Персонаж может попытаться разобраться в Петле, совершив Бросок Инстинкта или Знания, чтобы найти секреты или подробности, позволяющие вырваться. При успехе персонаж становится Настроен(а) на линию времени и выбирает ещё одну Характеристику, которую персонажи могут использовать, чтобы попытаться настроиться внутри Петли."
+          },
+          "prompt": {
+            "en": "What happens when they attune to the timeline? How does this new Trait work in this scene?",
+            "ru": "Что происходит, когда они настраиваются на линию времени? Как эта новая Характеристика работает в этой сцене?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Escape Loop",
+            "ru": "Побег из петли"
+          },
+          "description": {
+            "en": "Introduce a person or object from another timeline. Each PC that encounters this cosmic impossibility must succeed on a Presence or Knowledge Reaction Roll or mark a Stress. Any PC that is Attuned has Advantage on this roll.",
+            "ru": "Представьте человека или предмет из другой линии времени. Каждый персонаж, столкнувшийся с этой космической невозможностью, должен преуспеть в Броске Реакции Влияния или Знания или отметить Стресс. Любой Настроенный персонаж совершает этот бросок с Преимуществом."
+          },
+          "prompt": {
+            "en": "What is this thing? Who would the person be? Can this show how the new attunement Trait works? What do they think is the way to fix everything?",
+            "ru": "Что это за предмет? Кем окажется человек? Может ли это показать, как работает новая Характеристика настройки? Что они считают способом всё исправить?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Reset Button",
+            "ru": "Кнопка сброса"
+          },
+          "description": {
+            "en": "Whenever a PC rolls a failure or with Fear, you can spend a Fear to reset the Loop. The PCs are cosmically reset to the beginning of the scene as if it just began. Any Attuned PC can recall events of the previous Loop.",
+            "ru": "Всякий раз, когда персонаж совершает бросок с неудачей или со Страхом, вы можете потратить Страх, чтобы сбросить Петлю. Персонажей космически возвращает в начало сцены, как будто она только что началась. Любой Настроенный персонаж может вспомнить события предыдущей Петли."
+          },
+          "prompt": {
+            "en": "What happens to an Attuned PC when the Loop resets? Are they the person who shows up in “Escape Loop”?",
+            "ru": "Что происходит с Настроенным персонажем, когда Петля сбрасывается? Не он ли тот человек, что появляется в «Побеге из петли»?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Break the Loop",
+            "ru": "Разорви петлю"
+          },
+          "description": {
+            "en": "When all PCs become Attuned to the timeline, they are able to escape the Loop.",
+            "ru": "Когда все персонажи становятся Настроены на линию времени, они могут вырваться из Петли."
+          },
+          "prompt": {
+            "en": "Where do the PCs transition to? How much time has passed while they were in the Loop?",
+            "ru": "Куда переходят персонажи? Сколько времени прошло, пока они были в Петле?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Fateweaver’s Guide to the Realms Beyond"
     }
   ]
 }

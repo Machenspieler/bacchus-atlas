@@ -17567,6 +17567,137 @@
    "library",
    "underdark",
    "dread"
+  ],
+  "cia-field-office": [
+   "city",
+   "intrigue",
+   "mysterious"
+  ],
+  "backrealms": [
+   "planar",
+   "mysterious",
+   "eerie"
+  ],
+  "dreamscape": [
+   "planar",
+   "mysterious",
+   "eerie"
+  ],
+  "planespire-station": [
+   "market",
+   "city",
+   "wonder"
+  ],
+  "abduction": [
+   "space",
+   "eerie",
+   "tense"
+  ],
+  "alien-spaceship": [
+   "space",
+   "eerie",
+   "tense"
+  ],
+  "solar-forge": [
+   "space",
+   "fire",
+   "wonder"
+  ],
+  "uncharted-planet": [
+   "space",
+   "wonder",
+   "tense"
+  ],
+  "plane-of-knowledge": [
+   "library",
+   "planar",
+   "wonder"
+  ],
+  "archives": [
+   "library",
+   "arcane",
+   "mysterious"
+  ],
+  "planar-parlor-games": [
+   "festival",
+   "tense",
+   "wonder"
+  ],
+  "plane-of-justice": [
+   "castle",
+   "intrigue",
+   "tense"
+  ],
+  "trial-of-justice": [
+   "castle",
+   "intrigue",
+   "tense"
+  ],
+  "planar-prison": [
+   "dungeon",
+   "tense",
+   "sorrowful"
+  ],
+  "prison-break": [
+   "dungeon",
+   "tense",
+   "combat"
+  ],
+  "halls-of-hope": [
+   "temple",
+   "heroic",
+   "wonder"
+  ],
+  "statue-chamber": [
+   "temple",
+   "heroic",
+   "wonder"
+  ],
+  "test-of-tenets": [
+   "temple",
+   "ritual",
+   "tense"
+  ],
+  "plane-of-fear": [
+   "planar",
+   "dread",
+   "eerie"
+  ],
+  "dreadkeep": [
+   "dungeon",
+   "castle",
+   "dread"
+  ],
+  "mist-of-misery": [
+   "haunted",
+   "eerie",
+   "dread"
+  ],
+  "uncanny-valley": [
+   "village",
+   "eerie",
+   "dread"
+  ],
+  "infinite-hourglass": [
+   "planar",
+   "cosmic",
+   "mysterious",
+   "wonder"
+  ],
+  "clock-tower": [
+   "arcane",
+   "cosmic",
+   "mysterious"
+  ],
+  "blast-to-the-past": [
+   "ruins",
+   "cosmic",
+   "mysterious",
+   "tense"
+  ],
+  "time-loop-fateweaver": [
+   "mysterious",
+   "eerie"
   ]
  },
  "skipped": [
