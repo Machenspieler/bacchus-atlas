@@ -55199,6 +55199,1044 @@
         "settlement"
       ],
       "source": "Emerging Evils"
+    },
+    {
+      "id": "mist-filled-swamp",
+      "tier": 2,
+      "type": "traversal",
+      "difficulty": 15,
+      "name": {
+        "en": "Mist-Filled Swamp",
+        "ru": "Туманное болото"
+      },
+      "lore": {
+        "en": "A dark bog full of dangerous creatures and forgotten ruins.",
+        "ru": "Тёмная топь, полная опасных тварей и забытых руин."
+      },
+      "impulses": {
+        "en": [
+          "Drown the unwary",
+          "spread disease",
+          "ambush the unprepared"
+        ],
+        "ru": [
+          "Топить неосторожных",
+          "распространять болезни",
+          "устраивать засады неподготовленным"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Giant Mosquitoes",
+          "Chaos Skull",
+          "Electric Eels",
+          "Failed Experiment",
+          "Juvenile Flickerfly",
+          "Spectral Soldiers (Spectral Archer, Spectral Captain, Spectral Guardian)",
+          "Mortal Hunter",
+          "Marsh Monsters (Mire Worm, Swamp Crab, Swamp Troll, Bog Sprite)"
+        ],
+        "ru": [
+          "Гигантские Комары",
+          "Череп Хаоса",
+          "Стая Электрических Угрей",
+          "Провальный Эксперимент",
+          "Молодая Мерцекрылка",
+          "Призрачные Солдаты (Призрачный Лучник, Призрачный Командующий, Призрачный Страж)",
+          "Охотник на Живых",
+          "Болотные Чудища (Трясинный Червь, Болотный Краб, Болотный Тролль, Болотный Спрайт)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Difficult Terrain",
+            "ru": "Труднопроходимая местность"
+          },
+          "description": {
+            "en": "High water and heavy mud make moving through this terrain slow. Creatures that are not adapted to moving in the swamp can only move to Very Close range when making an action roll. Additionally, when moving to a point within Close range or farther, a PC must make an Agility Roll (18). On a failure, the PC is Restrained until they succeed on a Strength Roll (10).",
+            "ru": "Высокая вода и вязкая грязь замедляют передвижение по этой местности. Существа, не приспособленные к жизни на болоте, при броске действия могут переместиться лишь в пределах Близкой дистанции. Кроме того, перемещаясь в точку на Средней дистанции или дальше, персонаж должен совершить Бросок Проворности (18). При провале персонаж Обездвижен, пока не преуспеет в Броске Силы (10)."
+          },
+          "prompt": {
+            "en": "How have the shadows changed this land? What ruins might the PCs pass by?",
+            "ru": "Как тени изменили эти земли? Мимо каких руин могут пройти персонажи?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Slog",
+            "ru": "Тяжкий путь"
+          },
+          "description": {
+            "en": "Traveling across the swamp requires the party to complete a Progress Countdown (10).\n- **Critical Success:** Tick down 2.\n- **Success with Hope:** Tick down 1.\n- **Success with Fear:** Tick down 1. Additionally, the PC is immediately targeted by the “Rot Plague” action without spending a Fear.\n- **Failure with Hope:** No advancement, but the party might find an interesting navigational feature or ancient monument.\n- **Failure with Fear:** Tick up 1.",
+            "ru": "Чтобы пересечь болото, отряд должен завершить Отсчёт Прогресса (10).\n- **Критический успех:** −2.\n- **Успех с Надеждой:** −1.\n- **Успех со Страхом:** −1. Кроме того, персонаж немедленно становится целью действия «Гнилостная чума» без траты Страха.\n- **Неудача с Надеждой:** без продвижения, но отряд может найти полезный ориентир или древний монумент.\n- **Неудача со Страхом:** +1."
+          },
+          "prompt": {
+            "en": "What keeps the PCs safe? What might happen while they rest?",
+            "ru": "Что защищает персонажей? Что может произойти во время отдыха?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Rot Plague",
+            "ru": "Гнилостная чума"
+          },
+          "description": {
+            "en": "Spend a Fear to force a PC to make a Strength Reaction Roll. On a failure, give the PC a Wasting token and describe how they become infected by a wasting disease. If any PCs have a Wasting token, they must mark a Stress to spend a Hope. The token can be removed by using a downtime move. Have the player describe how they rid themselves of this cursed ailment.",
+            "ru": "Потратьте Страх, чтобы заставить персонажа совершить Бросок Реакции на Силу. При провале дайте персонажу жетон Истощения и опишите, как он заражается изнуряющей болезнью. Персонаж с жетоном Истощения должен отметить Стресс, чтобы потратить Надежду. Жетон можно снять, использовав Ход Отдыха. Попросите игрока описать, как его персонаж избавляется от этого проклятого недуга."
+          },
+          "prompt": {
+            "en": "What are the symptoms of the plague? How did the PC contract the sickness?",
+            "ru": "Каковы симптомы чумы? Как персонаж подхватил болезнь?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Crab Ambush",
+            "ru": "Засада крабов"
+          },
+          "description": {
+            "en": "The party is ambushed by a number of Swamp Crabs equal to the number of PCs + 2 that appear within Close range, underwater and Hidden. You gain 2 Fear, and the spotlight immediately shifts to one of the ambushing adversaries.",
+            "ru": "На отряд из засады нападают Болотные Крабы — их число равно числу персонажей + 2. Они появляются на Средней дистанции под водой и Скрыты. Вы получаете 2 Страха, и один из нападающих противников немедленно получает Активацию."
+          },
+          "prompt": {
+            "en": "Are there signs that the crabs are there? What weapons and magic might be disrupted beneath the water’s surface?",
+            "ru": "Есть ли признаки того, что здесь притаились крабы? Какое оружие и какая магия могут дать сбой под водой?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Mire Nest",
+            "ru": "Гнездо в трясине"
+          },
+          "description": {
+            "en": "If the PCs roll with Fear 3 times while traversing the swamp, they stumble upon the nest of a Mire Worm that appears within Melee range of a PC.",
+            "ru": "Если персонажи выбрасывают результат со Страхом 3 раза, пока пересекают болото, они натыкаются на гнездо Трясинного Червя, который появляется вплотную к одному из персонажей."
+          },
+          "prompt": {
+            "en": "Where is this nest? What kind of baubles and trinkets might be stashed within, taken from previous victims?",
+            "ru": "Где находится это гнездо? Какие безделушки и побрякушки, отнятые у прежних жертв, могут быть в нём спрятаны?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "corrupted-jungle",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "Corrupted Jungle",
+        "ru": "Осквернённые джунгли"
+      },
+      "lore": {
+        "en": "A dense, humid forest filled with stinging insects and flowers turned black from corruption.",
+        "ru": "Густой влажный лес, полный жалящих насекомых и цветов, почерневших от скверны."
+      },
+      "impulses": {
+        "en": [
+          "Draw blood",
+          "bar paths",
+          "feed the roots with the bodies of its victims"
+        ],
+        "ru": [
+          "Пускать кровь",
+          "преграждать пути",
+          "питать корни телами своих жертв"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Juvenile Flickerfly",
+          "Tangle Bramble",
+          "Tangle Bramble Swarm",
+          "Minor Treant",
+          "Young Dryad",
+          "Jungle Dwellers (Gladestalker, Spore Herald, Sporefallen, Hulking Fungril, Treant, Thornweaver, Leshy Lord, Brambleguard)"
+        ],
+        "ru": [
+          "Молодая Мерцекрылка",
+          "Колючий Тёрн",
+          "Рой Колючих Тёрнов",
+          "Молодой Древень",
+          "Юная Дриада",
+          "Обитатели Джунглей (Ловчий Полян, Вестник Спор, Павший от Спор, Громадный Фунгрил, Трэнт, Терноткач, Владыка Леших, Терновый Страж)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Overgrowth",
+            "ru": "Буйная поросль"
+          },
+          "description": {
+            "en": "The vegetation has overtaken civilization and reclaimed the secrets of this dense jungle, and traveling through it is physically demanding. At the end of a day spent in the jungle, before a Long Rest, all PCs must make an Instinct Reaction Roll. Any character wearing medium or heavy armor makes the roll with Disadvantage. Any PC that fails takes one less downtime move during that rest.",
+            "ru": "Растительность поглотила цивилизацию и вернула себе тайны этих густых джунглей, и путь через них изматывает. В конце дня, проведённого в джунглях, перед Продолжительным Отдыхом все персонажи должны совершить Бросок Реакции на Инстинкт. Персонаж в средней или тяжёлой броне бросает с помехой. Каждый провалившийся персонаж получает на этом отдыхе на один Ход Отдыха меньше."
+          },
+          "prompt": {
+            "en": "What sort of natural blockades might the party encounter? What signs are there of corruption among the trees?",
+            "ru": "С какими природными преградами может столкнуться отряд? Какие признаки скверны видны среди деревьев?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Shifting Flora",
+            "ru": "Блуждающая флора"
+          },
+          "description": {
+            "en": "The trees move of their own accord, opening new paths and closing off others, forcing the party to constantly find new ways through the area. This can present a challenge of its own, or bring the party face-to-face with potential adversaries.",
+            "ru": "Деревья движутся сами по себе, открывая новые тропы и перекрывая другие, так что отряду приходится постоянно искать новый путь. Это может стать испытанием само по себе или вывести отряд лицом к лицу с потенциальными противниками."
+          },
+          "prompt": {
+            "en": "What causes the underbrush and trees to shift? What does their movement uncover?",
+            "ru": "Что заставляет подлесок и деревья двигаться? Что открывается, когда они сдвигаются?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ancient Ruins",
+            "ru": "Древние руины"
+          },
+          "description": {
+            "en": "The jungle used to be home to a great civilization, but after its fall it has been taken over by the rampant growth. A PC that seeks knowledge about the ruins or their history can make an Instinct or Knowledge Roll to learn about these ruins.\n- **Critical Success:** Gain valuable information and a useful item or a handful of coins.\n- **Success with Hope:** Gain valuable information.\n- **Success with Fear:** Uncover vague or incomplete information.\n- **Failure with Hope:** Mark a Stress and find nothing after an exhaustive search.\n- **Failure with Fear:** Lose a Hope, and the PC is targeted by “It’s a Trap!” without requiring a Fear be spent on the feature.",
+            "ru": "Когда-то джунгли были домом великой цивилизации, но после её падения всё поглотила буйная растительность. Персонаж, который ищет сведения о руинах или их истории, может совершить Бросок Инстинкта или Знания, чтобы узнать о них.\n- **Критический успех:** получите ценные сведения и полезный предмет или горсть монет.\n- **Успех с Надеждой:** получите ценные сведения.\n- **Успех со Страхом:** получите смутные или неполные сведения.\n- **Неудача с Надеждой:** отметьте Стресс — после изнурительных поисков ничего не найдено.\n- **Неудача со Страхом:** потеряйте Надежду; персонаж становится целью «Это ловушка!», и Страх на это тратить не нужно."
+          },
+          "prompt": {
+            "en": "What kind of civilization was this? What sort of things did they leave behind?",
+            "ru": "Что это была за цивилизация? Что она оставила после себя?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "It’s a Trap!",
+            "ru": "Это ловушка!"
+          },
+          "description": {
+            "en": "Spend a Fear to catch a PC in an ancient trap. The PC must make an Agility Reaction Roll. On a failure, they take 2d8+3 direct physical damage and are Restrained as a spiked cage clamps down on a part of their body.",
+            "ru": "Потратьте Страх, чтобы поймать персонажа в древнюю ловушку. Персонаж должен совершить Бросок Реакции на Проворность. При провале он получает 2d8+3 прямого физического урона и становится Обездвижен: шипастая клетка смыкается на части его тела."
+          },
+          "prompt": {
+            "en": "What is the trigger for this trap? What was it protecting?",
+            "ru": "Что приводит ловушку в действие? Что она охраняла?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Stalkers",
+            "ru": "Преследователи"
+          },
+          "description": {
+            "en": "Countdown (Loop 2d4). When the party enters the jungle, activate the countdown. When it triggers, the party is found by a creature or band of creatures that stalk the forests. Choose from the following options:\n- A Leshy Lord, two Thornweavers, and three Brambleguards. If there are 5 or more in the party, include a Hulking Fungril.\n- Two Treants.\n- A corrupted Young Dryad that is not immediately hostile. If the party displeases the Young Dryad, spend a Fear to replace it with a Dryad that immediately uses “Grow Saplings” without requiring a Fear be spent on the feature.\n- Another encounter of your choice.",
+            "ru": "Отсчёт (Цикл 2d4). Когда отряд входит в джунгли, запустите отсчёт. Когда он срабатывает, отряд находит существо или стая существ, рыщущих по лесам. Выберите один из вариантов:\n- Владыка Леших, два Терноткача и три Терновых Стража. Если в отряде 5 персонажей или больше, добавьте Громадного Фунгрила.\n- Два Трэнта.\n- Осквернённая Юная Дриада, поначалу не враждебная. Если отряд вызовет её недовольство, потратьте Страх, чтобы заменить её Дриадой, которая немедленно использует «Взрастить Саженцы», и Страх на это тратить не нужно.\n- Другая встреча на ваш выбор."
+          },
+          "prompt": {
+            "en": "Who is following the party and why?",
+            "ru": "Кто следует за отрядом и зачем?"
+          }
+        }
+      ],
+      "biomes": [
+        "tropical"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "the-gambit",
+      "tier": 2,
+      "type": "event",
+      "difficulty": 15,
+      "name": {
+        "en": "The Gambit",
+        "ru": "Гамбит"
+      },
+      "lore": {
+        "en": "A large square room with tall statues of elders in the corners and doors on each wall.",
+        "ru": "Большой квадратный зал с высокими статуями старейшин по углам и дверями в каждой стене."
+      },
+      "impulses": {
+        "en": [
+          "Entrap",
+          "explode",
+          "kill",
+          "confuse"
+        ],
+        "ru": [
+          "Заманивать в ловушку",
+          "взрываться",
+          "убивать",
+          "сбивать с толку"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Statues of Yor",
+            "ru": "Статуи Йора"
+          },
+          "description": {
+            "en": "The four statues might all be the same or of four different visages. A PC who seeks knowledge about the history of these statues can make an Instinct or Knowledge Roll to learn about this place and discover information or realize they are trapped.\n- **Critical Success:** Gain valuable information and realize the way the trap works.\n- **Success with Hope:** Gain valuable information.\n- **Success with Fear:** Uncover vague or incomplete information.\n- **Any Failure:** The PC sees that the statues have valuable gemstones in their eye sockets. If a PC touches the gemstones, the “Don’t Touch the Doors” reaction activates.",
+            "ru": "Четыре статуи могут быть одинаковыми или изображать четыре разных лика. Персонаж, который ищет сведения об истории этих статуй, может совершить Бросок Инстинкта или Знания, чтобы узнать об этом месте — получить сведения или понять, что отряд в ловушке.\n- **Критический успех:** получите ценные сведения и поймите, как работает ловушка.\n- **Успех с Надеждой:** получите ценные сведения.\n- **Успех со Страхом:** получите смутные или неполные сведения.\n- **Любая неудача:** персонаж замечает в глазницах статуй ценные самоцветы. Если персонаж касается самоцветов, срабатывает реакция «Не трогай двери»."
+          },
+          "prompt": {
+            "en": "Who are these figures of? How does the trap mechanism work?",
+            "ru": "Кого изображают эти фигуры? Как устроен механизм ловушки?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Secret Exit",
+            "ru": "Тайный выход"
+          },
+          "description": {
+            "en": "There is a secret exit in the room. If a PC has a light source, they can search for it with a successful Instinct or Knowledge Roll (18).",
+            "ru": "В зале есть тайный выход. Персонаж с источником света может искать его успешным Броском Инстинкта или Знания (18)."
+          },
+          "prompt": {
+            "en": "Where would this secret exit be? Is it locked or trapped as well?",
+            "ru": "Где может быть этот тайный выход? Он тоже заперт или с ловушкой?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Don’t Touch the Doors",
+            "ru": "Не трогай двери"
+          },
+          "description": {
+            "en": "Countdown (10). There are doors at the center of each of the four walls. One allows entry to the room. The other three are trapped. When any of the trapped doors are opened, activate the countdown. It ticks down each time a PC makes an action roll and stops early if all four statues have been disabled.\n- **Countdown 10:** The entry door closes with a heavy stone falling into place. The door can be opened with a Progress Countdown (2).\n- **Countdown 9:** The mouths of the statues open, and a flammable gas starts to fill the room.\n- **Countdown 7:** Any statue that has not been disabled ignites the gas in the room. All creatures within the room must make an Agility Reaction Roll. Targets that fail take Xd10 magic damage, where X is the number of active statues. Targets that succeed take half damage.\n- **Countdown 4:** A burst of searing light issues from the remaining statues. All creatures within Close range of the working statues must make a Strength Reaction Roll or take 2d8+3 direct magic damage.\n- **Countdown 2:** The air starts to get thin in the chamber. All action rolls are made with Disadvantage.\n- **Countdown 0:** The air in the room runs out. Any creature in the room that requires air to breathe falls unconscious for the rest of the scene.",
+            "ru": "Отсчёт (10). В центре каждой из четырёх стен есть дверь. Одна ведёт в зал, три других — с ловушкой. Когда открывают любую из дверей с ловушкой, запустите отсчёт. Он уменьшается каждый раз, когда персонаж совершает бросок действия, и останавливается досрочно, если все четыре статуи выведены из строя.\n- **Отсчёт 10:** входная дверь закрывается — на место с грохотом падает тяжёлый камень. Дверь можно открыть, завершив Отсчёт Прогресса (2).\n- **Отсчёт 9:** рты статуй раскрываются, и зал начинает заполняться горючим газом.\n- **Отсчёт 7:** каждая не выведенная из строя статуя поджигает газ в зале. Все существа в зале должны совершить Бросок Реакции на Проворность. Провалившие получают Xd10 магического урона, где X — число действующих статуй. Преуспевшие получают половину урона.\n- **Отсчёт 4:** из оставшихся статуй вырывается вспышка обжигающего света. Все существа на Средней дистанции от действующих статуй должны совершить Бросок Реакции на Силу, иначе получают 2d8+3 прямого магического урона.\n- **Отсчёт 2:** воздух в зале становится разреженным. Все броски действий совершаются с помехой.\n- **Отсчёт 0:** воздух в зале заканчивается. Каждое существо в зале, которому нужно дышать, теряет сознание до конца сцены."
+          },
+          "prompt": {
+            "en": "What can the party do to stop the statues?",
+            "ru": "Что может сделать отряд, чтобы остановить статуи?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Choking Hazard",
+            "ru": "Удушье"
+          },
+          "description": {
+            "en": "A PC that fails an action roll while the “Don’t Touch the Doors” Countdown is active breathes in the fumes and starts to cough violently, marking a Stress. If the roll is a failure with Fear, nausea starts to set in and the PC loses a Hope.",
+            "ru": "Персонаж, проваливший бросок действия, пока идёт отсчёт «Не трогай двери», вдыхает пары и заходится кашлем, отмечая Стресс. Если это неудача со Страхом, подступает тошнота, и персонаж теряет Надежду."
+          },
+          "prompt": {
+            "en": "What tells the PCs that there is gas coming out of the statues?",
+            "ru": "Что подсказывает персонажам, что из статуй идёт газ?"
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "ruined-capital",
+      "tier": 3,
+      "type": "traversal",
+      "difficulty": 17,
+      "name": {
+        "en": "Ruined Capital",
+        "ru": "Разрушенная столица"
+      },
+      "lore": {
+        "en": "A city abandoned by the gods and left destroyed by their furious exit. Shadows and secrets hide behind every broken archway.",
+        "ru": "Город, покинутый богами и разрушенный их яростным уходом. За каждой сломанной аркой прячутся тени и тайны."
+      },
+      "impulses": {
+        "en": [
+          "Prevent easy movement",
+          "be a staunch reminder of what was lost",
+          "attack the unprepared"
+        ],
+        "ru": [
+          "Мешать свободному передвижению",
+          "неотступно напоминать о потерянном",
+          "нападать на неподготовленных"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Demons (Avarice, Despair, Hubris, Jealousy, Wrath)",
+          "Masked Sisters (Belligerent Sister, Veiled Sister, Darkheart Sister, Deadeye Sister, Mutagenist Sister, Masked Queen)",
+          "Rival parties",
+          "Vampires (Dire Bat, Dire Wight, Head Vampire, Vampire)"
+        ],
+        "ru": [
+          "Демоны (Алчности, Уныния, Гордыни, Зависти, Гнева)",
+          "Сёстры в Масках (Воинственная Сестра, Сестра под Вуалью, Темносердая Сестра, Меткая Сестра, Сестра-Мутагенщица, Королева в Маске)",
+          "Соперничающие отряды",
+          "Вампиры (Ужасная летучая мышь, Лютое Умертвие, Владыка Вампиров, Вампир)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Ruined Roads",
+            "ru": "Разрушенные дороги"
+          },
+          "description": {
+            "en": "The streets of the capital lie in ruins, and many places have become unreachable. Traversing the capital requires the PCs to complete a Progress Countdown (6).\n- **On any failure with Hope,** the PC marks a Stress.\n- **On a failure with Fear,** the PC takes 2d10+4 physical damage.\n\nBelow is a list of obstacles that may impede the PCs on their journey:\n- **Bridge Is Out:** A crumbling bridge over a shadowy pool.\n- **Fallen Tower:** A broken tower has fallen over and blocks the way forward.\n- **Wall Climb:** The stairs have become impassable, but one might still be able to scale the wall to the next area.\n- **Fog of Terror:** An area around the PCs becomes foggy and shows them images of their gruesome deaths.\n- **Traps:** A previous group or the Masked Sisters may have left traps. The only obvious sign is an arrow-filled corpse.\n- **Bizarre Bazaar:** A covered shopping area has become home to shadows of the former merchants. They beg for the release of a death that will never come, and their presence has twisted the area into a maze.",
+            "ru": "Улицы столицы лежат в руинах, и многие места стали недосягаемы. Чтобы пересечь столицу, персонажи должны завершить Отсчёт Прогресса (6).\n- **При любой неудаче с Надеждой** персонаж отмечает Стресс.\n- **При неудаче со Страхом** персонаж получает 2d10+4 физического урона.\n\nНиже перечислены препятствия, которые могут встать у персонажей на пути:\n- **Мост обрушен:** осыпающийся мост над затенённым водоёмом.\n- **Упавшая башня:** сломанная башня рухнула и преграждает путь.\n- **Подъём по стене:** лестница стала непроходимой, но на следующий участок ещё можно взобраться по стене.\n- **Туман ужаса:** вокруг персонажей сгущается туман и показывает им картины их жуткой гибели.\n- **Ловушки:** их могли оставить прежний отряд или Сёстры в Масках. Единственный явный признак — утыканный стрелами труп.\n- **Причудливый базар:** крытый торговый ряд стал пристанищем теней бывших торговцев. Они молят об избавлении, о смерти, которая никогда не придёт, и их присутствие превратило это место в лабиринт."
+          },
+          "prompt": {
+            "en": "What other things might stand in the PCs’ way? Are there other ways around the obstacles or treasures to find in the ruins?",
+            "ru": "Что ещё может встать на пути персонажей? Есть ли другие пути в обход препятствий или сокровища, которые можно найти в руинах?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Collapsing Building",
+            "ru": "Рушащееся здание"
+          },
+          "description": {
+            "en": "Spend a Fear to cause a tremor that sends a part of a building falling down on a point of your choice. All targets within Very Close range of that point must make a Strength or Agility Reaction Roll. Targets who fail take 2d20+3 physical damage and mark a Stress.",
+            "ru": "Потратьте Страх, чтобы вызвать толчок, от которого часть здания обрушивается на выбранную вами точку. Все цели в пределах Близкой дистанции от этой точки должны совершить Бросок Реакции на Силу или Проворность. Провалившие получают 2d20+3 физического урона и отмечают Стресс."
+          },
+          "prompt": {
+            "en": "What could be the source of the tremors? Is there something in the fallen building that might be of use to the PCs?",
+            "ru": "Что может быть источником толчков? Найдётся ли в рухнувшем здании что-то полезное для персонажей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Shadowy Surveyors",
+            "ru": "Теневые соглядатаи"
+          },
+          "description": {
+            "en": "Countdown (10). Send a report of the PCs’ actions back to the head of the Masked Sisters, activating the countdown. It ticks down when a PC fails with Fear. When it triggers, summon a Masked Queen, a Deadeye Sister, and two Belligerent Sisters to the location the PCs are headed to, or they ambush the party as they are leaving.",
+            "ru": "Отсчёт (10). Отправьте донесение о действиях персонажей главе Сестёр в Масках и запустите отсчёт. Он уменьшается, когда персонаж терпит неудачу со Страхом. Когда он срабатывает, призовите Королеву в Маске, Меткую Сестру и двух Воинственных Сестёр туда, куда направляются персонажи, — или они устраивают засаду на отряд, когда тот уходит."
+          },
+          "prompt": {
+            "en": "Is there a way to prevent the report from reaching the Masked Sisters? What do they want from the PCs?",
+            "ru": "Можно ли помешать донесению дойти до Сестёр в Масках? Чего они хотят от персонажей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Neutral Party",
+            "ru": "Нейтральная сторона"
+          },
+          "description": {
+            "en": "Introduce an NPC that knows something about this area and can direct the party. They are in need of something that the party can help them with, such as eliminating an adversary at the location the PCs are headed to or finding a treasured artifact.",
+            "ru": "Введите НИП, который что-то знает об этих местах и может указать отряду путь. Ему нужно то, с чем отряд может помочь: например, устранить противника там, куда направляются персонажи, или найти ценный артефакт."
+          },
+          "prompt": {
+            "en": "Who is this NPC and why are they here? Are they someone from a PC’s backstory or is their presence unusual in some way?",
+            "ru": "Кто этот НИП и зачем он здесь? Это кто-то из предыстории персонажа или его появление чем-то необычно?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "abandoned-cathedral",
+      "tier": 3,
+      "type": "exploration",
+      "difficulty": 16,
+      "name": {
+        "en": "Abandoned Cathedral",
+        "ru": "Заброшенный собор"
+      },
+      "lore": {
+        "en": "A cathedral with gothic towers that seem to split the sky. Secrets hide in the shadows among the relics of the past.",
+        "ru": "Собор с готическими башнями, что словно раскалывают небо. Среди реликвий прошлого в тенях прячутся тайны."
+      },
+      "impulses": {
+        "en": [
+          "Keep dark secrets and powerful treasures",
+          "block the way",
+          "be a reminder and teacher of history’s ugly truth"
+        ],
+        "ru": [
+          "Хранить тёмные тайны и могущественные сокровища",
+          "преграждать путь",
+          "напоминать о неприглядной правде истории и учить ей"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Demons (Avarice, Despair, Hubris, Jealousy, Wrath)",
+          "Masked Sisters (Belligerent Sister, Veiled Sister, Darkheart Sister, Deadeye Sister, Mutagenist Sister, Masked Queen)",
+          "Rival parties",
+          "Vault Guardians (Gaoler, Sentinel, Turret)",
+          "Stonemavens (Maven of Regret, Maven of Sorrow, Maven of Grief, Maven of Despair)",
+          "Vampires (Dire Bat, Dire Wight, Head Vampire, Vampire, Vampire Spawn)"
+        ],
+        "ru": [
+          "Демоны (Алчности, Уныния, Гордыни, Зависти, Гнева)",
+          "Сёстры в Масках (Воинственная Сестра, Сестра под Вуалью, Темносердая Сестра, Меткая Сестра, Сестра-Мутагенщица, Королева в Маске)",
+          "Соперничающие отряды",
+          "Стражи Хранилища (Тюремщик, Дозорный, Турель)",
+          "Каменные Девы (Дева Сожаления, Дева Скорби, Дева Горя, Дева Отчаяния)",
+          "Вампиры (Ужасная летучая мышь, Лютое Умертвие, Владыка Вампиров, Вампир, Отродье Вампира)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Diminished Divinity",
+            "ru": "Угасшая святость"
+          },
+          "description": {
+            "en": "The cathedral was abandoned by the faithful, and the shadows have reclaimed its halls, creating a profane aura. Reduce the PCs’ Hope Die to a d10 while in this environment. The desecration can be removed by finding a tarnished symbol of the gods and making an offering.",
+            "ru": "Верующие покинули собор, и тени вновь завладели его залами, окутав их нечестивой аурой. Пока персонажи находятся в этом окружении, их Кость Надежды уменьшается до d10. Осквернение можно снять, если найти потускневший символ богов и сделать подношение."
+          },
+          "prompt": {
+            "en": "What actions can the PCs take to bring faith back to this once holy place? Are there specific locations where these actions take place?",
+            "ru": "Что могут сделать персонажи, чтобы вернуть веру в это некогда святое место? Есть ли особые места, где это нужно сделать?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Who Goes There?",
+            "ru": "Кто идёт?"
+          },
+          "description": {
+            "en": "A PC that fails with Fear alerts all adversaries within Far range to their presence.",
+            "ru": "Персонаж, потерпевший неудачу со Страхом, выдаёт своё присутствие всем противникам в пределах Далёкой дистанции."
+          },
+          "prompt": {
+            "en": "Who inhabits this place? Are there defenses against intruders?",
+            "ru": "Кто обитает в этом месте? Есть ли здесь защита от незваных гостей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Crumbling Architecture",
+            "ru": "Осыпающиеся своды"
+          },
+          "description": {
+            "en": "Spend a Fear to bring a part of the ceiling crumbling down in a Very Close area. All targets within the area must make an Agility Reaction Roll. Targets who fail take 3d10+3 physical damage. Targets that fail by 3 or more are Restrained, requiring a Progress Countdown (2) to remove the rubble.",
+            "ru": "Потратьте Страх, чтобы обрушить часть потолка на область Близкой дистанции. Все цели в этой области должны совершить Бросок Реакции на Проворность. Провалившие получают 3d10+3 физического урона. Те, кто провалил бросок на 3 или больше, Обездвижены; чтобы разобрать завал, нужно завершить Отсчёт Прогресса (2)."
+          },
+          "prompt": {
+            "en": "Was this a natural occurrence due to a dilapidated building or a trap? Does it reveal a new area of the cathedral?",
+            "ru": "Это обвал ветхого здания или ловушка? Открывает ли он новую часть собора?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Haunting Crypt",
+            "ru": "Проклятый склеп"
+          },
+          "description": {
+            "en": "Spend a Fear to cause shadows to lash out at a target. The target must make an Agility Reaction Roll or become Restrained until they break free with a Strength Roll or until this feature is used again on another target.",
+            "ru": "Потратьте Страх, чтобы тени набросились на цель. Цель должна совершить Бросок Реакции на Проворность, иначе становится Обездвижена, пока не вырвется Броском Силы или пока это свойство не применят к другой цели."
+          },
+          "prompt": {
+            "en": "What do these shadows look like? Are there ways to recognize them before they strike?",
+            "ru": "Как выглядят эти тени? Можно ли распознать их до того, как они нападут?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "The Bell Tolls",
+            "ru": "Звонит колокол"
+          },
+          "description": {
+            "en": "Countdown (6). When the PCs enter the cathedral, activate the countdown. When it triggers, a Dire Bat immediately drops down from the steeples and uses its “Screech” action. The Dire Bat flees if attacked unless Vampires are present.",
+            "ru": "Отсчёт (6). Когда персонажи входят в собор, запустите отсчёт. Когда он срабатывает, с колоколен немедленно срывается Ужасная летучая мышь и использует своё действие «Визг». Если её атакуют, она улетает, если только рядом нет Вампиров."
+          },
+          "prompt": {
+            "en": "What treasures might be hidden in the belfry?",
+            "ru": "Какие сокровища могут быть спрятаны на колокольне?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "blighted-village-era-of-shadows",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 11,
+      "name": {
+        "en": "Blighted Village",
+        "ru": "Поражённая деревня"
+      },
+      "lore": {
+        "en": "A village that once nurtured life now overtaken by the shadows.",
+        "ru": "Деревня, что когда-то питала жизнь, а теперь поглощена тенями."
+      },
+      "impulses": {
+        "en": [
+          "Show its decay",
+          "hide fell rituals",
+          "be a reminder of what was lost"
+        ],
+        "ru": [
+          "Показывать свой упадок",
+          "скрывать зловещие ритуалы",
+          "напоминать о потерянном"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Barrow Wights (Barrow Gaunt, Cairnshade, Cryptwight, Gravescourge, Ghast Hollowheart)",
+          "Jagged Knife Bandits (Hexer, Kneebreaker, Lackey, Lieutenant, Shadow, Sniper)"
+        ],
+        "ru": [
+          "Курганные Умертвия (Курганный Мертвяк, Тень Кургана, Склепное Умертвие, Бич Могил, Упырь Пустосерд)",
+          "Бандиты из «Зазубренного Ножа» (Колдун, Коленолом, Шестёрка, Лейтенант, Тень, Снайпер)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Evidence of a Struggle",
+            "ru": "Следы борьбы"
+          },
+          "description": {
+            "en": "A recent fight took place here. A PC can succeed on an Instinct Roll to gain insight into the fight.\n- **On a success with Hope,** learn all three pieces of information below.\n- **On a success with Fear,** learn two.\n- **On a failure,** a PC can mark a Stress to learn one.\n\nA PC with an appropriate Class or Experience increases their degree of success by 1 (for example, a failure with Fear becomes a failure with Hope).\n\n- Blood on the ground (if the combatant is undead, perhaps the blood might be blackened or congealed).\n- The number of combatants in the fray, and possibly their ancestry.\n- The time that has passed since the scuffle.",
+            "ru": "Здесь недавно шёл бой. Персонаж может успешно совершить Бросок Инстинкта, чтобы разобраться, что произошло.\n- **При успехе с Надеждой** он узнаёт все три сведения ниже.\n- **При успехе со Страхом** — два.\n- **При неудаче** персонаж может отметить Стресс, чтобы узнать одно.\n\nПерсонаж с подходящим классом или Опытом повышает степень успеха на 1 (например, неудача со Страхом становится неудачей с Надеждой).\n\n- Кровь на земле (если сражался кто-то из нежити, кровь может быть почерневшей или запёкшейся).\n- Число участников схватки и, возможно, их происхождение.\n- Сколько времени прошло с момента стычки."
+          },
+          "prompt": {
+            "en": "Who was the victor of this struggle? Where were the losers taken?",
+            "ru": "Кто победил в этой схватке? Куда увели проигравших?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Touch of the Grave",
+            "ru": "Прикосновение могилы"
+          },
+          "description": {
+            "en": "When a PC marks HP while Restrained, they also lose a Hope.",
+            "ru": "Когда персонаж отмечает Рану, будучи Обездвижен, он также теряет Надежду."
+          },
+          "prompt": {
+            "en": "What goes through the PC’s mind as they are frozen with fear?",
+            "ru": "Что проносится в голове у персонажа, оцепеневшего от страха?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Rolling Mists",
+            "ru": "Наползающий туман"
+          },
+          "description": {
+            "en": "Spend a Fear to cause a dark rolling mist to creep into the area. Attacks from outside of Close range have Disadvantage.",
+            "ru": "Потратьте Страх, чтобы в округу наполз тёмный клубящийся туман. Атаки из-за пределов Средней дистанции совершаются с помехой."
+          },
+          "prompt": {
+            "en": "What sounds echo across the village? How does the mist distort the images of those within it?",
+            "ru": "Какие звуки разносятся эхом по деревне? Как туман искажает облик тех, кто в нём находится?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Survivor",
+            "ru": "Выживший"
+          },
+          "description": {
+            "en": "Once, while the PCs are exploring, introduce a survivor who needs the PCs’ help.",
+            "ru": "Один раз, пока персонажи исследуют деревню, введите выжившего, которому нужна их помощь."
+          },
+          "prompt": {
+            "en": "What does this survivor need? What can they tell the PCs about the state of the village?",
+            "ru": "Что нужно этому выжившему? Что он может рассказать персонажам о том, что стало с деревней?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Terror Lurking",
+            "ru": "Таящийся ужас"
+          },
+          "description": {
+            "en": "Spend a Fear to introduce a group of adversaries worth up to 8 Battle Points to the scene. They might be attempting to get into a building, patrolling the village, or lying in wait for the PCs (if so, use the Ambushed environment).",
+            "ru": "Потратьте Страх, чтобы ввести в сцену группу противников стоимостью до 8 Боевых очков. Они могут пытаться проникнуть в здание, патрулировать деревню или поджидать персонажей (в этом случае используйте окружение «Засада»)."
+          },
+          "prompt": {
+            "en": "What are the goals of this group? Who comprises its ranks?",
+            "ru": "Каковы цели этой группы? Кто входит в её ряды?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Stalwart Defenders",
+            "ru": "Стойкие защитники"
+          },
+          "description": {
+            "en": "When a PC fails with Hope when making an attack, an NPC aligned with the party attacks their target, making the adversary Vulnerable until the target marks HP.",
+            "ru": "Когда персонаж терпит неудачу с Надеждой при атаке, союзный отряду НИП атакует его цель, и противник становится Уязвим, пока не отметит Рану."
+          },
+          "prompt": {
+            "en": "Who are these people? Why are they aiding the party?",
+            "ru": "Кто эти люди? Почему они помогают отряду?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "the-flesh-mound",
+      "tier": 1,
+      "type": "event",
+      "difficulty": 12,
+      "name": {
+        "en": "The Flesh Mound",
+        "ru": "Курган плоти"
+      },
+      "lore": {
+        "en": "A massive pile of dead bodies infused with undeath and writhing with shadow.",
+        "ru": "Огромная груда мёртвых тел, пропитанная не-жизнью и корчащаяся от теней."
+      },
+      "impulses": {
+        "en": [
+          "Cause sickness",
+          "draw in shadows",
+          "sacrifice"
+        ],
+        "ru": [
+          "Насылать болезнь",
+          "притягивать тени",
+          "приносить в жертву"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Barrow Wights (Barrow Gaunt, Cairnshade, Cryptwight, Gravescourge, Ghast Hollowheart)",
+          "Skeletons (any)",
+          "Zombies (any)"
+        ],
+        "ru": [
+          "Курганные Умертвия (Курганный Мертвяк, Тень Кургана, Склепное Умертвие, Бич Могил, Упырь Пустосерд)",
+          "Скелеты (любые)",
+          "Зомби (любые)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Blood Hunger",
+            "ru": "Жажда крови"
+          },
+          "description": {
+            "en": "When a PC within Close range of the Mound marks HP, you gain a Fear.",
+            "ru": "Когда персонаж на Средней дистанции от Кургана отмечает Рану, вы получаете Страх."
+          },
+          "prompt": {
+            "en": "What form of terror might this bloodletting take?",
+            "ru": "Какой облик может принять ужас этого кровопускания?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Wretched Stench",
+            "ru": "Тошнотворная вонь"
+          },
+          "description": {
+            "en": "A vile smell rises from the Mound, causing waves of nausea. When a PC moves within Very Close range of the Mound, they must mark a Stress. If they cannot mark a Stress, they lose a Hope.",
+            "ru": "От Кургана поднимается мерзкий смрад, вызывая волны тошноты. Когда персонаж приближается к Кургану на Близкую дистанцию, он должен отметить Стресс. Если он не может отметить Стресс, он теряет Надежду."
+          },
+          "prompt": {
+            "en": "What types of bodies lie in this mound? What viscera lie exposed?",
+            "ru": "Чьи тела лежат в этом кургане? Какие внутренности выставлены напоказ?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Deathly Wails",
+            "ru": "Мертвенные стоны"
+          },
+          "description": {
+            "en": "Spend a Fear to cause the Mound to emit tortured screams. All targets within Far range must succeed on a Presence Reaction Roll. Targets who fail have Disadvantage on their next action roll. If all targets succeed, the Flesh Mound can no longer use its “Writhing Limbs” reaction.",
+            "ru": "Потратьте Страх, чтобы Курган испустил мучительные вопли. Все цели в пределах Далёкой дистанции должны преуспеть в Броске Реакции на Влияние. Провалившие совершают свой следующий бросок действия с помехой. Если преуспели все цели, Курган плоти больше не может использовать реакцию «Корчащиеся конечности»."
+          },
+          "prompt": {
+            "en": "What painful images do these wails carve into the PCs’ minds?",
+            "ru": "Какие мучительные образы эти стоны выжигают в сознании персонажей?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Writhing Limbs",
+            "ru": "Корчащиеся конечности"
+          },
+          "description": {
+            "en": "Countdown (#PCs, Loop). When the PCs arrive in the scene, activate the countdown. It ticks down each time an adversary is defeated. When it triggers, summon a number of Rotted Zombies equal to the number of PCs. They appear within Melee range of the Mound.",
+            "ru": "Отсчёт (число персонажей, Цикл). Когда персонажи появляются в сцене, запустите отсчёт. Он уменьшается каждый раз, когда побеждён противник. Когда он срабатывает, призовите Гнилых Зомби в числе, равном числу персонажей. Они появляются вплотную к Кургану."
+          },
+          "prompt": {
+            "en": "What tells the PCs that these used to be members of the village?",
+            "ru": "Что подсказывает персонажам, что это были жители деревни?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Era of Shadows"
+    },
+    {
+      "id": "queens-tomb",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 11,
+      "name": {
+        "en": "Queen’s Tomb",
+        "ru": "Гробница Королевы"
+      },
+      "lore": {
+        "en": "An ancient shrine-tomb of an undead demi-goddess.",
+        "ru": "Древняя гробница-святилище неупокоенной полубогини."
+      },
+      "impulses": {
+        "en": [
+          "Worship the Queen",
+          "keep memories",
+          "corrupt the Pyre"
+        ],
+        "ru": [
+          "Поклоняться Королеве",
+          "хранить воспоминания",
+          "осквернять Костёр"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Chorus Pilgrims & Hordes",
+          "Skeletal Warriors & Captains",
+          "Spectral Warriors & Guardians"
+        ],
+        "ru": [
+          "Паломники и Орды Хора",
+          "Скелеты-Воины и Капитаны",
+          "Призрачные Воины и Стражи"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Haunting Hymn",
+            "ru": "Призрачный гимн"
+          },
+          "description": {
+            "en": "A constant droning hymn is being sung by invisible spirits throughout this area. If the party takes a Short or Long Rest within the tomb, they may only use 1 downtime move.",
+            "ru": "Невидимые духи по всей гробнице без умолку тянут монотонный гимн. Если отряд устраивает Короткий или Продолжительный Отдых в гробнице, персонажи могут использовать лишь 1 Ход Отдыха."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Ghostly Guards",
+            "ru": "Призрачная стража"
+          },
+          "description": {
+            "en": "Spirits wander and haunt the area constantly and are sensitive to anything that disrupts their song. If the PCs make too much noise, spend a Fear to have a group of 1d4 Chorus Pilgrims attack.",
+            "ru": "Духи постоянно бродят по гробнице и чутко реагируют на всё, что нарушает их пение. Если персонажи слишком шумят, потратьте Страх, чтобы на них напала группа из 1d4 Паломников Хора."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Deathly Echoes",
+            "ru": "Отголоски смерти"
+          },
+          "description": {
+            "en": "When a PC rolls with Fear, you can spend a Fear to have the character relive a moment where death or fear of death impacted them, and ask the player to describe this. This memory, forced back to the surface, causes their next action roll to be made with Disadvantage.",
+            "ru": "Когда персонаж выбрасывает результат со Страхом, вы можете потратить Страх, чтобы персонаж заново пережил миг, когда его коснулась смерть или страх смерти, и попросить игрока описать это. Это воспоминание, насильно поднятое на поверхность, заставляет персонажа совершить следующий бросок действия с помехой."
+          }
+        }
+      ],
+      "biomes": [
+        "underground"
+      ],
+      "source": "Branneth’s end grave of the chained queen"
+    },
+    {
+      "id": "the-last-stand-of-the-living",
+      "tier": 4,
+      "type": "event",
+      "difficulty": 17,
+      "name": {
+        "en": "The Last Stand of the Living",
+        "ru": "Последний рубеж живых"
+      },
+      "lore": {
+        "en": "The Demon Lord of Death is on the march, and the living have gathered in his path to stop him before his plans are completed.",
+        "ru": "Демон-Владыка Смерти выступил в поход, и живые собрались на его пути, чтобы остановить его прежде, чем его замыслы свершатся."
+      },
+      "impulses": {
+        "en": [
+          "End life",
+          "reach the ritual location"
+        ],
+        "ru": [
+          "Обрывать жизнь",
+          "добраться до места ритуала"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Tenebrax",
+          "Zombie Legion",
+          "Perfected Zombie",
+          "Ghastly Legion",
+          "other undead",
+          "fiends"
+        ],
+        "ru": [
+          "Тенебракс",
+          "Легион Зомби",
+          "Совершенный Зомби",
+          "Жуткий Легион",
+          "прочая нежить",
+          "демоны"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Fear the Dead",
+            "ru": "Бойтесь мёртвых"
+          },
+          "description": {
+            "en": "The maximum amount of Fear you can accumulate during this event is raised to 18.",
+            "ru": "Максимальный запас Страха, который вы можете накопить во время этого события, повышается до 18."
+          },
+          "prompt": {
+            "en": "How does the Fear manifest throughout the battlefield?",
+            "ru": "Как Страх проявляется на поле боя?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Hold Them Off",
+            "ru": "Сдержать их"
+          },
+          "description": {
+            "en": "When the battle begins, start two Dynamic Countdowns: a Consequence Countdown (6) to represent the strength of the Army of the Living and a Progress Countdown (8) to represent the strength of the Army of Tenebrax. Spend a Fear to tick down the Consequence Countdown, or 2 Fear if the Progress Countdown is less than the Consequence Countdown. Every Solo or Leader, or every 2 Hordes, in Tenebrax’s Army that the PCs defeat reduces the Progress Countdown by 1.",
+            "ru": "Когда начинается битва, запустите два Динамических Отсчёта: Отсчёт Последствий (6), отражающий силу Армии Живых, и Отсчёт Прогресса (8), отражающий силу Армии Тенебракса. Потратьте Страх, чтобы уменьшить Отсчёт Последствий, или 2 Страха, если Отсчёт Прогресса меньше Отсчёта Последствий. Каждая Одиночка или Лидер — или каждые 2 Орды — из Армии Тенебракса, побеждённые персонажами, уменьшают Отсчёт Прогресса на 1."
+          },
+          "prompt": {
+            "en": "How does the Army of the Living remain hopeful in the face of impossible odds?",
+            "ru": "Как Армия Живых сохраняет надежду перед лицом невозможного перевеса сил?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Overwhelming Shadow",
+            "ru": "Всепоглощающая тень"
+          },
+          "description": {
+            "en": "When a PC rolls a failure with Fear, they must choose to lose a Hope or you gain an additional Fear.",
+            "ru": "Когда персонаж терпит неудачу со Страхом, он должен выбрать: потерять Надежду или позволить вам получить дополнительный Страх."
+          },
+          "prompt": {
+            "en": "How does the shadow infusing the battlefield impact the landscape? What scars will this battle leave on the land for generations to come?",
+            "ru": "Как тень, пропитавшая поле боя, меняет местность? Какие шрамы эта битва оставит на земле для будущих поколений?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Reinforcements",
+            "ru": "Подкрепление"
+          },
+          "description": {
+            "en": "The PCs can pool 3 Hope to summon an ally to the battlefield. Tick down the Progress Countdown and tick up the Consequence Countdown.",
+            "ru": "Персонажи могут сложить 3 Надежды, чтобы призвать на поле боя союзника. Уменьшите Отсчёт Прогресса и увеличьте Отсчёт Последствий."
+          },
+          "prompt": {
+            "en": "Who do they call on, and how do they help?",
+            "ru": "Кого они зовут на помощь и чем те помогают?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "The Fallen Fight for Him",
+            "ru": "Павшие сражаются за него"
+          },
+          "description": {
+            "en": "When Tenebrax uses his “Raise Dead” feature, refill the Progress Countdown and increase it by the number of ticks the Consequence Countdown has ticked down, as the fallen soldiers of the Army of the Living are raised as undead under Tenebrax’s control.",
+            "ru": "Когда Тенебракс использует своё свойство «Поднять мёртвых», восстановите Отсчёт Прогресса и увеличьте его на число делений, на которое уменьшился Отсчёт Последствий: павшие воины Армии Живых восстают нежитью под властью Тенебракса."
+          },
+          "prompt": {
+            "en": "Are the remaining soldiers in the Army of the Living able to keep their wits as their fallen comrades rise to fight them? Or do they lose their morale?",
+            "ru": "Удаётся ли уцелевшим воинам Армии Живых сохранить самообладание, когда их павшие товарищи восстают против них? Или их боевой дух сломлен?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "He Has Ascended",
+            "ru": "Он вознёсся"
+          },
+          "description": {
+            "en": "When the Consequence Countdown triggers, activate the Divine Usurpation environment with the “Final Preparations” countdown already triggered, as the Army of the Living is defeated and Tenebrax and his army reach the location for his ascension ritual.",
+            "ru": "Когда срабатывает Отсчёт Последствий, задействуйте окружение «Божественное свержение» с уже сработавшим отсчётом «Последние приготовления»: Армия Живых разбита, и Тенебракс со своим войском достигает места ритуала вознесения."
+          },
+          "prompt": {
+            "en": "Why has Tenebrax chosen this place to enact his ascension ritual? What about this place gives hope to the party that they can still defeat him?",
+            "ru": "Почему Тенебракс выбрал для ритуала вознесения именно это место? Что в этом месте даёт отряду надежду всё ещё его одолеть?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Colossus of Fire and Shadow"
     }
   ]
 }

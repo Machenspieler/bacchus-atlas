@@ -17747,6 +17747,59 @@
    "camp",
    "dread",
    "tense"
+  ],
+  "mist-filled-swamp": [
+   "swamp",
+   "ruins",
+   "dread",
+   "tense"
+  ],
+  "corrupted-jungle": [
+   "jungle",
+   "ruins",
+   "tense",
+   "dread"
+  ],
+  "the-gambit": [
+   "dungeon",
+   "ruins",
+   "tense"
+  ],
+  "ruined-capital": [
+   "ruins",
+   "city",
+   "tense",
+   "dread"
+  ],
+  "abandoned-cathedral": [
+   "temple",
+   "haunted",
+   "ruins",
+   "dread"
+  ],
+  "blighted-village-era-of-shadows": [
+   "village",
+   "haunted",
+   "eerie",
+   "dread"
+  ],
+  "the-flesh-mound": [
+   "haunted",
+   "village",
+   "dread",
+   "eerie"
+  ],
+  "queens-tomb": [
+   "crypt",
+   "temple",
+   "haunted",
+   "eerie"
+  ],
+  "the-last-stand-of-the-living": [
+   "haunted",
+   "infernal",
+   "combat",
+   "heroic"
   ]
  },
  "skipped": [
