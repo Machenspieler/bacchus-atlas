@@ -258,6 +258,15 @@
   },
   "final-bonefrontation": {
    "tags": ["haunted", "dark", "uncanny"]
+  },
+  "jinglewood-thicket": {
+   "tags": ["fey", "wild", "uncanny"]
+  },
+  "twisted-tree": {
+   "tags": ["lair", "uncanny", "hard"]
+  },
+  "festive-tree-reclamation-effort": {
+   "tags": ["wild", "hard"]
   }
  },
  "exclusions": [

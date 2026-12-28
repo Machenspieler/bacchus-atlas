@@ -49040,6 +49040,422 @@
         "wetland"
       ],
       "source": "Bog Witch"
+    },
+    {
+      "id": "jinglewood-thicket",
+      "tier": 1,
+      "type": "traversal",
+      "difficulty": 11,
+      "name": {
+        "en": "Jinglewood Thicket",
+        "ru": "Чаща Джинглвуда"
+      },
+      "lore": {
+        "en": "A magical forest, dense with an intangible aura of losing oneself...",
+        "ru": "Волшебный лес, плотный от неосязаемой ауры, в которой так легко потерять самого себя…"
+      },
+      "impulses": {
+        "en": [
+          "Inspire whimsy",
+          "cozy up to nature",
+          "prevent wandering"
+        ],
+        "ru": [
+          "Вдохновлять на причуды",
+          "сближаться с природой",
+          "не давать блуждать"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Not All Who Wander Are Lost",
+            "ru": "Не все те, кто блуждает, потеряны"
+          },
+          "description": {
+            "en": "When the PCs enter the forest, perform an Instinct Group Roll to determine whether the party gets lost immediately or manages to stay on track. On a failure, make the party temporarily forget about their objective and instead wander in the woods.",
+            "ru": "Когда персонажи входят в лес, совершите Групповой бросок Инстинкта, чтобы определить, заблудится ли отряд сразу или сумеет остаться на верном пути. При неудаче заставьте отряд на время забыть о своей цели и вместо этого блуждать по лесу."
+          },
+          "prompt": {
+            "en": "How does the forest enchant the players? What unusual features do the PCs pick up?",
+            "ru": "Как лес очаровывает игроков? Какие необычные детали подмечают персонажи?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Follow the Bread Crumbs",
+            "ru": "По хлебным крошкам"
+          },
+          "description": {
+            "en": "When the PCs succeed on the Group Roll of the “Not All Who Wander Are Lost” feature or succeed on an Instinct Roll to get back on track, start a Progress Countdown (4). It ticks down on successful action rolls aimed to follow the path:\n- **Critical Success:** down 3\n- **Success with Hope:** down 2\n- **Success with Fear:** down 1",
+            "ru": "Когда персонажи успешно проходят Групповой бросок свойства «Не все те, кто блуждает, потеряны» или успешно совершают Бросок Инстинкта, чтобы вернуться на верный путь, запустите Отсчёт Прогресса (4). Он уменьшается при успешных бросках действия, направленных на то, чтобы идти по тропе:\n- **Критический успех:** уменьшается на 3\n- **Успех с Надеждой:** уменьшается на 2\n- **Успех со Страхом:** уменьшается на 1"
+          },
+          "prompt": {
+            "en": "How does the forest distract the adventurers? What plants or features stick out as distractingly interesting?",
+            "ru": "Чем лес отвлекает искателей приключений? Какие растения или особенности бросаются в глаза своей отвлекающей занимательностью?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Whimsical Flora and Fauna",
+            "ru": "Причудливые флора и фауна"
+          },
+          "description": {
+            "en": "When a PC fails an action roll, spend a Fear to ask for a d4 roll of that PC and invoke the corresponding reaction of the forest.\n- **1:** A glimmer of fireflies appear and perform a dance of whimsical patterns. The PCs are getting too enchanted for a moment to progress. Tick up the Progress Countdown by 1.\n- **2:** The PC steps onto a cluster of mushrooms that disperse a cloud of hallucinogenic spores. Work with the PC as to what they see. They mark 1 Stress.\n- **3:** The PC falls into a well-hidden acid trap of an unseen predator. The pit is filled with a putrid ooze. The PC can easily leave the pit again but must mark 1 Armor Slot as the acid eats it away.\n- **4:** Vines shoot out of nearby trees and pull the PC into their canopy. The vines are just playing with the PC and tickling them. Eventually they release the struggling PC, who takes d8 points of physical fall damage upon landing. The vines are looking ashamed afterwards and retract into the branches.",
+            "ru": "Когда персонаж проваливает бросок действия, потратьте Страх и попросите игрока этого персонажа бросить d4, чтобы вызвать соответствующую реакцию леса.\n- **1:** Рой светлячков появляется и исполняет танец причудливых узоров. Персонажи на мгновение так очарованы, что не могут продвигаться дальше. Увеличьте Отсчёт Прогресса на 1.\n- **2:** Персонаж наступает на семейку грибов, выпускающих облако галлюциногенных спор. Договоритесь с игроком, что именно он видит. Он отмечает 1 Стресс.\n- **3:** Персонаж падает в хорошо замаскированную кислотную ловушку невидимого хищника. Яма наполнена зловонной жижей. Персонаж без труда выбирается из ямы, но должен отметить 1 Ячейку Брони: кислота разъедает её.\n- **4:** Лианы выстреливают из ближайших деревьев и затаскивают персонажа в свою крону. Лианы просто играют с персонажем и щекочут его. В конце концов они отпускают барахтающегося персонажа, и тот получает d8 физического урона от падения при приземлении. После этого лианы выглядят пристыженными и втягиваются обратно в ветви."
+          },
+          "prompt": {
+            "en": "How do the PCs react to the interruptions? How do they focus their minds to stay on track?",
+            "ru": "Как персонажи реагируют на помехи? Как они собираются с мыслями, чтобы не сбиться с пути?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Thievin’ Business",
+            "ru": "Воровские делишки"
+          },
+          "description": {
+            "en": "Spend a Fear to summon a pack of small fluffy critters (like raccoons, squirrels, rats, possums, etc.) who swarm and try to steal small objects from the PCs. Only successful Agility, Finesse or Strength Reaction Rolls prevent the critters from achieving their theft attempt.",
+            "ru": "Потратьте Страх, чтобы призвать стаю маленьких пушистых зверьков (енотов, белок, крыс, опоссумов и т. п.), которые роятся вокруг и пытаются стащить у персонажей мелкие предметы. Помешать зверькам украсть вещь могут только успешные Броски Реакции на Проворность, Искусность или Силу."
+          },
+          "prompt": {
+            "en": "How do the small critters approach their victims? Will the players accept the theft attempt of the fluffy critters or oppose it?",
+            "ru": "Как маленькие зверьки подбираются к своим жертвам? Смирятся ли игроки с попыткой кражи или воспротивятся ей?"
+          }
+        }
+      ],
+      "biomes": [
+        "forest"
+      ],
+      "source": "Tales from Jinglewood"
+    },
+    {
+      "id": "twisted-tree",
+      "tier": 1,
+      "type": "event",
+      "difficulty": 12,
+      "name": {
+        "en": "Twisted Tree",
+        "ru": "Искривлённое Дерево"
+      },
+      "lore": {
+        "en": "An ages-old willow tree with hanging branches and thick protruding roots, speckled with sickly looking black mold. Tangled inside is an owl in peril and a big bag of presents.",
+        "ru": "Древняя ива с поникшими ветвями и толстыми выступающими корнями, испещрённая болезненно-чёрной плесенью. В её ветвях запутались сова, попавшая в беду, и большой мешок с подарками."
+      },
+      "impulses": {
+        "en": [
+          "Lure in prey",
+          "consume and grow",
+          "prevent escape"
+        ],
+        "ru": [
+          "Заманивать добычу",
+          "поглощать и расти",
+          "не давать уйти"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Save the Prisoners",
+            "ru": "Спасти пленников"
+          },
+          "description": {
+            "en": "Trying to save the entangled owl and the bag of presents will start one Release Countdown (5) and a Consequence Countdown (4). The Countdowns tick down according to the success of the PCs’ action rolls:\n- **Critical Success:** Release ticks down 3\n- **Success with Hope:** Release ticks down 2\n- **Success with Fear:** Release ticks down 1\n- **Failure with Hope:** PC marks a Stress\n- **Failure with Fear:** Consequence ticks down 1\nWhen the Release Countdown triggers, the PCs have finished the objective and the owl and bag are released safely. When the Consequence Countdown triggers first, the tree is devouring the bag of presents while releasing the owl. The bag of presents will be lost for this adventure.",
+            "ru": "Попытка спасти запутавшуюся сову и мешок с подарками запускает один Отсчёт Освобождения (5) и один Отсчёт Последствий (4). Отсчёты уменьшаются в зависимости от успеха бросков действия персонажей:\n- **Критический успех:** Освобождение уменьшается на 3\n- **Успех с Надеждой:** Освобождение уменьшается на 2\n- **Успех со Страхом:** Освобождение уменьшается на 1\n- **Неудача с Надеждой:** персонаж отмечает Стресс\n- **Неудача со Страхом:** Последствия уменьшаются на 1\nКогда срабатывает Отсчёт Освобождения, персонажи достигли цели, и сова с мешком благополучно освобождены. Если первым срабатывает Отсчёт Последствий, дерево пожирает мешок с подарками, выпуская сову. В этом приключении мешок с подарками будет утрачен."
+          },
+          "prompt": {
+            "en": "How does the tree prevent its prey from escaping?",
+            "ru": "Как дерево не даёт добыче уйти?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "You Are Not Welcome Here",
+            "ru": "Вам здесь не рады"
+          },
+          "description": {
+            "en": "Spend a Fear to attack each PC in Very Close range with your flailing branches. They must succeed on an Agility or Instinct Reaction Roll (14) or take 1d6+2 physical damage and get pushed away to Far range.",
+            "ru": "Потратьте Страх, чтобы атаковать размахивающими ветвями каждого персонажа в пределах Близкой дистанции. Они должны успешно пройти Бросок Реакции на Проворность или Инстинкт (14), иначе получают 1d6+2 физического урона и отбрасываются на Далёкую дистанцию."
+          },
+          "prompt": {
+            "en": "How does the tree try to shoo away the PCs? How do the PCs steel themselves against the onslaught of the tree?",
+            "ru": "Как дерево пытается отогнать персонажей? Как персонажи берут себя в руки перед натиском дерева?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Should Not Have Done That",
+            "ru": "Не стоило этого делать"
+          },
+          "description": {
+            "en": "When a PC rolls a Failure with Fear in Very Close range of the tree, spend a Fear to tick down the Consequence Countdown by 1 an additional time and describe how the PC’s action caused the worsening of the situation.",
+            "ru": "Когда персонаж получает Неудачу со Страхом в пределах Близкой дистанции от дерева, потратьте Страх, чтобы уменьшить Отсчёт Последствий ещё на 1 и опишите, как действие персонажа ухудшило ситуацию."
+          },
+          "prompt": {
+            "en": "What did the player do to make things worse? How does the tree react to the disturbance?",
+            "ru": "Что сделал игрок, чтобы всё стало хуже? Как дерево реагирует на потревоживший его шум?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Another One",
+            "ru": "Ещё одного"
+          },
+          "description": {
+            "en": "When the PCs free the owl and the bag of presents, the tree will try to capture one of the PCs instead. The chosen PC must succeed on a Strength or Agility Reaction Roll (14) or become Restrained and mark 2 Stress. Start a Release Countdown (2) with the same rules as in the “Save the Prisoners” feature.",
+            "ru": "Когда персонажи освобождают сову и мешок с подарками, дерево пытается вместо них схватить одного из персонажей. Выбранный персонаж должен успешно пройти Бросок Реакции на Силу или Проворность (14), иначе он становится Обездвижен и отмечает 2 Стресса. Запустите Отсчёт Освобождения (2) по тем же правилам, что и в свойстве «Спасти пленников»."
+          },
+          "prompt": {
+            "en": "How does the tree react to losing its prey? What new tactic is it using now?",
+            "ru": "Как дерево реагирует на потерю добычи? Какую новую тактику оно теперь применяет?"
+          }
+        }
+      ],
+      "biomes": [
+        "forest"
+      ],
+      "source": "Tales from Jinglewood"
+    },
+    {
+      "id": "festive-tree-reclamation-effort",
+      "tier": 1,
+      "type": "traversal",
+      "difficulty": 12,
+      "name": {
+        "en": "Festive Tree Reclamation Effort",
+        "ru": "Возвращение Праздничного Дерева"
+      },
+      "lore": {
+        "en": "The festive tree needs to be safely transported back to Jinglewood without damaging it any further.",
+        "ru": "Праздничное дерево нужно благополучно доставить обратно в Джинглвуд, не повредив его ещё сильнее."
+      },
+      "impulses": {
+        "en": [
+          "Bring back the icon of the festival",
+          "avoid pitfalls in the process"
+        ],
+        "ru": [
+          "Вернуть символ праздника",
+          "избегать ловушек на этом пути"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Shadow Imps"
+        ],
+        "ru": [
+          "Теневые Бесы"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Keep It Shiny",
+            "ru": "Береги блеск"
+          },
+          "description": {
+            "en": "When the PCs are on their way back to Jinglewood with the festive tree, place a Condition Marker (d8) showing 6, representing its HP. If the Marker ever drops below 2, the tree is too damaged to be used for the festival. If it reaches 0, it is destroyed. Increase the Condition Marker’s value by 1 for each HP a spell would heal the tree, but never above 8.",
+            "ru": "Когда персонажи возвращаются в Джинглвуд с праздничным деревом, поместите Маркер состояния (d8) со значением 6 — это Раны дерева. Если значение Маркера опускается ниже 2, дерево слишком повреждено и не годится для праздника. Если оно достигает 0, дерево уничтожено. Значение Маркера состояния увеличивается на 1 за каждую Рану, которую заклинание исцелило бы у дерева, но не выше 8."
+          },
+          "prompt": {
+            "en": "In which condition is the tree currently? How do you transport it?",
+            "ru": "В каком состоянии дерево сейчас? Как вы его несёте?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Merry Tree-Bearer",
+            "ru": "Весёлый носильщик дерева"
+          },
+          "description": {
+            "en": "At the start and towards the end of the environment, call for a Strength Action Roll (15). Two PCs can perform a Tag Team move without expending the Hope costs. On a failure, reduce the Condition Marker by 1.",
+            "ru": "В начале и ближе к концу этого окружения потребуйте Бросок Силы (15). Двое персонажей могут выполнить Совместный ход, не тратя Надежду. При неудаче уменьшите Маркер состояния на 1."
+          },
+          "prompt": {
+            "en": "What makes it so hard for you to carry the tree besides the weight?",
+            "ru": "Что, кроме веса, так затрудняет вам переноску дерева?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Imp Attack",
+            "ru": "Атака бесов"
+          },
+          "description": {
+            "en": "Spend a Fear to summon a horde of Shadow Imps who are immediately spotlighted.",
+            "ru": "Потратьте Страх, чтобы призвать стаю Теневых Бесов, которые немедленно получают Активацию."
+          },
+          "prompt": {
+            "en": "From where do the Shadow Imps appear? Which detail on them hints towards their origin? What is there that attracts them to you?",
+            "ru": "Откуда появляются Теневые Бесы? Какая деталь указывает на их происхождение? Что их к вам привлекает?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Beware the Terrain",
+            "ru": "Берегись местности"
+          },
+          "description": {
+            "en": "Manifest an obstacle. This can either be a broad streaming creek, a rocky terrain, a slippery ice sheet or animal children from Jinglewood starting a snowball fight. Ask how the PCs want to handle the obstacle and then perform a corresponding Action Roll. Optionally, spend a Fear to heighten the stakes of the obstacle and increase the difficulty of the Action Roll (16). On a failure, reduce the Condition Marker by 1.",
+            "ru": "Создайте препятствие. Это может быть широкий бурный ручей, каменистая местность, скользкая ледяная корка или звериная детвора из Джинглвуда, затеявшая игру в снежки. Спросите, как персонажи хотят справиться с препятствием, а затем проведите соответствующий бросок действия. По желанию потратьте Страх, чтобы повысить ставки и увеличить Сложность броска действия (16). При неудаче уменьшите Маркер состояния на 1."
+          },
+          "prompt": {
+            "en": "How does the obstacle damage the tree? How do you bolster the tree’s defenses against further obstacles or attacks?",
+            "ru": "Как препятствие вредит дереву? Как вы укрепляете защиту дерева от новых препятствий или нападений?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Festive Sap",
+            "ru": "Праздничный сок"
+          },
+          "description": {
+            "en": "When the Condition Marker drops below 4, juicy sap starts to ooze out of the tree. A PC eating the sap will clear 1 Stress and gain 1 Hope. There is enough sap for three tasters.",
+            "ru": "Когда Маркер состояния опускается ниже 4, из дерева начинает сочиться густой сок. Персонаж, отведавший сока, снимает 1 Стресс и получает 1 Надежду. Сока хватит на троих."
+          },
+          "prompt": {
+            "en": "How does the tree’s sap taste? How does this make you feel?",
+            "ru": "Каков сок дерева на вкус? Какие чувства он вызывает?"
+          }
+        }
+      ],
+      "biomes": [
+        "forest",
+        "frozen"
+      ],
+      "source": "Tales from Jinglewood"
+    },
+    {
+      "id": "saving-the-yuletide-festival",
+      "tier": 1,
+      "type": "event",
+      "difficulty": 14,
+      "name": {
+        "en": "Saving the Yuletide Festival",
+        "ru": "Спасение Праздника Йоля"
+      },
+      "lore": {
+        "en": "The festival needs saving and only a concerted effort of adventurers and villagers can achieve this feat.",
+        "ru": "Праздник нужно спасать, а справиться с этим могут лишь совместные усилия искателей приключений и жителей деревни."
+      },
+      "impulses": {
+        "en": [
+          "Motivate players",
+          "encourage cooperation",
+          "celebrate a festival"
+        ],
+        "ru": [
+          "Мотивировать игроков",
+          "поощрять сотрудничество",
+          "отмечать праздник"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Happinom",
+          "Shadow Imps"
+        ],
+        "ru": [
+          "Хэппином",
+          "Теневые Бесы"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Saving the Festival",
+            "ru": "Спасение праздника"
+          },
+          "description": {
+            "en": "At the start of the encounter, place a d10 Progress Timer (0). The starting value for the Progress Timer will be modified according to the feats the PCs have performed previously.\n\n| Modifier | Feat |\n| --- | --- |\n| 0 | Basic starting value |\n| +1 | Bag with presents is back in the village, but the majority got lost on the way or it is heavily damaged |\n| +2 | (Nearly full) bag with presents is back in the village |\n| -1 | No bag or only very few presents have been brought back |\n| +2 | The festive tree arrives back in the village |\n| -1 | The festive tree does not arrive in the village or is too damaged |\n\nThe starting value can never be lower than 0. Tick up the Progress Timer for each successful Action Roll a PC makes:\n- **Critical Success:** +3\n- **Success with Hope:** +2\n- **Success with Fear:** +1\nWhen the Timer reaches 10, the festival is saved and the final celebration starts, marking the end of this adventure.",
+            "ru": "В начале сцены поместите Таймер Прогресса (d10) со значением 0. Начальное значение Таймера Прогресса меняется в зависимости от подвигов, совершённых персонажами ранее.\n\n| Изменение | Подвиг |\n| --- | --- |\n| 0 | Базовое начальное значение |\n| +1 | Мешок с подарками вернулся в деревню, но большая часть подарков потеряна по дороге или сильно повреждена |\n| +2 | Мешок с подарками (почти полный) вернулся в деревню |\n| -1 | Мешка нет или возвращено совсем мало подарков |\n| +2 | Праздничное дерево вернулось в деревню |\n| -1 | Праздничное дерево не вернулось в деревню или слишком повреждено |\n\nНачальное значение не может быть ниже 0. Увеличивайте Таймер Прогресса за каждый успешный бросок действия персонажа:\n- **Критический успех:** +3\n- **Успех с Надеждой:** +2\n- **Успех со Страхом:** +1\nКогда Таймер достигает 10, праздник спасён и начинается финальное торжество, которое завершает это приключение."
+          },
+          "prompt": {
+            "en": "How do the villagers react to the PCs’ efforts saving the festival? What is the atmosphere like?",
+            "ru": "Как жители деревни реагируют на усилия персонажей спасти праздник? Какая вокруг атмосфера?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Gloominess All Around",
+            "ru": "Всеобщее уныние"
+          },
+          "description": {
+            "en": "The whole village is subjected to an unnatural gloominess. A PC can make a successful Presence or Instinct Action Roll to realize that the animals are feeling more depressed and desperate regarding their festival than usual. A successful action roll aimed at cheering up the villagers ticks up the Progress Timer as well:\n- **Critical Success:** +3\n- **Success with Hope:** +2\n- **Success with Fear:** +1",
+            "ru": "Всю деревню охватила неестественная тоска. Персонаж может успешно совершить Бросок Влияния или Инстинкта, чтобы понять, что звери переживают из-за своего праздника сильнее и отчаяннее обычного. Успешный бросок действия, направленный на то, чтобы подбодрить жителей, тоже увеличивает Таймер Прогресса:\n- **Критический успех:** +3\n- **Успех с Надеждой:** +2\n- **Успех со Страхом:** +1"
+          },
+          "prompt": {
+            "en": "How do the villagers show their sorrow? How can they be cheered up again?",
+            "ru": "Как жители выказывают свою печаль? Как их можно снова приободрить?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Exorcise the Gloom",
+            "ru": "Изгнание тоски"
+          },
+          "description": {
+            "en": "When the Progress Timer reaches 8, summon a Happinom and immediately spotlight them. Once the Happinom has been dealt with, tick up the Progress Timer by 2, reaching its final value and removing it from the game.",
+            "ru": "Когда Таймер Прогресса достигает 8, призовите Хэппинома и немедленно дайте ему Активацию. Когда с Хэппиномом покончено, увеличьте Таймер Прогресса на 2, доведя его до конечного значения, и уберите Таймер из игры."
+          },
+          "prompt": {
+            "en": "What does the ghost look like? How does the mood change in the village?",
+            "ru": "Как выглядит призрак? Как меняется настроение в деревне?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Happy Little Accidents",
+            "ru": "Весёлые маленькие происшествия"
+          },
+          "description": {
+            "en": "Spend a Fear to manifest a small accident that temporarily hinders the PCs’ efforts. Refer to the list below and choose a possible event or roll a d4.\n- **1:** Gary the mole, the village’s sewage specialist, arrives late to the party. He managed to build his tunnels right below the festival plaza, which is now being threatened to collapse and interfere with the PCs’ efforts.\n- **2:** There is a small explosion in Mrs. Nutmeg’s bakery (old hedgehog lady) and smoke is pouring out of it.\n- **3:** Whiskers ran up a tall tree (or the festival tree if it’s around) following her instincts. Now she is too afraid to climb down, which she would never admit. Mayor Murf needs his assistant and friend at his side for the celebration.\n- **4:** The clumsy giant Kraken, Smooch, is having an allergic reaction while going into a sneezing fit. Their flailing tentacles are threatening the villagers and the festival efforts.",
+            "ru": "Потратьте Страх, чтобы устроить небольшое происшествие, которое временно мешает усилиям персонажей. Выберите событие из списка ниже или бросьте d4.\n- **1:** Крот Гэри, деревенский специалист по канализации, опаздывает на праздник. Свои туннели он прорыл прямо под праздничной площадью, и теперь она грозит обвалиться и помешать усилиям персонажей.\n- **2:** В пекарне миссис Нутмег (пожилой ежихи) происходит небольшой взрыв, и оттуда валит дым.\n- **3:** Уискерс по наитию взбежала на высокое дерево (или на праздничное дерево, если оно рядом). Теперь она слишком боится слезть, но никогда в этом не признается. Мэру Мерфу нужны на празднике его помощница и подруга.\n- **4:** Неуклюжий гигантский кракен Смуч расчихался от аллергии. Его размахивающие щупальца угрожают жителям и усилиям по спасению праздника."
+          },
+          "prompt": {
+            "en": "How do the PCs handle the new challenges while preparing the festival?",
+            "ru": "Как персонажи справляются с новыми трудностями, пока готовят праздник?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Tales from Jinglewood"
     }
   ]
 }

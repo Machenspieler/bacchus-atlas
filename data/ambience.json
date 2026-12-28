@@ -17468,6 +17468,27 @@
    "swamp",
    "eerie",
    "mysterious"
+  ],
+  "jinglewood-thicket": [
+   "forest",
+   "fey",
+   "wonder",
+   "mysterious"
+  ],
+  "twisted-tree": [
+   "forest",
+   "fey",
+   "tense"
+  ],
+  "festive-tree-reclamation-effort": [
+   "frozen",
+   "forest",
+   "heroic"
+  ],
+  "saving-the-yuletide-festival": [
+   "village",
+   "festival",
+   "wonder"
   ]
  },
  "skipped": [
