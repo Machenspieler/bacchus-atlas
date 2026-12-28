@@ -230,7 +230,8 @@ function isValidDamageNotation(v) { return typeof v === 'string' && DAMAGE_NOTAT
 
 /* PD-084: an environment written for several tiers carries `tiers` (its own
  * tiers, `tier` being the lowest) and, optionally, `difficulty_by_tier` — one
- * number per own tier, agreeing with `difficulty` at `tier`. Both are optional;
+ * number (or one "10-12" range, PD-142) per own tier, agreeing with
+ * `difficulty` at `tier`. Both are optional;
  * a plain environment has neither. */
 function validateEnvMultiTier(env, p, reporter, idLabel) {
   const hasTiers = env.tiers !== undefined;
@@ -261,18 +262,37 @@ function validateEnvMultiTier(env, p, reporter, idLabel) {
     reporter.error(`${p}.difficulty_by_tier`, `Environment "${idLabel}" difficulty_by_tier keys [${keys}] do not match its tiers [${env.tiers}].`, idLabel);
   }
   keys.forEach(k => {
-    if (typeof by[k] !== 'number') {
-      reporter.error(`${p}.difficulty_by_tier.${k}`, `Environment "${idLabel}" needs a numeric difficulty for tier ${k}.`, idLabel);
+    if (typeof by[k] !== 'number' && !isDifficultyRangeString(by[k])) {
+      reporter.error(`${p}.difficulty_by_tier.${k}`, `Environment "${idLabel}" needs a numeric difficulty or a "10-12" range for tier ${k}.`, idLabel);
     } else {
       validateEnvDifficulty(by[k], `${p}.difficulty_by_tier.${k}`, reporter, idLabel);
     }
   });
+  const kinds = new Set(keys.map(k => typeof by[k]));
+  if (kinds.size > 1) {
+    reporter.error(`${p}.difficulty_by_tier`, `Environment "${idLabel}" mixes numbers and ranges in difficulty_by_tier; use one form for every tier.`, idLabel);
+  }
   if (env.difficulty !== by[env.tier]) {
     reporter.error(`${p}.difficulty`, `Environment "${idLabel}" difficulty must equal difficulty_by_tier[${env.tier}] (${by[env.tier]}).`, idLabel);
   }
 }
 
+/* PD-142: a difficulty printed as a range ("10-12") is kept as the source's own
+ * "low-high" string — ASCII hyphen, no spaces, low < high, both in bounds. */
+const DIFFICULTY_RANGE_RE = /^(\d+)-(\d+)$/;
+function isDifficultyRangeString(value) {
+  return typeof value === 'string' && DIFFICULTY_RANGE_RE.test(value);
+}
+
 function validateEnvDifficulty(value, jsonPath, reporter, idLabel) {
+  if (typeof value === 'string') {
+    const m = value.match(DIFFICULTY_RANGE_RE);
+    const low = m ? Number(m[1]) : NaN, high = m ? Number(m[2]) : NaN;
+    if (!m || low >= high || low < DIFFICULTY_MIN || high > DIFFICULTY_MAX) {
+      reporter.error(jsonPath, `Environment "${idLabel}" has difficulty "${value}"; a text difficulty must be a "low-high" range (e.g. "10-12") with ${DIFFICULTY_MIN} <= low < high <= ${DIFFICULTY_MAX}, or a bilingual { en, ru } object.`, idLabel);
+    }
+    return;
+  }
   if (typeof value === 'number') {
     if (!isFiniteInteger(value) || value < DIFFICULTY_MIN || value > DIFFICULTY_MAX) {
       reporter.error(jsonPath, `Environment "${idLabel}" has numeric difficulty ${value}; expected an integer between ${DIFFICULTY_MIN} and ${DIFFICULTY_MAX}.`, idLabel);
@@ -283,7 +303,7 @@ function validateEnvDifficulty(value, jsonPath, reporter, idLabel) {
     validateBilingualString(value, jsonPath, reporter, { requireEn: true });
     return;
   }
-  reporter.error(jsonPath, `Environment "${idLabel}" has an invalid difficulty (${describeType(value)}); expected a number or a bilingual { en, ru } object.`, idLabel);
+  reporter.error(jsonPath, `Environment "${idLabel}" has an invalid difficulty (${describeType(value)}); expected a number, a "10-12" range or a bilingual { en, ru } object.`, idLabel);
 }
 
 /* Roll outcomes are a list, not a paragraph (.claude/rules/data.md "Roll outcomes are bullets"): two or

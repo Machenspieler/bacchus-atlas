@@ -461,8 +461,11 @@ function hasDifficulty(env) {
   return true;
 }
 
-/** Only a numeric difficulty follows the card to another tier. */
-function difficultyScales(env) { return typeof env.difficulty === 'number'; }
+/** Only a numeric difficulty, or a numeric range ("10-12", PD-142), follows the
+ * card to another tier. */
+function difficultyScales(env) {
+  return typeof env.difficulty === 'number' || Boolean(EnvTierUtils.parseDifficultyRange(env.difficulty));
+}
 
 /* ---------------- adversaries (data/adversaries.json) ---------------- */
 
@@ -7387,12 +7390,20 @@ function retierValue(value, fromTier, toTier, atlas = false) {
   return Math.min(DIFFICULTY_CEIL, Math.max(DIFFICULTY_FLOOR, shifted));
 }
 
-/** Descriptive difficulties ("Special (see Relative Strength)") never scale. */
+/** Descriptive difficulties ("Special (see Relative Strength)") never scale. A
+ * range ("10-12" at tier 1, "13-15" at tier 2, PD-142) shows the one for the
+ * tier being read; at a foreign tier both ends scale like a single number. */
 function retierDifficulty(env, tier) {
-  if (typeof env.difficulty !== 'number') return envDifficulty(env);
+  if (!difficultyScales(env)) return envDifficulty(env);
   const retier = retierFor(env, tier);
   const own = EnvTierUtils.difficultyAt(env, retier ? retier.from : tier);
-  return retier ? retierValue(own, retier.from, retier.to, retier.atlas) : own;
+  if (!retier) return EnvTierUtils.formatDifficulty(own);
+  const range = EnvTierUtils.parseDifficultyRange(own);
+  if (range) {
+    const [low, high] = [range.low, range.high].map(v => retierValue(v, retier.from, retier.to, retier.atlas));
+    return low < high ? `${low}–${high}` : String(low);
+  }
+  return retierValue(own, retier.from, retier.to, retier.atlas);
 }
 
 const damageLadderCache = new Map();
@@ -8031,7 +8042,7 @@ function openDetailOverlay(envId, carry = null) {
       if (annotate) {
         const from = EnvTierUtils.nearestNativeTier(env, viewTier);
         difficultyValueEl.dataset.tip =
-          t('retier_original').replace('{v}', `${t('tier_label')} ${from}, ${t('difficulty_label')} ${EnvTierUtils.difficultyAt(env, from)}`);
+          t('retier_original').replace('{v}', `${t('tier_label')} ${from}, ${t('difficulty_label')} ${EnvTierUtils.formatDifficulty(EnvTierUtils.difficultyAt(env, from))}`);
       } else {
         delete difficultyValueEl.dataset.tip;
       }

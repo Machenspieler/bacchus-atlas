@@ -83,6 +83,11 @@ backfill proactively.
   source gives its Difficulty only as a table inside a feature may instead
   carry the bilingual text `difficulty` pointing at that table and no
   `difficulty_by_tier` (`pangeas-sundering`; owner decision 2026-12-01, PD-116).
+  A difficulty printed per tier as a range ("Difficulty 10-12 / 13-15 / 16-18 /
+  19-21") keeps one `"low-high"` string per tier instead of a number:
+  `difficulty: "10-12"`, `difficulty_by_tier: { "1": "10-12", "2": "13-15", ... }`
+  (PD-142) — never the whole line as bilingual text; the card shows only the
+  range for the tier being read.
 - **The tier formula `T`** (PD-093) — in the `description` of an environment that has
   `tiers`, a bare `T` is the tier the card is read at: `Td6+T`, `(T)`, `(T+2, T+1)`,
   `(T)x2`. It renders as the number (`3d6+3` is a dice button); `T3/4` markers

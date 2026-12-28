@@ -333,6 +333,34 @@ test('multi-tier environment: bad tiers, mismatched keys and difficulty fail', (
   bad(e => { delete e.tiers; }, /\.difficulty_by_tier$/);
 });
 
+/* PD-142: a difficulty printed per tier as a range ("10-12 / 13-15 / 16-18 / 19-21"). */
+test('multi-tier environment: per-tier ranges pass', () => {
+  const ok = validateRepositoryData(buildFixture({ environments: v => {
+    const e = v.environments[0];
+    e.tier = 1; e.tiers = [1, 2, 3, 4]; e.difficulty = '10-12';
+    e.difficulty_by_tier = { 1: '10-12', 2: '13-15', 3: '16-18', 4: '19-21' };
+  } }));
+  assert.equal(errorsOf(ok).length, 0, JSON.stringify(errorsOf(ok)));
+});
+
+test('difficulty ranges: malformed, inverted, out-of-bounds and mixed forms fail', () => {
+  const bad = (mut, pathRe) => {
+    const r = validateRepositoryData(buildFixture({ environments: v => {
+      const e = v.environments[0];
+      e.tier = 1; e.tiers = [1, 2, 3, 4]; e.difficulty = '10-12';
+      e.difficulty_by_tier = { 1: '10-12', 2: '13-15', 3: '16-18', 4: '19-21' };
+      mut(e);
+    } }));
+    assert.ok(errorsOf(r).some(d => pathRe.test(d.path)), JSON.stringify(errorsOf(r)));
+  };
+  bad(e => { e.difficulty_by_tier[2] = '15-13'; }, /\.difficulty_by_tier\.2$/);
+  bad(e => { e.difficulty_by_tier[4] = '19-26'; }, /\.difficulty_by_tier\.4$/);
+  bad(e => { e.difficulty_by_tier[3] = '16 to 18'; }, /\.difficulty_by_tier\.3$/);
+  bad(e => { e.difficulty_by_tier[2] = 14; }, /\.difficulty_by_tier$/);
+  bad(e => { e.difficulty = '10-13'; }, /\.difficulty$/);
+  bad(e => { delete e.tiers; delete e.difficulty_by_tier; e.difficulty = '10-12 / 13-15'; }, /\.difficulty$/);
+});
+
 /* ---------------- 7: invalid environment type ---------------- */
 
 test('invalid environment type fails', () => {

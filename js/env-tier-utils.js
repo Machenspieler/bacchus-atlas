@@ -2,7 +2,7 @@
    Bacchus's Atlas — env-tier-utils.js
    Pure logic for an environment that is written for more than one tier
    (`tiers: [2, 3, 4]`, `difficulty_by_tier: { "2": 13, "3": 16, "4": 19 }`,
-   PD-084). `tier` stays the lowest of them, so sorting, Prep and the
+   PD-084; or ranges, `{ "1": "10-12", "2": "13-15", ... }`, PD-142). `tier` stays the lowest of them, so sorting, Prep and the
    Journey lists keep working on one number; everything that asks "is this
    tier one of its own" goes through here.
 
@@ -51,6 +51,27 @@
     return env ? env.difficulty : undefined;
   }
 
+  /* A difficulty printed as a range ("Difficulty 10-12 / 13-15 / 16-18 / 19-21",
+   * Fateweaver's Guide to the Realms Beyond): the data keeps the source's
+   * "10-12" string, one per own tier in `difficulty_by_tier`. Anything else
+   * (a number, a bilingual description) is not a range. */
+  var DIFFICULTY_RANGE_RE = /^\s*(\d+)\s*[-–]\s*(\d+)\s*$/;
+
+  function parseDifficultyRange(value) {
+    if (typeof value !== 'string') return null;
+    var m = value.match(DIFFICULTY_RANGE_RE);
+    if (!m) return null;
+    var low = Number(m[1]), high = Number(m[2]);
+    return low < high ? { low: low, high: high } : null;
+  }
+
+  /** A difficulty as the card prints it: a range reads "10–12" (en dash, like
+   * the tier badge "1–4"), everything else as it is. */
+  function formatDifficulty(value) {
+    var range = parseDifficultyRange(value);
+    return range ? range.low + '–' + range.high : value;
+  }
+
   /* The tier formula (Fractus, the Broken World storms): a multi-tier stat block
    * writes "T" for "the tier the card is being read at" — `Td6+T`, `(T)`,
    * `(T+2, T+1)`, `(T)x2`. It is opt-in per environment (only a card with
@@ -82,5 +103,7 @@
     tierLabel: tierLabel,
     nearestNativeTier: nearestNativeTier,
     difficultyAt: difficultyAt,
+    parseDifficultyRange: parseDifficultyRange,
+    formatDifficulty: formatDifficulty,
   };
 });

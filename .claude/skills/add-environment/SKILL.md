@@ -42,7 +42,12 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
    placeholder in `potential_adversaries`; every item mentioned follows
    `data/items.json` (`node scripts/check-item-references.js`). See the
    matching bullets in [.claude/rules/data.md](../../rules/data.md). An
-   omitted `difficulty` stays omitted when the source prints none.
+   omitted `difficulty` stays omitted when the source prints none. A stat
+   block printed for several tiers ("Tier 2-4", "Difficulty 13/16/19") gets
+   `tiers` + `difficulty_by_tier` (PD-084); one whose per-tier difficulty is a
+   range ("Difficulty 10-12 / 13-15 / 16-18 / 19-21") gets one `"10-12"`
+   string per tier in `difficulty_by_tier` (PD-142) — never the whole line as
+   bilingual text.
 5. **Create or verify a stable `id`.** Check for an id collision by
    searching the whole of `data/environments.json`, not just the obvious
    candidate. A Russian (or English) name equal to another entry's is

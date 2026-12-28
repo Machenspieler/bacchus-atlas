@@ -45,6 +45,29 @@ test('difficultyAt: the per-tier value, else the single difficulty', () => {
   assert.equal(U.difficultyAt(single, 3), 15);
 });
 
+/* PD-142: Fateweaver's Guide prints "Difficulty 10-12 / 13-15 / 16-18 / 19-21". */
+test('difficultyAt / ranges: each own tier keeps its own range', () => {
+  const ranged = { tier: 1, tiers: [1, 2, 3, 4], difficulty: '10-12',
+    difficulty_by_tier: { 1: '10-12', 2: '13-15', 3: '16-18', 4: '19-21' } };
+  assert.equal(U.difficultyAt(ranged, 1), '10-12');
+  assert.equal(U.difficultyAt(ranged, 3), '16-18');
+});
+
+test('parseDifficultyRange: only a "low-high" string with low < high', () => {
+  assert.deepEqual(U.parseDifficultyRange('10-12'), { low: 10, high: 12 });
+  assert.deepEqual(U.parseDifficultyRange('19–21'), { low: 19, high: 21 });
+  assert.equal(U.parseDifficultyRange('12-10'), null);
+  assert.equal(U.parseDifficultyRange(13), null);
+  assert.equal(U.parseDifficultyRange('10-12 / 13-15'), null);
+  assert.equal(U.parseDifficultyRange({ en: '10-12' }), null);
+});
+
+test('formatDifficulty: a range reads with an en dash, anything else unchanged', () => {
+  assert.equal(U.formatDifficulty('10-12'), '10–12');
+  assert.equal(U.formatDifficulty(13), 13);
+  assert.equal(U.formatDifficulty('Special'), 'Special');
+});
+
 test('substituteTier: the tier formula T becomes the tier the card is read at', () => {
   assert.equal(U.substituteTier('takes Td6+T physical damage', 2), 'takes 2d6+2 physical damage');
   assert.equal(U.substituteTier('Spend up to (T) Fear', 3), 'Spend up to 3 Fear');
