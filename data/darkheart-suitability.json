@@ -270,6 +270,9 @@
   },
   "whisperwood-grove": {
    "tags": ["haunted", "uncanny", "tragic", "dark"]
+  },
+  "hewtallow-grove": {
+   "tags": ["haunted", "dark", "uncanny", "tragic"]
   }
  },
  "exclusions": [

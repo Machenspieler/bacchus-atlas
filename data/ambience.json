@@ -17703,6 +17703,50 @@
    "haunted",
    "eerie",
    "sorrowful"
+  ],
+  "hewtallow-grove": [
+   "forest",
+   "haunted",
+   "eerie",
+   "dread"
+  ],
+  "ravenous-auction-house": [
+   "intrigue",
+   "mysterious",
+   "tense"
+  ],
+  "house-of-memories": [
+   "castle",
+   "haunted",
+   "sorrowful",
+   "eerie"
+  ],
+  "dwell": [
+   "town",
+   "sorrowful",
+   "eerie",
+   "dread"
+  ],
+  "fortunes-faire": [
+   "festival",
+   "mysterious",
+   "eerie"
+  ],
+  "feast-of-fears": [
+   "planar",
+   "dread",
+   "eerie"
+  ],
+  "the-earworms-domain": [
+   "planar",
+   "eerie",
+   "dread",
+   "mysterious"
+  ],
+  "midnight-massacre": [
+   "camp",
+   "dread",
+   "tense"
   ]
  },
  "skipped": [

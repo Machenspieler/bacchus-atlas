@@ -54318,6 +54318,872 @@
         "settlement"
       ],
       "source": "Ghosts"
+    },
+    {
+      "id": "hewtallow-grove",
+      "tier": 2,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "Hewtallow Grove",
+        "ru": "Роща Хьюталлоу"
+      },
+      "lore": {
+        "en": "A dark grove of gnarled trees, their branches tipped with wax-covered twigs that seem to suck in light.",
+        "ru": "Тёмная роща корявых деревьев, чьи ветви увенчаны покрытыми воском прутьями, будто всасывающими свет."
+      },
+      "impulses": {
+        "en": [
+          "Benefit from death",
+          "warp the afterlife",
+          "rot the living",
+          "torment the encased in limbo"
+        ],
+        "ru": [
+          "Наживаться на смерти",
+          "искажать загробную жизнь",
+          "гноить живых",
+          "мучить заточённых в лимбе"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Flickerflame Spirit",
+          "Ghosts"
+        ],
+        "ru": [
+          "Дух Мерцающего Пламени",
+          "Призраки"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Candle Boughs",
+            "ru": "Свечные ветви"
+          },
+          "description": {
+            "en": "PCs can make a Finesse Roll to pick and light the wooden wick of one of a tree’s candles. On a success, they start a Spectral Candle Countdown (4), which ticks down whenever the spotlight is passed to the GM. When the countdown triggers, the candle gutters out. While the countdown is active, the lit candle sheds light within Very Close range.",
+            "ru": "Персонажи могут совершить Бросок Искусности, чтобы сорвать и зажечь деревянный фитиль одной из свечей на дереве. При успехе они запускают Отсчёт Призрачной Свечи (4), который уменьшается всякий раз, когда Активация переходит к Мастеру. Когда отсчёт срабатывает, свеча гаснет. Пока отсчёт активен, зажжённая свеча освещает всё в пределах Близкой дистанции."
+          },
+          "prompt": {
+            "en": "What warm memory is the PC reminded of as they light the candle? What do the candles smell like and what shape do they form? What personality does the candle have?",
+            "ru": "Какое тёплое воспоминание приходит персонажу на ум, когда он зажигает свечу? Чем пахнут свечи и какую форму они принимают? Какой у свечи характер?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Encroaching Gloom",
+            "ru": "Надвигающийся мрак"
+          },
+          "description": {
+            "en": "When a PC makes an action roll while in darkness, gain a Fear.",
+            "ru": "Когда персонаж совершает бросок действия, находясь в темноте, получите Страх."
+          },
+          "prompt": {
+            "en": "Where does the darkness emanate from? What about it is so chilling?",
+            "ru": "Откуда исходит тьма? Что в ней такого леденящего?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Melt Away",
+            "ru": "Растаять"
+          },
+          "description": {
+            "en": "Spend a Fear to tick down all Spectral Candle Countdowns. Any creatures left in darkness after ticking down the Countdowns must mark a Stress.",
+            "ru": "Потратьте Страх, чтобы уменьшить на единицу все Отсчёты Призрачных Свечей. Все существа, оставшиеся в темноте после этого, должны отметить Стресс."
+          },
+          "prompt": {
+            "en": "What foreign memories pass through the minds of the PCs as the candles burn? Whose mind did those memories originate in?",
+            "ru": "Какие чужие воспоминания проносятся в мыслях персонажей, пока горят свечи? В чьём разуме они зародились?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Preserved Bodies",
+            "ru": "Сохранившиеся тела"
+          },
+          "description": {
+            "en": "The PCs encounter the remains of another group of travelers, now encased in wax. Every PC must mark a Stress.",
+            "ru": "Персонажи находят останки другой группы путников, теперь заключённые в воск. Каждый персонаж должен отметить Стресс."
+          },
+          "prompt": {
+            "en": "Who do the PCs recognize among the bodies? How has the wax deformed their bodies as the trees consume them?",
+            "ru": "Кого из погибших узнают персонажи? Как воск исказил их тела, пока деревья поглощали их?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Bury in Wax",
+            "ru": "Погребение в воске"
+          },
+          "description": {
+            "en": "When a PC takes the Avoid Death Death Move, you may spend a Fear to Encase their body in wax until another PC uses a downtime move during a rest to carefully carve them out. An Encased PC remains conscious, but cannot take actions until they clear the condition. Even if the PCs leave this environment, you can spend a Fear while a PC is Encased to make them mark a Stress, as their mind floods with warped visions.",
+            "ru": "Когда персонаж совершает Предсмертный ход «Избежать Смерти», вы можете потратить Страх, чтобы заключить его тело в воск, пока другой персонаж не использует Ход Отдыха во время отдыха, чтобы бережно его вырезать. Заключённый в воск персонаж остаётся в сознании, но не может совершать действия, пока не снимет это состояние. Даже если персонажи покинут это окружение, вы можете потратить Страх, пока персонаж заключён в воск, чтобы он отметил Стресс — его разум наводняют искажённые видения."
+          },
+          "prompt": {
+            "en": "What warped version of events did they see while encased in wax? What twisted process has interrupted the natural cycle of death?",
+            "ru": "Какую искажённую версию событий он увидел, будучи заключённым в воск? Какой извращённый процесс прервал естественный цикл смерти?"
+          }
+        }
+      ],
+      "biomes": [
+        "forest"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "ravenous-auction-house",
+      "tier": 3,
+      "type": "social",
+      "difficulty": 16,
+      "name": {
+        "en": "Ravenous Auction House",
+        "ru": "Ненасытный аукционный дом"
+      },
+      "lore": {
+        "en": "A gorgeous, sprawling, and definitely not sentient mansion that serves as the home to a shady auction of exotic and powerful contraband items!",
+        "ru": "Великолепный, огромный и совершенно точно не разумный особняк, в котором проходит подпольный аукцион экзотических и могущественных контрабандных предметов!"
+      },
+      "impulses": {
+        "en": [
+          "Aid the Boogeyman",
+          "entertain guests",
+          "facilitate bidding and conversation",
+          "keep intruders in"
+        ],
+        "ru": [
+          "Помогать Бугимену",
+          "развлекать гостей",
+          "направлять торги и беседы",
+          "не выпускать нарушителей"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Demons",
+          "Gorgon",
+          "Undead",
+          "Vampires",
+          "Vault Guardians",
+          "Esteemed Guests (Monarch, Royal Advisor, Courtesan, Merchant Baron, Knight of the Realm, Elite Soldier)"
+        ],
+        "ru": [
+          "Демоны",
+          "Горгона",
+          "Нежить",
+          "Вампиры",
+          "Стражи Хранилища",
+          "Почётные гости (Монарх, Королевский Советник, Куртизанка, Торговый Барон, Рыцарь Короны, Элитный Солдат)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "House Rules",
+            "ru": "Правила Дома"
+          },
+          "description": {
+            "en": "The House starts with 3 House Tokens. When a PC breaks one of the House Rules, the House gains a number of tokens based on the rule broken.\n- **No Cheating:** If a PC cheats while bidding, gain 1 token.\n- **No Stealing:** If a PC steals something, gain 2 tokens.\n- **No Fighting:** The first time an Adversary is damaged by a PC, gain 3 tokens.",
+            "ru": "Дом начинает с 3 Жетонами Дома. Когда персонаж нарушает одно из Правил Дома, Дом получает определённое количество жетонов в зависимости от нарушенного правила.\n- **Никакого жульничества:** если персонаж жульничает во время торгов, получите 1 жетон.\n- **Никаких краж:** если персонаж что-то крадёт, получите 2 жетона.\n- **Никаких драк:** когда персонаж впервые наносит урон противнику, получите 3 жетона."
+          },
+          "prompt": {
+            "en": "Where are these rules posted, and what are they posted on? What signs appear of the House’s growing attention upon them?",
+            "ru": "Где вывешены эти правила и на чём они написаны? Какие признаки растущего внимания Дома к персонажам появляются?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Bidding",
+            "ru": "Торги"
+          },
+          "description": {
+            "en": "When the PCs enter the scene, start a Countdown (Loop 3). When it triggers, the current round of bidding is complete and a new lot is announced. If a PC places a bid, they must make an action roll to ensure their bid’s success.\n- **On a success,** the countdown triggers as they place the final bid, and the difficulty for future bidding increases by 1.\n- **On a failure,** they mark 2 Stress as they are outbid.\n\nOnce bidding is complete, the floor or walls crack open as the House drags the lot to a heavily guarded collection room for pickup.",
+            "ru": "Когда персонажи входят в сцену, начните Отсчёт (Цикл 3). Когда он срабатывает, текущий раунд торгов завершается и объявляется новый лот. Если персонаж делает ставку, он должен совершить бросок действия, чтобы ставка оказалась успешной.\n- **При успехе** отсчёт срабатывает, когда он делает финальную ставку, а сложность будущих торгов увеличивается на 1.\n- **При неудаче** он отмечает 2 Стресса, так как его перебивают.\n\nКогда торги завершены, пол или стены раскрываются, и Дом утаскивает лот в хорошо охраняемую комнату выдачи."
+          },
+          "prompt": {
+            "en": "What other events are happening in the Auction House? What terrors guard the collection room?",
+            "ru": "Что ещё происходит в Аукционном доме? Какие ужасы охраняют комнату выдачи?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Not You!",
+            "ru": "Не ты!"
+          },
+          "description": {
+            "en": "You can spend 2 Fear to make all PCs mark 1 Stress and summon adversaries they’ve previously killed to bid on the same item the PCs are bidding on.",
+            "ru": "Вы можете потратить 2 Страха, чтобы все персонажи отметили 1 Стресс, и призвать ранее убитых ими противников, чтобы те делали ставки на тот же предмет, что и персонажи."
+          },
+          "prompt": {
+            "en": "What do the PCs feel and how do they react seeing them here? How do the adversaries push the PCs to break the rules?",
+            "ru": "Что чувствуют персонажи и как реагируют, увидев их здесь? Как противники подталкивают персонажей к нарушению правил?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "The House Always Wins",
+            "ru": "Дом всегда выигрывает"
+          },
+          "description": {
+            "en": "When an action roll is made, spend 1 token to give the target disadvantage on the roll. Alternatively, when the Boogeyman marks his last HP or Stress, spend 4 tokens to have him clear all HP or Stress instead, and his difficulty increases by 1 permanently.",
+            "ru": "Когда совершается бросок действия, потратьте 1 жетон, чтобы дать цели помеху на этот бросок. Либо, когда Бугимен отмечает свою последнюю Рану или Стресс, потратьте 4 жетона, чтобы он вместо этого снял все Раны или весь Стресс, а его сложность навсегда увеличилась на 1."
+          },
+          "prompt": {
+            "en": "How do the House’s many advantages manifest?",
+            "ru": "Как проявляются многочисленные преимущества Дома?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "RUN!",
+            "ru": "Бегите!"
+          },
+          "description": {
+            "en": "Progress Countdown (8). If this stat block ever has more tokens on it than twice the number of PCs, they have angered the House and will be forced to run, completing the Progress Countdown in order to escape. When a PC makes an action roll while the countdown is active, they must mark any combination of 2 Armor Slots, HP, and/or Stress as they endure vicious attacks from the other auctioneers.",
+            "ru": "Отсчёт Прогресса (8). Если на этом блоке характеристик когда-либо окажется больше жетонов, чем вдвое превышает число персонажей, они разозлили Дом и будут вынуждены бежать: чтобы спастись, им нужно завершить Отсчёт Прогресса. Пока отсчёт активен, когда персонаж совершает бросок действия, он должен отметить любое сочетание 2 Ячеек Брони, Ран и/или Стресса — на него обрушиваются свирепые атаки остальных аукционистов."
+          },
+          "prompt": {
+            "en": "What obstacles, or creatures, get in the way of the party, and what harm do they face getting past them?",
+            "ru": "Какие препятствия или существа встают на пути отряда, и какой вред они получают, пробираясь мимо них?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "house-of-memories",
+      "tier": 3,
+      "type": "exploration",
+      "difficulty": 17,
+      "name": {
+        "en": "House of Memories",
+        "ru": "Дом Воспоминаний"
+      },
+      "lore": {
+        "en": "An abandoned place of former grandeur, such as a deserted castle or dilapidated temple, where the dark secrets within are revealed through visions and specters reenacting the past.",
+        "ru": "Заброшенное место былого величия — вроде пустого замка или обветшалого храма, — где тёмные тайны раскрываются через видения и призраков, воспроизводящих прошлое."
+      },
+      "impulses": {
+        "en": [
+          "Dredge up old memories",
+          "linger on tragic history",
+          "unveil secrets"
+        ],
+        "ru": [
+          "Поднимать старые воспоминания",
+          "задерживаться на трагической истории",
+          "раскрывать тайны"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Demon of Despair",
+          "Dire Bat",
+          "Haunted Organ",
+          "Spectral Forces (Spectral Archer, Spectral Captain, Spectral Guardian)"
+        ],
+        "ru": [
+          "Демон Уныния",
+          "Ужасная летучая мышь",
+          "Призрачный Орган",
+          "Призрачные Силы (Призрачный Лучник, Призрачный Командующий, Призрачный Страж)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Living Memories",
+            "ru": "Живые воспоминания"
+          },
+          "description": {
+            "en": "As the PCs move from room to room, lingering spirits endlessly play out fragments of the past, unaware that they are dead. Whenever the PCs enter a new scene within this environment they must make a group action roll to mask their presence so as not to disrupt the memory. On a success, PCs learn some of the history of the House and earn Memory tokens that lower the difficulty of the Haunted Organ. The group roll leader receives the tokens according to the following criteria:\n- **Critical Success:** The PCs learn exactly what they need and gain 3 Memory tokens. The Haunted Organ’s Crescendo countdown ticks up 1.\n- **Success with Hope:** The PCs witness the whole memory and gain 2 Memory tokens.\n- **Success with Fear:** The PCs only witness part of the memory and gain 1 Memory token.\n- **Any Failure:** The PCs disrupt the memory and the spirits may become hostile. The Haunted Organ’s Crescendo countdown ticks down 1.",
+            "ru": "Пока персонажи переходят из комнаты в комнату, задержавшиеся духи бесконечно проигрывают обрывки прошлого, не подозревая, что мертвы. Каждый раз, когда персонажи входят в новую сцену в этом окружении, они должны совершить групповой бросок действия, чтобы скрыть своё присутствие и не нарушить воспоминание. При успехе персонажи узнают часть истории Дома и получают жетоны Воспоминаний, которые снижают сложность Призрачного Органа. Жетоны получает персонаж, возглавляющий групповой бросок, по следующим критериям:\n- **Критический успех:** персонажи узнают именно то, что им нужно, и получают 3 жетона Воспоминаний. Отсчёт Крещендо Призрачного Органа увеличивается на 1.\n- **Успех с Надеждой:** персонажи видят воспоминание целиком и получают 2 жетона Воспоминаний.\n- **Успех со Страхом:** персонажи видят лишь часть воспоминания и получают 1 жетон Воспоминаний.\n- **Любая неудача:** персонажи нарушают воспоминание, и духи могут стать враждебными. Отсчёт Крещендо Призрачного Органа уменьшается на 1."
+          },
+          "prompt": {
+            "en": "What dark or tragic events occurred here that have caused these spirits to linger? What could be happening in these memories that plays into the PCs’ skills?",
+            "ru": "Какие тёмные или трагические события привели к тому, что эти духи задержались здесь? Что может происходить в этих воспоминаниях такого, что связано с навыками персонажей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "The Past is Close Behind",
+            "ru": "Прошлое дышит в спину"
+          },
+          "description": {
+            "en": "Spend a Fear to force a PC to make a Presence Reaction Roll. On a failure, manifest a fleeting vision from one of the PCs’ past, as the blurred line between past and present begins to affect them.",
+            "ru": "Потратьте Страх, чтобы заставить персонажа совершить Бросок Реакции на Влияние. При неудаче проявите мимолётное видение из прошлого одного из персонажей: размытая грань между прошлым и настоящим начинает влиять на них."
+          },
+          "prompt": {
+            "en": "What memory weighs most heavily on the PC? Which particular sensory detail pulls them into the memory?",
+            "ru": "Какое воспоминание тяготит персонажа больше всего? Какая чувственная деталь затягивает его в это воспоминание?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "dwell",
+      "tier": 3,
+      "type": "exploration",
+      "difficulty": 17,
+      "name": {
+        "en": "Dwell",
+        "ru": "Двелл"
+      },
+      "lore": {
+        "en": "A town, neighborhood, or other community wasting under a sense of ruefulness in all its inhabitants.",
+        "ru": "Город, район или иная община, чахнущая под гнётом сожаления, охватившего всех её жителей."
+      },
+      "impulses": {
+        "en": [
+          "Don’t let anyone leave",
+          "encourage self-isolation",
+          "feed Sostra Roia"
+        ],
+        "ru": [
+          "Никого не выпускать",
+          "поощрять уединение",
+          "кормить Состру Рою"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Sostra Roia",
+          "Servants (Night Children, Redcap Candlemaker, Redcap Skinner)",
+          "Scavengers (Flock of Feather Fiends, Green Ooze, Urco)"
+        ],
+        "ru": [
+          "Состра Роя",
+          "Слуги (Дети Ночи, Редкап-Свечник, Редкап-Живодёр)",
+          "Падальщики (Стая Пернатых Демонов, Зелёная Слизь, Урко)"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Mistakes Define You",
+            "ru": "Ошибки определяют тебя"
+          },
+          "description": {
+            "en": "PCs can utilize Experiences on action rolls at no cost, but they must mark a Stress to Help an Ally or participate in Tag Team Rolls as the Sostra’s influence causes the PCs’ attention to turn inward.",
+            "ru": "Персонажи могут применять Опыт в бросках действия бесплатно, но должны отметить Стресс, чтобы Помочь Союзнику или участвовать в Совместных Бросках: влияние Состры обращает внимание персонажей внутрь себя."
+          },
+          "prompt": {
+            "en": "What difficult memories emerge unexpectedly as you explore town? How does your behavior toward your allies change as you self-isolate?",
+            "ru": "Какие тяжёлые воспоминания неожиданно всплывают, пока вы исследуете город? Как меняется ваше поведение по отношению к союзникам по мере того, как вы замыкаетесь в себе?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Web of Regret",
+            "ru": "Паутина сожалений"
+          },
+          "description": {
+            "en": "A PC may mark a Stress to attempt an action roll to release a townsperson from the Sostra’s influence. On a success, place a token on this stat block. When there are a number of tokens equal to the number of PCs, the Sostra loses access to “Nothing Changes” until the end of the scene.",
+            "ru": "Персонаж может отметить Стресс, чтобы попытаться совершить бросок действия и освободить горожанина от влияния Состры. При успехе положите жетон на этот блок характеристик. Когда число жетонов равно числу персонажей, Состра теряет доступ к «Ничто не меняется» до конца сцены."
+          },
+          "prompt": {
+            "en": "How are you able to release townsfolk despite their resistance? How do your own doubts make it difficult? How does the Sostra respond when you release someone?",
+            "ru": "Как вам удаётся освобождать горожан, несмотря на их сопротивление? Как ваши собственные сомнения мешают этому? Как Состра реагирует, когда вы освобождаете кого-то?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Might as Well Give Up",
+            "ru": "Проще сдаться"
+          },
+          "description": {
+            "en": "The first time a token is added to this stat block or when the PCs attempt to leave Dwell, the Sostra appears and immediately takes the spotlight.",
+            "ru": "Когда на этот блок характеристик впервые кладут жетон или когда персонажи пытаются покинуть Двелл, появляется Состра и немедленно получает Активацию."
+          },
+          "prompt": {
+            "en": "How is it clear that the townsfolk are trapped here? How does the Sostra reveal herself?",
+            "ru": "Как становится ясно, что горожане заперты здесь? Как Состра являет себя?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Nothing Changes",
+            "ru": "Ничто не меняется"
+          },
+          "description": {
+            "en": "When the Sostra marks her last HP, start a Countdown (4). Any time after the countdown triggers, you can spend a Fear to clear all the Sostra’s HP and force all PCs to mark a Stress. Regretful PCs also lose a Hope.",
+            "ru": "Когда Состра отмечает свою последнюю Рану, начните Отсчёт (4). В любой момент после срабатывания отсчёта вы можете потратить Страх, чтобы снять все Раны Состры и заставить всех персонажей отметить Стресс. Сожалеющие персонажи также теряют Надежду."
+          },
+          "prompt": {
+            "en": "How does it become clear that the Sostra draws her power from the townsfolk? How is it clear the PCs are being bound, too? How does the Sostra reappear?",
+            "ru": "Как становится ясно, что Состра черпает силу из горожан? Как понять, что персонажи тоже скованы? Как Состра появляется вновь?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "fortunes-faire",
+      "tier": 2,
+      "type": "social",
+      "difficulty": 13,
+      "name": {
+        "en": "Fortune’s Faire",
+        "ru": "Ярмарка Фортуны"
+      },
+      "lore": {
+        "en": "A troupe of magically bound debtors masquerading as a carnival gathering secrets and fears.",
+        "ru": "Труппа магически связанных должников, выдающая себя за бродячий карнавал и собирающая секреты и страхи."
+      },
+      "impulses": {
+        "en": [
+          "Keep up appearances",
+          "harvest the weak",
+          "leave before consequences"
+        ],
+        "ru": [
+          "Соблюдать видимость",
+          "пожинать плоды со слабых",
+          "уезжать до наступления последствий"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Muscular Carnie (Minor Demon)",
+          "Carnival Performers (Assassin Poisoner, Elite Soldier, Courtesan, Masked Thief)",
+          "Mesmerizing Medium"
+        ],
+        "ru": [
+          "Мускулистый Ярмарочник (Малый Демон)",
+          "Артисты Карнавала (Убийца Отравитель, Элитный Солдат, Куртизанка, Вор в Маске)",
+          "Завораживающий Медиум"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Tickets",
+            "ru": "Билеты"
+          },
+          "description": {
+            "en": "A PC gains admission by offering up a personal secret and marking 1 Stress. This secret is shared with the table.",
+            "ru": "Персонаж получает вход, поведав личную тайну и отметив 1 Стресс. Эта тайна становится известна всем за столом."
+          },
+          "prompt": {
+            "en": "What made you convinced the ticket vendor would’ve known if you lied?",
+            "ru": "Почему вы были убеждены, что продавец билетов понял бы, если бы вы солгали?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Reveling",
+            "ru": "Веселье"
+          },
+          "description": {
+            "en": "When the PCs enter the Fair, everyone gets to have fun. Go around the table having each player select another PC and describe a fun attraction or contest they engage in together. The target clears a Stress and makes an action roll to see how they do. Once everyone has tried something, all PCs gain 2 Hope.",
+            "ru": "Когда персонажи входят на Ярмарку, все получают возможность повеселиться. Пройдитесь по кругу: каждый игрок выбирает другого персонажа и описывает весёлый аттракцион или состязание, в котором они участвуют вместе. Выбранный персонаж снимает Стресс и совершает бросок действия, чтобы узнать, как у него получилось. Когда все что-то попробовали, каждый персонаж получает 2 Надежды."
+          },
+          "prompt": {
+            "en": "How do you cheer for your friends? Why is tonight special?",
+            "ru": "Как вы подбадриваете друзей? Чем эта ночь особенная?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "This Feels Familiar",
+            "ru": "Это кажется знакомым"
+          },
+          "description": {
+            "en": "Once per scene, make the party discover a stall selling different trinkets. Each player briefly describes a trinket that reminds their PC of their past. Afterwards, a PC may purchase this trinket by sharing that memory. After the next long rest, the trinket crumbles into paint flakes causing the PC to mark a Stress.",
+            "ru": "Один раз за сцену сделайте так, чтобы отряд наткнулся на лавку с разными безделушками. Каждый игрок кратко описывает безделушку, напоминающую его персонажу о прошлом. После этого персонаж может купить эту безделушку, поделившись воспоминанием. После следующего Продолжительного Отдыха безделушка рассыпается хлопьями краски, и персонаж отмечает Стресс."
+          },
+          "prompt": {
+            "en": "How will you use these memories to engage the PCs later?",
+            "ru": "Как вы используете эти воспоминания, чтобы позже вовлечь персонажей?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "House of Mirrors",
+            "ru": "Зеркальный дом"
+          },
+          "description": {
+            "en": "Spend a Fear to draw the PCs’ attention to the House of Mirrors. Determine who’s going in, then let each entering PC describe the mirrors’ reflection of their future selves. PCs inside must make an Instinct Reaction Roll with disadvantage.\n- **On a success,** they gain a Hope, swelling with confidence.\n- **On a failure,** they mark a Stress, as they see a corrupted reflection of themselves on a darker path.",
+            "ru": "Потратьте Страх, чтобы привлечь внимание персонажей к Зеркальному дому. Определите, кто войдёт, затем пусть каждый входящий персонаж опишет отражение своего будущего «я» в зеркалах. Персонажи внутри должны совершить Бросок Реакции на Инстинкт с помехой.\n- **При успехе** они получают Надежду, переполняясь уверенностью.\n- **При неудаче** они отмечают Стресс, увидев искажённое отражение себя на более тёмном пути."
+          },
+          "prompt": {
+            "en": "What did the descriptions reveal about the PC’s ambitions? How can this be used in the narrative?",
+            "ru": "Что описания раскрыли об амбициях персонажа? Как это можно использовать в повествовании?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Visitor Violation",
+            "ru": "Нарушение правил посетителями"
+          },
+          "description": {
+            "en": "When the PCs trespass or threaten the staff, you can spend a Fear to summon two Minor Demons and 1d4+1 Carnival Performers (pick from the list) within Close range of the PCs.",
+            "ru": "Когда персонажи вторгаются в запретные места или угрожают персоналу, вы можете потратить Страх, чтобы призвать двух Малых Демонов и 1d4+1 Артистов Карнавала (выберите из списка) в пределах Средней дистанции от персонажей."
+          },
+          "prompt": {
+            "en": "Why did you not notice the bouncers closing in? Who are they targeting first?",
+            "ru": "Почему вы не заметили, как вышибалы приближаются? Кого они выберут первой целью?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "feast-of-fears",
+      "tier": 3,
+      "type": "event",
+      "difficulty": 18,
+      "name": {
+        "en": "Feast of Fears",
+        "ru": "Пир Страхов"
+      },
+      "lore": {
+        "en": "Trapped inside their own worst nightmares, the PCs’ only way to escape is to face their fears.",
+        "ru": "Запертые в собственных худших кошмарах, персонажи могут спастись, лишь взглянув в лицо своим страхам."
+      },
+      "impulses": {
+        "en": [
+          "Torment",
+          "drain resources",
+          "traumatize",
+          "scar"
+        ],
+        "ru": [
+          "Мучить",
+          "истощать ресурсы",
+          "травмировать",
+          "оставлять шрамы"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Nightmare Moth"
+        ],
+        "ru": [
+          "Мотылёк Кошмаров"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Smells Like a Feast",
+            "ru": "Пахнет пиром"
+          },
+          "description": {
+            "en": "At the end of a long rest, you may introduce this environment as the Nightmare Moth crawls into the party’s nightmares. Give each PC 5 Nightmare tokens. While a PC has Nightmare tokens, they are isolated in their own scene and cannot interact with other PCs in any way. To escape their nightmare a PC must make action rolls, describing how they are pushing back against the fear. A PC’s action rolls affect their tokens in the following ways:\n- **Critical Success:** Remove 3 tokens\n- **Success with Hope:** Remove 2 tokens\n- **Success with Fear:** A PC can choose to mark a Stress to remove 1 token\n- **Failure with Hope:** Remove 1 token",
+            "ru": "В конце Продолжительного Отдыха вы можете запустить это окружение: Мотылёк Кошмаров заползает в кошмары отряда. Дайте каждому персонажу 5 жетонов Кошмара. Пока у персонажа есть жетоны Кошмара, он изолирован в собственной сцене и никак не может взаимодействовать с другими персонажами. Чтобы вырваться из кошмара, персонаж должен совершать броски действия, описывая, как он противостоит страху. Броски действия персонажа влияют на его жетоны так:\n- **Критический успех:** уберите 3 жетона\n- **Успех с Надеждой:** уберите 2 жетона\n- **Успех со Страхом:** персонаж может отметить Стресс, чтобы убрать 1 жетон\n- **Неудача с Надеждой:** уберите 1 жетон"
+          },
+          "prompt": {
+            "en": "What are the most terrifying features in the PCs’ nightmares? How do the PCs’ actions change the nature of the environment?",
+            "ru": "Что самое ужасное в кошмарах персонажей? Как действия персонажей меняют природу окружения?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Torment and Chaos",
+            "ru": "Мучения и хаос"
+          },
+          "description": {
+            "en": "Spend a Fear to force all PCs with Nightmare tokens to roll a d4 and make a Reaction Roll using the listed trait below.\n- **On a Success,** they remove a Nightmare token.\n- **On a Failure,** they suffer the torment’s effect.\n\n- **Unrelenting Torment (Strength):** Take 2d12+3 direct magic damage.\n- **Psychological Torment (Instinct):** Mark 2 Stress, lose a Hope, and the GM gains a Fear. If the target cannot lose a Hope the GM gains an additional Fear.\n- **Isolating Torment (Presence):** Mark 3 Stress and gain a Nightmare token.\n- **Existential Torment (Knowledge):** Their loadout maximum decreases by 1 until their next long rest.",
+            "ru": "Потратьте Страх, чтобы заставить всех персонажей с жетонами Кошмара бросить d4 и совершить Бросок Реакции на указанную ниже характеристику.\n- **При успехе** они убирают жетон Кошмара.\n- **При неудаче** они страдают от эффекта мучения.\n\n- **Неослабевающее мучение (Сила):** получите 2d12+3 прямого магического урона.\n- **Психологическое мучение (Инстинкт):** отметьте 2 Стресса, потеряйте Надежду, а Мастер получает Страх. Если цель не может потерять Надежду, Мастер получает ещё один Страх.\n- **Изолирующее мучение (Влияние):** отметьте 3 Стресса и получите жетон Кошмара.\n- **Экзистенциальное мучение (Знание):** максимальное число карт в их наборе уменьшается на 1 до их следующего Продолжительного Отдыха."
+          },
+          "prompt": {
+            "en": "How does this torment manifest inside the nightmares? How real does the pain feel to the PCs?",
+            "ru": "Как это мучение проявляется внутри кошмаров? Насколько реальной кажется боль персонажам?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Traumatizing",
+            "ru": "Травмирующее"
+          },
+          "description": {
+            "en": "When a PC with Nightmare tokens is forced to mark any amount of Stress, they must temporarily cross out a Hope slot. If a PC has no more Hope slots to cross out, they gain a Scar. To clear their temporarily crossed out Hope slots, a PC must use a downtime move to confide in an ally.",
+            "ru": "Когда персонаж с жетонами Кошмара вынужден отметить любое количество Стресса, он должен временно вычеркнуть ячейку Надежды. Если у персонажа не осталось ячеек Надежды, которые можно вычеркнуть, он получает шрам. Чтобы вернуть временно вычеркнутые ячейки Надежды, персонаж должен использовать Ход Отдыха и довериться союзнику."
+          },
+          "prompt": {
+            "en": "How afraid are they that this will last forever?",
+            "ru": "Насколько они боятся, что это продлится вечно?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "It’s Just a Dream",
+            "ru": "Это всего лишь сон"
+          },
+          "description": {
+            "en": "When a PC removes their last Nightmare token, all PCs enter a combined dream, decreasing the environment’s difficulty by 2. PCs in this combined dream can interact with each other and can target Nightmare Moth.",
+            "ru": "Когда персонаж убирает свой последний жетон Кошмара, все персонажи оказываются в общем сне, и сложность окружения уменьшается на 2. Персонажи в этом общем сне могут взаимодействовать друг с другом и могут атаковать Мотылька Кошмаров."
+          },
+          "prompt": {
+            "en": "What hopeful detail from the past manifests inside this combined dream? How does sharing the nightmare change the tone?",
+            "ru": "Какая обнадёживающая деталь из прошлого проявляется в этом общем сне? Как общий кошмар меняет тональность?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "the-earworms-domain",
+      "tier": 3,
+      "type": "exploration",
+      "difficulty": 17,
+      "name": {
+        "en": "The Earworm’s Domain",
+        "ru": "Владения Ушного Червя"
+      },
+      "lore": {
+        "en": "An extraplanar roiling shadowscape of maddening chaos where the Earworm resides.",
+        "ru": "Запредельный, бурлящий мир теней и безумного хаоса, где обитает Ушной Червь."
+      },
+      "impulses": {
+        "en": [
+          "Flash incomprehensible visions",
+          "mislead and confuse the party"
+        ],
+        "ru": [
+          "Вспыхивать непостижимыми видениями",
+          "вводить отряд в заблуждение и смятение"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Earworm",
+          "Twisted copies of past adversaries"
+        ],
+        "ru": [
+          "Ушной Червь",
+          "Искажённые копии прошлых противников"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Entrance",
+            "ru": "Вход"
+          },
+          "description": {
+            "en": "To uncover the entrance to the Earworm’s Domain, the PCs must first complete a Progress Countdown (10). When it triggers, they discover the entrance.",
+            "ru": "Чтобы найти вход во Владения Ушного Червя, персонажи должны сначала завершить Отсчёт Прогресса (10). Когда он срабатывает, они обнаруживают вход."
+          },
+          "prompt": {
+            "en": "What forbidden knowledge did the party learn about the domain? What unexpected entrance do they find?",
+            "ru": "Какие запретные знания отряд узнал об этих владениях? Какой неожиданный вход они находят?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Exploration",
+            "ru": "Исследование"
+          },
+          "description": {
+            "en": "Countdown (6). When the party enters the domain, activate the countdown. It ticks down when a PC succeeds on a roll to navigate the churning darkness. When it triggers, the party reaches the Earworm.",
+            "ru": "Отсчёт (6). Когда отряд входит во владения, запустите отсчёт. Он уменьшается, когда персонаж преуспевает в броске, чтобы пробраться сквозь клубящуюся тьму. Когда он срабатывает, отряд добирается до Ушного Червя."
+          },
+          "prompt": {
+            "en": "What does the darkness whisper as the PCs move through it? What visions dance across their eyes?",
+            "ru": "Что шепчет тьма, пока персонажи идут сквозь неё? Какие видения пляшут у них перед глазами?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Home Field",
+            "ru": "Игра на своём поле"
+          },
+          "description": {
+            "en": "The Earworm’s wearer has disadvantage on all duality dice rolls unless they spend a Hope before each one.",
+            "ru": "Носитель наушника Ушного Червя совершает все броски Костей Дуальности с помехой, если не тратит Надежду перед каждым броском."
+          },
+          "prompt": {
+            "en": "Does the Earworm gloat, belittle, or simply stare? How does the wearer feel about the face it wears?",
+            "ru": "Червь злорадствует, унижает или просто смотрит? Что носитель чувствует по поводу лица, которое тот носит?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Maddening Visions",
+            "ru": "Безумные видения"
+          },
+          "description": {
+            "en": "Spend a Fear to spark overwhelming, incomprehensible visions in a PC’s mind. They must mark 2 Stress or become Vulnerable until they roll with Hope.",
+            "ru": "Потратьте Страх, чтобы вызвать в разуме персонажа ошеломляющие, непостижимые видения. Он должен отметить 2 Стресса или стать Уязвимым, пока не выбросит результат с Надеждой."
+          },
+          "prompt": {
+            "en": "What did the PC see? How do they cope with knowing too much one moment, then too little the next?",
+            "ru": "Что увидел персонаж? Как он справляется с тем, что в один миг знает слишком много, а в следующий — слишком мало?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Fallen Foes",
+            "ru": "Павшие враги"
+          },
+          "description": {
+            "en": "When a PC fails a roll to navigate the domain, you can spend a Fear to summon 1d4 adversaries the party has previously fought within Close range of them.",
+            "ru": "Когда персонаж проваливает бросок, чтобы пробраться по владениям, вы можете потратить Страх, чтобы призвать 1d4 противников, с которыми отряд уже сражался, в пределах Средней дистанции от него."
+          },
+          "prompt": {
+            "en": "What faces does the darkness borrow this time? Why did it choose those?",
+            "ru": "Чьи лица на этот раз заимствует тьма? Почему она выбрала именно их?"
+          }
+        }
+      ],
+      "biomes": [
+        "universal"
+      ],
+      "source": "Emerging Evils"
+    },
+    {
+      "id": "midnight-massacre",
+      "tier": 3,
+      "type": "event",
+      "difficulty": 17,
+      "name": {
+        "en": "Midnight Massacre",
+        "ru": "Полуночная Резня"
+      },
+      "lore": {
+        "en": "A series of murders shakes a small community (a summer camp, a magic university, etc.). Uncover local secrets to defeat the villain.",
+        "ru": "Серия убийств потрясает небольшую общину (летний лагерь, магический университет и т. п.). Раскройте местные тайны, чтобы победить злодея."
+      },
+      "impulses": {
+        "en": [
+          "Blame the outsiders",
+          "keep secrets",
+          "pile up bodies"
+        ],
+        "ru": [
+          "Винить чужаков",
+          "хранить секреты",
+          "множить трупы"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Law Enforcement (Stag Knight, Vault Guardians)",
+          "Locals (Merchant, Petty Noble)",
+          "Mask of Massacre"
+        ],
+        "ru": [
+          "Правоохранители (Рыцарь-Олень, Стражи Хранилища)",
+          "Местные жители (Торговец, Мелкий Аристократ)",
+          "Маска Резни"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Murder!",
+            "ru": "Убийство!"
+          },
+          "description": {
+            "en": "Start a Murder Countdown (Loop 3) that ticks down anytime a PC fails or rolls with Fear. Whenever it triggers, an NPC is murdered.",
+            "ru": "Запустите Отсчёт Убийств (Цикл 3), который уменьшается каждый раз, когда персонаж проваливает бросок или выбрасывает результат со Страхом. Когда он срабатывает, убивают одного НИП."
+          },
+          "prompt": {
+            "en": "What gruesome details characterize the crime scenes? Did the PC know any of the victims personally?",
+            "ru": "Какие жуткие подробности отличают места преступлений? Знал ли персонаж кого-то из жертв лично?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Mystery",
+            "ru": "Тайна"
+          },
+          "description": {
+            "en": "To uncover the Mask’s weakness, the PCs must start 3 Investigations (2) with 2 Rumors on each: one to reveal the hidden history of the place, one to find the current beneficiary of the murders, and one to learn who the entity behind the mask is.",
+            "ru": "Чтобы раскрыть слабость Маски, персонажи должны начать 3 Расследования (2) по 2 Слуха в каждом: один — чтобы раскрыть скрытую историю места, второй — чтобы найти нынешнего выгодоприобретателя убийств, третий — чтобы выяснить, кто скрывается за маской."
+          },
+          "prompt": {
+            "en": "How do the investigations reveal unexpected connections to the PCs’ backstories?",
+            "ru": "Как расследования раскрывают неожиданные связи с предысториями персонажей?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Scapegoats",
+            "ru": "Козлы отпущения"
+          },
+          "description": {
+            "en": "Whenever the Murder Countdown triggers, you can spend a Fear to make all the PCs Suspected until the Mask is defeated. While Suspected, they mark a Stress anytime the victim’s body is discovered and replace their Hope Die with a d10 until the Mask’s weakness is revealed. You can spend another Fear to start a manhunt and make the Suspected PCs unable to benefit from rests until the Mask is defeated.",
+            "ru": "Каждый раз, когда срабатывает Отсчёт Убийств, вы можете потратить Страх, чтобы сделать всех персонажей Подозреваемыми, пока Маска не будет побеждена. Будучи Подозреваемыми, они отмечают Стресс всякий раз, когда обнаруживают тело жертвы, и заменяют свою Кость Надежды на d10, пока слабость Маски не раскрыта. Вы можете потратить ещё один Страх, чтобы начать охоту на людей: Подозреваемые персонажи не могут получать пользу от отдыха, пока Маска не будет побеждена."
+          },
+          "prompt": {
+            "en": "How do the PCs become the obvious suspects? How does it affect the investigation?",
+            "ru": "Как персонажи становятся очевидными подозреваемыми? Как это влияет на расследование?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Sequel",
+            "ru": "Продолжение"
+          },
+          "description": {
+            "en": "When the Mask of Massacre is defeated, their mask disappears. Start a Sequel Countdown (6) that ticks down every time the PCs betray or murder an NPC. When it triggers, the mask reappears in the possession of an NPC the PCs trust. This NPC can transform into the Mask of Massacre at will, replacing their stat block with the Mask’s.",
+            "ru": "Когда Маска Резни побеждена, её маска исчезает. Запустите Отсчёт Продолжения (6), который уменьшается каждый раз, когда персонажи предают или убивают НИП. Когда он срабатывает, маска появляется во владении НИП, которому доверяют персонажи. Этот НИП может по желанию превращаться в Маску Резни, заменяя свой блок характеристик блоком Маски."
+          },
+          "prompt": {
+            "en": "Why did the mask choose them? What do they hate the PCs for?",
+            "ru": "Почему маска выбрала именно его? За что он ненавидит персонажей?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement"
+      ],
+      "source": "Emerging Evils"
     }
   ]
 }
