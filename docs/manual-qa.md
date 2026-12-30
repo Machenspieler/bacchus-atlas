@@ -78,6 +78,7 @@ locally") before starting.
       icon gold, a second click or the × closes it; no "Trap" tooltip stays behind over the text. At 1280px "Difficulty / Stress" may take two lines, with no dot left hanging. At 1080px and taller
       the drawer uses the window's height. Scroll the card to its end: the drawer stays in view and ends above the rounded corner; the same on a short card (`#/env/ambushed`).
 - [ ] Switch the tier: Difficulty and damage in the drawer change with the card's haze; countdowns and Stress don't. Nothing in the trap text links to an item.
+- [ ] A card whose only trap is one of the four high-tier ones: at tier 1–2 the tab and button are gone, at 3–4 they are back (an open drawer reopens). A card that lists another trap too shows that one instead.
 - [ ] Close and reopen the card: the same trap. Reload a few times: another of its three.
 - [ ] `#/env/lightning` has no tab and no button. With `data/traps.json` blocked the card opens normally, without a drawer.
 - [ ] Switch RU / EN with the drawer open, "Increase the Difficulty" unfolded and a countdown running: all three stay as they were.

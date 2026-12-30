@@ -2399,6 +2399,8 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 
 **Also fixed.** A language switch folded a card's open sections (story seeds, adversary blocks) again, because the late-filled Ambience list put the saved order out of step.
 
+**The four high-tier traps follow the card's tier (amended 2026-12-30, owner).** Their cost does not scale, so restricting them to Tier 3–4 environments was not enough: a reader can lower a card's tier. Read at Tier 1–2, such a trap is replaced by another of the environment's list, and with none the drawer, tab and button are gone; at Tier 3–4 it is back, countdown counts included. A warning line inside the drawer was rejected: the Tier 1 numbers beside it would still say it fits the party.
+
 Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `tests/trap-drawer.test.js`; contract: [docs/data-contracts/traps.md](data-contracts/traps.md).
 
 ## PD-146: The Ambience drawer, the trap drawer's mirror

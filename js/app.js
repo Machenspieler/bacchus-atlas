@@ -7659,13 +7659,27 @@ function trapBodyHtml(trap) {
 }
 
 /** Puts the environment's trap beside its card: a tab on the left edge that slides a drawer out, or on a narrower screen a button that
- * opens the same content in a bottom sheet. Resolves to whether there is a trap; with the data already in, it is built at once, so a
- * card rebuilt for the language has it before its open sections and countdowns are restored. */
+ * opens the same content in a bottom sheet. Which trap, if any, depends on the tier the card is read at. Resolves to whether there is
+ * one; with the data already in, it is built at once, so a card rebuilt for the language has it before its open sections and countdowns
+ * are restored. */
 function mountTrapDrawer(overlay, env, getTier) {
+  const built = new Map();   // trap id -> its drawer; kept when a tier takes it away, so its countdowns keep their count
+  let shown = null;
+  const sync = () => {
+    const trap = overlay.isConnected ? trapDealer.deal(state.traps.map, state.traps.base, env.id, getTier()) : null;
+    if (trap && !built.has(trap.id)) built.set(trap.id, buildTrapDrawer(overlay, trap, getTier));
+    const next = trap ? built.get(trap.id) : null;
+    if (next !== shown) {
+      if (shown) { overlay._closeSideHints?.(); shown.remove(); }
+      next?.attach();
+      shown = next;
+    }
+    shown?.paint();
+    return !!shown;
+  };
   const build = () => {
-    const trap = overlay.isConnected ? trapDealer.deal(state.traps.map, state.traps.base, env.id) : null;
-    if (trap) buildTrapDrawer(overlay, trap, getTier);
-    return !!trap;
+    overlay._repaintTrap = sync;
+    return sync();
   };
   if (state.traps) return Promise.resolve(build());
   return trapData().then(build).catch(err => { console.error('traps:', err); return false; });
@@ -7686,6 +7700,7 @@ function wireSideDrawer(overlay, rail, isOpen, setOpen) {
   tab.addEventListener('click', () => { set(!isOpen()); dropTip(); });
   rail.querySelector('.side-close').addEventListener('click', () => { set(false); tab.focus({ preventScroll: true }); dropTip(); });
   sync();
+  return sync;
 }
 
 function buildTrapDrawer(overlay, trap, getTier) {
@@ -7709,8 +7724,6 @@ function buildTrapDrawer(overlay, trap, getTier) {
       if (before) fadeInChangedNumbers(node, before);
     });
   };
-  paint();
-  overlay._repaintTrap = paint;
 
   const rail = document.createElement('div');
   rail.className = 'side-rail';
@@ -7725,9 +7738,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
     </div>`;
   const home = rail.querySelector('.side-scroll');
   home.appendChild(body);
-  wireSideDrawer(overlay, rail, () => trapDrawerOpen, open => { trapDrawerOpen = open; });
-  // Right after the header, so Tab reaches it with the card's other controls rather than after five screens of text.
-  overlay.querySelector('.modal-header').after(rail);
+  const syncOpen = wireSideDrawer(overlay, rail, () => trapDrawerOpen, open => { trapDrawerOpen = open; });
 
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -7737,7 +7748,17 @@ function buildTrapDrawer(overlay, trap, getTier) {
   btn.dataset.tip = t('trap_label');
   btn.innerHTML = trapIconHtml();
   btn.addEventListener('click', () => { overlay._closeSideHints?.(); openSideSheet(overlay, 'trap', name, { scroll: { node: body, home } }); });
-  overlay.querySelector('[data-ambience-jump]').before(btn);
+
+  return {
+    paint,
+    attach() {
+      syncOpen();
+      // Right after the header, so Tab reaches it with the card's other controls rather than after five screens of text.
+      overlay.querySelector('.modal-header').after(rail);
+      overlay.querySelector('[data-ambience-jump]').before(btn);
+    },
+    remove() { rail.remove(); btn.remove(); },
+  };
 }
 
 /** The narrow-screen home of a drawer's content: a bottom sheet on a phone, a centred dialog from 641px. The same nodes move in and back out, so a countdown keeps its count.

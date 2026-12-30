@@ -89,6 +89,15 @@ test('a dealer can deal every listed trap, and keeps the first one it dealt', ()
   assert.equal(rolls.length, 2, 'a kept trap rolls nothing');
 });
 
+test('below Tier 3 a high-tier trap gives way to another of the list, or to nothing, and returns at Tier 3', () => {
+  const map = { environments: { mixed: ['soul-siphon', 'cave-in'], only: ['soul-siphon'] } };
+  const dealer = TrapMatch.createDealer(() => 0);
+  const at = (env, tier) => dealer.deal(map, BASE, env, tier)?.id ?? null;
+  assert.deepEqual([4, 1, 2, 3].map(t => at('mixed', t)), ['soul-siphon', 'cave-in', 'cave-in', 'soul-siphon']);
+  assert.deepEqual([4, 2, 3].map(t => at('only', t)), ['soul-siphon', null, 'soul-siphon']);
+  assert.equal(at('mixed', undefined), 'soul-siphon');
+});
+
 test('an environment with no fitting trap deals null', () => {
   assert.equal(TrapMatch.createDealer().deal(MAP, BASE, 'beach-day'), null);
 });

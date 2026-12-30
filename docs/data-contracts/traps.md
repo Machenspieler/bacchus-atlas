@@ -102,7 +102,8 @@ How to choose (judgement, not word matching):
    The environment then has no trap drawer. A stretched trap is worse than none.
 4. **Tier does not filter.** A trap has no tier of its own on screen; its numbers follow the environment's. The exception is
    `hellish-gate`, `rusting-aura`, `soul-siphon` and `villainous-morass`: what they do does not scale, so they need an
-   environment of Tier 3 or 4 (`HIGH_TIER_TRAPS`). `temporal-anomaly` costs only time and may go anywhere.
+   environment of Tier 3 or 4 (`HIGH_TIER_TRAPS`), and a card read at Tier 1–2 does not offer them: another trap of the list
+   stands in, and with none there is no drawer until the card is back at Tier 3–4. `temporal-anomaly` costs only time and may go anywhere.
 5. **The author's own pairing wins.** A trap named in an environment's `potential_adversaries` must be in its list:
    `haunted-house` (Seizing Spirits, Poisoned Food, Forgery), `the-squealing-boar-tavern-brawl` (Faux Pas),
    `long-journey` (Pit Trap).

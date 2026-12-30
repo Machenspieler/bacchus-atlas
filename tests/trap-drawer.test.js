@@ -26,7 +26,12 @@ test('the trap data is fetched with the first card, never at startup', () => {
 });
 
 test('an environment with no fitting trap builds nothing', () => {
-  assert.match(block, /if \(trap\) buildTrapDrawer\(/);
+  assert.match(block, /if \(trap && !built\.has\(trap\.id\)\) built\.set\(trap\.id, buildTrapDrawer\(/);
+});
+
+test('the trap follows the tier the card is read at', () => {
+  assert.match(block, /trapDealer\.deal\(state\.traps\.map, state\.traps\.base, env\.id, getTier\(\)\)/);
+  assert.match(block, /overlay\._repaintTrap = sync;/);
 });
 
 test('the hints are written before they are shown, through SafeStorage, one flag per drawer, and step in front of the tier hint', () => {
