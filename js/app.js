@@ -7695,7 +7695,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
     body.querySelectorAll('[data-trap-rich]').forEach(node => {
       const raw = decodeURIComponent(node.dataset.trapRich);
       const before = node.textContent;
-      if (before && !hasDamageRoll(raw) && !hasCheckDC(raw)) return;   // no number moved: an opened countdown stays
+      if (before && !hasDamageRoll(raw) && !hasCheckDC(raw)) return;   // no number moved
       renderFeatureBody(node, raw, { from: trap.tier, to: tier, atlas: false, trap });
       if (before) fadeInChangedNumbers(node, before);
     });
@@ -9177,6 +9177,7 @@ function buildFeatureTable(rows, retier) {
 /** Splits feature/raw text into paragraphs and "- "/"• "-prefixed bullet lists,
  * rendering dice/countdown spans within each line via renderRichText. */
 function renderFeatureBody(container, text, retier) {
+  const countdowns = [...container.querySelectorAll('.countdown-btn')];
   container.innerHTML = '';
   const lines = text.split('\n');
   let para = [];
@@ -9215,6 +9216,17 @@ function renderFeatureBody(container, text, retier) {
     i++;
   }
   flushPara();
+  keepCountdowns(container, countdowns);
+}
+
+/* A block read again at another tier keeps its countdown buttons, so a running count and its open tracker survive. A countdown whose
+ * own size changed with the tier ("Countdown (T+2)") is a new one. */
+function keepCountdowns(container, before) {
+  if (!before.length) return;
+  container.querySelectorAll('.countdown-btn').forEach((btn, i) => {
+    const old = before[i];
+    if (old && old.textContent === btn.textContent && old.dataset.dice === btn.dataset.dice) btn.replaceWith(old);
+  });
 }
 
 /* The harvesting features list what the party can find as bare bullets, and each
