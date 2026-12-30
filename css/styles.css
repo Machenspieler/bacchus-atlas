@@ -1117,7 +1117,7 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
 
 /* The environment action group: [add/remove from current Prep] [add to list],
  * on the catalog/Lists card and in the detail card's title row, where a third,
- * [go to Ambience] (.env-jump-btn, PD-124), joins them once the card has
+ * [Ambience] (.env-jump-btn, PD-146), joins them once the card has
  * recordings. Square buttons that share one shape; each is its own hit area (no ::after
  * enlargement — two neighbours with overlapping invisible targets would let a
  * click between the icons hit the wrong one), so the visible box *is* the
@@ -4466,7 +4466,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
 
 /* ---------- trap drawer (PD-145) ----------
  * From 1280px the environment card has room beside it: a tab on its left edge slides a drawer out. Below that the same content opens
- * in a bottom sheet from a button in the action group (js TRAP_DRAWER_WIDE is the same width). */
+ * in a bottom sheet from a button in the action group (js SIDE_DRAWER_WIDE is the same width). */
 #detail-modal { --side-w: clamp(232px, calc((100vw - 720px) / 2 - 48px), 320px); --side-tab-w: 28px; }
 /* The rail runs beside the card but stops short of its rounded corners, so the drawer never ends below them, however short the card. */
 .side-rail {
@@ -4474,7 +4474,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
   overflow-x: clip; overflow-y: visible; pointer-events: none;
 }
 .side-unit {
-  position: sticky; top: 76px; height: min(600px, calc(100vh - 116px), 100%); display: flex;
+  position: sticky; top: 76px; height: min(960px, calc(100vh - 132px), 100%); display: flex;
   transform: translateX(var(--side-w)); transition: transform var(--t-slow) var(--ease-enter);
 }
 .side-rail.is-open .side-unit { transform: none; }
@@ -4500,7 +4500,19 @@ body.is-prep-dragging .tooltip { display: none !important; }
   flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px;
   padding: 0 var(--s-4); border-bottom: 1px solid var(--line);
 }
-.side-head .section-label, #detail-modal .side-head .section-label { margin: 0; }
+/* The drawer's own name, not one more teal section label: the tab's icon and the display face, a step quieter than what the drawer holds. */
+.side-title {
+  display: flex; align-items: center; gap: var(--s-2); min-width: 0;
+  font-family: var(--font-display); font-weight: 400; font-size: var(--fs-md); line-height: var(--lh-md); letter-spacing: var(--tracking-display); color: var(--parchment-dim);
+}
+.side-title > svg { flex: none; width: 20px; height: 20px; }
+/* Facts in one line, a dot between them. Each dot stands in the gap before its fact, so where the line breaks it falls outside the box and is clipped. */
+.dot-row { --dot-gap: 3ch; display: flex; flex-wrap: wrap; column-gap: var(--dot-gap); overflow: hidden; }
+.dot-row > * { position: relative; }
+.dot-row > * + *::before {
+  content: "·"; position: absolute; right: 100%; bottom: 0; width: var(--dot-gap); text-align: center; color: var(--muted);
+}
+.detail-meta.dot-row { --dot-gap: calc(2 * var(--s-3) + 0.5ch); }
 /* The text fades out at the lower edge instead of being cut by it; the padding is longer than the fade, so the last line is read in full. */
 .side-scroll {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-4) var(--s-4) 36px;
@@ -4508,7 +4520,8 @@ body.is-prep-dragging .tooltip { display: none !important; }
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
 }
-.side-scroll:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
+/* The fade would dissolve the ring's lower edge. */
+.side-scroll:focus-visible { outline: var(--focus-ring); outline-offset: -4px; -webkit-mask-image: none; mask-image: none; }
 .trap-name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--parchment); overflow-wrap: anywhere; }
 .trap-body .env-lore { margin: var(--s-2) 0 var(--s-3); font-size: var(--fs-card-copy); line-height: 1.5; }
 .trap-body .section-label, #detail-modal .trap-body .section-label { margin: var(--s-5) 0 var(--s-1); }
@@ -4544,13 +4557,14 @@ body.is-prep-dragging .tooltip { display: none !important; }
 }
 .ambience-best:hover { border-color: var(--hope-border); background: var(--hope-hover-bg); }
 .ambience-best:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-.ambience-best-label { font-size: var(--fs-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hope-soft); }
+.ambience-best-label { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--hope-soft); }
 .ambience-best-title {
   font-family: var(--font-display); font-weight: 400; font-size: var(--fs-md); line-height: var(--lh-md); overflow-wrap: anywhere;
   --ext-icon-size: var(--icon-sm);
 }
 .ambience-best-title .ext-icon, .ambience-item .ext-icon { margin-left: var(--s-2); vertical-align: 0; }
-.ambience-item-meta { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
+.ambience-item-meta { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); }
+.ambience-item-meta > :last-child { white-space: nowrap; }
 .ambience-body .section-label, #detail-modal .ambience-body .section-label { margin: var(--s-5) 0 var(--s-1); }
 .ambience-list { list-style: none; margin: 0; padding: 0; }
 .ambience-list li + li { border-top: 1px solid var(--line-faint); }
@@ -4562,8 +4576,11 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .ambience-item-title { display: block; overflow-wrap: anywhere; }
 .ambience-item:hover, .ambience-item:focus-visible { color: var(--hope-soft); }
 .ambience-item:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-.ambience-note { margin: var(--s-2) 0 0; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
-.ambience-note:empty { display: none; }
+/* Always one line: where the links lead, then what Random opened. */
+.ambience-note {
+  margin: var(--s-2) 0 0; font-size: var(--fs-micro); color: var(--muted); text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .side-sheet .ambience-item { padding-block: 11px; }
 
 .side-sheet-overlay { padding: 0; align-items: flex-end; overflow: hidden; }
@@ -4575,6 +4592,11 @@ body.is-prep-dragging .tooltip { display: none !important; }
 }
 .side-sheet:focus { outline: none; }
 .side-sheet .modal-close { align-self: center; }
+/* Room to spare: centred, like every other dialog over the card. */
+@media (min-width: 641px) {
+  .side-sheet-overlay { align-items: center; }
+  .side-sheet { margin-block: auto; }
+}
 @keyframes side-sheet-in { from { transform: translateY(24px); opacity: 0; } }
 
 /* One-time hints, on the same surface as .tier-hint. */

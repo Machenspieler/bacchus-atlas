@@ -75,15 +75,16 @@ locally") before starting.
 ## Trap drawer (PD-145)
 
 - [ ] Desktop >= 1280px, `#/env/endless-catacombs`: a bear-trap tab stands on the card's left edge; a click slides the drawer out and turns the
-      icon gold, a second click closes it. Scroll the card to its end: the drawer stays in view and ends above the rounded corner; the same on a short card (`#/env/ambushed`).
+      icon gold, a second click or the × closes it; no "Trap" tooltip stays behind over the text. At 1280px "Difficulty / Stress" may take two lines, with no dot left hanging. At 1080px and taller
+      the drawer uses the window's height. Scroll the card to its end: the drawer stays in view and ends above the rounded corner; the same on a short card (`#/env/ambushed`).
 - [ ] Switch the tier: Difficulty and damage in the drawer change with the card's haze; countdowns and Stress don't. Nothing in the trap text links to an item.
 - [ ] Close and reopen the card: the same trap. Reload a few times: another of its three.
 - [ ] `#/env/lightning` has no tab and no button. With `data/traps.json` blocked the card opens normally, without a drawer.
 - [ ] Switch RU / EN with the drawer open, "Increase the Difficulty" unfolded and a countdown running: all three stay as they were.
 - [ ] First visit (delete `dhcodex_trap_hint_seen` and `dhcodex_tier_hint_seen`): the trap hint shows on the first card with a trap, a language switch re-words it, a click
       anywhere closes it, and the tier hint comes with the next card. On a phone it has the trap icon and "Got it" (and see "Ambience drawer": both hints come together).
-- [ ] 320, 375 and 1024px: the bear-trap button opens a bottom sheet; × / Escape / a tap outside closes it and focus returns to the button; the browser's Back closes card and sheet. The action buttons do not touch the language pill.
-- [ ] Keyboard: Tab reaches the tab right after the ×, Enter opens it, the next Tab lands in the drawer's text and arrows scroll it. A closed drawer takes no focus.
+- [ ] 320, 375 and 1024px: the bear-trap button opens a sheet (at the bottom edge on a phone, centred from 641px); × / Escape / a tap outside closes it and focus returns to the button; the browser's Back closes card and sheet. The action buttons do not touch the language pill.
+- [ ] Keyboard: Tab reaches the tab right after the card's ×, Enter opens it, the next Tab lands on the drawer's own ×, the one after in its text (the focus ring is whole) and arrows scroll it. The drawer's × hands focus back to the tab. A closed drawer takes no focus.
 
 ## Ambience drawer (PD-146)
 
@@ -91,16 +92,16 @@ locally") before starting.
       out and turns the icon gold. Best match (gold card), Other matches, "Random recording" in a foot that stays put while the list scrolls. No Ambience block
       at the foot of the card, and no ♫ button in the action group.
 - [ ] The best match and every row open YouTube in a new tab (a video at the start, `t=0s`); "Random recording" opens another one, never the previous random pick, and
-      writes "Opened: …" under the button. Nothing plays on the site and nothing loads from YouTube before a click.
+      replaces "Recordings open on YouTube" under the button with "Opened: …" on one line; the list above doesn't move. Nothing plays on the site and nothing loads from YouTube before a click.
 - [ ] Open both drawers at once at 1280px: neither covers the card, both end above its rounded corners. Scroll the card: they stay in view. Switch the tier: the card's
       haze turns both borders gold, the ambience list doesn't change.
 - [ ] Switch RU / EN with the drawer open: it stays open, in the other language. Go to another card: still open. Reload: closed.
 - [ ] First visit (delete `dhcodex_ambience_hint_seen`, `dhcodex_trap_hint_seen`, `dhcodex_tier_hint_seen`): two hints, one beside each tab (the right one points left); a language
       switch re-words them, a click anywhere closes them, the tier hint waits for the next card. `#/env/harsh-desert` (no trap): only the ambience hint, and the trap's
       comes at the first card that has a trap.
-- [ ] 320, 375 and 1024px: no side tabs; the ♫ button (right after the trap button) opens a bottom sheet with the same content; × / Escape / a tap outside closes it; widening
+- [ ] 320, 375 and 1024px: no side tabs; the ♫ button (right after the trap button) opens a sheet with the same content (at the bottom edge on a phone, centred from 641px); × / Escape / a tap outside closes it; widening
       the window closes it and the content is back in the drawer. A first visit shows one popover with both hints and a single "Got it".
-- [ ] Keyboard: Tab reaches the ♫ tab after the trap tab, Enter opens it, the next Tab lands in the panel (best match, rows, Random). A closed drawer takes no focus.
+- [ ] Keyboard: Tab reaches the ♫ tab after the trap tab, Enter opens it, the next Tab lands in the panel (×, list, best match, rows, Random). A closed drawer takes no focus.
 
 ## Environment quick actions (catalog and Lists cards) — RU and EN
 

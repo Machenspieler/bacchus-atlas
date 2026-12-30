@@ -28,8 +28,6 @@
     "feature_condition": "Condition",
     "ambience_label": "Ambience",
 
-    "ambience_jump": "Go to ambience",
-
     "ambience_best": "Best match",
 
     "ambience_random": "Random recording",
@@ -38,6 +36,8 @@
     "ambience_hint": "Opens music and sounds picked for this environment.",
 
     "ambience_opened": "Opened: {title}",
+
+    "ambience_note": "Recordings open on YouTube",
 
     "ambience_open_tip": "Opens YouTube in a new tab",
 
@@ -1345,8 +1345,6 @@
     "feature_condition": "Состояние",
     "ambience_label": "Атмосфера",
 
-    "ambience_jump": "К атмосфере",
-
     "ambience_best": "Лучший вариант",
 
     "ambience_random": "Случайная запись",
@@ -1355,6 +1353,8 @@
     "ambience_hint": "Откроет музыку и звуки, подобранные под это окружение.",
 
     "ambience_opened": "Открыто: {title}",
+
+    "ambience_note": "Записи открываются на YouTube",
 
     "ambience_open_tip": "Откроется YouTube в новой вкладке",
 

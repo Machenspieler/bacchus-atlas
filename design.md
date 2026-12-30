@@ -310,23 +310,28 @@ unavailable because the Prep is full. State is always badge glyph +
 the badge is the neutral Prep "Environments" section icon.
 The detail card adds a third button of the same shape, `.env-jump-btn` (a pair of
 beamed notes, "Ambience"), shown only below 1280px and only once the card has
-recordings; it opens the ambience in a bottom sheet (PD-146; from 1280px the ♫ tab
+recordings; it opens the ambience in the side sheet (PD-146; from 1280px the ♫ tab
 of the right-hand drawer is the way in). It opens a dialog, not a state: no
 `aria-pressed`, never gold at rest.
 
 ### Trap drawer (PD-145)
 A tab (28×60px, `--ink-card`, the card's own border) on the card's left edge, centred on the drawer; the bear-trap icon is muted
-at rest and `--hope-soft` on hover and while open. The drawer is `clamp(232px, …, 320px)` wide and at most 600px tall, stays in view while the
-card scrolls and never reaches the card's rounded corners (36px inset top and bottom). Its text is one step smaller than the card's
+at rest and `--hope-soft` on hover and while open. The drawer is `clamp(232px, …, 320px)` wide and as tall as the window allows, at most 960px; it
+stays in view while the card scrolls and never reaches the card's rounded corners (36px inset top and bottom). Its text is one step smaller than the card's
 (`--fs-card-copy`) and fades out at the lower edge; the padding below is longer than the fade. Its border turns gold with the card's
-while the card is read at another tier. Below 1280px: `.env-trap-btn` in the action group and a bottom sheet (max 460px wide).
+while the card is read at another tier. Below 1280px: `.env-trap-btn` in the action group and a side sheet (max 460px wide): on a phone at the bottom edge, from 641px centred like
+every other dialog. Both drawers and both sheets have one title line (`.side-title`): the tab's icon and the name in the display face,
+`--parchment-dim`, so it doesn't read as one more teal section label, and a × at its end (the tab has moved away from the pointer by then).
+Facts on one line are a `.dot-row`: the dot stands in the gap before its fact, so a wrapped line neither ends nor starts with one.
 The one-time hint uses the small informational surface with a gold edge (`.tier-hint`).
 
 ### Ambience drawer (PD-146)
 The trap drawer's mirror on the card's right edge (`.side-rail--right`): the same tab, panel, insets, fade and sheet, flipped; the tab stands against
-the card when closed and on the outer edge when open. The best match is a card of its own (`--hope-wash`, `--hope-border-soft`, a small uppercase
-gold label, the title in the display face with the external-link icon, a mono meta line); the other matches are plain rows under hairlines
-(`--line-faint`) that turn `--hope-soft` on hover; **Random recording** is a full-width ghost button in a foot that does not scroll. The hint on this
+the card when closed and on the outer edge when open. The best match is a card of its own (`--hope-wash`, `--hope-border-soft`, a gold
+caps label in the standard recipe, the title in the display face with the external-link icon, a mono meta line); the other matches are plain rows under hairlines
+(`--line-faint`) that turn `--hope-soft` on hover; **Random recording** is a full-width ghost button in a foot that does not scroll or grow: the one line
+under it says the recordings open on YouTube, then what Random opened (ellipsis, the full title in a tooltip). The meta line may break after the
+channel, never inside "60 min · music". The hint on this
 side points left, at its tab; on a phone one popover carries both hints with one "Got it".
 
 ### Environment detail card text

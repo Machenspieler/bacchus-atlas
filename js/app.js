@@ -808,7 +808,7 @@ const ICON_CHEVRON_DOWN = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="tru
 const ICON_SEARCH_EMPTY = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 10.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const ICON_GRID = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>`;
 const ICON_BOOKMARK = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-// A pair of beamed notes: the environment card's jump to its Ambience block (PD-124).
+// A pair of beamed notes: the environment card's ambience (PD-124, PD-146).
 const ICON_MUSIC = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="15.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>`;
 // The one close glyph: dismiss, clear-value and remove-entry controls all use it
 // (the semantic role is carried by the button's class/hover, not by a different glyph).
@@ -1036,7 +1036,9 @@ function tipNode() {
 function placeTip(target, el) {
   const r = target.getBoundingClientRect();
   const t = el.getBoundingClientRect();
-  const left = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, window.innerWidth - t.width - 8));
+  // The root's own box, not the window: the reserved scrollbar gutter would cut the tooltip's right edge.
+  const right = document.documentElement.getBoundingClientRect().right;
+  const left = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, right - t.width - 8));
   // Above by preference; below when there is no room, so it never leaves the screen.
   const above = r.top - t.height - 8;
   el.style.left = `${Math.round(left)}px`;
@@ -1068,6 +1070,12 @@ function hideTip() {
   clearTimeout(tipTimer);
   tipTarget = null;
   if (tipEl) tipEl.classList.remove('is-open');
+}
+
+/** For a trigger that moves away when it is used (a side drawer's tab): its tooltip would stay behind, over what has just opened. */
+function dropTip() {
+  tipFocusTarget = null;
+  hideTip();
 }
 
 // Mouse only: on a touch screen pointerover fires with the tap and the tooltip
@@ -7620,9 +7628,8 @@ function trapBodyHtml(trap) {
   return `
     <h3 class="trap-name">${escapeHtml(bilingual(trap.name))}</h3>
     <p class="env-lore">${escapeHtml(bilingual(trap.description))}</p>
-    <div class="detail-meta">
+    <div class="detail-meta dot-row">
       ${stat(t('difficulty_label'), ' data-trap-difficulty', '')}
-      <span class="dm-sep" aria-hidden="true">·</span>
       ${stat(t('stress_label'), '', trap.stress)}
     </div>
     ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
@@ -7648,6 +7655,23 @@ function mountTrapDrawer(overlay, env, getTier) {
   };
   if (state.traps) return Promise.resolve(build());
   return trapData().then(build).catch(err => { console.error('traps:', err); return false; });
+}
+
+/** A drawer's title line, the same beside the card and in the sheet: the tab's own icon, the name and a ×. */
+function sideHeadHtml(kind, closeClass) {
+  const hint = SIDE_HINTS[kind];
+  return `<div class="side-head"><span class="side-title">${hint.icon()}<span>${escapeHtml(t(hint.label))}</span></span>
+    <button type="button" class="icon-btn icon-btn--reach ${closeClass}" aria-label="${escapeAttr(t('close'))}">${ICON_CLOSE}</button></div>`;
+}
+
+/** The two ways to close a drawer beside the card: its tab, which has moved a drawer's width away from the pointer, and the × in its head. */
+function wireSideDrawer(overlay, rail, isOpen, setOpen) {
+  const tab = rail.querySelector('.side-tab');
+  const sync = () => { rail.classList.toggle('is-open', isOpen()); tab.setAttribute('aria-expanded', String(isOpen())); };
+  const set = open => { overlay._closeSideHints?.(); setOpen(open); sync(); };
+  tab.addEventListener('click', () => { set(!isOpen()); dropTip(); });
+  rail.querySelector('.side-close').addEventListener('click', () => { set(false); tab.focus({ preventScroll: true }); dropTip(); });
+  sync();
 }
 
 function buildTrapDrawer(overlay, trap, getTier) {
@@ -7680,16 +7704,13 @@ function buildTrapDrawer(overlay, trap, getTier) {
     <div class="side-unit">
       <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}</button>
       <div class="side-panel" id="trap-panel" role="region" aria-label="${label}">
-        <div class="side-head"><span class="section-label">${label}</span></div>
+        ${sideHeadHtml('trap', 'side-close')}
         <div class="side-scroll" tabindex="0" role="group" aria-label="${escapeAttr(bilingual(trap.name))}"></div>
       </div>
     </div>`;
   const home = rail.querySelector('.side-scroll');
   home.appendChild(body);
-  const tab = rail.querySelector('.side-tab');
-  const sync = () => { rail.classList.toggle('is-open', trapDrawerOpen); tab.setAttribute('aria-expanded', String(trapDrawerOpen)); };
-  tab.addEventListener('click', () => { overlay._closeSideHints?.(); trapDrawerOpen = !trapDrawerOpen; sync(); });
-  sync();
+  wireSideDrawer(overlay, rail, () => trapDrawerOpen, open => { trapDrawerOpen = open; });
   // Right after the header, so Tab reaches it with the card's other controls rather than after five screens of text.
   overlay.querySelector('.modal-header').after(rail);
 
@@ -7704,7 +7725,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
   overlay.querySelector('[data-ambience-jump]').before(btn);
 }
 
-/** The narrow-screen home of a drawer's content: a bottom sheet. The same nodes move in and back out, so a countdown keeps its count.
+/** The narrow-screen home of a drawer's content: a bottom sheet on a phone, a centred dialog from 641px. The same nodes move in and back out, so a countdown keeps its count.
  * `parts` is { scroll: { node, home }, foot?: { node, home } }: what goes in the scrolling body and in the fixed foot. */
 function openSideSheet(overlay, kind, label, parts) {
   const sheet = document.createElement('div');
@@ -7712,8 +7733,7 @@ function openSideSheet(overlay, kind, label, parts) {
   sheet.dataset.overlayKind = 'popup';
   sheet.innerHTML = `
     <div class="side-sheet" data-overlay-card role="dialog" aria-modal="true" aria-label="${escapeAttr(label)}">
-      <div class="side-head"><span class="section-label">${escapeHtml(label)}</span>
-        <button type="button" class="icon-btn icon-btn--reach modal-close" aria-label="${escapeAttr(t('close'))}">${ICON_CLOSE}</button></div>
+      ${sideHeadHtml(kind, 'modal-close')}
       <div class="side-scroll"></div>
       ${parts.foot ? '<div class="side-foot"></div>' : ''}
     </div>`;
@@ -7842,32 +7862,36 @@ function buildAmbienceDrawer(overlay, env, data, list) {
   const best = list[0];
   const label = escapeAttr(t('ambience_label'));
   const channelName = track => (data.channels[track.ch] || {}).name || '';
-  const trackMeta = track => [channelName(track), Ambience.lengthLabel(track.min, t), t('ambience_kind_' + track.kind)].filter(Boolean).join(' · ');
+  // Two parts: the line may break between the channel and the rest, never inside "60 min · music".
+  const trackMetaHtml = track => `<span class="ambience-item-meta dot-row">${[channelName(track), Ambience.lengthLabel(track.min, t) + ' · ' + t('ambience_kind_' + track.kind)]
+    .filter(Boolean).map(part => `<span>${escapeHtml(part)}</span>`).join(' ')}</span>`;
   const openAttrs = 'target="_blank" rel="noopener noreferrer"';
   const rows = list.slice(1).map(track => `
     <li><a class="ambience-item" href="${escapeAttr(Ambience.youtubeUrl(track))}" ${openAttrs}>
       <span class="ambience-item-text"><span class="ambience-item-title">${escapeHtml(track.title)}</span>
-        <span class="ambience-item-meta">${escapeHtml(trackMeta(track))}</span></span>${extIconHtml()}</a></li>`).join('');
+        ${trackMetaHtml(track)}</span>${extIconHtml()}</a></li>`).join('');
   const body = document.createElement('div');
   body.className = 'ambience-body';
   body.innerHTML = `
     <a class="ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs} aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title)}">
       <span class="ambience-best-label">${escapeHtml(t('ambience_best'))}</span>
       <span class="ambience-best-title">${escapeHtml(best.title)}${extIconHtml()}</span>
-      <span class="ambience-item-meta">${escapeHtml(trackMeta(best))}</span></a>
+      ${trackMetaHtml(best)}</a>
     ${rows ? `<span class="section-label">${escapeHtml(t('ambience_others'))}</span><ul class="ambience-list">${rows}</ul>` : ''}`;
   const foot = document.createElement('div');
   foot.className = 'ambience-foot';
   foot.innerHTML = `
     <button type="button" class="btn btn-ghost btn-sm ambience-random">${escapeHtml(t('ambience_random'))}${extIconHtml()}</button>
-    <p class="ambience-note" role="status" aria-live="polite"></p>`;
+    <p class="ambience-note" role="status" aria-live="polite">${escapeHtml(t('ambience_note'))}</p>`;
   const note = foot.querySelector('.ambience-note');
   foot.querySelector('.ambience-random').addEventListener('click', () => {
     const pick = Ambience.pickRandom(list, state.ambienceLast && state.ambienceLast[env.id], Math.random);
     if (!pick) return;
     state.ambienceLast = Object.assign(state.ambienceLast || {}, { [env.id]: pick });
     window.open(Ambience.youtubeUrl(pick), '_blank', 'noopener,noreferrer');
-    note.textContent = t('ambience_opened').replace('{title}', pick.title);
+    note.textContent = t('ambience_opened').replace('{title}', () => pick.title);
+    if (note.scrollWidth > note.clientWidth) note.dataset.tip = pick.title;   // one line, so the foot never grows under the list
+    else delete note.dataset.tip;
   });
 
   const rail = document.createElement('div');
@@ -7877,7 +7901,7 @@ function buildAmbienceDrawer(overlay, env, data, list) {
     <div class="side-unit">
       <button type="button" class="side-tab" aria-controls="ambience-panel" aria-label="${label}" data-tip="${label}">${ICON_MUSIC}</button>
       <div class="side-panel" id="ambience-panel" role="region" aria-label="${label}">
-        <div class="side-head"><span class="section-label">${label}</span></div>
+        ${sideHeadHtml('ambience', 'side-close')}
         <div class="side-scroll" tabindex="0" role="group" aria-label="${label}"></div>
         <div class="side-foot"></div>
       </div>
@@ -7886,10 +7910,7 @@ function buildAmbienceDrawer(overlay, env, data, list) {
   const footHome = rail.querySelector('.side-foot');
   home.appendChild(body);
   footHome.appendChild(foot);
-  const tab = rail.querySelector('.side-tab');
-  const sync = () => { rail.classList.toggle('is-open', ambienceDrawerOpen); tab.setAttribute('aria-expanded', String(ambienceDrawerOpen)); };
-  tab.addEventListener('click', () => { overlay._closeSideHints?.(); ambienceDrawerOpen = !ambienceDrawerOpen; sync(); });
-  sync();
+  wireSideDrawer(overlay, rail, () => ambienceDrawerOpen, open => { ambienceDrawerOpen = open; });
   // After the trap's rail, if the card has one, so Tab meets the two drawers in the order they stand on the screen.
   (overlay.querySelector('.side-rail[data-side="trap"]') || overlay.querySelector('.modal-header')).after(rail);
 
@@ -8147,7 +8168,7 @@ function openDetailOverlay(envId, carry = null) {
           <div class="env-actions">
             ${envPrepButtonHtml(env)}
             <button type="button" class="card-add-btn${isEnvInAnyList(env.id) ? ' is-listed' : ''}" id="detail-add-to-list" data-env-list-indicator="${env.id}" aria-label="${escapeAttr(listButtonLabel(env.id))}" data-tip="${escapeAttr(listButtonLabel(env.id))}" aria-haspopup="dialog">${ICON_BOOKMARK}</button>
-            <button type="button" class="env-jump-btn" data-ambience-jump hidden aria-label="${escapeAttr(t('ambience_jump'))}" data-tip="${escapeAttr(t('ambience_jump'))}">${ICON_MUSIC}</button>
+            <button type="button" class="env-jump-btn" data-ambience-jump hidden aria-label="${escapeAttr(t('ambience_label'))}" data-tip="${escapeAttr(t('ambience_label'))}">${ICON_MUSIC}</button>
           </div>
         </div>
         <div class="rank-pills detail-tier-pills" id="detail-tier-pills" role="group" aria-label="${t('view_as_tier')}">${tierPillsHtml}</div>

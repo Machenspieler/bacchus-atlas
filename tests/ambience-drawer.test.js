@@ -54,6 +54,19 @@ test('every label the drawer and its hint ask for exists in both languages', () 
   assert.ok(!('ambience_all' in i18n.en) && !('ambience_all' in i18n.ru), 'the All matches disclosure is gone');
 });
 
+test('"60 min · music" never breaks, and the line under Random always says something', () => {
+  assert.match(block, /class="ambience-item-meta dot-row"/);
+  assert.ok(css.includes('.ambience-item-meta > :last-child { white-space: nowrap; }'));
+  assert.match(block, /class="ambience-note"[^>]*>\$\{escapeHtml\(t\('ambience_note'\)\)\}/);
+});
+
+test('both drawers close by their tab or their ×, and the tab leaves no tooltip behind', () => {
+  assert.equal(app.split('wireSideDrawer(overlay, rail, ').length, 4, 'the function and its two callers');
+  const wire = app.slice(app.indexOf('function wireSideDrawer'), app.indexOf('function buildTrapDrawer'));
+  assert.equal(wire.split('dropTip()').length, 3);
+  assert.match(wire, /tab\.focus\(/);
+});
+
 test('the two drawers share one sheet and one hint code, and a drawer left open needs no hint', () => {
   assert.match(app, /function openSideSheet\(overlay, kind, label, parts\)/);
   assert.match(app, /openSideSheet\(overlay, 'ambience'/);
