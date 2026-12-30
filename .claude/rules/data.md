@@ -189,5 +189,10 @@ for the environment schema in full before editing `data/environments.json`.
   never scored; `validate-data` fails without it (PD-144,
   [docs/data-contracts/traps.md](../../docs/data-contracts/traps.md),
   `/add-environment` step 9b).
+- **A new trap is weighed against every environment.** Adding a trap to
+  `data/traps.json` is half the job: run `/add-trap` (or
+  `node scripts/trap-review-report.js --trap <id>`), add it to the lines where
+  it fits, then to `reviewed_traps`; `validate-data` fails until it is there
+  (PD-145).
 - **Run `node scripts/validate-data.js`** after any change under `data/`;
   it's the same check CI runs before every deploy.

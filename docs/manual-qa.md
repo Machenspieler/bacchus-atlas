@@ -72,6 +72,19 @@ locally") before starting.
 - [ ] Bottom button reads "Add to…" / "Добавить в…" and opens the expanded
       dialog (see "Add to… dialog" below).
 
+## Trap drawer (PD-145)
+
+- [ ] Desktop >= 1280px, `#/env/endless-catacombs`: a bear-trap tab stands on the card's left edge; a click slides the drawer out and turns the
+      icon gold, a second click closes it. Scroll the card to its end: the drawer stays in view and ends above the rounded corner; the same on a short card (`#/env/ambushed`).
+- [ ] Switch the tier: Difficulty and damage in the drawer change with the card's haze; countdowns and Stress don't. Nothing in the trap text links to an item.
+- [ ] Close and reopen the card: the same trap. Reload a few times: another of its three.
+- [ ] `#/env/lightning` has no tab and no button. With `data/traps.json` blocked the card opens normally, without a drawer.
+- [ ] Switch RU / EN with the drawer open, "Increase the Difficulty" unfolded and a countdown running: all three stay as they were.
+- [ ] First visit (delete `dhcodex_trap_hint_seen` and `dhcodex_tier_hint_seen`): the trap hint shows on the first card with a trap, a language switch re-words it, a click
+      anywhere closes it, and the tier hint comes with the next card. On a phone it has the trap icon and "Got it".
+- [ ] 320, 375 and 1024px: the bear-trap button opens a bottom sheet; × / Escape / a tap outside closes it and focus returns to the button; the browser's Back closes card and sheet. The action buttons do not touch the language pill.
+- [ ] Keyboard: Tab reaches the tab right after the ×, Enter opens it, the next Tab lands in the drawer's text and arrows scroll it. A closed drawer takes no focus.
+
 ## Environment quick actions (catalog and Lists cards) — RU and EN
 
 - [ ] Every real card shows [Prep action][bookmark], bookmark at the far

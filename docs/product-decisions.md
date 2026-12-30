@@ -2191,6 +2191,8 @@ Where: `js/search-index.js` (the core: `normalizeText`, `prepareQuery`, `scoreRe
 2. **Empty Prep says what it is for.** One quiet line under "No environments selected" (`prep_no_environments_hint`). Not stored: it disappears when something is chosen.
 3. **Tier switch hint.** The 1-4 dots in a card read as a rank badge. The first card a mouse reader opens (fine pointer, > 640 px) shows one line under the dots for 8 s or until a press / key. `maybeShowTierHint()`, key `dhcodex_tier_hint_seen`. Touch already has the visible "Read as tier" caption.
 
+4. **Trap drawer hint** (added by PD-145). The first card that has a trap says what the bear-trap tab does; it goes before the tier hint, which then waits for the next card. `maybeShowTrapHint()`, key `dhcodex_trap_hint_seen`.
+
 **Rules for any further one-time hint.** The flag is written before the hint is shown, through `SafeStorage.writeRaw`; if it cannot be saved the hint is skipped (never repeated every visit, never a storage-failure banner for a hint). Never on the player page (`#/map/<link>`, no storage). A hint is a popover anchored to its control, never a modal, and never takes focus. "Once" means once per browser, not per person; that is accepted.
 
 ## PD-129: The catalogue offers the biome filter when a search names a terrain — tried, removed
@@ -2361,7 +2363,7 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 
 ## PD-143: A trap base, stored before it is shown
 
-**Decision (owner, 2026-12-30).** Trap stat blocks get their own bilingual base, `data/traps.json`: 24 from *Traps!* and 2 from *Ghosts!* (both Stealth Wyrm Games). Traps only: the three adversary stat blocks *Traps!* prints beside Spider’s Web and Riddle Guardian were left out, because no page has a place to show them. For now it is data only: no page, menu or search reads it, and nothing fetches it. Its purpose is a later mapping that offers fitting traps for an environment by meaning, style and theme.
+**Decision (owner, 2026-12-30).** Trap stat blocks get their own bilingual base, `data/traps.json`: 24 from *Traps!* and 2 from *Ghosts!* (both Stealth Wyrm Games). Traps only: the three adversary stat blocks *Traps!* prints beside Spider’s Web and Riddle Guardian were left out, because no page has a place to show them. At first it was data only (shown since PD-145). Its purpose is a later mapping that offers fitting traps for an environment by meaning, style and theme.
 
 **Division.** By the source's own two axes, tier and type; no taxonomy of our own was added. Thematic tags wait for the mapping, which will show which ones are needed.
 
@@ -2377,4 +2379,22 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 
 **Tier.** A trap follows the environment's tier and shows none of its own, so tier does not filter. Four Tier 4 traps whose cost cannot scale (a soul, armor, weapons, a Fear die) are kept to Tier 3–4 environments.
 
-**Not on the site yet.** The drawer exists only as a mockup. Where: `js/trap-match.js`, `validateEnvironmentTraps()` in `scripts/validate-data.js`, `tests/environment-traps.test.js`; rules for choosing: [docs/data-contracts/traps.md](data-contracts/traps.md).
+**Shown** since PD-145. Where: `js/trap-match.js`, `validateEnvironmentTraps()` in `scripts/validate-data.js`, `tests/environment-traps.test.js`; rules for choosing: [docs/data-contracts/traps.md](data-contracts/traps.md).
+
+## PD-145: The trap drawer, and how traps and environments stay linked
+
+**Decision (owner, 2026-12-30).** The environment card gets a trap drawer: a tab with a bear trap on the card's left edge slides out the one trap dealt for this environment (PD-144). Settled with the owner on a mockup first.
+
+1. **What it shows.** Name, description, Difficulty, Stress, motives, trigger, tells, features and, folded, the ways to make it harder. Not shown: the source and the trap's own tier.
+2. **It follows the card's tier.** Difficulty, damage and DCs are re-read with the environment's own scaling and the same teal haze. A DC in a trap's text ("increase the Difficulty to 18") is its own Difficulty raised, so it keeps its distance from that number; under the environments' ceiling of 20 it would have equalled the plain trap at Tier 4.
+3. **No item links in trap text.** "Spikes" there are not loot (`trap` in the `retier` object).
+4. **No trap, no drawer.** An environment whose list is `[]` has neither tab nor button (owner's choice). There is no "another trap" button.
+5. **Narrow screens.** Below 1280px there is no room beside the card: a bear-trap button in the action group opens the same content in a bottom sheet.
+6. **The drawer stays open** from card to card until it is closed or the page is reloaded; nothing about it is stored except the one-time hint's flag (PD-128).
+7. **The Ambience block is unchanged.** The mockup also had an Atmosphere drawer on the right; that one was not approved here.
+
+**Keeping the link complete.** The list is hand-made, so a new trap or environment could silently stay unlinked. Both fail `validate-data` until a person decides: an environment needs its line, a trap must be in `reviewed_traps`, which means it was weighed against every environment. `scripts/trap-review-report.js` prints what to read for either side; `/add-trap` and `/add-environment` step 9b are the workflows. Automatic matching stays rejected (PD-144).
+
+**Also fixed.** A language switch folded a card's open sections (story seeds, adversary blocks) again, because the late-filled Ambience list put the saved order out of step.
+
+Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `tests/trap-drawer.test.js`; contract: [docs/data-contracts/traps.md](data-contracts/traps.md).

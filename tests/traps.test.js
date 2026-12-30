@@ -65,3 +65,12 @@ test('a straight quote in English text is a warning, not an error', () => {
   const { diagnostics } = check(d => { d.traps[0].tells.en[0] = "It's here."; });
   assert.deepEqual(diagnostics.map(d => d.severity), ['warning']);
 });
+
+/* The drawer re-reads a trap at the card's tier (PD-145). It finds damage by the word after the dice and a DC by "Difficulty to N" /
+ * «Сложность до N», so any other word order would leave that number at its printed tier. */
+test('every damage roll and raised Difficulty is worded so that it follows the tier', () => {
+  const texts = PRODUCTION.traps.flatMap(t => [...t.features, ...(t.increase_difficulty || [])].flatMap(f => [f.description.en, f.description.ru].map(x => [t.id, x])));
+  const bad = /(damage|урон\p{L}*)[^.]{0,40}\s(to|до)\s\d*d\d|Сложност\p{L}*(?!\p{L}|\s+до\s)[^.]{0,20}\sдо\s\d/iu;
+  assert.deepEqual(texts.filter(([, x]) => bad.test(x)), []);
+  assert.ok(bad.test('Увеличьте урон «Обрушения» до 2d10') && bad.test('Increase the damage to 2d10') && bad.test('а Сложность Ямы — до 12'));
+});

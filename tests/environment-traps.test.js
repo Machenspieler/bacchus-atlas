@@ -45,6 +45,19 @@ test('a missing environment, an unknown id, a repeat and a fourth trap fail', ()
   fails(m => { m.environments.duel = ['snare', 'bear-trap', 'pit-trap', 'bindings']; }, /At most 3/);
 });
 
+test('a new trap fails until it was weighed against the environments', () => {
+  const diagnostics = [];
+  const base = structuredClone(BASE);
+  base.traps.push({ ...base.traps[0], id: 'lava-bucket' });
+  validateEnvironmentTraps(MAP, 'data/environment-traps.json', diagnostics, ENVS, base);
+  assert.deepEqual(diagnostics.filter(d => d.severity === 'error').map(d => d.path), ['$.reviewed_traps']);
+  assert.match(diagnostics[0].message, /"lava-bucket" has not been weighed/);
+
+  fails(m => { delete m.reviewed_traps; }, /Must be an array/);
+  fails(m => { m.reviewed_traps.push('no-such-trap'); }, /Unknown trap id/);
+  fails(m => { m.reviewed_traps.push('snare'); }, /twice/);
+});
+
 test('a trap whose cost cannot scale stays out of a Tier 1-2 environment', () => {
   fails(m => { m.environments['endless-catacombs'] = ['soul-siphon']; }, /Tier 3 or higher/);
 });

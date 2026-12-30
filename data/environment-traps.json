@@ -1,5 +1,12 @@
 {
   "version": 1,
+  "reviewed_traps": [
+    "bear-trap", "bindings", "cave-in", "faux-pas", "forgery", "pit-trap",
+    "poison-blowdarts", "simple-alarm", "snare", "thiefbane-lock", "death-failsafe", "enthralling-text",
+    "poisoned-food", "seizing-spirits", "spiders-web", "swinging-blades", "acid-laden-clothing", "healing-void",
+    "hidden-explosive", "riddle-guardian", "rigged-competition", "hellish-gate", "rusting-aura", "soul-siphon",
+    "temporal-anomaly", "villainous-morass"
+  ],
   "environments": {
     "harsh-desert": [],
     "port-city": ["thiefbane-lock", "forgery"],

@@ -14,6 +14,7 @@ const LS_KEYS = {
   prepSessionHintSeen: 'dhcodex_session_prep_hint_seen',
   navHintSeen: 'dhcodex_nav_hint_seen',
   tierHintSeen: 'dhcodex_tier_hint_seen',
+  trapHintSeen: 'dhcodex_trap_hint_seen',
   battlePointsPcs: 'dhcodex_battle_points_pcs',
   soundboard: 'dhcodex_soundboard',
   prepItemView: 'dhcodex_prep_item_view',
@@ -1661,6 +1662,16 @@ function fadeInChangedNumbers(root, beforeText) {
   });
 }
 
+/** Sets a lone number (a difficulty) read at a tier; one that changed comes in the same way. */
+function setTierNumber(el, value) {
+  const before = el.textContent;
+  el.textContent = String(value);
+  if (before === '' || before === el.textContent) return;
+  el.classList.remove('tier-in');
+  void el.offsetWidth;
+  el.classList.add('tier-in');
+}
+
 /** Runs `mutate()` (a DOM change that opens or closes something) as one named
  * morph between `fromEl` and whatever `pickTarget()` returns afterwards, or plainly
  * when motion is off or `fromEl` is not on screen. Same contract as the card morph:
@@ -1810,8 +1821,10 @@ function detailViewState() {
     /* Expandable sections (adversary blocks, story seeds, traversal rules): the
      * card is written with a fixed set of <details> in the same order in both
      * languages, so the open ones ride across by position. Left out, they
-     * collapse, the card gets shorter and the scroll position is clamped. */
-    detailsOpen: [...overlay.querySelectorAll('details')].map(d => d.open),
+     * collapse, the card gets shorter and the scroll position is clamped. All
+     * matches (Ambience) is left out on both sides: it is filled in later, so
+     * counting it would put every other section out of step. */
+    detailsOpen: [...overlay.querySelectorAll('details:not(.ambience-all)')].map(d => d.open),
     /* A tracker part-way through a scene is play state, not text: the same
      * countdowns stand in both languages, so their values — and any panel left
      * open on screen — ride across the rebuild rather than resetting under a
@@ -7556,6 +7569,189 @@ function replaceEnv(envId) {
   document.title = routeTitle();
 }
 
+/* ---------------- Trap drawer (PD-145) ---------------- */
+
+/* Wide enough for the drawer to stand beside the 720px card; below it the same trap opens in a bottom sheet from a button in the
+ * card's action group. The CSS switches at the same width. */
+const TRAP_DRAWER_WIDE = '(min-width: 1280px)';
+const trapDealer = TrapMatch.createDealer();   // one trap per environment, the same one until the page is reloaded
+let trapDrawerOpen = false;                    // left open, it is open on the next card too
+let trapHintLive = false;                      // the one-time hint is on screen; survives the rebuild of a language switch
+let trapIconSeq = 0;
+
+/** The bear trap, drawn in perspective. Its masks need ids of their own per copy: a mask inside a hidden copy does not render. */
+function trapIconHtml() {
+  const n = trapIconSeq++;
+  return `<svg class="trap-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><mask id="trap-${n}a" maskUnits="userSpaceOnUse" x="-4" y="-4" width="36" height="36"><rect x="-4" y="-4" width="36" height="36" fill="#fff"/><path d="M14.45 11.81L14.92 12.36L15.1 12.68L15.17 12.96L15.14 13.22L15.02 13.47L14.82 13.73L14.51 13.98L14.1 14.25L13.53 14.54L12.39 15.03L11.22 15.5L10.58 15.72L10.05 15.85L9.57 15.92L9.14 15.93L8.75 15.89L8.38 15.79L8.03 15.63L7.68 15.38L7.15 14.86L6.68 14.31L6.5 13.99L6.43 13.71L6.46 13.44L6.58 13.19L6.78 12.94L7.09 12.68L7.5 12.42L8.07 12.12L9.21 11.63L10.38 11.16L11.02 10.94L11.55 10.81L12.03 10.74L12.46 10.73L12.85 10.77L13.22 10.87L13.57 11.03L13.92 11.28Z" fill="#000" stroke="#000" stroke-linejoin="round" stroke-width="2.3"/><path d="M17.82 16.82L16.17 15.12L13.14 18.76L10.34 16.14L7.65 18.59L4.66 14.77L3.26 16.38L1.13 11.5L1.5 12.89L0.99 7.46L3 9.35L3 10.61L2.19 11.64L1.69 12.76L1.5 13.92L1.64 15.08L2.1 16.2L2.87 17.25L3.92 18.18L5.2 18.97L6.69 19.58L8.31 20L10.03 20.2L11.77 20.19L13.48 19.96L15.09 19.52L16.56 18.89L17.82 18.08Z" fill="#000" stroke="#000" stroke-linejoin="round" stroke-width="2.3"/></mask><mask id="trap-${n}b" maskUnits="userSpaceOnUse" x="-4" y="-4" width="36" height="36"><rect x="-4" y="-4" width="36" height="36" fill="#fff"/><path d="M17.82 16.82L16.17 15.12L13.14 18.76L10.34 16.14L7.65 18.59L4.66 14.77L3.26 16.38L1.13 11.5L1.5 12.89L0.99 7.46L3 9.35L3 10.61L2.19 11.64L1.69 12.76L1.5 13.92L1.64 15.08L2.1 16.2L2.87 17.25L3.92 18.18L5.2 18.97L6.69 19.58L8.31 20L10.03 20.2L11.77 20.19L13.48 19.96L15.09 19.52L16.56 18.89L17.82 18.08Z" fill="#000" stroke="#000" stroke-linejoin="round" stroke-width="2.3"/></mask></defs><g mask="url(#trap-${n}a)"><path d="M3.78 8.65L5.43 3.52L8.46 6.71L11.26 2.5L13.95 6.88L16.94 3.87L18.34 9.1L20.47 7.14L20.1 12.58L20.61 11.18L18.6 16.13L18.6 17.39L19.41 16.36L19.91 15.24L20.1 14.08L19.96 12.92L19.5 11.8L18.73 10.75L17.68 9.82L16.4 9.03L14.91 8.42L13.29 8L11.57 7.8L9.83 7.81L8.12 8.04L6.51 8.48L5.04 9.11L3.78 9.92Z" fill="currentColor" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/><path d="M18.13 17.61L3.55 9.54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g><path mask="url(#trap-${n}b)" d="M14.45 11.81L14.92 12.36L15.1 12.68L15.17 12.96L15.14 13.22L15.02 13.47L14.82 13.73L14.51 13.98L14.1 14.25L13.53 14.54L12.39 15.03L11.22 15.5L10.58 15.72L10.05 15.85L9.57 15.92L9.14 15.93L8.75 15.89L8.38 15.79L8.03 15.63L7.68 15.38L7.15 14.86L6.68 14.31L6.5 13.99L6.43 13.71L6.46 13.44L6.58 13.19L6.78 12.94L7.09 12.68L7.5 12.42L8.07 12.12L9.21 11.63L10.38 11.16L11.02 10.94L11.55 10.81L12.03 10.74L12.46 10.73L12.85 10.77L13.22 10.87L13.57 11.03L13.92 11.28Z" fill="currentColor"/><path d="M17.82 16.82L16.17 15.12L13.14 18.76L10.34 16.14L7.65 18.59L4.66 14.77L3.26 16.38L1.13 11.5L1.5 12.89L0.99 7.46L3 9.35L3 10.61L2.19 11.64L1.69 12.76L1.5 13.92L1.64 15.08L2.1 16.2L2.87 17.25L3.92 18.18L5.2 18.97L6.69 19.58L8.31 20L10.03 20.2L11.77 20.19L13.48 19.96L15.09 19.52L16.56 18.89L17.82 18.08Z" fill="currentColor" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/><g stroke="currentColor"><ellipse cx="19.63" cy="18.51" rx="1.75" ry="1.15" transform="rotate(30 19.63 18.51)" stroke-width="1"/><path d="M20.71 19.16l1.9 1.1" stroke-width="1.3" stroke-linecap="round"/></g></svg>`;
+}
+
+/** The trap base and the environment -> trap list, fetched once with the first card (never at startup). A failure is cleared, so the
+ * next card retries. */
+function trapData() {
+  if (!state.trapLoad) {
+    state.trapLoad = Promise.all(['data/environment-traps.json', 'data/traps.json'].map(file => getJSON(versionedDataUrl(file))))
+      .then(([map, base]) => { state.traps = { map, base }; })
+      .catch(err => { state.trapLoad = null; throw err; });
+  }
+  return state.trapLoad;
+}
+
+function trapBodyHtml(trap) {
+  const section = (key, text) => `<span class="section-label">${escapeHtml(t(key))}</span><p class="trap-line">${escapeHtml(text)}</p>`;
+  const stat = (label, attr, value) => `<span class="dm-item"><span class="dm-k">${escapeHtml(label)}</span><span class="dm-dash">—</span><span class="dm-v"${attr}>${value}</span></span>`;
+  const featureHtml = f => `
+    <div class="feature">
+      <div class="feature-head">
+        <span class="feature-name">${escapeHtml(bilingual(f.name))}</span>
+        ${f.type ? `<span class="feature-type ${f.type}">${escapeHtml(t('feature_' + f.type))}</span>` : ''}
+      </div>
+      <div class="feature-desc" data-trap-rich="${encodeURIComponent(bilingual(f.description))}"></div>
+    </div>`;
+  const harder = trap.increase_difficulty || [];
+  return `
+    <h3 class="trap-name">${escapeHtml(bilingual(trap.name))}</h3>
+    <p class="env-lore">${escapeHtml(bilingual(trap.description))}</p>
+    <div class="detail-meta">
+      ${stat(t('difficulty_label'), ' data-trap-difficulty', '')}
+      <span class="dm-sep" aria-hidden="true">·</span>
+      ${stat(t('stress_label'), '', trap.stress)}
+    </div>
+    ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
+    ${section('trap_trigger_label', trap.triggers.map(x => bilingual(x.text)).join(' · '))}
+    <span class="section-label">${escapeHtml(t('trap_tells_label'))}</span>
+    <ul class="feature-bullets trap-tells">${trap.tells[state.lang].map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
+    <span class="section-label">${escapeHtml(t('trap_features_label'))}</span>
+    ${trap.features.map(featureHtml).join('')}
+    ${harder.length ? `<details class="story-seeds">
+      <summary class="story-seeds-summary section-label">${escapeHtml(t('trap_harder_label'))} (${harder.length})</summary>
+      <div class="story-seeds-body">${harder.map(featureHtml).join('')}</div>
+    </details>` : ''}`;
+}
+
+/** Puts the environment's trap beside its card: a tab on the left edge that slides a drawer out, or on a narrower screen a button that
+ * opens the same content in a bottom sheet. Resolves to whether there is a trap; with the data already in, it is built at once, so a
+ * card rebuilt for the language has it before its open sections and countdowns are restored. */
+function mountTrapDrawer(overlay, env, getTier) {
+  const build = () => {
+    const trap = overlay.isConnected ? trapDealer.deal(state.traps.map, state.traps.base, env.id) : null;
+    if (trap) buildTrapDrawer(overlay, trap, getTier);
+    return !!trap;
+  };
+  if (state.traps) return Promise.resolve(build());
+  return trapData().then(build).catch(err => { console.error('traps:', err); return false; });
+}
+
+function buildTrapDrawer(overlay, trap, getTier) {
+  const label = escapeAttr(t('trap_label'));
+  const body = document.createElement('div');
+  body.className = 'trap-body';
+  body.innerHTML = trapBodyHtml(trap);
+
+  /* A trap has no tier of its own on screen: its numbers follow the card's. The text is marked `trap`, so nothing in it links to an
+   * item ("spikes" is not loot), a scaled roll does not announce the tier it was printed at, and "increase the Difficulty to 18" stays as
+   * far above the trap's own Difficulty as printed. */
+  const paint = () => {
+    const tier = getTier();
+    setTierNumber(body.querySelector('[data-trap-difficulty]'), retierValue(trap.difficulty, trap.tier, tier));
+    body.querySelectorAll('[data-trap-rich]').forEach(node => {
+      const raw = decodeURIComponent(node.dataset.trapRich);
+      const before = node.textContent;
+      if (before && !hasDamageRoll(raw) && !hasCheckDC(raw)) return;   // no number moved: an opened countdown stays
+      renderFeatureBody(node, raw, { from: trap.tier, to: tier, atlas: false, trap });
+      if (before) fadeInChangedNumbers(node, before);
+    });
+  };
+  paint();
+  overlay._repaintTrap = paint;
+
+  const rail = document.createElement('div');
+  rail.className = 'side-rail';
+  rail.innerHTML = `
+    <div class="side-unit">
+      <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}</button>
+      <div class="side-panel" id="trap-panel" role="region" aria-label="${label}">
+        <div class="side-head"><span class="section-label">${label}</span></div>
+        <div class="side-scroll" tabindex="0" role="group" aria-label="${escapeAttr(bilingual(trap.name))}"></div>
+      </div>
+    </div>`;
+  const home = rail.querySelector('.side-scroll');
+  home.appendChild(body);
+  const tab = rail.querySelector('.side-tab');
+  const sync = () => { rail.classList.toggle('is-open', trapDrawerOpen); tab.setAttribute('aria-expanded', String(trapDrawerOpen)); };
+  tab.addEventListener('click', () => { overlay._closeTrapHint?.(); trapDrawerOpen = !trapDrawerOpen; sync(); });
+  sync();
+  // Right after the header, so Tab reaches it with the card's other controls rather than after five screens of text.
+  overlay.querySelector('.modal-header').after(rail);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'env-jump-btn env-trap-btn';
+  btn.setAttribute('aria-label', t('trap_label'));
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.dataset.tip = t('trap_label');
+  btn.innerHTML = trapIconHtml();
+  btn.addEventListener('click', () => { overlay._closeTrapHint?.(); openTrapSheet(overlay, body, home); });
+  overlay.querySelector('[data-ambience-jump]').before(btn);
+}
+
+/** The narrow-screen home of the drawer's content. The same nodes move in and back out, so a countdown keeps its count. */
+function openTrapSheet(overlay, body, home) {
+  const sheet = document.createElement('div');
+  sheet.className = 'modal-overlay trap-sheet-overlay';
+  sheet.dataset.overlayKind = 'popup';
+  sheet.innerHTML = `
+    <div class="trap-sheet" data-overlay-card role="dialog" aria-modal="true" aria-label="${escapeAttr(t('trap_label'))}">
+      <div class="side-head"><span class="section-label">${escapeHtml(t('trap_label'))}</span>
+        <button type="button" class="icon-btn icon-btn--reach modal-close" aria-label="${escapeAttr(t('close'))}">${ICON_CLOSE}</button></div>
+      <div class="side-scroll"></div>
+    </div>`;
+  sheet.querySelector('.side-scroll').appendChild(body);
+  document.body.appendChild(sheet);
+  const teardown = registerOverlay(sheet, close);
+  const wide = window.matchMedia(TRAP_DRAWER_WIDE);
+  function close() {
+    if (!sheet.isConnected) return;
+    wide.removeEventListener('change', close);
+    home.appendChild(body);
+    // A tracker opened from the sheet now belongs to the card its button went back to.
+    overlay._countdownOverlays = [...(overlay._countdownOverlays || []), ...(sheet._countdownOverlays || [])];
+    overlay._closeTrapSheet = null;
+    sheet.remove();
+    teardown();
+  }
+  overlay._closeTrapSheet = close;
+  wide.addEventListener('change', close);
+  sheet.querySelector('.modal-close').addEventListener('click', close);
+  sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
+}
+
+/** One-time hint (PD-128 rules) at the first card that has a trap. No timer: beside the drawer's tab a click anywhere closes it (a
+ * language switch re-words it instead); under the button of a narrow card it has its own "Got it". Returns whether it is shown. */
+function maybeShowTrapHint(overlay, rebuilt) {
+  if (!rebuilt) {
+    trapHintLive = !trapDrawerOpen && SafeStorage.readRawFlag(lsStorage, LS_KEYS.trapHintSeen) !== '1'
+      && SafeStorage.writeRaw(lsStorage, LS_KEYS.trapHintSeen, '1').ok;
+  }
+  if (!trapHintLive) return false;
+  const wide = window.matchMedia(TRAP_DRAWER_WIDE);
+  const el = document.createElement('div');
+  el.className = `trap-hint ${wide.matches ? 'trap-hint--side' : 'trap-hint--below'}${rebuilt ? ' is-settled' : ''}`;
+  el.setAttribute('role', 'status');
+  el.innerHTML = `${wide.matches ? '' : trapIconHtml()}<strong>${escapeHtml(t('trap_label'))}</strong><span>${escapeHtml(t('trap_hint'))}</span>
+    ${wide.matches ? '' : `<button type="button" class="btn btn-ghost btn-sm">${escapeHtml(t('nav_hint_ok'))}</button>`}`;
+  const forget = () => document.removeEventListener('pointerdown', onPress, true);
+  const close = () => { trapHintLive = false; forget(); el.remove(); };
+  function onPress(e) {
+    if (!el.isConnected) { forget(); return; }   // its card is gone or was rebuilt with a hint of its own
+    if (!e.target.closest('[data-lang]')) close();
+  }
+  if (wide.matches) document.addEventListener('pointerdown', onPress, true);
+  el.querySelector('button')?.addEventListener('click', close);
+  overlay._closeTrapHint = close;
+  overlay.querySelector(wide.matches ? '.side-unit' : '.env-actions').appendChild(el);
+  return true;
+}
+
 /* ---------------- Ambience links (PD-124) ---------------- */
 
 /** The ambience list, fetched once the first time a card opens (never at startup) and cached as a promise;
@@ -7666,13 +7862,14 @@ function mountAmbience(host, env) {
 }
 
 /* One-time hint at the first card a mouse reader opens: the 1-4 dots read as a rank badge, not as a switch. A touch screen already has the
- * visible "Read as tier" caption (PD-080 amendment), so it never gets this. Flag is written before showing; unsaveable = skipped. */
+ * visible "Read as tier" caption (PD-080 amendment), so it never gets this. Flag is written before showing; unsaveable = skipped.
+ * It waits for the next card when this one shows the trap hint: one hint at a time. */
 const TIER_HINT_MS = 8000;
-function maybeShowTierHint(overlay) {
+function maybeShowTierHint(overlay, rebuilt) {
   if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 641px)').matches) return;
   const pills = overlay.querySelector('#detail-tier-pills');
   const header = overlay.querySelector('.modal-header');
-  if (!pills || !header || overlay.classList.contains('is-rebuild')) return;
+  if (!pills || !header || rebuilt) return;
   if (SafeStorage.readRawFlag(lsStorage, LS_KEYS.tierHintSeen) === '1') return;
   if (!SafeStorage.writeRaw(lsStorage, LS_KEYS.tierHintSeen, '1').ok) return;
   const el = document.createElement('div');
@@ -7981,6 +8178,7 @@ function openDetailOverlay(envId, carry = null) {
   }));
 
   mountAmbience(overlay.querySelector('[data-ambience]'), env);
+  const trapReady = mountTrapDrawer(overlay, env, () => viewTier);
 
   const modalEl = overlay.querySelector('#detail-modal');
   const difficultyValueEl = overlay.querySelector('#detail-difficulty-value');
@@ -8032,13 +8230,7 @@ function openDetailOverlay(envId, carry = null) {
     if (difficultyValueEl) {
       const annotate = overridden && difficultyScales(env);
       const nextDifficulty = String(retierDifficulty(env, viewTier));
-      const difficultyChanged = difficultyValueEl.textContent !== '' && difficultyValueEl.textContent !== nextDifficulty;
-      difficultyValueEl.textContent = nextDifficulty;
-      if (difficultyChanged) {
-        difficultyValueEl.classList.remove('tier-in');
-        void difficultyValueEl.offsetWidth;
-        difficultyValueEl.classList.add('tier-in');
-      }
+      setTierNumber(difficultyValueEl, nextDifficulty);
       if (annotate) {
         const from = EnvTierUtils.nearestNativeTier(env, viewTier);
         difficultyValueEl.dataset.tip =
@@ -8052,6 +8244,7 @@ function openDetailOverlay(envId, carry = null) {
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    overlay._repaintTrap?.();
     renderRichBlocks();
   }
 
@@ -8075,7 +8268,7 @@ function openDetailOverlay(envId, carry = null) {
 
   // Before the scroll position is restored, so the card is as tall as it was.
   const carriedOpen = carry?.detailsOpen || [];
-  const detailEls = [...overlay.querySelectorAll('details')];
+  const detailEls = [...overlay.querySelectorAll('details:not(.ambience-all)')];
   if (carriedOpen.length === detailEls.length) {
     // Both ways: a block that opens by default (`expanded: true`) stays shut
     // if the reader had closed it.
@@ -8094,6 +8287,7 @@ function openDetailOverlay(envId, carry = null) {
    * the address stops naming this card — which is the only way a card ever
    * comes off the screen. */
   closeDetailOverlay = () => {
+    overlay._closeTrapSheet?.();
     (overlay._countdownOverlays || []).slice().forEach(p => p.remove());
     overlay.remove();
     teardown();
@@ -8109,7 +8303,10 @@ function openDetailOverlay(envId, carry = null) {
     replaceEnv(btn.dataset.regionEnv);
   }));
 
-  maybeShowTierHint(overlay);
+  trapReady.then(hasTrap => {
+    if (!overlay.isConnected) return;
+    if (!(hasTrap && maybeShowTrapHint(overlay, !!carry))) maybeShowTierHint(overlay, !!carry);
+  });
   overlay.querySelector('#detail-add-to-list').addEventListener('click', () => openAddToListPopup(env.id));
   overlay.querySelectorAll('[data-env-prep-toggle]').forEach(btn => btn.addEventListener('click', () => handleEnvPrepToggleClick(btn)));
 }
@@ -8799,7 +8996,9 @@ const BOLD_RE = /\*\*([\s\S]+?)\*\*/g;
 
 /** `retier` is `{ from, to, atlas, fd? }` (see retierFor; `fd` is the Darkheart Forest Difficulty that replaces every check DC) while the card is being read
  * at another tier, or null at the environment's own tier. Only damage rolls and check DCs follow
- * it; countdowns and every other roll in the text are left exactly as written. */
+ * it; countdowns and every other roll in the text are left exactly as written. `trap` marks a trap's text (PD-145): no item links, and a
+ * scaled roll does not name its printed value. A DC in it is the trap's own Difficulty raised, so it keeps its distance from that number
+ * instead of running into the Difficulty ceiling. */
 function renderRichText(container, text, retier) {
   container.textContent = '';
   let lastIndex = 0;
@@ -8820,7 +9019,7 @@ function renderRichText(container, text, retier) {
 function renderSpans(container, text, retier) {
   const matches = [
     ...findDiceMatches(text), ...findCountdownMatches(text), ...findCheckDCMatches(text),
-    ...findFearCostMatches(text), ...findConditionMatches(text), ...findItemMatches(text),
+    ...findFearCostMatches(text), ...findConditionMatches(text), ...(retier?.trap ? [] : findItemMatches(text)),
   ].sort((a, b) => a.start - b.start);
 
   let lastIndex = 0;
@@ -8830,7 +9029,7 @@ function renderSpans(container, text, retier) {
     if (match.type === 'dice') {
       const scaled = retier && match.isDamage ? retierDamage(retier.from, retier.to, match, retier.atlas) : null;
       container.appendChild(scaled && scaled.changed
-        ? makeDiceButton(scaled.count, scaled.sides, scaled.mod, formatDamage(scaled), match.label)
+        ? makeDiceButton(scaled.count, scaled.sides, scaled.mod, formatDamage(scaled), retier.trap ? '' : match.label)
         : makeDiceButton(match.count, match.sides, match.mod, match.label));
     } else if (match.type === 'die-name' || match.type === 'emphasis') {
       const strong = document.createElement('strong');
@@ -8844,7 +9043,9 @@ function renderSpans(container, text, retier) {
       container.appendChild(makeItemButton(match.id, match.label));
     } else if (match.type === 'check-dc') {
       // The Darkheart page substitutes the current Forest Difficulty for every printed check DC (PD-100).
-      const scaled = retier && retier.fd != null ? retier.fd : retier ? retierValue(match.value, retier.from, retier.to, retier.atlas) : match.value;
+      const scaled = retier && retier.fd != null ? retier.fd
+        : retier?.trap ? retierValue(retier.trap.difficulty, retier.from, retier.to) + match.value - retier.trap.difficulty
+        : retier ? retierValue(match.value, retier.from, retier.to, retier.atlas) : match.value;
       container.appendChild(document.createTextNode(String(scaled)));
     } else if (match.values) {
       /* "Challenge Countdown (6, 5)": one button per size, back to back. The first
@@ -8956,6 +9157,7 @@ const BULLET_LABEL_RE = /^([^:—–]+?)\s*([:—–])\s*(.+)$/;
 const BOLD_LABEL_RE = /^\*\*([^*]+?)\s*([:—–])\*\*\s*([\s\S]+)$/;
 
 function renderBulletBody(li, text, retier) {
+  if (retier?.trap) { renderRichText(li, text, retier); return; }
   let id = itemIdFor(text);
   let label = text;
   let sep = '';

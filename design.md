@@ -313,6 +313,14 @@ beamed notes, "Go to ambience"), shown only once the card's Ambience block has
 recordings; it scrolls the Best / Random row into view (PD-124). It is a jump,
 not a state: no `aria-pressed`, never gold at rest.
 
+### Trap drawer (PD-145)
+A tab (28×60px, `--ink-card`, the card's own border) on the card's left edge, centred on the drawer; the bear-trap icon is muted
+at rest and `--hope-soft` on hover and while open. The drawer is `clamp(232px, …, 320px)` wide and at most 600px tall, stays in view while the
+card scrolls and never reaches the card's rounded corners (36px inset top and bottom). Its text is one step smaller than the card's
+(`--fs-card-copy`) and fades out at the lower edge; the padding below is longer than the fade. Its border turns gold with the card's
+while the card is read at another tier. Below 1280px: `.env-trap-btn` in the action group and a bottom sheet (max 460px wide).
+The one-time hint uses the small informational surface with a gold edge (`.tier-hint`).
+
 ### Environment detail card text
 The lore is the card's only italic block; impulses are upright `--parchment-dim`,
 so the two never merge. A feature's name (Forum, no bold face) leads by being its
@@ -569,6 +577,7 @@ are not breakpoints and are not listed.
 | `<=800` / `>=801` | header | the ribbons drop to icons (five labelled ribbons, the mark and the utilities need ~776px) |
 | `<=400`, `<=374`, `<=340` | header | five ribbons fit beside the brand mark: ribbons 36px, tighter gaps (`<=400`); the brand mark steps aside below a 375px phone, its h1 stays (`<=374`); 32px ribbons on a 320px phone (`<=340`) (QA-013) |
 | `<=760` / `>=761` | Prep | Prep bar and picker toolbars wrap, 44px touch rows |
+| `<=1279` / `>=1280` | environment card (also JS `TRAP_DRAWER_WIDE`) | the trap opens in a bottom sheet / stands beside the card as a drawer |
 | `<=900` / `>=901` | Catalog, Prep, Journey | Catalog filters collapse behind the disclosure / sit inline in the three-column bar; Prep goes single column; Journey's floating panels become map-wide |
 | `641–1091` | Catalog | grid capped at two 420px cards (a third 340px column needs a 1092px viewport) |
 | `<=1199` / `>=1200` | Prep | two-column (central on top) vs three-column workspace; page scroll becomes internal panel scroll |

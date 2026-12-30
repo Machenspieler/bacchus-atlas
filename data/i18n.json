@@ -16,6 +16,16 @@
     "difficulty_label": "Difficulty",
     "source_label": "Source:",
 
+    "trap_label": "Trap",
+    "trap_motives_label": "Motives & Tactics",
+    "trap_trigger_label": "Trigger",
+    "trap_tells_label": "Tells",
+    "trap_features_label": "Features",
+    "trap_harder_label": "Increase the Difficulty",
+    "trap_hint": "Opens a trap picked for this environment.",
+    "feature_on_trigger": "On Trigger",
+    "feature_weakness": "Weakness",
+    "feature_condition": "Condition",
     "ambience_label": "Ambience",
 
     "ambience_jump": "Go to ambience",
@@ -1322,6 +1332,16 @@
     "difficulty_label": "Сложность",
     "source_label": "Источник:",
 
+    "trap_label": "Ловушка",
+    "trap_motives_label": "Мотивы и тактика",
+    "trap_trigger_label": "Срабатывание",
+    "trap_tells_label": "Признаки",
+    "trap_features_label": "Свойства",
+    "trap_harder_label": "Усложнение",
+    "trap_hint": "Откроет ловушку, подобранную под это окружение.",
+    "feature_on_trigger": "При срабатывании",
+    "feature_weakness": "Слабое место",
+    "feature_condition": "Состояние",
     "ambience_label": "Атмосфера",
 
     "ambience_jump": "К атмосфере",

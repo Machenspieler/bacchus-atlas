@@ -1,7 +1,7 @@
 # Data contract: `data/traps.json`
 
 The trap base (PD-143): trap stat blocks from Stealth Wyrm Games' *Traps!* (24) and
-*Ghosts!* (2). It is a store only: **no page reads it yet**. Which environment
+*Ghosts!* (2). The trap drawer beside an environment card reads it (PD-145). Which environment
 offers which trap is a separate file, described at the end of this page. The authority for the shape is `validateTraps()`
 in `scripts/validate-data.js` (`tests/traps.test.js`).
 
@@ -39,6 +39,11 @@ Every text needs both languages; paired lists have the same length. Traps are or
 Text rules are those of environments ([.claude/rules/data.md](../../.claude/rules/data.md)): Latin dice, curly
 quotes, range names, roll outcomes as bullets, obvious typos fixed and reported.
 
+**Wording that follows the tier.** The drawer re-reads a trap at the card's tier and finds the numbers the way it does in an
+environment: damage by the damage word after the dice ("2d10 physical damage"), a DC by "Difficulty to N" / «Сложность до N».
+Another word order leaves the number at its printed tier, so such a sentence is reworded (Pit Trap's deeper pit was);
+`tests/traps.test.js` checks it. A DC in a trap's text is its own Difficulty raised, so it keeps its distance from that number.
+
 ## How the book's rules read a trap
 
 - **Finding it, avoiding it and disarming it** all roll against the trap's Difficulty.
@@ -69,13 +74,23 @@ quotes, range names, roll outcomes as bullets, obvious typos fixed and reported.
 ## Which environment offers which trap: `data/environment-traps.json` (PD-144)
 
 ```json
-{ "version": 1, "environments": { "endless-catacombs": ["seizing-spirits", "poison-blowdarts", "cave-in"], "lightning": [] } }
+{ "version": 1, "reviewed_traps": ["bear-trap", "…"], "environments": { "endless-catacombs": ["seizing-spirits", "poison-blowdarts", "cave-in"], "lightning": [] } }
 ```
 
 A hand-made list, keyed by environment id, of the one to three traps that suit the place **equally well**. The site scores
 nothing: `js/trap-match.js` (`candidates()`, `createDealer()`) reads the list and, when it holds several, deals one at
-random and keeps it until the page is reloaded. `index.html` loads the module, but no page
-fetches either data file yet; the trap drawer will.
+random and keeps it until the page is reloaded. The drawer fetches both files with the first card a reader opens.
+
+**Growing the two lists.** Neither side can be forgotten, because `validate-data` fails until a person has decided:
+
+| Added | What fails | What to do |
+| --- | --- | --- |
+| an environment | it has no line in `environments` | `/add-environment` step 9b: `node scripts/trap-review-report.js --env <id>`, then a line (or `[]`) |
+| a trap | it is not in `reviewed_traps` | `/add-trap`: `node scripts/trap-review-report.js --trap <id>`, go through every environment, add it where it fits, then list it |
+
+`reviewed_traps` means "weighed against every environment", never "fits somewhere". An environment added later is weighed against
+the whole base by its own line. The report prints what to read; it scores nothing and writes nothing. Without arguments it
+lists what is still open and how often each trap is offered.
 
 How to choose (judgement, not word matching):
 
@@ -91,5 +106,5 @@ How to choose (judgement, not word matching):
    `haunted-house` (Seizing Spirits, Poisoned Food, Forgery), `the-squealing-boar-tavern-brawl` (Faux Pas),
    `long-journey` (Pit Trap).
 
-`validateEnvironmentTraps()` (`tests/environment-traps.test.js`) fails the build on an environment without a line, an unknown
+`validateEnvironmentTraps()` (`tests/environment-traps.test.js`) fails the build on an environment without a line, a trap not yet in `reviewed_traps`, an unknown
 id, a repeat, a fourth trap, or a break of rules 4 and 5; a trap no environment offers is a warning.

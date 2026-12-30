@@ -98,7 +98,9 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
 9b. **Give it its traps** (PD-144) — a line in `environments` of
     `data/environment-traps.json`, in the file's order (append a new id at the
     end): the one to three traps of `data/traps.json` that suit the place
-    equally well, or `[]` when nobody would have set a trap there. Follow the
+    equally well, or `[]` when nobody would have set a trap there.
+    `node scripts/trap-review-report.js --env <id>` prints the environment,
+    every trap and what similar places offer (precedents, not a reason). Follow the
     rules in [docs/data-contracts/traps.md](../../../docs/data-contracts/traps.md);
     `validate-data` fails without the line. A correction that changes the
     place's character re-checks its line.

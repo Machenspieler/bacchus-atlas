@@ -1733,6 +1733,9 @@ a:hover .ext-icon, a:focus-visible .ext-icon { opacity: 1; }
  * quiet neutral, Action the brighter neutral, Reaction the structural teal. */
 .feature-type.action { color: var(--parchment); border: 1px solid var(--type-chip-border); }
 .feature-type.reaction { color: var(--teal-soft); border: 1px solid var(--teal); }
+/* A trap's own types (PD-145): On Trigger is the thing that happens, so it reads like an action; the rest stay quiet. */
+.feature-type.on_trigger { color: var(--parchment); border: 1px solid var(--type-chip-border); }
+.feature-type.weakness, .feature-type.condition { color: var(--parchment-dim); border: 1px solid var(--line); }
 /* Secondary text, like its own bullets: Forum has no bold, so the name leads by being the brightest
  * line of the feature, not by weight — a full-parchment Spectral paragraph under it outweighed it. */
 .feature-desc { margin: var(--s-2) 0 0; font-size: var(--fs-base); line-height: var(--lh-base); color: var(--parchment-dim); }
@@ -4504,3 +4507,98 @@ body.is-prep-dragging .tooltip { display: none !important; }
   font-size: var(--fs-xs); line-height: var(--lh-xs); pointer-events: none;
   animation: sp-session-hint-in var(--t-base) var(--ease-out);
 }
+
+/* ---------- trap drawer (PD-145) ----------
+ * From 1280px the environment card has room beside it: a tab on its left edge slides a drawer out. Below that the same content opens
+ * in a bottom sheet from a button in the action group (js TRAP_DRAWER_WIDE is the same width). */
+#detail-modal { --side-w: clamp(232px, calc((100vw - 720px) / 2 - 48px), 320px); --side-tab-w: 28px; }
+/* The rail runs beside the card but stops short of its rounded corners, so the drawer never ends below them, however short the card. */
+.side-rail {
+  position: absolute; top: 36px; bottom: 36px; right: calc(100% + 1px); width: calc(var(--side-w) + var(--side-tab-w));
+  overflow-x: clip; overflow-y: visible; pointer-events: none;
+}
+.side-unit {
+  position: sticky; top: 76px; height: min(600px, calc(100vh - 116px), 100%); display: flex;
+  transform: translateX(var(--side-w)); transition: transform var(--t-slow) var(--ease-enter);
+}
+.side-rail.is-open .side-unit { transform: none; }
+.side-tab {
+  flex: none; align-self: center; width: var(--side-tab-w); height: 60px; max-height: 100%; padding: 0; pointer-events: auto; cursor: pointer;
+  display: grid; place-items: center; background: var(--ink-card); color: var(--parchment-dim);
+  border: 1px solid var(--line); border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg);
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+.side-tab:hover { color: var(--hope-soft); border-color: var(--line-strong); background: var(--ink-raised); }
+.side-rail.is-open .side-tab { color: var(--hope-soft); }
+.side-tab:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
+.side-tab .trap-icon { display: block; width: 23px; height: 23px; }
+.side-panel {
+  flex: none; width: var(--side-w); height: 100%; display: flex; flex-direction: column;
+  background: var(--ink-card); border: 1px solid var(--line); border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg);
+  visibility: hidden; transition: visibility 0s var(--t-slow);
+}
+.side-rail.is-open .side-panel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.modal.retiered .side-panel, .modal.retiered .side-tab { border-color: var(--hope-border); }
+.side-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px;
+  padding: 0 var(--s-4); border-bottom: 1px solid var(--line);
+}
+.side-head .section-label, #detail-modal .side-head .section-label { margin: 0; }
+/* The text fades out at the lower edge instead of being cut by it; the padding is longer than the fade, so the last line is read in full. */
+.side-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-4) var(--s-4) 36px;
+  scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+}
+.side-scroll:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
+.trap-name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--parchment); overflow-wrap: anywhere; }
+.trap-body .env-lore { margin: var(--s-2) 0 var(--s-3); font-size: var(--fs-card-copy); line-height: 1.5; }
+.trap-body .section-label, #detail-modal .trap-body .section-label { margin: var(--s-5) 0 var(--s-1); }
+.trap-line { margin: 0; }
+.trap-line, .trap-tells, .trap-body .feature-desc { font-size: var(--fs-card-copy); line-height: 1.5; color: var(--parchment-dim); }
+.trap-tells { font-style: italic; }
+.trap-body .feature { margin: var(--s-3) 0 0; padding-left: var(--s-3); }
+.trap-body .story-seeds { margin-top: var(--s-5); }
+.trap-body .story-seeds-summary, #detail-modal .trap-body .story-seeds-summary { margin: 0; }
+.trap-body .story-seeds-body { margin-top: 0; }
+.env-trap-btn .trap-icon { width: 22px; height: 22px; }
+@media (min-width: 1280px) { .env-trap-btn { display: none; } }
+@media (max-width: 1279px) { .side-rail { display: none; } }
+
+.trap-sheet-overlay { padding: 0; align-items: flex-end; overflow: hidden; }
+.trap-sheet {
+  display: flex; flex-direction: column; width: min(460px, calc(100vw - 2 * var(--s-3))); max-height: min(76dvh, 600px);
+  margin: 0 auto calc(var(--s-3) + env(safe-area-inset-bottom));
+  background: var(--ink-card); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--e-4);
+  animation: trap-sheet-in var(--t-slow) var(--ease-enter) both;
+}
+.trap-sheet:focus { outline: none; }
+.trap-sheet .modal-close { align-self: center; }
+@keyframes trap-sheet-in { from { transform: translateY(24px); opacity: 0; } }
+
+/* One-time hint, on the same surface as .tier-hint. */
+.trap-hint {
+  position: absolute; z-index: 40; padding: var(--s-2) var(--s-3); background: var(--ink-raised);
+  border: 1px solid var(--hope); border-radius: var(--r-sm); box-shadow: var(--e-3);
+  color: var(--parchment); font-size: var(--fs-sm); line-height: var(--lh-sm); overflow-wrap: anywhere;
+  animation: trap-hint-in var(--t-slow) var(--ease-out) both;
+}
+.trap-hint strong {
+  display: block; margin-bottom: 2px; font-family: var(--font-display); font-weight: 400;
+  font-size: var(--fs-md); line-height: var(--lh-md); color: var(--hope-soft);
+}
+.trap-hint.is-settled { animation: none; }
+@keyframes trap-hint-in { from { opacity: 0; } }
+/* The unit is shifted right by the closed drawer's width, so "12px left of the tab" is measured from its own left edge. */
+.trap-hint--side { top: 50%; translate: 0 -50%; right: calc(100% + 12px); width: min(230px, calc(var(--side-w) - 14px)); pointer-events: none; }
+.trap-hint--side::after {
+  content: ""; position: absolute; top: 50%; right: -5.5px; width: 9px; height: 9px; transform: translateY(-50%) rotate(45deg);
+  background: var(--ink-raised); border: 1px solid var(--hope); border-left: 0; border-bottom: 0;
+}
+.trap-hint--below { top: calc(100% + var(--s-2)); left: 0; width: 280px; }
+.trap-hint--below .trap-icon { position: absolute; left: var(--s-3); top: var(--s-3); width: 28px; height: 28px; color: var(--hope-soft); }
+.trap-hint--below > strong, .trap-hint--below > span { display: block; padding-left: calc(28px + var(--s-3)); }
+.trap-hint--below .btn { width: 100%; margin-top: var(--s-2); justify-content: center; min-height: 44px; }
+@media (min-width: 641px) { #detail-modal .env-actions { position: relative; } }
+@media (max-width: 640px) { .trap-hint--below { left: calc(-1 * var(--s-7)); width: calc(100vw - 2 * var(--s-4)); } }

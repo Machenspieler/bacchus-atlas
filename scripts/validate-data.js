@@ -1904,7 +1904,7 @@ function validateTraps(data, file, diagnostics) {
 const ENVIRONMENT_TRAPS_FILE = 'data/environment-traps.json';
 
 /** The environment -> trap mapping (PD-144, docs/data-contracts/traps.md): every environment is listed (an empty list is
- * the reviewed answer "none fits"), every id is real, and a trap the environment's own author names is in its list. */
+ * the reviewed answer "none fits"), every trap of the base was weighed against them all (reviewed_traps), every id is real, and a trap the environment's own author names is in its list. */
 function validateEnvironmentTraps(data, file, diagnostics, environments, base) {
   const reporter = createReporter(file, diagnostics);
   if (!isPlainObject(data) || !isPlainObject(data.environments)) { reporter.error('$', 'Must be an object with an "environments" object.'); return null; }
@@ -1914,6 +1914,12 @@ function validateEnvironmentTraps(data, file, diagnostics, environments, base) {
   const trapIds = new Set(traps.map(t => t.id));
   const envs = new Map(environments.filter(isPlainObject).map(e => [e.id, e]));
   const used = new Set();
+  // A trap counts as linked only once it was weighed against every environment (/add-trap): the list says which ones were.
+  const reviewed = Array.isArray(data.reviewed_traps) ? data.reviewed_traps : [];
+  if (!Array.isArray(data.reviewed_traps)) reporter.error('$.reviewed_traps', `Must be an array of trap ids, got ${describeType(data.reviewed_traps)}.`);
+  if (new Set(reviewed).size !== reviewed.length) reporter.error('$.reviewed_traps', 'Lists a trap twice.');
+  reviewed.forEach((id, i) => { if (!trapIds.has(id)) reporter.error(`$.reviewed_traps[${i}]`, `Unknown trap id ${JSON.stringify(id)} (not in ${TRAPS_FILE}).`); });
+  trapIds.forEach(id => { if (!reviewed.includes(id)) reporter.error('$.reviewed_traps', `Trap "${id}" has not been weighed against the environments yet: run node scripts/trap-review-report.js --trap ${id}, add it where it fits, then list it here.`, id); });
   let empty = 0;
   Object.entries(data.environments).forEach(([envId, list]) => {
     const p = `$.environments.${envId}`;

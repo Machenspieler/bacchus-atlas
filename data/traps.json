@@ -501,8 +501,8 @@
             "ru": "Больше урона"
           },
           "description": {
-            "en": "The Pit is deeper or has spikes at the bottom. Increase the damage on Collapse to 2d10 and the Pit’s Difficulty to 12.",
-            "ru": "Яма глубже, или на её дне торчат колья. Увеличьте урон «Обрушения» до 2d10, а Сложность Ямы — до 12."
+            "en": "The Pit is deeper or has spikes at the bottom. Collapse deals 2d10 physical damage. Increase the Pit’s Difficulty to 12.",
+            "ru": "Яма глубже, или на её дне торчат колья. «Обрушение» наносит 2d10 физического урона. Увеличьте Сложность до 12."
           }
         },
         {
