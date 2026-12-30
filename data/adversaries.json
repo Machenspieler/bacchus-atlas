@@ -30,7 +30,7 @@
       "features": [
         {
           "type": "passive",
-          "name": { "en": "Relentless (4)", "ru": "Неутомимый (4)" },
+          "name": { "en": "Relentless (4)", "ru": "Неумолимый (4)" },
           "description": {
             "en": "The Progenitor Mind can be spotlighted up to four times per GM turn. Spend Fear as usual to spotlight them.",
             "ru": "Разум-Прародитель можно активировать до четырёх раз за ход Мастера. Тратьте Страх как обычно, чтобы его активировать."

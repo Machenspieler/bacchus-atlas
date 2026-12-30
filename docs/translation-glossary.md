@@ -127,6 +127,26 @@ Range and damage-type enums, translated via `data/i18n.json`
 | Vulnerable | Уязвим(а) |
 | Hidden | Скрыт(а) |
 
+## Traps (`data/traps.json`, PD-143)
+
+The trap terms are this project's own renderings (daggerheart.su has no traps). The last three rows are the site's
+(checked 2026-12-30: `/rule/terms-translation`, `/adversary/bear`, `/adversary/minor-demon`).
+
+| English | Russian |
+| --- | --- |
+| Trap / Trigger / On Trigger | Ловушка / Срабатывание / При срабатывании |
+| the triggering PC | персонаж, вызвавший срабатывание |
+| Disarmed (condition) | Обезврежен(а) |
+| Tells | Признаки |
+| Weakness | Слабое место |
+| Increase the Difficulty | Повышение Сложности |
+| Tripwire / Pressure Plate / Continuous | Растяжка / Нажимная плита / Постоянно |
+| Damaging / Weakening / Binding / Barring / Displacing / Social / Mechanism | Наносящая урон / Ослабляющая / Связывающая / Преграждающая / Перемещающая / Социальная / Механизм |
+| Affixed / Attuned / Burnt | Закреплён / Настроен / Обожжён |
+| Momentum (adversary feature) | Импульс |
+| Relentless (adversary feature) | Неумолимый |
+| Arcana / Splendor (domains) | Аркана / Величие |
+
 ## Proper nouns — don't "correct" the source spelling
 
 An unusual spelling in a source book (e.g. "Cauldera" rather than the

@@ -1,0 +1,74 @@
+/* ============================================================
+   Bacchus's Atlas — tests/traps.test.js
+   The trap base, data/traps.json (PD-143, docs/data-contracts/traps.md):
+   production data is valid, and validateTraps() catches what it claims to.
+
+     node --test tests/traps.test.js
+   ============================================================ */
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const { validateTraps } = require('../scripts/validate-data.js');
+
+const read = rel => JSON.parse(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8'));
+const PRODUCTION = read('data/traps.json');
+
+/** Diagnostics for a deep copy of the production base after `mutate`. */
+function check(mutate = () => {}, mainIds) {
+  const data = structuredClone(PRODUCTION);
+  mutate(data);
+  const diagnostics = [];
+  const summary = validateTraps(data, 'data/traps.json', diagnostics, mainIds);
+  return { diagnostics, summary };
+}
+const trap = (data, id) => data.traps.find(t => t.id === id);
+function fails(mutate, re, mainIds) {
+  const { diagnostics } = check(mutate, mainIds);
+  assert.ok(diagnostics.some(d => d.severity === 'error' && re.test(`${d.path} ${d.message}`)), JSON.stringify(diagnostics));
+}
+
+test('the production base is clean and complete: 26 traps, 3 trap adversaries', () => {
+  const mainIds = new Set(read('data/adversaries.json').adversaries.map(a => a.id));
+  const { diagnostics, summary } = check(undefined, mainIds);
+  assert.deepEqual(diagnostics, []);
+  assert.deepEqual(summary, { traps: 26, adversaries: 3, byTier: { 1: 10, 2: 6, 3: 5, 4: 5 } });
+});
+
+test('a duplicate id, an unknown type, trigger kind or feature type fails', () => {
+  fails(d => { d.traps[1].id = d.traps[0].id; }, /Duplicate trap id/);
+  fails(d => { d.traps[0].type = 'deadly'; }, /Unsupported trap type/);
+  fails(d => { d.traps[0].triggers[0].kind = 'lever'; }, /Unsupported trigger kind/);
+  fails(d => { d.traps[0].features[0].type = 'trap'; }, /Unsupported trap feature type/);
+});
+
+test('out-of-range numbers fail', () => {
+  fails(d => { d.traps[0].tier = 5; }, /\.tier/);
+  fails(d => { d.traps[0].difficulty = 0; }, /\.difficulty/);
+  fails(d => { d.traps[0].stress = 0; }, /\.stress/);
+});
+
+test('a missing translation and lists of different length fail', () => {
+  fails(d => { d.traps[0].features[0].description.ru = ''; }, /both texts/);
+  fails(d => { d.traps[0].tells.ru.pop(); }, /differ in length/);
+});
+
+test('Cyrillic dice, wrong range names and run-on outcomes fail', () => {
+  fails(d => { d.traps[0].features[0].description.ru = 'Урон 2к4.'; }, /Latin/);
+  fails(d => { d.traps[0].features[0].description.ru = 'На Дальней дистанции.'; }, /Trap "bear-trap".*Дальн/);
+  fails(d => { trap(d, 'poisoned-food').features[0].description.en = 'Roll. On a failure, they fall. On a success, they stand.'; }, /run-on prose/);
+});
+
+test('trap adversaries: unknown, unused and colliding ids fail', () => {
+  fails(d => { trap(d, 'spiders-web').adversaries = ['giant-moth']; }, /Unknown trap adversary "giant-moth"/);
+  fails(d => { delete trap(d, 'riddle-guardian').adversaries; }, /"riddle-guardian" is not used/);
+  fails(() => {}, /already used in data\/adversaries\.json/, new Set(['giant-spider']));
+});
+
+test('a straight quote in English text is a warning, not an error', () => {
+  const { diagnostics } = check(d => { d.traps[0].tells.en[0] = "It's here."; });
+  assert.deepEqual(diagnostics.map(d => d.severity), ['warning']);
+});

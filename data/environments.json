@@ -3897,7 +3897,7 @@
           },
           "description": {
             "en": "The rules for a duel are outlined below.\n- The GM sets aside their Fear pool and starts with 1 Fear. Any remaining Fear at the end of the duel is discarded.\n- The PC and adversary make an Agility Reaction Roll to determine who acts first.\n- The adversary gains the Relentless (2) feature (if they don’t have a Relentless feature) and they can’t summon other adversaries.\n- The PC can’t use Armor Slots.\n- When the last HP is marked, the target only dies if there is intent to kill.",
-            "ru": "Ниже изложены правила дуэли.\n- Мастер откладывает свой запас Страха и начинает с 1 Страхом. Весь оставшийся Страх по окончании дуэли отбрасывается.\n- Персонаж и противник совершают Бросок Реакции на Проворность, чтобы определить, кто действует первым.\n- Противник получает свойство Неутомимый (2) (если у него ещё нет свойства Неутомимый) и не может призывать других противников.\n- Персонаж не может использовать Ячейки Брони.\n- Когда отмечена последняя Рана, цель погибает, только если было намерение убить."
+            "ru": "Ниже изложены правила дуэли.\n- Мастер откладывает свой запас Страха и начинает с 1 Страхом. Весь оставшийся Страх по окончании дуэли отбрасывается.\n- Персонаж и противник совершают Бросок Реакции на Проворность, чтобы определить, кто действует первым.\n- Противник получает свойство Неумолимый (2) (если у него ещё нет свойства Неумолимый) и не может призывать других противников.\n- Персонаж не может использовать Ячейки Брони.\n- Когда отмечена последняя Рана, цель погибает, только если было намерение убить."
           },
           "prompt": {
             "en": "Is there an instant-lose boundary, such as falling from a platform or exiting the ring?",
@@ -4950,7 +4950,7 @@
           },
           "description": {
             "en": "The rules for the duel are outlined below.\n- The first to deal Severe damage or defeat their opponent wins the duel.\n- The GM sets aside their Fear pool and starts with 1 Fear. Any remaining Fear at the end of the duel is discarded.\n- The PC and adversary make an Agility Reaction Roll to determine who acts first.\n- The adversary gains the Relentless (2) feature (if they don’t have a Relentless feature) and they can’t summon other adversaries.\n- The PC can’t use Armor Slots.\n- When the last HP is marked, the target only dies if there is intent to kill.",
-            "ru": "Ниже изложены правила дуэли.\n- Первый, кто нанесёт Тяжёлый урон или победит противника, выигрывает дуэль.\n- Мастер откладывает свой запас Страха и начинает с 1 Страхом. Весь оставшийся Страх по окончании дуэли отбрасывается.\n- Персонаж и противник совершают Бросок Реакции на Проворность, чтобы определить, кто действует первым.\n- Противник получает свойство Неутомимый (2) (если у него ещё нет свойства Неутомимый) и не может призывать других противников.\n- Персонаж не может использовать Ячейки Брони.\n- Когда отмечена последняя Рана, цель погибает, только если было намерение убить."
+            "ru": "Ниже изложены правила дуэли.\n- Первый, кто нанесёт Тяжёлый урон или победит противника, выигрывает дуэль.\n- Мастер откладывает свой запас Страха и начинает с 1 Страхом. Весь оставшийся Страх по окончании дуэли отбрасывается.\n- Персонаж и противник совершают Бросок Реакции на Проворность, чтобы определить, кто действует первым.\n- Противник получает свойство Неумолимый (2) (если у него ещё нет свойства Неумолимый) и не может призывать других противников.\n- Персонаж не может использовать Ячейки Брони.\n- Когда отмечена последняя Рана, цель погибает, только если было намерение убить."
           },
           "prompt": {
             "en": "Do the duelers start back-to-back and pace forwards to a mark, or start apart with holstered weapons?",
@@ -7319,7 +7319,7 @@
           },
           "description": {
             "en": "All adversaries gain the “Relentless (2)” feature: They can be spotlighted up to two times per GM turn. Spend Fear as usual to spotlight them.",
-            "ru": "Все противники получают свойство «Неутомимый (2)»: их можно активировать до двух раз за ход Мастера. Тратьте Страх как обычно, чтобы их активировать."
+            "ru": "Все противники получают свойство «Неумолимый (2)»: их можно активировать до двух раз за ход Мастера. Тратьте Страх как обычно, чтобы их активировать."
           },
           "prompt": {
             "en": "Where does these foes’ newfound power come from? Is there any way to cut them off from it?",
@@ -10678,7 +10678,7 @@
           },
           "description": {
             "en": "PCs must mark a Stress when they use abilities from the Splendor domain, and Spellcasting Rolls from this domain have disadvantage.",
-            "ru": "Персонажи должны отмечать Стресс, когда используют способности домена Великолепие, а Броски Заклинания из этого домена совершаются с помехой."
+            "ru": "Персонажи должны отмечать Стресс, когда используют способности домена Величие, а Броски Заклинания из этого домена совершаются с помехой."
           },
           "prompt": {
             "en": "How does it feel to lose connection to divine power? What mocking sounds can be heard from the shadows when divine power is used?",

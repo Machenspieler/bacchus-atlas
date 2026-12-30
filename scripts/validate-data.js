@@ -355,7 +355,7 @@ function validateEnvFeature(f, jsonPath, reporter, idLabel, facts) {
 
 /* House style (.claude/rules/data.md): English environment text uses curly apostrophes and quotes
  * (’ “ ”), never straight ones. Every *.en string (or string list) except the raw import text. */
-function warnStraightQuotes(node, jsonPath, reporter, idLabel) {
+function warnStraightQuotes(node, jsonPath, reporter, idLabel, noun = 'Environment') {
   if (!isPlainObject(node) && !Array.isArray(node)) return;
   for (const [k, v] of Object.entries(node)) {
     if (k === 'rawText' || k === 'ru') continue;
@@ -363,9 +363,9 @@ function warnStraightQuotes(node, jsonPath, reporter, idLabel) {
     if (k === 'en' && !Array.isArray(node)) {
       const values = typeof v === 'string' ? [[p, v]] : Array.isArray(v) ? v.map((x, i) => [`${p}[${i}]`, x]) : [];
       for (const [vp, text] of values) {
-        if (typeof text === 'string' && /['"]/.test(text)) reporter.warning(vp, `Environment "${idLabel}" English text has a straight quote or apostrophe; use ’ “ ” (house style).`, idLabel);
+        if (typeof text === 'string' && /['"]/.test(text)) reporter.warning(vp, `${noun} "${idLabel}" English text has a straight quote or apostrophe; use ’ “ ” (house style).`, idLabel);
       }
-    } else if (v && typeof v === 'object') warnStraightQuotes(v, p, reporter, idLabel);
+    } else if (v && typeof v === 'object') warnStraightQuotes(v, p, reporter, idLabel, noun);
   }
 }
 
@@ -377,7 +377,7 @@ const RU_RANGE_SLIPS = [
   [/[Оо]чень\s+[Бб]лизк/, '«Очень Близк…»; Very Close is «Близкая дистанция»'],
   [/[Дд]альн(?:ей|юю|яя|ее)\s+дистанц/, '«Дальн… дистанция»; Far is «Далёкая дистанция»'],
 ];
-function checkRuRangeNames(node, jsonPath, reporter, idLabel) {
+function checkRuRangeNames(node, jsonPath, reporter, idLabel, noun = 'Environment') {
   if (!isPlainObject(node) && !Array.isArray(node)) return;
   for (const [k, v] of Object.entries(node)) {
     if (k === 'rawText' || k === 'en') continue;
@@ -387,10 +387,10 @@ function checkRuRangeNames(node, jsonPath, reporter, idLabel) {
       for (const [vp, text] of values) {
         if (typeof text !== 'string') continue;
         for (const [re, what] of RU_RANGE_SLIPS) {
-          if (re.test(text)) reporter.error(vp, `Environment "${idLabel}" Russian text says ${what} (daggerheart.ru/rule/range).`, idLabel);
+          if (re.test(text)) reporter.error(vp, `${noun} "${idLabel}" Russian text says ${what} (daggerheart.ru/rule/range).`, idLabel);
         }
       }
-    } else if (v && typeof v === 'object') checkRuRangeNames(v, p, reporter, idLabel);
+    } else if (v && typeof v === 'object') checkRuRangeNames(v, p, reporter, idLabel, noun);
   }
 }
 
@@ -1682,6 +1682,13 @@ function validateRepositoryData(rootPath) {
     }
   }
 
+  // Trap base (optional file, PD-143): self-contained, its adversary ids never collide with data/adversaries.json
+  let trapSummary = null;
+  if (fs.existsSync(path.join(rootPath, TRAPS_FILE))) {
+    const traps = readJsonFile(path.join(rootPath, TRAPS_FILE), TRAPS_FILE, diagnostics);
+    if (traps !== null) trapSummary = validateTraps(traps, TRAPS_FILE, diagnostics, advFacts.ids);
+  }
+
   // cross-file: featured adversary references
   envFacts.featuredAdversaryRefs.forEach(ref => {
     if (!advFacts.ids.has(ref.advId)) {
@@ -1723,7 +1730,7 @@ function validateRepositoryData(rootPath) {
   sortDiagnostics(diagnostics);
   const errorCount = diagnostics.filter(d => d.severity === 'error').length;
   const warningCount = diagnostics.filter(d => d.severity === 'warning').length;
-  return { diagnostics, errorCount, warningCount, darkheartCoverage, darkheartSuitability, ambience: ambienceSummary };
+  return { diagnostics, errorCount, warningCount, darkheartCoverage, darkheartSuitability, ambience: ambienceSummary, traps: trapSummary };
 }
 
 
@@ -1810,6 +1817,107 @@ function validateAmbience(data, file, diagnostics, envIds, adversaryIds) {
   return { adversaries: Object.keys(advTracks).length, tracks: trackIds.size, profiles: Object.keys(profiles).length, skipped: skippedIds.size, unlisted };
 }
 
+/* ---------------- data/traps.json ---------------- */
+
+const TRAPS_FILE = 'data/traps.json';
+const TRAP_TYPES = ['damaging', 'weakening', 'binding', 'barring', 'displacing', 'social', 'mechanism'];
+const TRAP_TRIGGER_KINDS = ['tripwire', 'pressure_plate', 'adversary', 'continuous', 'specific'];
+const TRAP_FEATURE_TYPES = ['on_trigger', 'passive', 'action', 'reaction', 'weakness', 'condition'];
+const CYRILLIC_DICE_RE = /\d[кдКД]\d/;
+
+/** The trap base (PD-143, docs/data-contracts/traps.md): every text is bilingual on both sides, triggers and features use
+ * fixed vocabularies, and a trap's own adversaries live in the same file and are each used by a trap. */
+function validateTraps(data, file, diagnostics, mainAdversaryIds = new Set()) {
+  const reporter = createReporter(file, diagnostics);
+  if (!isPlainObject(data)) { reporter.error('$', `Top-level value must be an object, got ${describeType(data)}.`); return null; }
+  checkDangerousKeys(data, '$', reporter);
+  if (data.version !== 1) reporter.error('$.version', 'Must be 1.');
+
+  const text = (value, p, id) => {
+    if (!isPlainObject(value) || !isNonEmptyString(value.en) || !isNonEmptyString(value.ru)) { reporter.error(p, 'Must be { en, ru } with both texts.', id); return; }
+    if (CYRILLIC_DICE_RE.test(value.ru)) reporter.error(`${p}.ru`, 'Dice notation must stay Latin (2d4, never 2к4).', id);
+    for (const lang of ['en', 'ru']) {
+      if (hasUnformattedOutcomeRun(value[lang], lang)) reporter.error(`${p}.${lang}`, 'Roll outcomes are run-on prose; put each on its own "- **On a success,** …" bullet line.', id);
+    }
+  };
+  const textList = (value, p, id) => {
+    const ok = v => Array.isArray(v) && v.length > 0 && v.every(isNonEmptyString);
+    if (!isPlainObject(value) || !ok(value.en) || !ok(value.ru)) { reporter.error(p, 'Must be { en, ru } with two non-empty string lists.', id); return; }
+    if (value.en.length !== value.ru.length) reporter.error(p, `English and Russian lists differ in length (${value.en.length} and ${value.ru.length}).`, id);
+  };
+  const feature = (f, p, id, typeRequired) => {
+    if (!isPlainObject(f)) { reporter.error(p, `Must be an object, got ${describeType(f)}.`, id); return; }
+    if ((typeRequired || f.type !== undefined) && !TRAP_FEATURE_TYPES.includes(f.type)) reporter.error(`${p}.type`, `Unsupported trap feature type ${JSON.stringify(f.type)}.`, id);
+    text(f.name, `${p}.name`, id);
+    text(f.description, `${p}.description`, id);
+  };
+  const houseStyle = (record, p, id, noun) => {
+    warnStraightQuotes(record, p, reporter, id, noun);
+    checkRuRangeNames(record, p, reporter, id, noun);
+  };
+
+  // Trap adversaries share the data/adversaries.json shape, plus a description, motives, a source and a Horde's "horde".
+  const advList = Array.isArray(data.adversaries) ? data.adversaries : [];
+  const advIds = validateAdversaries({ adversaries: data.adversaries }, file, diagnostics).ids;
+  advList.forEach((adv, i) => {
+    if (!isPlainObject(adv)) return;
+    const p = `$.adversaries[${i}]`;
+    if (mainAdversaryIds.has(adv.id)) reporter.error(`${p}.id`, `Adversary id "${adv.id}" is already used in data/adversaries.json.`, adv.id);
+    text(adv.description, `${p}.description`, adv.id);
+    textList(adv.motives, `${p}.motives`, adv.id);
+    if (!isNonEmptyString(adv.source)) reporter.error(`${p}.source`, 'Must be a non-empty string.', adv.id);
+    if (adv.horde !== undefined && !/^\d+\/HP$/.test(adv.horde)) reporter.error(`${p}.horde`, 'Must read like "1/HP".', adv.id);
+    houseStyle(adv, p, adv.id, 'Trap adversary');
+  });
+
+  const ids = new Set();
+  const usedAdversaries = new Set();
+  const byTier = {};
+  if (!Array.isArray(data.traps) || !data.traps.length) reporter.error('$.traps', 'Must be a non-empty array.');
+  (Array.isArray(data.traps) ? data.traps : []).forEach((trap, i) => {
+    const p = `$.traps[${i}]`;
+    if (!isPlainObject(trap)) { reporter.error(p, `Trap entry must be an object, got ${describeType(trap)}.`); return; }
+    const id = trap.id;
+    if (!isSlug(id)) reporter.error(`${p}.id`, `Trap id must be a non-empty lowercase slug (got ${JSON.stringify(id)}).`);
+    else if (ids.has(id)) reporter.error(`${p}.id`, `Duplicate trap id "${id}".`, id);
+    else ids.add(id);
+    if (!isFiniteInteger(trap.tier) || trap.tier < TIER_MIN || trap.tier > TIER_MAX) reporter.error(`${p}.tier`, `Must be an integer from ${TIER_MIN} to ${TIER_MAX}.`, id);
+    else byTier[trap.tier] = (byTier[trap.tier] || 0) + 1;
+    if (!TRAP_TYPES.includes(trap.type)) reporter.error(`${p}.type`, `Unsupported trap type ${JSON.stringify(trap.type)}.`, id);
+    if (!isFiniteInteger(trap.difficulty) || trap.difficulty < DIFFICULTY_MIN || trap.difficulty > DIFFICULTY_MAX) reporter.error(`${p}.difficulty`, `Must be an integer from ${DIFFICULTY_MIN} to ${DIFFICULTY_MAX}.`, id);
+    if (!isFiniteInteger(trap.stress) || trap.stress < 1) reporter.error(`${p}.stress`, 'Must be a positive integer.', id);
+    text(trap.name, `${p}.name`, id);
+    text(trap.description, `${p}.description`, id);
+    textList(trap.motives, `${p}.motives`, id);
+    textList(trap.tells, `${p}.tells`, id);
+    if (!isNonEmptyString(trap.source)) reporter.error(`${p}.source`, 'Must be a non-empty string.', id);
+
+    if (!Array.isArray(trap.triggers) || !trap.triggers.length) reporter.error(`${p}.triggers`, 'Must be a non-empty array.', id);
+    else trap.triggers.forEach((t, ti) => {
+      const tp = `${p}.triggers[${ti}]`;
+      if (!isPlainObject(t)) { reporter.error(tp, `Must be an object, got ${describeType(t)}.`, id); return; }
+      if (!TRAP_TRIGGER_KINDS.includes(t.kind)) reporter.error(`${tp}.kind`, `Unsupported trigger kind ${JSON.stringify(t.kind)}.`, id);
+      text(t.text, `${tp}.text`, id);
+    });
+    if (!Array.isArray(trap.features) || !trap.features.length) reporter.error(`${p}.features`, 'Must be a non-empty array.', id);
+    else trap.features.forEach((f, fi) => feature(f, `${p}.features[${fi}]`, id, true));
+    if (trap.increase_difficulty !== undefined) {
+      if (!Array.isArray(trap.increase_difficulty) || !trap.increase_difficulty.length) reporter.error(`${p}.increase_difficulty`, 'Must be a non-empty array when present.', id);
+      else trap.increase_difficulty.forEach((f, fi) => feature(f, `${p}.increase_difficulty[${fi}]`, id, false));
+    }
+    if (trap.adversaries !== undefined) {
+      if (!Array.isArray(trap.adversaries) || !trap.adversaries.length) reporter.error(`${p}.adversaries`, 'Must be a non-empty array of adversary ids when present.', id);
+      else trap.adversaries.forEach((advId, ai) => {
+        if (!advIds.has(advId)) reporter.error(`${p}.adversaries[${ai}]`, `Unknown trap adversary "${advId}" (not in this file's adversaries).`, id);
+        usedAdversaries.add(advId);
+      });
+    }
+    houseStyle(trap, p, id, 'Trap');
+  });
+  advIds.forEach(advId => { if (!usedAdversaries.has(advId)) reporter.error('$.adversaries', `Trap adversary "${advId}" is not used by any trap.`, advId); });
+  return { traps: ids.size, adversaries: advIds.size, byTier };
+}
+
 /* ---------------- CLI ---------------- */
 
 function formatDiagnostics(diagnostics) {
@@ -1832,6 +1940,7 @@ function main() {
     console.log(`Darkheart suitability: ${su.profiles} profiled environments, ${su.exclusions} excluded, ${su.overrides} overrides; environments per outcome: ${Object.entries(su.byOutcome).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
   }
   if (result.ambience) console.log(`Ambience: ${result.ambience.tracks} recordings, ${result.ambience.profiles} environment profiles, ${result.ambience.skipped} skipped (combat, off-theme, out of scope), ${result.ambience.unlisted} environments without a profile.`);
+  if (result.traps) console.log(`Traps: ${result.traps.traps} traps (${Object.entries(result.traps.byTier).map(([k, v]) => `tier ${k}: ${v}`).join(', ')}), ${result.traps.adversaries} trap adversaries.`);
   console.log(`Data validation complete: ${result.errorCount} errors, ${result.warningCount} warnings.`);
   process.exitCode = result.errorCount > 0 ? 1 : 0;
 }
@@ -1851,6 +1960,7 @@ module.exports = {
   validateDarkheartAffinity,
   validateDarkheartSuitability,
   validateAmbience,
+  validateTraps,
   readJsonFile,
   normalizeItemKey,
   normalizeDisplayName,
