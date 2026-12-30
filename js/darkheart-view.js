@@ -625,7 +625,7 @@ const DarkheartView = (function () {
     const tier = X.envReadTier(s);
     // QA-011: the DCs in the text are the FD of the staged hex — for a previewed roll the value it will have once entered (+1),
     // the same number the scene's FD chip shows — never the FD the Wayfinder roll itself was made against.
-    const fd = sceneFd(s).fd;
+    const fd = X.sceneFd(s).fd;
     pendingText.forEach((p, i) => {
       const node = host && host.querySelector(`[data-dh-text="${i}"]`);
       if (node) deps.renderEnvText(node, p.env, p.text, tier, fd);
@@ -649,15 +649,6 @@ const DarkheartView = (function () {
     </section>`;
   }
 
-  /** The Forest Difficulty the checks INSIDE the staged hex use (PD-100). The Wayfinder roll is resolved against the FD as it
-   * stood before entry; entering the new hex is what raises it, so a hex the party has only previewed already reads at the
-   * value it will have once confirmed (the +1 for entering, never the optional Landmark penalty, which is a choice made at
-   * confirmation). Once the arrival is confirmed it is simply the campaign's FD. */
-  function sceneFd(s) {
-    if (s.phase === 'arrived') return { fd: s.fd, pending: false };
-    const sim = X.confirmArrival(s, { penalty: 'fear', gainFear: false });
-    return { fd: sim.ok ? sim.state.fd : s.fd, pending: true };
-  }
 
   /** The hero's artwork identity is the TRAVEL OUTCOME (the OUTCOME_RULES id, the one classification), never the environment, so
    * "New scene" cannot change it. The twelve future illustrations key off `data-outcome` on the hero; no valid outcome, no attribute. */
@@ -763,7 +754,7 @@ const DarkheartView = (function () {
     const s = S();
     const el = region('scene');
     if (!el) return;
-    const sf = outcome ? sceneFd(s) : null;
+    const sf = outcome ? X.sceneFd(s) : null;
     const scenePeek = outcome && data.status === 'ready' ? currentScene(outcome).scene : null;
     const roster = scenePeek ? rosterIds(scenePeek, outcome) : [];
     const sig = [outcome, s.phase, data.status, deps.lang(), s.tier, s.envTier, s.scene.sceneId, s.scene.seed, sf && sf.fd, s.expedition, roster.join(','), s.phase === 'bastion' ? [s.fd, s.fear, s.hexes, ui.confirm, ui.menuOpen].join() : ''].join('|');

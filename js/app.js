@@ -1704,6 +1704,7 @@ function morphThrough(fromEl, mutate, pickTarget) {
     if (target) target.style.viewTransitionName = '';
     fromEl.style.viewTransitionName = '';
   };
+  transition.ready.catch(() => {});   // a newer transition skips this one: not an error
   transition.finished.then(done, done);
 }
 
@@ -1784,6 +1785,7 @@ function syncDetailMorphed(prevEnv) {
     if (target) target.style.viewTransitionName = '';
     if (from) from.style.viewTransitionName = '';
   };
+  transition.ready.catch(() => {});   // a newer transition skips this one: not an error
   transition.finished.then(done, done);
 }
 
@@ -2625,7 +2627,7 @@ function clearAllFilters() {
 
 function hasActiveFilters() {
   const f = state.filters;
-  return f.search || f.tiers.size || f.types.size || f.sources.size || f.biomes.size || f.regionOnly || f.stormOnly;
+  return f.search.trim() || f.tiers.size || f.types.size || f.sources.size || f.biomes.size || f.regionOnly || f.stormOnly;
 }
 
 /* Biomes that only get to supply a card picture when nothing else is on offer.
@@ -7755,8 +7757,15 @@ function openSideSheet(overlay, kind, label, parts) {
   document.body.appendChild(sheet);
   const teardown = registerOverlay(sheet, close);
   const wide = window.matchMedia(SIDE_DRAWER_WIDE);
+  // The sheet has a history entry of its own (same address), so Back closes it and leaves the card.
+  history.pushState(Object.assign({}, history.state, { sideSheet: kind }), '');
+  const onPopState = () => { if (history.state?.sideSheet !== kind) close(); };
+  window.addEventListener('popstate', onPopState);
   function close() {
     if (!sheet.isConnected) return;
+    window.removeEventListener('popstate', onPopState);
+    // Closed any other way, the sheet takes its entry with it. Not when the address has already moved on.
+    if (history.state?.sideSheet === kind) history.back();
     wide.removeEventListener('change', close);
     Object.values(parts).forEach(part => part.home.appendChild(part.node));
     // A tracker opened from the sheet now belongs to the card its button went back to.
@@ -7979,7 +7988,12 @@ function openDetailOverlay(envId, carry = null) {
    * outside — cards, filters, region badges, storage — ever sees an override.
    * Opening a neighbour from the region block opens it at its own tier; only a
    * card being rebuilt in place, for the language, carries its override over. */
-  let viewTier = carry?.viewTier ?? env.tier;
+  /* Opened over the Darkheart page, the card reads as that page does (PD-100): at the tier the page reads environments at,
+   * with the Forest Difficulty in place of the environment's Difficulty and of every check DC. */
+  const forest = state.route.name === 'darkheart'
+    ? { tier: DarkheartExpedition.envReadTier(state.darkheart), fd: DarkheartExpedition.sceneFd(state.darkheart).fd }
+    : null;
+  let viewTier = carry?.viewTier ?? forest?.tier ?? env.tier;
 
   const featureHtml = f => {
     const fname = f.name[state.lang] || f.name.en || f.name.ru;
@@ -8192,7 +8206,7 @@ function openDetailOverlay(envId, carry = null) {
         <div class="detail-meta">
           ${hasDifficulty(env) ? `
           <span class="dm-item">
-            <span class="dm-k">${t('difficulty_label')}</span><span class="dm-dash">—</span>
+            <span class="dm-k">${t(forest ? 'dh_forest_difficulty' : 'difficulty_label')}</span><span class="dm-dash">—</span>
             <span class="dm-v" id="detail-difficulty-value"></span>
           </span>
           <span class="dm-sep" aria-hidden="true">·</span>` : ''}
@@ -8287,7 +8301,8 @@ function openDetailOverlay(envId, carry = null) {
       const rereading = node._renderedTier !== undefined;
       const before = rereading ? node.textContent : '';
       node._renderedTier = viewTier;
-      renderFeatureBody(node, text, formula ? null : retier);
+      const scaled = formula ? null : retier;
+      renderFeatureBody(node, text, forest ? Object.assign({ from: viewTier, to: viewTier, atlas: false }, scaled, { fd: forest.fd }) : scaled);
       if (rereading) fadeInChangedNumbers(node, before);
     });
     pruneCountdownOverlays();
@@ -8302,8 +8317,8 @@ function openDetailOverlay(envId, carry = null) {
     // A descriptive difficulty reads the same at every tier, so it is never
     // annotated: there is no original to set it against.
     if (difficultyValueEl) {
-      const annotate = overridden && difficultyScales(env);
-      const nextDifficulty = String(retierDifficulty(env, viewTier));
+      const annotate = !forest && overridden && difficultyScales(env);
+      const nextDifficulty = String(forest ? forest.fd : retierDifficulty(env, viewTier));
       setTierNumber(difficultyValueEl, nextDifficulty);
       if (annotate) {
         const from = EnvTierUtils.nearestNativeTier(env, viewTier);

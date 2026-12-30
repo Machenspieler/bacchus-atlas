@@ -713,7 +713,7 @@ test('the page renders environment text through the shared card renderer with th
   assert.match(app, /retierFor\(env, tier\)/, 'damage scaling is retierFor / retierDamage, not a second algorithm');
   assert.match(app, /EnvTierUtils\.substituteTier\(raw, tier\)/);
   // QA-011: the DCs are the staged hex's FD (sceneFd), the number the scene's FD chip shows, not the roll's
-  assert.match(view, /const fd = sceneFd\(s\)\.fd;/);
+  assert.match(view, /const fd = X\.sceneFd\(s\)\.fd;/);
   assert.match(view, /deps\.renderEnvText\(node, p\.env, p\.text, tier, fd\)/);
   for (const bad of ['TIER_TABLE', 'retierDamage', 'diceAvg']) assert.equal(view.includes(bad), false, `the view duplicates ${bad}`);
   assert.equal(/environments\.json/.test(view), false);

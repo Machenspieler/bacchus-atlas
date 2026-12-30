@@ -2414,4 +2414,9 @@ Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `t
 6. Rail, tab, panel, sheet and hint are one family of classes (`.side-*`); the right one is `.side-rail--right`. The classes the trap drawer had on its own (`.trap-sheet*`, `.trap-hint*`) are now `.side-sheet*` / `.side-hint*`.
 7. Removed with the block: `.detail-ambience`, the "All matches" `<details>` and everything for it (its focus and scroll handling, its place in the disclosure-marker and `interpolate-size` lists, `ambience_all`); a card's open `<details>` are now carried across a language switch by plain position (no exception for the Ambience list). Renamed strings: `ambience_random` is "Random recording" / «Случайная запись»; new: `ambience_others`, `ambience_hint`.
 
+**Amended 2026-12-30 (QA pass, owner):**
+- **Back closes the sheet first.** Both narrow-screen sheets (`openSideSheet()`) push a history entry with the same address and `history.state.sideSheet`; Back closes the sheet and leaves the card, and a sheet closed any other way removes its entry.
+- **A card opened from the Darkheart page reads as that page does** (PD-100): at `envReadTier()`, with the Forest Difficulty (`DarkheartExpedition.sceneFd()`) as the card's Difficulty and in place of every check DC. The tier pills still work; the Forest Difficulty stays.
+- **Recording titles** are the recording's name: no all-capitals shouting, running time or game-system tail («D&D/TTRPG Music»), even when the video's own title has them.
+
 Where: "Trap drawer" / "Ambience links" in `js/app.js` (`mountAmbience`, `buildAmbienceDrawer`, `openSideSheet`, `maybeShowSideHints`) and `css/styles.css` ("ambience drawer"), `tests/ambience-drawer.test.js`.

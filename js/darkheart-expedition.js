@@ -263,6 +263,16 @@
   }
   function envReadTier(state) { return state.envTier || state.tier; }
 
+  /** The Forest Difficulty the checks INSIDE the staged hex use (PD-100). The Wayfinder roll is resolved against the FD as it
+   * stood before entry; entering the new hex is what raises it, so a hex the party has only previewed already reads at the
+   * value it will have once confirmed (the +1 for entering, never the optional Landmark penalty, which is a choice made at
+   * confirmation). Once the arrival is confirmed it is simply the campaign's FD. */
+  function sceneFd(state) {
+    if (state.phase === 'arrived') return { fd: state.fd, pending: false };
+    var sim = confirmArrival(state, { penalty: 'fear', gainFear: false });
+    return { fd: sim.ok ? sim.state.fd : state.fd, pending: true };
+  }
+
   /** A house-rule switch (see defaultSettings). Reversible and not a campaign event. */
   function setSettings(state, patch) {
     var next = clone(state);
@@ -619,7 +629,7 @@
     OUTCOME_RULES: OUTCOME_RULES, OUTCOME_KEYS: OUTCOME_KEYS,
     defaults: defaults, defaultSettings: defaultSettings, emptyScene: emptyScene, defaultQuests: defaultQuests,
     previewRoll: previewRoll, readDieInput: readDieInput,
-    setDice: setDice, setParty: setParty, setEnvTier: setEnvTier, envReadTier: envReadTier, setSettings: setSettings,
+    setDice: setDice, setParty: setParty, setEnvTier: setEnvTier, envReadTier: envReadTier, sceneFd: sceneFd, setSettings: setSettings,
     confirmArrival: confirmArrival, nextTraversal: nextTraversal,
     adjustFear: adjustFear, adjustFd: adjustFd, adjustQuest: adjustQuest, setRescueStart: setRescueStart, rest: rest,
     beginRetreat: beginRetreat, setRetreatDanger: setRetreatDanger, cancelRetreat: cancelRetreat,
