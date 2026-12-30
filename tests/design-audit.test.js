@@ -63,3 +63,26 @@ test('the Expedition card really stands last in one column, so Tab follows the e
   assert.match(dh, /function syncCampaignPlace\(\)/);
   assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'css/darkheart.css'), 'utf8'), /display: contents|\border: \d/);
 });
+
+test('the danger flag never moves the Forest Difficulty stepper, at any width (PD-147)', () => {
+  const dh = fs.readFileSync(path.join(__dirname, '..', 'css/darkheart.css'), 'utf8');
+  assert.match(dh, /^\.dh-hero-counters \.dh-counter-flag \{ position: absolute; bottom: 100%/m, 'not inside a media query');
+});
+
+test('Prep filters are 44px targets under a finger (PD-147)', () => {
+  assert.match(css, /\(pointer: coarse\) \{\s*\.item-toolbar \.btn, \.item-toolbar \.prep-search input \{ height: var\(--h-tap\); \}/);
+  assert.match(css, /\.prep-col button\.rank-icon-sm > span::after \{[^}]*height: var\(--h-tap\)/);
+});
+
+test('GM Guidance never uses a feature name as a place (PD-147)', () => {
+  const { BANK } = require('../js/darkheart-guidance.js');
+  const lines = [];
+  (function walk(o) { if (!o || typeof o !== 'object') return; if (typeof o.en === 'string') lines.push(o); Object.values(o).forEach(walk); })(BANK);
+  const named = lines.filter(l => l.en.includes('{feat}'));
+  assert.ok(named.length > 70);
+  for (const l of named) {
+    assert.ok(l.ru.includes('{feat}'), l.en);
+    assert.doesNotMatch(l.ru, /(?<![а-яё])(у|к|от|за|вдоль|вокруг|перед|на|в|с|со стороны) «\{feat\}»/i, l.ru);
+    assert.doesNotMatch(l.en, /\b(near|at|around|by|along|beside|from|to|toward|of|past|reach|reaches|reaching|passing) \{feat\}/, l.en);
+  }
+});

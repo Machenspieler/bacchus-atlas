@@ -3820,6 +3820,13 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
    there is nothing to clear, so the toolbar never shifts. */
 .item-clear-btn { width: 35px; height: 35px; padding: 0; flex: none; }
 .item-clear-btn svg { display: block; width: var(--icon-md); height: var(--icon-md); }
+/* Touch: every filter of this toolbar is a full 44px target. */
+@media (max-width: 760px), (pointer: coarse) {
+  .item-toolbar .btn, .item-toolbar .prep-search input { height: var(--h-tap); }
+  .item-toolbar :is(.item-clear-btn, .item-view-btn) { width: var(--h-tap); }
+  /* The Tier pills of the two pickers keep their size; the area that takes the tap grows to 44px high and meets its neighbour halfway. */
+  .prep-col button.rank-icon-sm > span::after { content: ""; position: absolute; top: 50%; left: 50%; width: calc(var(--ri-size) + var(--s-2)); height: var(--h-tap); translate: -50% -50%; }
+}
 /* .prep-items-panel is a size container so the counter — the least
    important toolbar element, see CLAUDE.md/docs/architecture.md — can
    hide via a container query before any other control has to shrink or
