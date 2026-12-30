@@ -4565,6 +4565,9 @@ body.is-prep-dragging .tooltip { display: none !important; }
   transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
 }
 .ambience-best:hover { border-color: var(--hope-border); background: var(--hope-hover-bg); }
+/* A whole card or row is the link: its colour and fill answer the pointer, never an underline on every line of it. */
+.ambience-best:hover, .ambience-item:hover { text-decoration: none; }
+.ambience-best:hover .ambience-listen { background: var(--hope-hover); border-color: var(--hope-hover); }
 .ambience-best:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .ambience-best-label { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--hope-soft); }
 .ambience-best-title {

@@ -329,7 +329,7 @@ The one-time hint uses the small informational surface with a gold edge (`.tier-
 The trap drawer's mirror on the card's right edge (`.side-rail--right`): the same tab, panel, insets, fade and sheet, flipped; the tab stands against
 the card when closed and on the outer edge when open. The best match is a card of its own (`--hope-wash`, `--hope-border-soft`, a gold
 caps label in the standard recipe, the title in the display face, a mono meta line and a gold "Listen on YouTube" button); the other matches are plain rows with a leading ▶ under hairlines
-(`--line-faint`) that turn `--hope-soft` on hover; **Random recording** is a full-width ghost button in a foot that does not scroll or grow: the one line
+(`--line-faint`) that turn `--hope-soft` on hover (the card answers with its fill and its button; neither is ever underlined); **Random recording** is a full-width ghost button in a foot that does not scroll or grow: the one line
 under it stays empty until Random says what it opened (ellipsis, the full title in a tooltip). Both closed tabs (music and trap) show a vertical mono caps word under the icon, so the icon never has to explain itself; one line above the best match names YouTube and the new tab. The meta line may break after the
 channel, never inside "60 min · music". The hint on this
 side points left, at its tab; on a phone one popover carries both hints with one "Got it".
