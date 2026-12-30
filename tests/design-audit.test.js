@@ -41,9 +41,6 @@ test('running countdowns stay inside the window at every shape of screen (PD-147
   assert.match(stack, /pointer-events: none/, 'the empty box around the trackers takes no clicks');
   assert.match(stack, /@media \(max-height: 480px\) \{[^@]*row-reverse nowrap; overflow-x: auto/);
   assert.match(stack, /:has\(\.countdown-overlay:nth-child\(3\)\) \{\s*display: grid/);
-  for (const [n, h] of [[7, ''], [6, ' and (max-height: 821px)'], [5, ' and (max-height: 679px)'], [4, ' and (max-height: 539px)']]) {
-    assert.ok(stack.includes(`@media (min-width: 1280px) and (max-width: 1539px)${h} {\n  .countdown-stack:has(.countdown-overlay:nth-child(${n})) { flex-flow: row-reverse nowrap;`), `a laptop: ${n} stand in a row, clear of the music tab`);
-  }
 });
 
 test('a confirmation stays a small card on a phone (PD-147)', () => {

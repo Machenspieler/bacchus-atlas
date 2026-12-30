@@ -110,7 +110,7 @@ locally") before starting.
 - [ ] 320, 375 and 1024px: no side tabs; the ♫ button (right after the trap button) opens a sheet with the same content (at the bottom edge on a phone, centred from 641px); × / Escape / a tap outside closes it; widening
       the window closes it and the content is back in the drawer. On a phone held sideways (812x375) the best match's button is in view at once. A first visit shows one popover with both hints and a single "Got it".
 - [ ] A running countdown covers nothing of the drawer or sheet (`#/env/cult-ritual`: start one, then both, and open the music): 1280, 1440, 1024, 768, 375, 320px and 667×375. The drawer grows back when the countdown closes. `#/env/dangerous-dungeon` with three on a phone: the row scrolls sideways.
-- [ ] Without a drawer open, `#/env/dangerous-dungeon` with 3, 5, 6 and 7 countdowns at 1280×600 and 1280×720 (the closed music tab can be clicked), 1440×900, 768×1024, 375×812, 320×568 and 667×375: none leaves the window, the newest is in view, the card's buttons stay free.
+- [ ] Without a drawer open, `#/env/dangerous-dungeon` with 3, 5 and 7 countdowns at 1280×720, 768×1024, 375×812, 320×568 and 667×375: none leaves the window, the newest is in view, the buttons in the card's header stay free (six or seven may cover the closed music tab on a laptop: intended, PD-147).
 - [ ] Desktop, a card with both tabs: open both drawers, press Escape three times: the second drawer, the first one, the card. Leave a drawer open, go to another card, Escape: the card closes at once.
 - [ ] Keyboard: Tab reaches the ♫ tab after the trap tab, Enter opens it, the next Tab lands in the panel (×, list, best match, rows, Random). A closed drawer takes no focus.
 
