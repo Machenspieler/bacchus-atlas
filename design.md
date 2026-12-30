@@ -309,9 +309,10 @@ unavailable because the Prep is full. State is always badge glyph +
 `aria-pressed` + gold colour together, never colour alone. The same symbol without
 the badge is the neutral Prep "Environments" section icon.
 The detail card adds a third button of the same shape, `.env-jump-btn` (a pair of
-beamed notes, "Go to ambience"), shown only once the card's Ambience block has
-recordings; it scrolls the Best / Random row into view (PD-124). It is a jump,
-not a state: no `aria-pressed`, never gold at rest.
+beamed notes, "Ambience"), shown only below 1280px and only once the card has
+recordings; it opens the ambience in a bottom sheet (PD-146; from 1280px the ♫ tab
+of the right-hand drawer is the way in). It opens a dialog, not a state: no
+`aria-pressed`, never gold at rest.
 
 ### Trap drawer (PD-145)
 A tab (28×60px, `--ink-card`, the card's own border) on the card's left edge, centred on the drawer; the bear-trap icon is muted
@@ -320,6 +321,13 @@ card scrolls and never reaches the card's rounded corners (36px inset top and bo
 (`--fs-card-copy`) and fades out at the lower edge; the padding below is longer than the fade. Its border turns gold with the card's
 while the card is read at another tier. Below 1280px: `.env-trap-btn` in the action group and a bottom sheet (max 460px wide).
 The one-time hint uses the small informational surface with a gold edge (`.tier-hint`).
+
+### Ambience drawer (PD-146)
+The trap drawer's mirror on the card's right edge (`.side-rail--right`): the same tab, panel, insets, fade and sheet, flipped; the tab stands against
+the card when closed and on the outer edge when open. The best match is a card of its own (`--hope-wash`, `--hope-border-soft`, a small uppercase
+gold label, the title in the display face with the external-link icon, a mono meta line); the other matches are plain rows under hairlines
+(`--line-faint`) that turn `--hope-soft` on hover; **Random recording** is a full-width ghost button in a foot that does not scroll. The hint on this
+side points left, at its tab; on a phone one popover carries both hints with one "Got it".
 
 ### Environment detail card text
 The lore is the card's only italic block; impulses are upright `--parchment-dim`,
@@ -395,7 +403,7 @@ cards and pills.
 
 ### Disclosure marker (PD-125)
 
-Everything that unfolds in place — Story seeds, Traversal, All matches, the adversary block, Darkheart's `<details>`, the Journey inspector's terrain line, the phone Filters button — wears one `▸` at the start of the line, turning 90° when open (one rule in `css/styles.css`; a new disclosure joins its two selector lists). Its colour is the surface's section-label colour via `--disclosure-color`: teal on the Atlas card only; `--parchment-dim` in Darkheart, Journey and on the phone Filters button (`--parchment` on hover). Floating menus and popovers keep `▾`. Level by role: teal-caps section, quiet muted nested line, titled card. The label never changes on open.
+Everything that unfolds in place — Story seeds, Traversal, the adversary block, Darkheart's `<details>`, the Journey inspector's terrain line, the phone Filters button — wears one `▸` at the start of the line, turning 90° when open (one rule in `css/styles.css`; a new disclosure joins its two selector lists). Its colour is the surface's section-label colour via `--disclosure-color`: teal on the Atlas card only; `--parchment-dim` in Darkheart, Journey and on the phone Filters button (`--parchment` on hover). Floating menus and popovers keep `▾`. Level by role: teal-caps section, quiet muted nested line, titled card. The label never changes on open.
 
 ### Toolbar & multiselect
 Text inputs and `<select>` share one field style (`--h-md` 40px tall,

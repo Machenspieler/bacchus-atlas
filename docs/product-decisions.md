@@ -2068,7 +2068,7 @@ Prototyped on 2026-12-10 (commit `c3ce33a`) and removed the same day at the owne
 
 ## PD-124: Ambience links on the environment card
 
-Decided 2026-12-14 (owner brainstorm). Each environment card offers three plain links to hour-long ambience recordings on YouTube; the site plays and embeds nothing.
+Decided 2026-12-14 (owner brainstorm). *Where the controls live changed on 2026-12-30: the Ambience block at the foot of the card became a drawer on the card's right edge, PD-146; everything about the recordings below still holds.* Each environment card offers three plain links to hour-long ambience recordings on YouTube; the site plays and embeds nothing.
 
 1. **Links only.** No player, no iframe, no `youtube-nocookie` embed: every control opens `https://www.youtube.com/watch?v=<id>&t=0s` in a new tab (`noopener`). Nothing is requested from YouTube until the reader clicks. Amended 2026-12-14: a recording always starts from the top — otherwise YouTube resumes where the viewer last paused it (owner: a Meadow track reopened at 20 minutes). The explicit start time `t=0s` overrides that saved position (checked by the owner on YouTube). `data/ambience.json` is fetched lazily, the first time a card opens (never at startup, never referenced from `index.html`).
 2. **Three controls** in the card's Ambience block, above the footer: **Best match** (the first suitable recording), **Random** (another suitable one, never the previous random pick while there is a choice) and **All matches (N)** (a disclosure listing up to twelve, each with channel, length and kind). The first two are ordinary `.btn-ghost` actions in one row; no new colour role. Amended 2026-12-14: **All matches** is not an action, so it is no longer a button in that row but a ▸ disclosure (`<details class="ambience-all">`) directly under it. Because the teal-caps Story seeds look made it read as a third, independent section (owner, same day), it is a quiet muted mono line with the same ▸ and the same height animation, and its list is nested by a left rule like a feature, so the whole thing reads as part of the one Ambience block. House rule for the environment card: a button does something, a ▸ disclosure unfolds in place, the label never changes on open; teal caps are for top-level sections only.
@@ -2191,7 +2191,8 @@ Where: `js/search-index.js` (the core: `normalizeText`, `prepareQuery`, `scoreRe
 2. **Empty Prep says what it is for.** One quiet line under "No environments selected" (`prep_no_environments_hint`). Not stored: it disappears when something is chosen.
 3. **Tier switch hint.** The 1-4 dots in a card read as a rank badge. The first card a mouse reader opens (fine pointer, > 640 px) shows one line under the dots for 8 s or until a press / key. `maybeShowTierHint()`, key `dhcodex_tier_hint_seen`. Touch already has the visible "Read as tier" caption.
 
-4. **Trap drawer hint** (added by PD-145). The first card that has a trap says what the bear-trap tab does; it goes before the tier hint, which then waits for the next card. `maybeShowTrapHint()`, key `dhcodex_trap_hint_seen`.
+4. **Trap drawer hint** (added by PD-145). The first card that has a trap says what the bear-trap tab does; it goes before the tier hint, which then waits for the next card. Key `dhcodex_trap_hint_seen`.
+5. **Ambience drawer hint** (added by PD-146). The same for the ♫ tab on the right, with its own key `dhcodex_ambience_hint_seen`, so a card with no trap never uses up the trap's hint and the reverse. Both live in `maybeShowSideHints()`: on a wide screen each tab has its own, on a narrow one a single popover under the action group lists what is new and has one "Got it".
 
 **Rules for any further one-time hint.** The flag is written before the hint is shown, through `SafeStorage.writeRaw`; if it cannot be saved the hint is skipped (never repeated every visit, never a storage-failure banner for a hint). Never on the player page (`#/map/<link>`, no storage). A hint is a popover anchored to its control, never a modal, and never takes focus. "Once" means once per browser, not per person; that is accepted.
 
@@ -2392,10 +2393,24 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 4. **No trap, no drawer.** An environment whose list is `[]` has neither tab nor button (owner's choice). There is no "another trap" button.
 5. **Narrow screens.** Below 1280px there is no room beside the card: a bear-trap button in the action group opens the same content in a bottom sheet.
 6. **The drawer stays open** from card to card until it is closed or the page is reloaded; nothing about it is stored except the one-time hint's flag (PD-128).
-7. **The Ambience block is unchanged.** The mockup also had an Atmosphere drawer on the right; that one was not approved here.
+7. **The Ambience block is unchanged** — at the time. The mockup also had an Atmosphere drawer on the right; the owner approved it later the same day: PD-146.
 
 **Keeping the link complete.** The list is hand-made, so a new trap or environment could silently stay unlinked. Both fail `validate-data` until a person decides: an environment needs its line, a trap must be in `reviewed_traps`, which means it was weighed against every environment. `scripts/trap-review-report.js` prints what to read for either side; `/add-trap` and `/add-environment` step 9b are the workflows. Automatic matching stays rejected (PD-144).
 
 **Also fixed.** A language switch folded a card's open sections (story seeds, adversary blocks) again, because the late-filled Ambience list put the saved order out of step.
 
 Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `tests/trap-drawer.test.js`; contract: [docs/data-contracts/traps.md](data-contracts/traps.md).
+
+## PD-146: The Ambience drawer, the trap drawer's mirror
+
+**Decision (owner, 2026-12-30, after the mockup that PD-145 left out).** The Ambience block at the foot of the environment card is gone. The same recordings (PD-124: matching, channels, links only, new tab, no player, no embed) now stand in a drawer on the card's **right** edge, symmetrical to the trap drawer on the left.
+
+1. **A ♫ tab** (the same 28×60px tab, mirrored: its rounded side faces outward) slides out a drawer of the trap drawer's size. It holds, top to bottom: the **best match** as a gold-washed card (label, title with the external-link icon, channel · length · kind), **Other matches** (the rest of the list, title and the same meta line, a hairline between rows), and a fixed foot with the **Random recording** button and its "Opened: …" note. "All matches (N)" and its disclosure are gone: the list is simply there. Random still never repeats the previous random pick while there is a choice.
+2. **A card with no matching recording has no tab and no button** (as before: no block). The data is still fetched lazily with the first card, never at startup.
+3. **Narrow screens (< 1280px)**: the ♫ button of the action group (it used to scroll to the block) opens the same content in a bottom sheet, the same sheet as the trap's (`openSideSheet()`, shared); content and foot move in and back, widening the window closes it.
+4. **Open state** is remembered from card to card until closed or the page is reloaded, like the trap drawer; nothing about it is stored.
+5. **Hints**: PD-128 item 5. Strings: «Откроет музыку и звуки, подобранные под это окружение.» / "Opens music and sounds picked for this environment."
+6. Rail, tab, panel, sheet and hint are one family of classes (`.side-*`); the right one is `.side-rail--right`. The classes the trap drawer had on its own (`.trap-sheet*`, `.trap-hint*`) are now `.side-sheet*` / `.side-hint*`.
+7. Removed with the block: `.detail-ambience`, the "All matches" `<details>` and everything for it (its focus and scroll handling, its place in the disclosure-marker and `interpolate-size` lists, `ambience_all`); a card's open `<details>` are now carried across a language switch by plain position (no exception for the Ambience list). Renamed strings: `ambience_random` is "Random recording" / «Случайная запись»; new: `ambience_others`, `ambience_hint`.
+
+Where: "Trap drawer" / "Ambience links" in `js/app.js` (`mountAmbience`, `buildAmbienceDrawer`, `openSideSheet`, `maybeShowSideHints`) and `css/styles.css` ("ambience drawer"), `tests/ambience-drawer.test.js`.

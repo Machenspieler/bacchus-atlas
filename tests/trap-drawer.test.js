@@ -29,13 +29,15 @@ test('an environment with no fitting trap builds nothing', () => {
   assert.match(block, /if \(trap\) buildTrapDrawer\(/);
 });
 
-test('the hint is written before it is shown, through SafeStorage, and steps in front of the tier hint', () => {
-  assert.match(block, /SafeStorage\.writeRaw\(lsStorage, LS_KEYS\.trapHintSeen, '1'\)\.ok/);
-  assert.match(app, /if \(!\(hasTrap && maybeShowTrapHint\(overlay, !!carry\)\)\) maybeShowTierHint\(overlay, !!carry\);/);
+test('the hints are written before they are shown, through SafeStorage, one flag per drawer, and step in front of the tier hint', () => {
+  assert.match(block, /SafeStorage\.writeRaw\(lsStorage, LS_KEYS\[hint\.flag\], '1'\)\.ok/);
+  assert.match(block, /trap: +\{ flag: 'trapHintSeen'/);
+  assert.match(block, /ambience: \{ flag: 'ambienceHintSeen'/);
+  assert.match(app, /if \(!maybeShowSideHints\(overlay, !!carry, kinds\)\) maybeShowTierHint\(overlay, !!carry\);/);
 });
 
 test('script and stylesheet switch between drawer and sheet at the same width', () => {
-  const px = Number(/TRAP_DRAWER_WIDE = '\(min-width: (\d+)px\)'/.exec(block)[1]);
+  const px = Number(/SIDE_DRAWER_WIDE = '\(min-width: (\d+)px\)'/.exec(block)[1]);
   assert.ok(css.includes(`@media (min-width: ${px}px) { .env-trap-btn { display: none; } }`));
   assert.ok(css.includes(`@media (max-width: ${px - 1}px) { .side-rail { display: none; } }`));
 });

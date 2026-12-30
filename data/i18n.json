@@ -32,9 +32,10 @@
 
     "ambience_best": "Best match",
 
-    "ambience_random": "Random",
+    "ambience_random": "Random recording",
 
-    "ambience_all": "All matches ({n})",
+    "ambience_others": "Other matches",
+    "ambience_hint": "Opens music and sounds picked for this environment.",
 
     "ambience_opened": "Opened: {title}",
 
@@ -1348,9 +1349,10 @@
 
     "ambience_best": "Лучший вариант",
 
-    "ambience_random": "Случайная",
+    "ambience_random": "Случайная запись",
 
-    "ambience_all": "Все подходящие ({n})",
+    "ambience_others": "Другие подходящие",
+    "ambience_hint": "Откроет музыку и звуки, подобранные под это окружение.",
 
     "ambience_opened": "Открыто: {title}",
 

@@ -1315,12 +1315,12 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
  * classes on purpose, never every <details>. A card rebuilt in place (language switch) sets
  * `open` before its first style pass, so it never replays. */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-  .adversary-block, .story-seeds, .ambience-all { interpolate-size: allow-keywords; }
-  .adversary-block::details-content, .story-seeds::details-content, .ambience-all::details-content {
+  .adversary-block, .story-seeds { interpolate-size: allow-keywords; }
+  .adversary-block::details-content, .story-seeds::details-content {
     block-size: 0; overflow: clip;
     transition: block-size var(--t-base) var(--ease-out), content-visibility var(--t-base) allow-discrete;
   }
-  .adversary-block[open]::details-content, .story-seeds[open]::details-content, .ambience-all[open]::details-content { block-size: auto; }
+  .adversary-block[open]::details-content, .story-seeds[open]::details-content { block-size: auto; }
 }
 /* The number in "Showing N of M" turns over when a filter changes it (js renderGrid). */
 .count-n { display: inline-block; }
@@ -1581,49 +1581,7 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   .detail-footer-source { margin-left: 0; text-align: left; }
 }
 
-/* ---------- ambience links (PD-124) ---------- */
-/* Three ordinary ghost buttons that open YouTube in a new tab. Nothing here plays: no player, no embed. */
-.detail-ambience[hidden] { display: none; }
-.ambience-row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
-.ambience-row .btn { gap: var(--inline-control-gap); text-decoration: none; max-width: 100%; }
-.ambience-row .ext-icon { margin-left: 0; vertical-align: 0; --ext-icon-size: var(--icon-sm); }
-.ambience-best-title {
-  min-width: 0; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: var(--parchment-dim); font-weight: 400; font-style: normal;
-}
-.ambience-note { margin: var(--s-2) 0 0; min-height: 1.2em; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
-.ambience-note:empty { display: none; }
-/* "All matches" is a disclosure, not an action and not a section: a quiet ▸ line directly under the action row (same ▸
- * as Story seeds, but muted mono, no teal caps), and its list is nested under it by a rule on the left, like a feature. */
-.ambience-all { margin-top: var(--s-2); }
-.ambience-all-summary {
-  cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--s-2); width: fit-content;
-  font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); padding: var(--s-1) 0;
-}
-.ambience-all-summary::-webkit-details-marker { display: none; }
-.ambience-all-summary:hover { color: var(--parchment-dim); }
-.ambience-all-summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-.ambience-list { list-style: none; margin: var(--s-1) 0 0 3px; padding: 0 0 0 var(--s-3); border-left: 1px solid var(--line-strong); }
-.ambience-list li { border-bottom: 1px solid var(--line); }
-/* The card footer's own top rule closes the list: no second line right above it. */
-.ambience-list li:last-child { border-bottom: 0; }
-.ambience-item {
-  display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-2) 0;
-  color: var(--parchment); text-decoration: none; --ext-icon-size: var(--icon-sm);
-}
-.ambience-item:hover .ambience-item-title, .ambience-item:focus-visible .ambience-item-title { color: var(--hope-soft); }
-.ambience-item-title { flex: 1 1 14ch; min-width: 0; overflow-wrap: anywhere; }
-.ambience-item-meta { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); }
-.ambience-item .ext-icon { margin-left: 0; vertical-align: 0; }
-@media (max-width: 480px) {
-  .ambience-best-title { max-width: 16ch; }
-}
-/* A finger gets the 44px target the rest of the site gives it: Best / Random grow to it, and the All matches line gets
- * the height without growing its text (it stays a quiet line). */
-@media (pointer: coarse) {
-  .ambience-row .btn { min-height: 44px; }
-  .ambience-all-summary { min-height: 44px; }
-}
+/* The ambience lives in the right-hand drawer (PD-146): see "ambience drawer" below the trap drawer. */
 
 /* No rule under the label: the teal uppercase and the space above it already
  * mark the section, the same way the feature groups are told apart by the gap. */
@@ -1910,7 +1868,6 @@ ol.feature-bullets { list-style: decimal; }
  * (Darkheart, Journey, the phone Filters button) sets its own quiet ink. */
 .adversary-summary::before,
 .story-seeds-summary::before,
-.ambience-all-summary::before,
 .dh-src > summary::before,
 .dh-manual > summary::before,
 .dh-rest > summary::before,
@@ -1924,7 +1881,6 @@ ol.feature-bullets { list-style: decimal; }
 }
 .adversary-block[open] > .adversary-summary::before,
 .story-seeds[open] > .story-seeds-summary::before,
-.ambience-all[open] > .ambience-all-summary::before,
 .dh-src[open] > summary::before,
 .dh-manual[open] > summary::before,
 .dh-rest[open] > summary::before,
@@ -4531,7 +4487,8 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .side-tab:hover { color: var(--hope-soft); border-color: var(--line-strong); background: var(--ink-raised); }
 .side-rail.is-open .side-tab { color: var(--hope-soft); }
 .side-tab:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
-.side-tab .trap-icon { display: block; width: 23px; height: 23px; }
+.side-tab > svg { display: block; width: 23px; height: 23px; }
+.side-tab > svg:not(.trap-icon) { width: 22px; height: 22px; }
 .side-panel {
   flex: none; width: var(--side-w); height: 100%; display: flex; flex-direction: column;
   background: var(--ink-card); border: 1px solid var(--line); border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg);
@@ -4564,41 +4521,89 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .trap-body .story-seeds-body { margin-top: 0; }
 .env-trap-btn .trap-icon { width: 22px; height: 22px; }
 @media (min-width: 1280px) { .env-trap-btn { display: none; } }
+@media (min-width: 1280px) { .env-jump-btn[data-ambience-jump] { display: none; } }
+
 @media (max-width: 1279px) { .side-rail { display: none; } }
 
-.trap-sheet-overlay { padding: 0; align-items: flex-end; overflow: hidden; }
-.trap-sheet {
+/* ---------- ambience drawer (PD-146) ----------
+ * The mirror of the trap drawer on the card's right edge: the same rail, unit, tab and panel, flipped. The tab stands on the outer edge
+ * of an open drawer and against the card when it is closed. */
+.side-rail--right { right: auto; left: calc(100% + 1px); }
+.side-rail--right .side-unit { flex-direction: row-reverse; transform: translateX(calc(-1 * var(--side-w))); }
+.side-rail--right .side-tab { border: 1px solid var(--line); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.side-rail--right .side-panel { border: 1px solid var(--line); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+.modal.retiered .side-rail--right .side-panel, .modal.retiered .side-rail--right .side-tab { border-color: var(--hope-border); }
+.side-foot { flex: none; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); }
+.side-foot .btn { width: 100%; justify-content: center; gap: var(--inline-control-gap); --ext-icon-size: var(--icon-sm); }
+.side-foot .ext-icon { margin-left: 0; vertical-align: 0; }
+.side-sheet .side-foot .btn { min-height: 44px; }
+.ambience-best {
+  display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3); text-decoration: none; color: var(--parchment);
+  background: var(--hope-wash); border: 1px solid var(--hope-border-soft); border-radius: var(--r-md);
+  transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+.ambience-best:hover { border-color: var(--hope-border); background: var(--hope-hover-bg); }
+.ambience-best:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.ambience-best-label { font-size: var(--fs-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hope-soft); }
+.ambience-best-title {
+  font-family: var(--font-display); font-weight: 400; font-size: var(--fs-md); line-height: var(--lh-md); overflow-wrap: anywhere;
+  --ext-icon-size: var(--icon-sm);
+}
+.ambience-best-title .ext-icon, .ambience-item .ext-icon { margin-left: var(--s-2); vertical-align: 0; }
+.ambience-item-meta { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
+.ambience-body .section-label, #detail-modal .ambience-body .section-label { margin: var(--s-5) 0 var(--s-1); }
+.ambience-list { list-style: none; margin: 0; padding: 0; }
+.ambience-list li + li { border-top: 1px solid var(--line-faint); }
+.ambience-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) 0;
+  color: var(--parchment-dim); text-decoration: none; font-size: var(--fs-card-copy); line-height: 1.4; --ext-icon-size: var(--icon-sm);
+}
+.ambience-item-text { min-width: 0; }
+.ambience-item-title { display: block; overflow-wrap: anywhere; }
+.ambience-item:hover, .ambience-item:focus-visible { color: var(--hope-soft); }
+.ambience-item:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.ambience-note { margin: var(--s-2) 0 0; font-size: var(--fs-micro); color: var(--muted); overflow-wrap: anywhere; }
+.ambience-note:empty { display: none; }
+.side-sheet .ambience-item { padding-block: 11px; }
+
+.side-sheet-overlay { padding: 0; align-items: flex-end; overflow: hidden; }
+.side-sheet {
   display: flex; flex-direction: column; width: min(460px, calc(100vw - 2 * var(--s-3))); max-height: min(76dvh, 600px);
   margin: 0 auto calc(var(--s-3) + env(safe-area-inset-bottom));
   background: var(--ink-card); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--e-4);
-  animation: trap-sheet-in var(--t-slow) var(--ease-enter) both;
+  animation: side-sheet-in var(--t-slow) var(--ease-enter) both;
 }
-.trap-sheet:focus { outline: none; }
-.trap-sheet .modal-close { align-self: center; }
-@keyframes trap-sheet-in { from { transform: translateY(24px); opacity: 0; } }
+.side-sheet:focus { outline: none; }
+.side-sheet .modal-close { align-self: center; }
+@keyframes side-sheet-in { from { transform: translateY(24px); opacity: 0; } }
 
-/* One-time hint, on the same surface as .tier-hint. */
-.trap-hint {
+/* One-time hints, on the same surface as .tier-hint. */
+.side-hint {
   position: absolute; z-index: 40; padding: var(--s-2) var(--s-3); background: var(--ink-raised);
   border: 1px solid var(--hope); border-radius: var(--r-sm); box-shadow: var(--e-3);
   color: var(--parchment); font-size: var(--fs-sm); line-height: var(--lh-sm); overflow-wrap: anywhere;
-  animation: trap-hint-in var(--t-slow) var(--ease-out) both;
+  animation: side-hint-in var(--t-slow) var(--ease-out) both;
 }
-.trap-hint strong {
+.side-hint strong {
   display: block; margin-bottom: 2px; font-family: var(--font-display); font-weight: 400;
   font-size: var(--fs-md); line-height: var(--lh-md); color: var(--hope-soft);
 }
-.trap-hint.is-settled { animation: none; }
-@keyframes trap-hint-in { from { opacity: 0; } }
-/* The unit is shifted right by the closed drawer's width, so "12px left of the tab" is measured from its own left edge. */
-.trap-hint--side { top: 50%; translate: 0 -50%; right: calc(100% + 12px); width: min(230px, calc(var(--side-w) - 14px)); pointer-events: none; }
-.trap-hint--side::after {
-  content: ""; position: absolute; top: 50%; right: -5.5px; width: 9px; height: 9px; transform: translateY(-50%) rotate(45deg);
-  background: var(--ink-raised); border: 1px solid var(--hope); border-left: 0; border-bottom: 0;
+.side-hint.is-settled { animation: none; }
+@keyframes side-hint-in { from { opacity: 0; } }
+/* A unit is shifted by its closed drawer's width, so "12px beside the tab" is measured from its own edge: the left one's left edge, the right one's right edge. */
+.side-hint--side { top: 50%; translate: 0 -50%; width: min(230px, calc(var(--side-w) - 14px)); pointer-events: none; }
+.side-hint--trap { right: calc(100% + 12px); }
+.side-hint--ambience { left: calc(100% + 12px); }
+.side-hint--side::after {
+  content: ""; position: absolute; top: 50%; width: 9px; height: 9px; background: var(--ink-raised); border: 1px solid var(--hope);
 }
-.trap-hint--below { top: calc(100% + var(--s-2)); left: 0; width: 280px; }
-.trap-hint--below .trap-icon { position: absolute; left: var(--s-3); top: var(--s-3); width: 28px; height: 28px; color: var(--hope-soft); }
-.trap-hint--below > strong, .trap-hint--below > span { display: block; padding-left: calc(28px + var(--s-3)); }
-.trap-hint--below .btn { width: 100%; margin-top: var(--s-2); justify-content: center; min-height: 44px; }
+.side-hint--trap::after { right: -5.5px; transform: translateY(-50%) rotate(45deg); border-left: 0; border-bottom: 0; }
+.side-hint--ambience::after { left: -5.5px; transform: translateY(-50%) rotate(45deg); border-right: 0; border-top: 0; }
+.side-hint--below { top: calc(100% + var(--s-2)); left: 0; width: 280px; }
+.side-hint-row { position: relative; padding-left: calc(28px + var(--s-3)); min-height: 28px; }
+.side-hint-row + .side-hint-row { margin-top: var(--s-3); }
+.side-hint-row > svg { position: absolute; left: 0; top: 0; width: 28px; height: 28px; color: var(--hope-soft); }
+.side-hint-row > strong, .side-hint-row > span { display: block; }
+.side-hint--below .btn { width: 100%; margin-top: var(--s-2); justify-content: center; min-height: 44px; }
 @media (min-width: 641px) { #detail-modal .env-actions { position: relative; } }
-@media (max-width: 640px) { .trap-hint--below { left: calc(-1 * var(--s-7)); width: calc(100vw - 2 * var(--s-4)); } }
+@media (max-width: 640px) { .side-hint--below { left: calc(-1 * var(--s-7)); width: calc(100vw - 2 * var(--s-4)); } }

@@ -15,6 +15,7 @@ const LS_KEYS = {
   navHintSeen: 'dhcodex_nav_hint_seen',
   tierHintSeen: 'dhcodex_tier_hint_seen',
   trapHintSeen: 'dhcodex_trap_hint_seen',
+  ambienceHintSeen: 'dhcodex_ambience_hint_seen',
   battlePointsPcs: 'dhcodex_battle_points_pcs',
   soundboard: 'dhcodex_soundboard',
   prepItemView: 'dhcodex_prep_item_view',
@@ -1821,10 +1822,8 @@ function detailViewState() {
     /* Expandable sections (adversary blocks, story seeds, traversal rules): the
      * card is written with a fixed set of <details> in the same order in both
      * languages, so the open ones ride across by position. Left out, they
-     * collapse, the card gets shorter and the scroll position is clamped. All
-     * matches (Ambience) is left out on both sides: it is filled in later, so
-     * counting it would put every other section out of step. */
-    detailsOpen: [...overlay.querySelectorAll('details:not(.ambience-all)')].map(d => d.open),
+     * collapse, the card gets shorter and the scroll position is clamped. */
+    detailsOpen: [...overlay.querySelectorAll('details')].map(d => d.open),
     /* A tracker part-way through a scene is play state, not text: the same
      * countdowns stand in both languages, so their values — and any panel left
      * open on screen — ride across the rebuild rather than resetting under a
@@ -7581,12 +7580,12 @@ function replaceEnv(envId) {
 
 /* ---------------- Trap drawer (PD-145) ---------------- */
 
-/* Wide enough for the drawer to stand beside the 720px card; below it the same trap opens in a bottom sheet from a button in the
- * card's action group. The CSS switches at the same width. */
-const TRAP_DRAWER_WIDE = '(min-width: 1280px)';
+/* Wide enough for a drawer to stand beside the 720px card (the trap on its left, the ambience on its right, PD-146); below it the same
+ * content opens in a bottom sheet from a button in the card's action group. The CSS switches at the same width. */
+const SIDE_DRAWER_WIDE = '(min-width: 1280px)';
 const trapDealer = TrapMatch.createDealer();   // one trap per environment, the same one until the page is reloaded
 let trapDrawerOpen = false;                    // left open, it is open on the next card too
-let trapHintLive = false;                      // the one-time hint is on screen; survives the rebuild of a language switch
+let ambienceDrawerOpen = false;                // the same for the ambience drawer on the right
 let trapIconSeq = 0;
 
 /** The bear trap, drawn in perspective. Its masks need ids of their own per copy: a mask inside a hidden copy does not render. */
@@ -7676,6 +7675,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
 
   const rail = document.createElement('div');
   rail.className = 'side-rail';
+  rail.dataset.side = 'trap';
   rail.innerHTML = `
     <div class="side-unit">
       <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}</button>
@@ -7688,7 +7688,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
   home.appendChild(body);
   const tab = rail.querySelector('.side-tab');
   const sync = () => { rail.classList.toggle('is-open', trapDrawerOpen); tab.setAttribute('aria-expanded', String(trapDrawerOpen)); };
-  tab.addEventListener('click', () => { overlay._closeTrapHint?.(); trapDrawerOpen = !trapDrawerOpen; sync(); });
+  tab.addEventListener('click', () => { overlay._closeSideHints?.(); trapDrawerOpen = !trapDrawerOpen; sync(); });
   sync();
   // Right after the header, so Tab reaches it with the card's other controls rather than after five screens of text.
   overlay.querySelector('.modal-header').after(rail);
@@ -7700,65 +7700,95 @@ function buildTrapDrawer(overlay, trap, getTier) {
   btn.setAttribute('aria-haspopup', 'dialog');
   btn.dataset.tip = t('trap_label');
   btn.innerHTML = trapIconHtml();
-  btn.addEventListener('click', () => { overlay._closeTrapHint?.(); openTrapSheet(overlay, body, home); });
+  btn.addEventListener('click', () => { overlay._closeSideHints?.(); openSideSheet(overlay, 'trap', t('trap_label'), { scroll: { node: body, home } }); });
   overlay.querySelector('[data-ambience-jump]').before(btn);
 }
 
-/** The narrow-screen home of the drawer's content. The same nodes move in and back out, so a countdown keeps its count. */
-function openTrapSheet(overlay, body, home) {
+/** The narrow-screen home of a drawer's content: a bottom sheet. The same nodes move in and back out, so a countdown keeps its count.
+ * `parts` is { scroll: { node, home }, foot?: { node, home } }: what goes in the scrolling body and in the fixed foot. */
+function openSideSheet(overlay, kind, label, parts) {
   const sheet = document.createElement('div');
-  sheet.className = 'modal-overlay trap-sheet-overlay';
+  sheet.className = 'modal-overlay side-sheet-overlay';
   sheet.dataset.overlayKind = 'popup';
   sheet.innerHTML = `
-    <div class="trap-sheet" data-overlay-card role="dialog" aria-modal="true" aria-label="${escapeAttr(t('trap_label'))}">
-      <div class="side-head"><span class="section-label">${escapeHtml(t('trap_label'))}</span>
+    <div class="side-sheet" data-overlay-card role="dialog" aria-modal="true" aria-label="${escapeAttr(label)}">
+      <div class="side-head"><span class="section-label">${escapeHtml(label)}</span>
         <button type="button" class="icon-btn icon-btn--reach modal-close" aria-label="${escapeAttr(t('close'))}">${ICON_CLOSE}</button></div>
       <div class="side-scroll"></div>
+      ${parts.foot ? '<div class="side-foot"></div>' : ''}
     </div>`;
-  sheet.querySelector('.side-scroll').appendChild(body);
+  sheet.querySelector('.side-scroll').appendChild(parts.scroll.node);
+  if (parts.foot) sheet.querySelector('.side-foot').appendChild(parts.foot.node);
   document.body.appendChild(sheet);
   const teardown = registerOverlay(sheet, close);
-  const wide = window.matchMedia(TRAP_DRAWER_WIDE);
+  const wide = window.matchMedia(SIDE_DRAWER_WIDE);
   function close() {
     if (!sheet.isConnected) return;
     wide.removeEventListener('change', close);
-    home.appendChild(body);
+    Object.values(parts).forEach(part => part.home.appendChild(part.node));
     // A tracker opened from the sheet now belongs to the card its button went back to.
     overlay._countdownOverlays = [...(overlay._countdownOverlays || []), ...(sheet._countdownOverlays || [])];
-    overlay._closeTrapSheet = null;
+    if (overlay._closeSheets) delete overlay._closeSheets[kind];
     sheet.remove();
     teardown();
   }
-  overlay._closeTrapSheet = close;
+  overlay._closeSheets = Object.assign(overlay._closeSheets || {}, { [kind]: close });
   wide.addEventListener('change', close);
   sheet.querySelector('.modal-close').addEventListener('click', close);
   sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
 }
 
-/** One-time hint (PD-128 rules) at the first card that has a trap. No timer: beside the drawer's tab a click anywhere closes it (a
- * language switch re-words it instead); under the button of a narrow card it has its own "Got it". Returns whether it is shown. */
-function maybeShowTrapHint(overlay, rebuilt) {
+/** One-time hints (PD-128 rules) for the two drawers: each says what its tab does, once per browser, on the first card that has it.
+ * A drawer left open needs none. Each has its own flag, so a card with no trap never uses up the trap's hint. */
+const SIDE_HINTS = {
+  trap:     { flag: 'trapHintSeen',     label: 'trap_label',     text: 'trap_hint',     icon: () => trapIconHtml(),  isOpen: () => trapDrawerOpen },
+  ambience: { flag: 'ambienceHintSeen', label: 'ambience_label', text: 'ambience_hint', icon: () => ICON_MUSIC,      isOpen: () => ambienceDrawerOpen },
+};
+const sideHintsLive = new Set();   // the kinds whose hint is on screen; survives the rebuild of a language switch
+
+/** `kinds` are the drawers this card has. No timer: beside the tabs a click anywhere closes the hints (a language switch re-words them
+ * instead); on a narrow card there is one hint under the action group for whatever is new, with its own "Got it". Returns whether
+ * a hint is shown, so the tier hint can wait for the next card. */
+function maybeShowSideHints(overlay, rebuilt, kinds) {
   if (!rebuilt) {
-    trapHintLive = !trapDrawerOpen && SafeStorage.readRawFlag(lsStorage, LS_KEYS.trapHintSeen) !== '1'
-      && SafeStorage.writeRaw(lsStorage, LS_KEYS.trapHintSeen, '1').ok;
+    sideHintsLive.clear();
+    kinds.forEach(kind => {
+      const hint = SIDE_HINTS[kind];
+      if (!hint.isOpen() && SafeStorage.readRawFlag(lsStorage, LS_KEYS[hint.flag]) !== '1'
+          && SafeStorage.writeRaw(lsStorage, LS_KEYS[hint.flag], '1').ok) sideHintsLive.add(kind);
+    });
   }
-  if (!trapHintLive) return false;
-  const wide = window.matchMedia(TRAP_DRAWER_WIDE);
-  const el = document.createElement('div');
-  el.className = `trap-hint ${wide.matches ? 'trap-hint--side' : 'trap-hint--below'}${rebuilt ? ' is-settled' : ''}`;
-  el.setAttribute('role', 'status');
-  el.innerHTML = `${wide.matches ? '' : trapIconHtml()}<strong>${escapeHtml(t('trap_label'))}</strong><span>${escapeHtml(t('trap_hint'))}</span>
-    ${wide.matches ? '' : `<button type="button" class="btn btn-ghost btn-sm">${escapeHtml(t('nav_hint_ok'))}</button>`}`;
+  const live = kinds.filter(kind => sideHintsLive.has(kind));
+  if (!live.length) return false;
+  const wide = window.matchMedia(SIDE_DRAWER_WIDE);
+  const settled = rebuilt ? ' is-settled' : '';
+  const els = wide.matches
+    ? live.map(kind => {
+        const el = document.createElement('div');
+        el.className = `side-hint side-hint--side side-hint--${kind}${settled}`;
+        el.setAttribute('role', 'status');
+        el.innerHTML = `<strong>${escapeHtml(t(SIDE_HINTS[kind].label))}</strong><span>${escapeHtml(t(SIDE_HINTS[kind].text))}</span>`;
+        overlay.querySelector(`.side-rail[data-side="${kind}"] .side-unit`).appendChild(el);
+        return el;
+      })
+    : [(() => {
+        const el = document.createElement('div');
+        el.className = `side-hint side-hint--below${settled}`;
+        el.setAttribute('role', 'status');
+        el.innerHTML = live.map(kind => `<div class="side-hint-row">${SIDE_HINTS[kind].icon()}<strong>${escapeHtml(t(SIDE_HINTS[kind].label))}</strong><span>${escapeHtml(t(SIDE_HINTS[kind].text))}</span></div>`).join('')
+          + `<button type="button" class="btn btn-ghost btn-sm">${escapeHtml(t('nav_hint_ok'))}</button>`;
+        overlay.querySelector('.env-actions').appendChild(el);
+        return el;
+      })()];
   const forget = () => document.removeEventListener('pointerdown', onPress, true);
-  const close = () => { trapHintLive = false; forget(); el.remove(); };
+  const close = () => { sideHintsLive.clear(); forget(); els.forEach(el => el.remove()); };
   function onPress(e) {
-    if (!el.isConnected) { forget(); return; }   // its card is gone or was rebuilt with a hint of its own
+    if (!els[0].isConnected) { forget(); return; }   // its card is gone or was rebuilt with hints of its own
     if (!e.target.closest('[data-lang]')) close();
   }
   if (wide.matches) document.addEventListener('pointerdown', onPress, true);
-  el.querySelector('button')?.addEventListener('click', close);
-  overlay._closeTrapHint = close;
-  overlay.querySelector(wide.matches ? '.side-unit' : '.env-actions').appendChild(el);
+  els[0].querySelector('button')?.addEventListener('click', close);
+  overlay._closeSideHints = close;
   return true;
 }
 
@@ -7794,81 +7824,83 @@ function fillAdvMusic(root = document) {
   }).catch(err => { console.error('adversary music:', err); });
 }
 
-/** Fills an environment card's Ambience block: the best recording, a random one and the full list of matches, all plain
- * links that open YouTube in a new tab — no player, no embed, nothing loaded from YouTube until the reader clicks. */
-function mountAmbience(host, env) {
-  if (!host) return;
-  ambienceData().then(data => {
-    if (!host.isConnected) return;
+/** Puts the environment's ambience beside its card (PD-146), the mirror of the trap drawer: a ♫ tab on the right edge that slides a
+ * drawer out — the best recording, the other matches, a random one — or on a narrower screen the ♫ button of the action group opening
+ * the same content in a bottom sheet. Every link opens YouTube in a new tab: no player, no embed, nothing loaded from YouTube until
+ * the reader clicks. Resolves to whether there is anything to offer (a card with no match has no tab and no button). */
+function mountAmbience(overlay, env) {
+  return ambienceData().then(data => {
+    if (!overlay.isConnected) return false;
     const list = Ambience.candidates(data, env);
-    if (!list.length) return;
-    const best = list[0];
-    const channelName = track => (data.channels[track.ch] || {}).name || '';
-    const trackMeta = track => [channelName(track), Ambience.lengthLabel(track.min, t), t('ambience_kind_' + track.kind)].filter(Boolean).join(' · ');
-    const openAttrs = 'target="_blank" rel="noopener noreferrer"';
-    const rows = list.map(track => `
-      <li><a class="ambience-item" href="${escapeAttr(Ambience.youtubeUrl(track))}" ${openAttrs}>
-        <span class="ambience-item-title">${escapeHtml(track.title)}</span>
-        <span class="ambience-item-meta">${escapeHtml(trackMeta(track))}</span>${extIconHtml()}</a></li>`).join('');
-    host.innerHTML = `
-      <span class="section-label">${escapeHtml(t('ambience_label'))}</span>
-      <div class="ambience-row">
-        <a class="btn btn-ghost btn-sm ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs}
-           data-tip="${escapeAttr(t('ambience_open_tip'))}" aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title)}">
-          <span class="ambience-btn-label">${escapeHtml(t('ambience_best'))}</span><q class="ambience-best-title">${escapeHtml(best.title)}</q>${extIconHtml()}</a>
-        <button type="button" class="btn btn-ghost btn-sm ambience-random" data-tip="${escapeAttr(t('ambience_open_tip'))}">
-          <span class="ambience-btn-label">${escapeHtml(t('ambience_random'))}</span></button>
+    if (!list.length) return false;
+    buildAmbienceDrawer(overlay, env, data, list);
+    return true;
+  }).catch(err => { console.error('ambience:', err); return false; });
+}
+
+function buildAmbienceDrawer(overlay, env, data, list) {
+  const best = list[0];
+  const label = escapeAttr(t('ambience_label'));
+  const channelName = track => (data.channels[track.ch] || {}).name || '';
+  const trackMeta = track => [channelName(track), Ambience.lengthLabel(track.min, t), t('ambience_kind_' + track.kind)].filter(Boolean).join(' · ');
+  const openAttrs = 'target="_blank" rel="noopener noreferrer"';
+  const rows = list.slice(1).map(track => `
+    <li><a class="ambience-item" href="${escapeAttr(Ambience.youtubeUrl(track))}" ${openAttrs}>
+      <span class="ambience-item-text"><span class="ambience-item-title">${escapeHtml(track.title)}</span>
+        <span class="ambience-item-meta">${escapeHtml(trackMeta(track))}</span></span>${extIconHtml()}</a></li>`).join('');
+  const body = document.createElement('div');
+  body.className = 'ambience-body';
+  body.innerHTML = `
+    <a class="ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs} aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title)}">
+      <span class="ambience-best-label">${escapeHtml(t('ambience_best'))}</span>
+      <span class="ambience-best-title">${escapeHtml(best.title)}${extIconHtml()}</span>
+      <span class="ambience-item-meta">${escapeHtml(trackMeta(best))}</span></a>
+    ${rows ? `<span class="section-label">${escapeHtml(t('ambience_others'))}</span><ul class="ambience-list">${rows}</ul>` : ''}`;
+  const foot = document.createElement('div');
+  foot.className = 'ambience-foot';
+  foot.innerHTML = `
+    <button type="button" class="btn btn-ghost btn-sm ambience-random">${escapeHtml(t('ambience_random'))}${extIconHtml()}</button>
+    <p class="ambience-note" role="status" aria-live="polite"></p>`;
+  const note = foot.querySelector('.ambience-note');
+  foot.querySelector('.ambience-random').addEventListener('click', () => {
+    const pick = Ambience.pickRandom(list, state.ambienceLast && state.ambienceLast[env.id], Math.random);
+    if (!pick) return;
+    state.ambienceLast = Object.assign(state.ambienceLast || {}, { [env.id]: pick });
+    window.open(Ambience.youtubeUrl(pick), '_blank', 'noopener,noreferrer');
+    note.textContent = t('ambience_opened').replace('{title}', pick.title);
+  });
+
+  const rail = document.createElement('div');
+  rail.className = 'side-rail side-rail--right';
+  rail.dataset.side = 'ambience';
+  rail.innerHTML = `
+    <div class="side-unit">
+      <button type="button" class="side-tab" aria-controls="ambience-panel" aria-label="${label}" data-tip="${label}">${ICON_MUSIC}</button>
+      <div class="side-panel" id="ambience-panel" role="region" aria-label="${label}">
+        <div class="side-head"><span class="section-label">${label}</span></div>
+        <div class="side-scroll" tabindex="0" role="group" aria-label="${label}"></div>
+        <div class="side-foot"></div>
       </div>
-      <p class="ambience-note" role="status" aria-live="polite"></p>
-      ${list.length > 1 ? `<details class="ambience-all">
-        <summary class="ambience-all-summary">${escapeHtml(t('ambience_all').replace('{n}', String(list.length)))}</summary>
-        <ul class="ambience-list">${rows}</ul>
-      </details>` : ''}`;
-    host.hidden = false;
-    // The block sits at the foot of a long card (on a phone, five screens down), so the card's action group carries a
-    // jump to it: shown only once there is something to jump to, it brings the Best / Random row into view, so one
-    // more tap opens YouTube. From the keyboard (a click with detail 0) focus follows to Best match; a tap or a mouse
-    // click leaves focus alone, since focusing a tooltip trigger would leave its tooltip standing on a touch screen.
-    const jump = host.closest('#detail-modal')?.querySelector('[data-ambience-jump]');
-    if (jump) {
-      jump.hidden = false;
-      jump.addEventListener('click', e => {
-        host.querySelector('.ambience-row').scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
-        if (e.detail === 0) host.querySelector('.ambience-best').focus({ preventScroll: true });
-      });
-    }
-    const note = host.querySelector('.ambience-note');
-    host.querySelector('.ambience-random').addEventListener('click', () => {
-      const pick = Ambience.pickRandom(list, state.ambienceLast && state.ambienceLast[env.id], Math.random);
-      if (!pick) return;
-      state.ambienceLast = Object.assign(state.ambienceLast || {}, { [env.id]: pick });
-      window.open(Ambience.youtubeUrl(pick), '_blank', 'noopener,noreferrer');
-      note.textContent = t('ambience_opened').replace('{title}', pick.title);
-    });
-    const all = host.querySelector('.ambience-all');
-    if (all) all.addEventListener('toggle', () => {
-      if (!all.open) return;
-      // Opening moves the reader into the list: focus its first link and bring the whole list into view (as much of it
-      // as fits, never past the summary that opened it), so a disclosure near the bottom of the screen never unfolds off-screen.
-      // The content stays unfocusable until the opening transition has started, so focus is retried once after it.
-      requestAnimationFrame(() => {
-        const ul = all.querySelector('.ambience-list');
-        const first = ul.querySelector('a');
-        if (first) {
-          first.focus({ preventScroll: true });
-          if (document.activeElement !== first) setTimeout(() => { if (all.open) first.focus({ preventScroll: true }); }, 260);
-        }
-        const behavior = motionAllowed() ? 'smooth' : 'auto';
-        const summary = all.querySelector('summary');
-        const scroller = all.closest('.modal-overlay') || document.scrollingElement;
-        const view = scroller.getBoundingClientRect();
-        const top = summary.getBoundingClientRect().top;
-        const bottom = ul.getBoundingClientRect().bottom;
-        const overflow = bottom - Math.min(view.bottom, window.innerHeight);
-        if (overflow > 0) scroller.scrollBy({ top: Math.min(overflow + 16, top - Math.max(view.top, 0) - 16), behavior });
-      });
-    });
-  }).catch(err => { console.error('ambience:', err); });
+    </div>`;
+  const home = rail.querySelector('.side-scroll');
+  const footHome = rail.querySelector('.side-foot');
+  home.appendChild(body);
+  footHome.appendChild(foot);
+  const tab = rail.querySelector('.side-tab');
+  const sync = () => { rail.classList.toggle('is-open', ambienceDrawerOpen); tab.setAttribute('aria-expanded', String(ambienceDrawerOpen)); };
+  tab.addEventListener('click', () => { overlay._closeSideHints?.(); ambienceDrawerOpen = !ambienceDrawerOpen; sync(); });
+  sync();
+  // After the trap's rail, if the card has one, so Tab meets the two drawers in the order they stand on the screen.
+  (overlay.querySelector('.side-rail[data-side="trap"]') || overlay.querySelector('.modal-header')).after(rail);
+
+  // The ♫ of the action group: a narrow screen's way in. From 1280px the CSS hides it, the tab being there.
+  const jump = overlay.querySelector('[data-ambience-jump]');
+  jump.hidden = false;
+  jump.setAttribute('aria-haspopup', 'dialog');
+  jump.addEventListener('click', () => {
+    overlay._closeSideHints?.();
+    openSideSheet(overlay, 'ambience', t('ambience_label'), { scroll: { node: body, home }, foot: { node: foot, home: footHome } });
+  });
 }
 
 /* One-time hint at the first card a mouse reader opens: the 1-4 dots read as a rank badge, not as a switch. A touch screen already has the
@@ -8160,8 +8192,6 @@ function openDetailOverlay(envId, carry = null) {
         ${regionHtml}
         ${traversalHtml}
 
-        <div class="detail-ambience" data-ambience hidden></div>
-
         <div class="detail-footer">
           ${biomesHtml}
           ${sourceHtml}
@@ -8187,7 +8217,7 @@ function openDetailOverlay(envId, carry = null) {
     block.querySelector('.adversary-summary')?.focus();
   }));
 
-  mountAmbience(overlay.querySelector('[data-ambience]'), env);
+  const ambienceReady = mountAmbience(overlay, env);
   const trapReady = mountTrapDrawer(overlay, env, () => viewTier);
 
   const modalEl = overlay.querySelector('#detail-modal');
@@ -8278,7 +8308,7 @@ function openDetailOverlay(envId, carry = null) {
 
   // Before the scroll position is restored, so the card is as tall as it was.
   const carriedOpen = carry?.detailsOpen || [];
-  const detailEls = [...overlay.querySelectorAll('details:not(.ambience-all)')];
+  const detailEls = [...overlay.querySelectorAll('details')];
   if (carriedOpen.length === detailEls.length) {
     // Both ways: a block that opens by default (`expanded: true`) stays shut
     // if the reader had closed it.
@@ -8297,7 +8327,7 @@ function openDetailOverlay(envId, carry = null) {
    * the address stops naming this card — which is the only way a card ever
    * comes off the screen. */
   closeDetailOverlay = () => {
-    overlay._closeTrapSheet?.();
+    Object.values(overlay._closeSheets || {}).forEach(close => close());
     (overlay._countdownOverlays || []).slice().forEach(p => p.remove());
     overlay.remove();
     teardown();
@@ -8313,9 +8343,10 @@ function openDetailOverlay(envId, carry = null) {
     replaceEnv(btn.dataset.regionEnv);
   }));
 
-  trapReady.then(hasTrap => {
+  Promise.all([trapReady, ambienceReady]).then(([hasTrap, hasAmbience]) => {
     if (!overlay.isConnected) return;
-    if (!(hasTrap && maybeShowTrapHint(overlay, !!carry))) maybeShowTierHint(overlay, !!carry);
+    const kinds = [hasTrap && 'trap', hasAmbience && 'ambience'].filter(Boolean);
+    if (!maybeShowSideHints(overlay, !!carry, kinds)) maybeShowTierHint(overlay, !!carry);
   });
   overlay.querySelector('#detail-add-to-list').addEventListener('click', () => openAddToListPopup(env.id));
   overlay.querySelectorAll('[data-env-prep-toggle]').forEach(btn => btn.addEventListener('click', () => handleEnvPrepToggleClick(btn)));
