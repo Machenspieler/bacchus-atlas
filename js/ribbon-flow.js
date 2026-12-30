@@ -16,7 +16,7 @@
 
   function items(bar) {
     return Array.from(bar.querySelectorAll(
-      '.search-field, .filter-toggle, .toolbar-filters > .field, .result-count'
+      '.list-context-title, .search-field, .filter-toggle, .toolbar-filters > .field, .result-count'
     ));
   }
 
@@ -50,6 +50,11 @@
         if (!el.offsetParent) continue;
         let b = el.getBoundingClientRect();
         if (b.top >= bottom || b.right <= left || b.left >= right) continue;
+        /* A list's name sits in the ribbon's row too: a long one wraps before the ribbon. */
+        if (el.classList.contains('list-context-title') && b.left + 140 * zoom <= left) {
+          el.style.maxWidth = ((left - b.left) / zoom) + 'px';
+          continue;
+        }
         /* The narrow-layout search field grows to fill the row: stop it at the ribbon
          * rather than pushing it past (unless that would leave it too small). */
         if (window.innerWidth < 901 && el.classList.contains('search-field') && b.left + 140 * zoom <= left) {

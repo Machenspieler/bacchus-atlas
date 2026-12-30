@@ -753,7 +753,8 @@ new persisted key and no second copy of the limit.
   `disabled` from the checkboxes' own `checked`.
 - **The unavailable state is `aria-disabled`, not `disabled`:** the button
   stays focusable so the reason is reachable from the keyboard;
-  `handleEnvPrepToggleClick()` is the explicit activation guard.
+  `handleEnvPrepToggleClick()` is the explicit activation guard, and it says
+  the reason in a toast (one at a time): a touch screen never shows the tooltip.
 - **The Environment symbol** (`ENV_SYMBOL_BODY`) is a single hand-drawn
   24×24 `currentColor` SVG body used twice: the neutral Prep section icon
   (`ICON_TABLE_ENVIRONMENTS`, no badge, ring closed) and the action icon

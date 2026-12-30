@@ -2965,9 +2965,16 @@ function syncEnvPrepControls() {
 }
 
 /** A button's activation guard: an aria-disabled button is still focusable and
- * clickable, so the click is swallowed here and nothing mutates. */
+ * clickable, so nothing mutates here. The reason is said in a toast, since a
+ * touch screen never shows the tooltip that carries it; one at a time, however
+ * often the button is tapped. */
 function handleEnvPrepToggleClick(btn) {
-  if (btn.getAttribute('aria-disabled') === 'true') return;
+  if (btn.getAttribute('aria-disabled') === 'true') {
+    const reason = envPrepFullText(activePrep());
+    const shown = [...document.querySelectorAll('#toast-stack .toast:not(.is-leaving) span')].some(el => el.textContent === reason);
+    if (!shown) showToast(reason, 'error');
+    return;
+  }
   toggleEnvironmentInActivePrep(btn.dataset.envPrepToggle);
 }
 
