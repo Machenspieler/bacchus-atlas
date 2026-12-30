@@ -195,12 +195,19 @@ const SoundboardUI = (function () {
     const w = panel.offsetWidth;
     const h = panel.offsetHeight;
     let left = Math.max(GAP_PX, Math.min(r.right - w, vw - w - GAP_PX));
-    const top = Math.max(GAP_PX, Math.min(r.bottom + GAP_PX, vh - h - GAP_PX));
-    // An open card's × must stay reachable: keep the panel clear of it horizontally (the × never moves sideways).
+    let top = Math.max(GAP_PX, Math.min(r.bottom + GAP_PX, vh - h - GAP_PX));
+    // An open card's × must stay reachable, and the panel must stay by its trigger: nudge it right of
+    // the ×, else drop it below the ×, and only on a window too short for that go left of the ×.
     const closeBtn = document.querySelector('.modal-overlay .modal-close');
     if (closeBtn) {
       const c = closeBtn.getBoundingClientRect();
-      if (c.width && left < c.right + GAP_PX && left + w > c.left - GAP_PX) left = Math.max(GAP_PX, c.left - GAP_PX - w);
+      const covers = c.width && left < c.right + GAP_PX && left + w > c.left - GAP_PX
+        && top < c.bottom + GAP_PX && top + h > c.top - GAP_PX;
+      if (covers) {
+        if (c.right + GAP_PX + w <= vw - GAP_PX) left = c.right + GAP_PX;
+        else if (c.bottom + GAP_PX + h <= vh - GAP_PX) top = c.bottom + GAP_PX;
+        else left = Math.max(GAP_PX, c.left - GAP_PX - w);
+      }
     }
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
