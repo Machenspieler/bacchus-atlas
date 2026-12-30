@@ -46,3 +46,34 @@ test('every label the drawer asks for exists in both languages, feature types in
   assert.ok(keys.has('trap_label') && keys.has('feature_on_trigger'));
   ['en', 'ru'].forEach(lang => keys.forEach(k => assert.ok(i18n[lang][k], `${lang}.${k}`)));
 });
+
+test('trap damage going up keeps its surplus over the tier instead of multiplying it; everything else reads like an environment', () => {
+  const from = app.indexOf('const TIER_TABLE = {');
+  const code = app.slice(from, app.indexOf('/** A scaled roll always prints its count', from));
+  const { TIER_TABLE, diceAvg, retierDamage, retierTrapDamage } = new Function(`${code}; return { TIER_TABLE, diceAvg, retierDamage, retierTrapDamage };`)();
+  const avg = r => diceAvg(r.count, r.sides, r.mod);
+
+  const caveIn = { count: 2, sides: 12, mod: 4 };
+  assert.deepEqual(retierTrapDamage(1, 4, caveIn), { count: 5, sides: 12, mod: 5, changed: true });
+  assert.deepEqual(retierTrapDamage(1, 1, caveIn), { ...caveIn, changed: false });
+
+  let above = 0;
+  traps.forEach(t => [...t.features, ...(t.increase_difficulty || [])].forEach(f => {
+    for (const m of f.description.en.matchAll(/(\d*)d(\d+)(?:\+(\d+))?(?=[^.;:]{0,40}damage)/g)) {
+      const roll = { count: Number(m[1] || 1), sides: Number(m[2]), mod: Number(m[3] || 0) };
+      let last = 0;
+      for (const to of [1, 2, 3, 4]) {
+        const got = retierTrapDamage(t.tier, to, roll);
+        assert.ok(avg(got) > last, `${t.id} ${m[0]} at tier ${to} hits harder than a tier below`);
+        last = avg(got);
+        if (to > t.tier && avg(roll) > TIER_TABLE[t.tier].band[1]) {
+          above++;
+          assert.ok(Math.abs(avg(got) - (TIER_TABLE[to].mid + avg(roll) - TIER_TABLE[t.tier].mid)) <= 1, `${t.id} ${m[0]} at tier ${to}`);
+        } else {
+          assert.deepEqual(got, retierDamage(t.tier, to, roll));
+        }
+      }
+    }
+  }));
+  assert.ok(above > 10);
+});

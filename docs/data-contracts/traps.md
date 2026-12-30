@@ -42,7 +42,8 @@ quotes, range names, roll outcomes as bullets, obvious typos fixed and reported.
 **Wording that follows the tier.** The drawer re-reads a trap at the card's tier and finds the numbers the way it does in an
 environment: damage by the damage word after the dice ("2d10 physical damage"), a DC by "Difficulty to N" / «Сложность до N».
 Another word order leaves the number at its printed tier, so such a sentence is reworded (Pit Trap's deeper pit was);
-`tests/traps.test.js` checks it. A DC in a trap's text is its own Difficulty raised, so it keeps its distance from that number.
+`tests/traps.test.js` checks it. Damage printed above its tier's band keeps its surplus in points at a higher tier instead of
+multiplying it (`retierTrapDamage()` in `js/app.js`). A DC in a trap's text is its own Difficulty raised, so it keeps its distance from that number.
 
 ## How the book's rules read a trap
 

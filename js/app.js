@@ -7461,9 +7461,9 @@ function mapDamageWithinTable(from, to, roll) {
  * the whole tier 3 range tops out at 17.5), so they scale against themselves
  * instead: the average moves by the ratio of the two tiers' midpoints and the
  * die type is kept, so an unusually brutal hazard stays unusually brutal. */
-function scaleDamageOutsideTable(from, to, roll) {
+function scaleDamageOutsideTable(from, to, roll, target = null) {
   const ratio = TIER_TABLE[to].mid / TIER_TABLE[from].mid;
-  const want = diceAvg(roll.count, roll.sides, roll.mod) * ratio;
+  const want = target ?? diceAvg(roll.count, roll.sides, roll.mod) * ratio;
   let count = Math.max(1, Math.round(roll.count * ratio));
   let sides = roll.sides;
   for (;;) {
@@ -7513,6 +7513,16 @@ function retierDamage(from, to, roll, atlas = false) {
     ? mapDamageWithinTable(from, to, roll)
     : scaleDamageOutsideTable(from, to, roll);
   return { ...enforceDamageDirection(from, to, roll, scaled), changed: true };
+}
+
+/** A trap's damage (PD-145). A trap goes off once, so the books print it well above the tier's band (Cave-In: 2d12+4 at tier 1).
+ * Multiplying that surplus made it 9d12+17 at tier 4; going up, it is kept as it is instead: the higher tier's usual damage plus
+ * the same number of points on top. Everything else is read like an environment's damage. */
+function retierTrapDamage(from, to, roll) {
+  const avg = diceAvg(roll.count, roll.sides, roll.mod);
+  if (to <= from || avg <= TIER_TABLE[from].band[1]) return retierDamage(from, to, roll);
+  const want = TIER_TABLE[to].mid + avg - TIER_TABLE[from].mid;
+  return { ...enforceDamageDirection(from, to, roll, scaleDamageOutsideTable(from, to, roll, want)), changed: true };
 }
 
 /** A scaled roll always prints its count, even where the source wrote "d6":
@@ -9027,7 +9037,9 @@ function renderSpans(container, text, retier) {
     if (match.start < lastIndex) continue; // skip overlapping match
     if (match.start > lastIndex) container.appendChild(document.createTextNode(text.slice(lastIndex, match.start)));
     if (match.type === 'dice') {
-      const scaled = retier && match.isDamage ? retierDamage(retier.from, retier.to, match, retier.atlas) : null;
+      const scaled = !retier || !match.isDamage ? null
+        : retier.trap ? retierTrapDamage(retier.from, retier.to, match)
+        : retierDamage(retier.from, retier.to, match, retier.atlas);
       container.appendChild(scaled && scaled.changed
         ? makeDiceButton(scaled.count, scaled.sides, scaled.mod, formatDamage(scaled), retier.trap ? '' : match.label)
         : makeDiceButton(match.count, match.sides, match.mod, match.label));

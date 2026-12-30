@@ -2387,6 +2387,7 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 
 1. **What it shows.** Name, description, Difficulty, Stress, motives, trigger, tells, features and, folded, the ways to make it harder. Not shown: the source and the trap's own tier.
 2. **It follows the card's tier.** Difficulty, damage and DCs are re-read with the environment's own scaling and the same teal haze. A DC in a trap's text ("increase the Difficulty to 18") is its own Difficulty raised, so it keeps its distance from that number; under the environments' ceiling of 20 it would have equalled the plain trap at Tier 4.
+   **Damage going up is gentler than an environment's (amended 2026-12-30, owner).** A trap goes off once, so the book prints it well above the tier's band; the environment rule multiplied that surplus (Cave-In 2d12+4 became 9d12+17 at Tier 4, average 75; an environment's median there is 23). Now a trap above its band gets the higher tier's usual damage plus the same surplus in points (5d12+5, average 37). Damage inside the band, any damage going down, and environments are unchanged. `retierTrapDamage()`.
 3. **No item links in trap text.** "Spikes" there are not loot (`trap` in the `retier` object).
 4. **No trap, no drawer.** An environment whose list is `[]` has neither tab nor button (owner's choice). There is no "another trap" button.
 5. **Narrow screens.** Below 1280px there is no room beside the card: a bear-trap button in the action group opens the same content in a bottom sheet.
