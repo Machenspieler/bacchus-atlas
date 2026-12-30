@@ -320,8 +320,8 @@ at rest and `--hope-soft` on hover and while open. The drawer is `clamp(232px, �
 stays in view while the card scrolls and never reaches the card's rounded corners (36px inset top and bottom). Its text is one step smaller than the card's
 (`--fs-card-copy`) and fades out at the lower edge; the padding below is longer than the fade. Its border turns gold with the card's
 while the card is read at another tier. Below 1280px: `.env-trap-btn` in the action group and a side sheet (max 460px wide): on a phone at the bottom edge, from 641px centred like
-every other dialog. Both drawers and both sheets have one title line (`.side-title`): the tab's icon and the name in the display face,
-`--parchment-dim`, so it doesn't read as one more teal section label, and a × at its end (the tab has moved away from the pointer by then).
+every other dialog. Both drawers and both sheets have one title line (`.side-title`): the tab's icon and the name in the display face
+(the trap's is the trap's own name in `--parchment`, wrapping if long; the ambience's is `--parchment-dim`), so it doesn't read as one more teal section label, and a × at its end (the tab has moved away from the pointer by then).
 Facts on one line are a `.dot-row`: the dot stands in the gap before its fact, so a wrapped line neither ends nor starts with one.
 The one-time hint uses the small informational surface with a gold edge (`.tier-hint`).
 

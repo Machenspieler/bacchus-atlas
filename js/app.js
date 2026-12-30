@@ -1646,18 +1646,23 @@ function cardOnScreen(card) {
  * streamed chat replies: per-word spans, opacity + blur keyframes). One-shot CSS
  * on a handful of inline spans; the stylesheet's reduced-motion rule squashes it.
  * Presentation only: the text, the dice and the countdowns are untouched. */
+/* A number or a dice roll, without the punctuation around it: a countdown's "(5)" is its own text node inside a button but reads
+ * "(5)." in the block's text, and that is not a change. */
+const SHOWN_NUMBER_RE = /\d+(?:d\d+)?(?:\+\d+)?/g;
+
 function fadeInChangedNumbers(root, beforeText) {
-  const known = new Set(beforeText.split(/\s+/));
+  const known = new Set(beforeText.match(SHOWN_NUMBER_RE));
+  const isNew = part => (part.match(SHOWN_NUMBER_RE) || []).some(n => !known.has(n));
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const texts = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) texts.push(n);
   let index = 0;
   texts.forEach(node => {
     const parts = node.nodeValue.split(/(\s+)/);
-    if (!parts.some(p => p && /\d/.test(p) && !known.has(p))) return;
+    if (!parts.some(isNew)) return;
     const frag = document.createDocumentFragment();
     parts.forEach(p => {
-      if (p && /\d/.test(p) && !known.has(p)) {
+      if (isNew(p)) {
         const span = document.createElement('span');
         span.className = 'tier-in';
         span.style.animationDelay = Math.min(index++, 8) * 45 + 'ms';
@@ -7615,7 +7620,7 @@ function trapData() {
 
 function trapBodyHtml(trap) {
   const section = (key, text) => `<span class="section-label">${escapeHtml(t(key))}</span><p class="trap-line">${escapeHtml(text)}</p>`;
-  const stat = (label, attr, value) => `<span class="dm-item"><span class="dm-k">${escapeHtml(label)}</span><span class="dm-dash">—</span><span class="dm-v"${attr}>${value}</span></span>`;
+  const stat = (label, attr, value, cls = '') => `<span class="dm-item"><span class="dm-k">${escapeHtml(label)}</span><span class="dm-dash">—</span><span class="dm-v${cls}"${attr}>${value}</span></span>`;
   const featureHtml = f => `
     <div class="feature">
       <div class="feature-head">
@@ -7626,11 +7631,11 @@ function trapBodyHtml(trap) {
     </div>`;
   const harder = trap.increase_difficulty || [];
   return `
-    <h3 class="trap-name">${escapeHtml(bilingual(trap.name))}</h3>
     <p class="env-lore">${escapeHtml(bilingual(trap.description))}</p>
     <div class="detail-meta dot-row">
       ${stat(t('difficulty_label'), ' data-trap-difficulty', '')}
       ${stat(t('stress_label'), '', trap.stress)}
+      ${stat(t('filter_type'), '', escapeHtml(t('trap_type_' + trap.type)), ' dm-v-text')}
     </div>
     ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
     ${section('trap_trigger_label', trap.triggers.map(x => bilingual(x.text)).join(' · '))}
@@ -7658,9 +7663,9 @@ function mountTrapDrawer(overlay, env, getTier) {
 }
 
 /** A drawer's title line, the same beside the card and in the sheet: the tab's own icon, the name and a ×. */
-function sideHeadHtml(kind, closeClass) {
+function sideHeadHtml(kind, closeClass, title) {
   const hint = SIDE_HINTS[kind];
-  return `<div class="side-head"><span class="side-title">${hint.icon()}<span>${escapeHtml(t(hint.label))}</span></span>
+  return `<div class="side-head"><span class="side-title">${hint.icon()}<span>${escapeHtml(title || t(hint.label))}</span></span>
     <button type="button" class="icon-btn icon-btn--reach ${closeClass}" aria-label="${escapeAttr(t('close'))}">${ICON_CLOSE}</button></div>`;
 }
 
@@ -7675,7 +7680,8 @@ function wireSideDrawer(overlay, rail, isOpen, setOpen) {
 }
 
 function buildTrapDrawer(overlay, trap, getTier) {
-  const label = escapeAttr(t('trap_label'));
+  const label = escapeAttr(t('trap_label'));   // the tab and the button say what they open; the drawer's title is the trap's own name
+  const name = bilingual(trap.name);
   const body = document.createElement('div');
   body.className = 'trap-body';
   body.innerHTML = trapBodyHtml(trap);
@@ -7703,9 +7709,9 @@ function buildTrapDrawer(overlay, trap, getTier) {
   rail.innerHTML = `
     <div class="side-unit">
       <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}</button>
-      <div class="side-panel" id="trap-panel" role="region" aria-label="${label}">
-        ${sideHeadHtml('trap', 'side-close')}
-        <div class="side-scroll" tabindex="0" role="group" aria-label="${escapeAttr(bilingual(trap.name))}"></div>
+      <div class="side-panel" id="trap-panel" role="region" aria-label="${escapeAttr(name)}">
+        ${sideHeadHtml('trap', 'side-close', name)}
+        <div class="side-scroll" tabindex="0" role="group" aria-label="${escapeAttr(name)}"></div>
       </div>
     </div>`;
   const home = rail.querySelector('.side-scroll');
@@ -7721,7 +7727,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
   btn.setAttribute('aria-haspopup', 'dialog');
   btn.dataset.tip = t('trap_label');
   btn.innerHTML = trapIconHtml();
-  btn.addEventListener('click', () => { overlay._closeSideHints?.(); openSideSheet(overlay, 'trap', t('trap_label'), { scroll: { node: body, home } }); });
+  btn.addEventListener('click', () => { overlay._closeSideHints?.(); openSideSheet(overlay, 'trap', name, { scroll: { node: body, home } }); });
   overlay.querySelector('[data-ambience-jump]').before(btn);
 }
 
@@ -7733,7 +7739,7 @@ function openSideSheet(overlay, kind, label, parts) {
   sheet.dataset.overlayKind = 'popup';
   sheet.innerHTML = `
     <div class="side-sheet" data-overlay-card role="dialog" aria-modal="true" aria-label="${escapeAttr(label)}">
-      ${sideHeadHtml(kind, 'modal-close')}
+      ${sideHeadHtml(kind, 'modal-close', label)}
       <div class="side-scroll"></div>
       ${parts.foot ? '<div class="side-foot"></div>' : ''}
     </div>`;

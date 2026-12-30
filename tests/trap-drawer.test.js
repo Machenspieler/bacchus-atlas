@@ -43,7 +43,8 @@ test('script and stylesheet switch between drawer and sheet at the same width', 
 });
 
 test('every label the drawer asks for exists in both languages, feature types included', () => {
-  const keys = new Set([...block.matchAll(/\b(?:t|section)\('([a-z_]+)'/g)].map(m => m[1]).filter(k => k !== 'feature_'));
+  const keys = new Set([...block.matchAll(/\b(?:t|section)\('([a-z_]+)'/g)].map(m => m[1]).filter(k => !k.endsWith('_')));
+  traps.forEach(t => keys.add(`trap_type_${t.type}`));
   traps.forEach(t => [...t.features, ...(t.increase_difficulty || [])].forEach(f => f.type && keys.add(`feature_${f.type}`)));
   assert.ok(keys.has('trap_label') && keys.has('feature_on_trigger'));
   ['en', 'ru'].forEach(lang => keys.forEach(k => assert.ok(i18n[lang][k], `${lang}.${k}`)));
@@ -78,4 +79,10 @@ test('trap damage going up keeps its surplus over the tier instead of multiplyin
     }
   }));
   assert.ok(above > 10);
+});
+
+test('a number with punctuation around it is not read as a change at another tier', () => {
+  const re = new RegExp(app.match(/const SHOWN_NUMBER_RE = \/(.+)\/g;/)[1], 'g');
+  assert.deepEqual('Countdown (5). It takes 5d20+12'.match(re), ['5', '5d20+12']);
+  assert.deepEqual('(5)'.match(re), ['5']);
 });

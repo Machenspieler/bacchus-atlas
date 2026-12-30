@@ -4498,7 +4498,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .modal.retiered .side-panel, .modal.retiered .side-tab { border-color: var(--hope-border); }
 .side-head {
   flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px;
-  padding: 0 var(--s-4); border-bottom: 1px solid var(--line);
+  padding: var(--s-1) var(--s-4); border-bottom: 1px solid var(--line);
 }
 /* The drawer's own name, not one more teal section label: the tab's icon and the display face, a step quieter than what the drawer holds. */
 .side-title {
@@ -4522,7 +4522,8 @@ body.is-prep-dragging .tooltip { display: none !important; }
 }
 /* The fade would dissolve the ring's lower edge. */
 .side-scroll:focus-visible { outline: var(--focus-ring); outline-offset: -4px; -webkit-mask-image: none; mask-image: none; }
-.trap-name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--parchment); overflow-wrap: anywhere; }
+/* The trap's drawer is titled with the trap's name, as the card is with the place's. */
+.side-rail[data-side="trap"] .side-title, .side-sheet .side-title:has(> .trap-icon) { color: var(--parchment); overflow-wrap: anywhere; }
 .trap-body .env-lore { margin: var(--s-2) 0 var(--s-3); font-size: var(--fs-card-copy); line-height: 1.5; }
 .trap-body .section-label, #detail-modal .trap-body .section-label { margin: var(--s-5) 0 var(--s-1); }
 .trap-line { margin: 0; }
