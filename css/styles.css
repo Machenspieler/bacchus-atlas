@@ -2030,6 +2030,20 @@ ol.feature-bullets { list-style: decimal; }
     max-width: calc(100vw - 2 * var(--s-5)); max-height: calc(2 * 146px + var(--s-3)); overflow-y: auto; scrollbar-width: none;
   }
 }
+/* Up to 1539px a second column stands over the card's edge, where the closed music tab is (its middle is the window's middle). A lone
+ * tracker there stays below the tab; before the column would climb to it, they all line up along the bottom instead. */
+@media (min-width: 1280px) and (max-width: 1539px) {
+  .countdown-stack:has(.countdown-overlay:nth-child(7)) { flex-flow: row-reverse nowrap; max-width: calc(100vw - 2 * var(--s-5) - 15px); }
+}
+@media (min-width: 1280px) and (max-width: 1539px) and (max-height: 821px) {
+  .countdown-stack:has(.countdown-overlay:nth-child(6)) { flex-flow: row-reverse nowrap; max-width: calc(100vw - 2 * var(--s-5) - 15px); }
+}
+@media (min-width: 1280px) and (max-width: 1539px) and (max-height: 679px) {
+  .countdown-stack:has(.countdown-overlay:nth-child(5)) { flex-flow: row-reverse nowrap; max-width: calc(100vw - 2 * var(--s-5) - 15px); }
+}
+@media (min-width: 1280px) and (max-width: 1539px) and (max-height: 539px) {
+  .countdown-stack:has(.countdown-overlay:nth-child(4)) { flex-flow: row-reverse nowrap; max-width: calc(100vw - 2 * var(--s-5) - 15px); }
+}
 /* A phone held sideways has the least height: one row along the bottom, which scrolls when it is longer than the window. */
 @media (max-height: 480px) {
   body:not(:has(.side-sheet)) .countdown-stack {
