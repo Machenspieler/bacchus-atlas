@@ -33,18 +33,19 @@
     "feature_on_trigger": "On Trigger",
     "feature_weakness": "Weakness",
     "feature_condition": "Condition",
-    "ambience_label": "Ambience",
+    "ambience_label": "Music & sounds",
+    "ambience_tab": "Music",
+    "ambience_intro": "For this scene. Opens on YouTube in a new tab.",
+    "ambience_listen": "Listen on YouTube",
 
     "ambience_best": "Best match",
 
     "ambience_random": "Random recording",
 
     "ambience_others": "Other matches",
-    "ambience_hint": "Opens music and sounds picked for this environment.",
+    "ambience_hint": "YouTube recordings picked for this environment.",
 
     "ambience_opened": "Opened: {title}",
-
-    "ambience_note": "Recordings open on YouTube",
 
     "ambience_open_tip": "Opens YouTube in a new tab",
 
@@ -1357,18 +1358,19 @@
     "feature_on_trigger": "При срабатывании",
     "feature_weakness": "Слабое место",
     "feature_condition": "Состояние",
-    "ambience_label": "Атмосфера",
+    "ambience_label": "Музыка и звуки",
+    "ambience_tab": "Музыка",
+    "ambience_intro": "Для этой сцены. Откроется на YouTube в новой вкладке.",
+    "ambience_listen": "Слушать на YouTube",
 
     "ambience_best": "Лучший вариант",
 
     "ambience_random": "Случайная запись",
 
     "ambience_others": "Другие подходящие",
-    "ambience_hint": "Откроет музыку и звуки, подобранные под это окружение.",
+    "ambience_hint": "Записи на YouTube, подобранные под это окружение.",
 
     "ambience_opened": "Открыто: {title}",
-
-    "ambience_note": "Записи открываются на YouTube",
 
     "ambience_open_tip": "Откроется YouTube в новой вкладке",
 

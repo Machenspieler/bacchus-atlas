@@ -7730,7 +7730,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
   rail.dataset.side = 'trap';
   rail.innerHTML = `
     <div class="side-unit">
-      <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}</button>
+      <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}<span class="side-tab-word">${label}</span></button>
       <div class="side-panel" id="trap-panel" role="region" aria-label="${escapeAttr(name)}">
         ${sideHeadHtml('trap', 'side-close', name)}
         <div class="side-scroll" tabindex="0" role="group" aria-label="${escapeAttr(name)}"></div>
@@ -7911,21 +7911,23 @@ function buildAmbienceDrawer(overlay, env, data, list) {
   const openAttrs = 'target="_blank" rel="noopener noreferrer"';
   const rows = list.slice(1).map(track => `
     <li><a class="ambience-item" href="${escapeAttr(Ambience.youtubeUrl(track))}" ${openAttrs}>
-      <span class="ambience-item-text"><span class="ambience-item-title">${escapeHtml(track.title)}</span>
-        ${trackMetaHtml(track)}</span>${extIconHtml()}</a></li>`).join('');
+      <span class="ambience-play" aria-hidden="true">${ICON_PLAY}</span><span class="ambience-item-text"><span class="ambience-item-title">${escapeHtml(track.title)}</span>
+        ${trackMetaHtml(track)}</span></a></li>`).join('');
   const body = document.createElement('div');
   body.className = 'ambience-body';
   body.innerHTML = `
-    <a class="ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs} aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title)}">
+    <p class="ambience-intro">${escapeHtml(t('ambience_intro'))}</p>
+    <a class="ambience-best" href="${escapeAttr(Ambience.youtubeUrl(best))}" ${openAttrs} aria-label="${escapeAttr(t('ambience_best') + ': ' + best.title + '. ' + t('ambience_listen'))}">
       <span class="ambience-best-label">${escapeHtml(t('ambience_best'))}</span>
-      <span class="ambience-best-title">${escapeHtml(best.title)}${extIconHtml()}</span>
-      ${trackMetaHtml(best)}</a>
+      <span class="ambience-best-title">${escapeHtml(best.title)}</span>
+      ${trackMetaHtml(best)}
+      <span class="btn btn-primary btn-sm ambience-listen">${ICON_PLAY}<span>${escapeHtml(t('ambience_listen'))}</span></span></a>
     ${rows ? `<span class="section-label">${escapeHtml(t('ambience_others'))}</span><ul class="ambience-list">${rows}</ul>` : ''}`;
   const foot = document.createElement('div');
   foot.className = 'ambience-foot';
   foot.innerHTML = `
     <button type="button" class="btn btn-ghost btn-sm ambience-random">${escapeHtml(t('ambience_random'))}${extIconHtml()}</button>
-    <p class="ambience-note" role="status" aria-live="polite">${escapeHtml(t('ambience_note'))}</p>`;
+    <p class="ambience-note" role="status" aria-live="polite"></p>`;
   const note = foot.querySelector('.ambience-note');
   foot.querySelector('.ambience-random').addEventListener('click', () => {
     const pick = Ambience.pickRandom(list, state.ambienceLast && state.ambienceLast[env.id], Math.random);
@@ -7942,7 +7944,7 @@ function buildAmbienceDrawer(overlay, env, data, list) {
   rail.dataset.side = 'ambience';
   rail.innerHTML = `
     <div class="side-unit">
-      <button type="button" class="side-tab" aria-controls="ambience-panel" aria-label="${label}" data-tip="${label}">${ICON_MUSIC}</button>
+      <button type="button" class="side-tab" aria-controls="ambience-panel" aria-label="${label}" data-tip="${label}">${ICON_MUSIC}<span class="side-tab-word">${escapeHtml(t('ambience_tab'))}</span></button>
       <div class="side-panel" id="ambience-panel" role="region" aria-label="${label}">
         ${sideHeadHtml('ambience', 'side-close')}
         <div class="side-scroll" tabindex="0" role="group" aria-label="${label}"></div>

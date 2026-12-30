@@ -49,15 +49,14 @@ test('script and stylesheet switch between the ambience drawer and the ♫ butto
 
 test('every label the drawer and its hint ask for exists in both languages', () => {
   const keys = new Set([...block.matchAll(/\bt\('([a-z_]+)'/g)].map(m => m[1]).filter(k => !k.endsWith('_')));
-  ['ambience_label', 'ambience_hint', 'ambience_best', 'ambience_others', 'ambience_random', 'ambience_opened', 'ambience_kind_ambience', 'ambience_kind_music', 'ambience_kind_song'].forEach(k => keys.add(k));
+  ['ambience_label', 'ambience_tab', 'ambience_intro', 'ambience_listen', 'ambience_hint', 'ambience_best', 'ambience_others', 'ambience_random', 'ambience_opened', 'ambience_kind_ambience', 'ambience_kind_music', 'ambience_kind_song'].forEach(k => keys.add(k));
   ['en', 'ru'].forEach(lang => keys.forEach(k => assert.ok(i18n[lang][k], `${lang}.${k}`)));
   assert.ok(!('ambience_all' in i18n.en) && !('ambience_all' in i18n.ru), 'the All matches disclosure is gone');
 });
 
-test('"60 min · music" never breaks, and the line under Random always says something', () => {
+test('"60 min · music" never breaks', () => {
   assert.match(block, /class="ambience-item-meta dot-row"/);
   assert.ok(css.includes('.ambience-item-meta > :last-child { white-space: nowrap; }'));
-  assert.match(block, /class="ambience-note"[^>]*>\$\{escapeHtml\(t\('ambience_note'\)\)\}/);
 });
 
 test('both drawers close by their tab or their ×, and the tab leaves no tooltip behind', () => {
@@ -73,4 +72,12 @@ test('the two drawers share one sheet and one hint code, and a drawer left open 
   assert.match(app, /openSideSheet\(overlay, 'trap'/);
   assert.match(app, /!hint\.isOpen\(\) && SafeStorage\.readRawFlag/);
   assert.match(app, /ambienceHintSeen: 'dhcodex_ambience_hint_seen'/);
+});
+
+test('it reads as something to listen to: a word on both tabs, a listen button, a play mark on every row, YouTube named up top', () => {
+  assert.equal(app.split('class="side-tab-word"').length, 3);
+  assert.match(block, /class="ambience-intro"/);
+  assert.match(block, /ambience-listen">\$\{ICON_PLAY\}/);
+  assert.match(block, /class="ambience-play" aria-hidden="true">\$\{ICON_PLAY\}/);
+  ['en', 'ru'].forEach(lang => ['ambience_intro', 'ambience_listen'].forEach(k => assert.match(i18n[lang][k], /YouTube/)));
 });

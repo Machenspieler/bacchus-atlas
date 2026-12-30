@@ -4480,16 +4480,22 @@ body.is-prep-dragging .tooltip { display: none !important; }
 }
 .side-rail.is-open .side-unit { transform: none; }
 .side-tab {
-  flex: none; align-self: center; width: var(--side-tab-w); height: 60px; max-height: 100%; padding: 0; pointer-events: auto; cursor: pointer;
-  display: grid; place-items: center; background: var(--ink-card); color: var(--parchment-dim);
+  flex: none; align-self: center; width: var(--side-tab-w); min-height: 60px; max-height: 100%; padding: var(--s-3) 0; pointer-events: auto; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); overflow: hidden; background: var(--ink-card); color: var(--parchment-dim);
   border: 1px solid var(--line); border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg);
   transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
 }
 .side-tab:hover { color: var(--hope-soft); border-color: var(--line-strong); background: var(--ink-raised); }
 .side-rail.is-open .side-tab { color: var(--hope-soft); }
 .side-tab:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
-.side-tab > svg { display: block; width: 23px; height: 23px; }
+.side-tab > svg { flex: none; display: block; width: 23px; height: 23px; }
 .side-tab > svg:not(.trap-icon) { width: 22px; height: 22px; }
+/* The icon alone did not say what slides out: the word stands under it, reading along the card's edge (bottom to top on the left one). */
+.side-tab-word {
+  writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap;
+  font-family: var(--font-mono); font-size: var(--fs-micro); line-height: 1; letter-spacing: var(--tracking-caps); text-transform: uppercase;
+}
+.side-rail--right .side-tab-word { rotate: none; }
 .side-panel {
   flex: none; width: var(--side-w); height: 100%; display: flex; flex-direction: column;
   background: var(--ink-card); border: 1px solid var(--line); border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg);
@@ -4548,10 +4554,11 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .side-rail--right .side-tab { border: 1px solid var(--line); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
 .side-rail--right .side-panel { border: 1px solid var(--line); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
 .modal.retiered .side-rail--right .side-panel, .modal.retiered .side-rail--right .side-tab { border-color: var(--hope-border); }
-.side-foot { flex: none; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); }
+.side-foot { flex: none; padding: var(--s-3) var(--s-4) var(--s-1); border-top: 1px solid var(--line); }
 .side-foot .btn { width: 100%; justify-content: center; gap: var(--inline-control-gap); --ext-icon-size: var(--icon-sm); }
 .side-foot .ext-icon { margin-left: 0; vertical-align: 0; }
 .side-sheet .side-foot .btn { min-height: 44px; }
+.ambience-intro { margin: 0 0 var(--s-3); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--parchment-dim); }
 .ambience-best {
   display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3); text-decoration: none; color: var(--parchment);
   background: var(--hope-wash); border: 1px solid var(--hope-border-soft); border-radius: var(--r-md);
@@ -4562,25 +4569,29 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .ambience-best-label { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--hope-soft); }
 .ambience-best-title {
   font-family: var(--font-display); font-weight: 400; font-size: var(--fs-md); line-height: var(--lh-md); overflow-wrap: anywhere;
-  --ext-icon-size: var(--icon-sm);
 }
-.ambience-best-title .ext-icon, .ambience-item .ext-icon { margin-left: var(--s-2); vertical-align: 0; }
+.ambience-listen { justify-content: center; gap: var(--inline-control-gap); margin-top: var(--s-2); }
+.ambience-listen svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); }
+.side-sheet .ambience-listen { min-height: 44px; }
 .ambience-item-meta { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--muted); }
 .ambience-item-meta > :last-child { white-space: nowrap; }
 .ambience-body .section-label, #detail-modal .ambience-body .section-label { margin: var(--s-5) 0 var(--s-1); }
 .ambience-list { list-style: none; margin: 0; padding: 0; }
 .ambience-list li + li { border-top: 1px solid var(--line-faint); }
 .ambience-item {
-  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) 0;
-  color: var(--parchment-dim); text-decoration: none; font-size: var(--fs-card-copy); line-height: 1.4; --ext-icon-size: var(--icon-sm);
+  display: flex; align-items: flex-start; gap: var(--s-2); padding: var(--s-2) 0;
+  color: var(--parchment-dim); text-decoration: none; font-size: var(--fs-card-copy); line-height: 1.4;
 }
+/* A play triangle on every row: what says these are things to listen to, not a list to read. */
+.ambience-play { flex: none; display: flex; align-items: center; height: 1.4em; color: var(--hope-soft); }
+.ambience-play svg { display: block; width: var(--icon-sm); height: var(--icon-sm); }
 .ambience-item-text { min-width: 0; }
 .ambience-item-title { display: block; overflow-wrap: anywhere; }
 .ambience-item:hover, .ambience-item:focus-visible { color: var(--hope-soft); }
 .ambience-item:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-/* Always one line: where the links lead, then what Random opened. */
+/* What Random opened. The line is held empty until then, so the foot never grows under the list. */
 .ambience-note {
-  margin: var(--s-2) 0 0; font-size: var(--fs-micro); color: var(--muted); text-align: center;
+  min-height: 1.4em; line-height: 1.4; margin: var(--s-1) 0 0; font-size: var(--fs-micro); color: var(--muted); text-align: center;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .side-sheet .ambience-item { padding-block: 11px; }

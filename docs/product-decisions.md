@@ -2421,4 +2421,10 @@ Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `t
 - **A card opened from the Darkheart page reads as that page does** (PD-100): at `envReadTier()`, with the Forest Difficulty (`DarkheartExpedition.sceneFd()`) as the card's Difficulty and in place of every check DC. The tier pills still work; the Forest Difficulty stays.
 - **Recording titles** are the recording's name: no all-capitals shouting, running time or game-system tail («D&D/TTRPG Music»), even when the video's own title has them.
 
+**Amended 2026-12-30 (a site user could not tell the drawer holds things to listen to):**
+- The closed tabs carry a vertical word beside the icon: «Музыка» / "Music" and, for symmetry, «Ловушка» / "Trap".
+- The drawer, sheet and ♫ button are called «Музыка и звуки» / "Music & sounds" (was «Атмосфера» / "Ambience", which reads as a description of the place).
+- One line at the top of the content says these are for this scene and open on YouTube in a new tab. The foot's "Recordings open on YouTube" line is gone (`ambience_note` removed); the line is held empty for "Opened: …".
+- The best match has a gold **Listen on YouTube** button; every other row leads with a ▶ instead of ending with the external-link icon. Still plain links: nothing plays on the site.
+
 Where: "Trap drawer" / "Ambience links" in `js/app.js` (`mountAmbience`, `buildAmbienceDrawer`, `openSideSheet`, `maybeShowSideHints`) and `css/styles.css` ("ambience drawer"), `tests/ambience-drawer.test.js`.

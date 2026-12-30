@@ -89,11 +89,11 @@ locally") before starting.
 
 ## Ambience drawer (PD-146)
 
-- [ ] Desktop >= 1280px, `#/env/endless-catacombs`: a ♫ tab stands on the card's right edge, level with the trap tab on the left; a click slides the drawer
-      out and turns the icon gold. Best match (gold card), Other matches, "Random recording" in a foot that stays put while the list scrolls. No Ambience block
+- [ ] Desktop >= 1280px, `#/env/endless-catacombs`: a ♫ tab with the word «Музыка» / "Music" stands on the card's right edge, level with the trap tab (with its own word) on the left; a click slides the drawer
+      out and turns the icon gold. The YouTube line, Best match (gold card with "Listen on YouTube"), Other matches (a ▶ on each row), "Random recording" in a foot that stays put while the list scrolls. No Ambience block
       at the foot of the card, and no ♫ button in the action group.
 - [ ] The best match and every row open YouTube in a new tab (a video at the start, `t=0s`); "Random recording" opens another one, never the previous random pick, and
-      replaces "Recordings open on YouTube" under the button with "Opened: …" on one line; the list above doesn't move. Nothing plays on the site and nothing loads from YouTube before a click.
+      fills the empty line under the button with "Opened: …" on one line; the list above doesn't move. Nothing plays on the site and nothing loads from YouTube before a click.
 - [ ] Open both drawers at once at 1280px: neither covers the card, both end above its rounded corners. Scroll the card: they stay in view. Switch the tier: the card's
       haze turns both borders gold, the ambience list doesn't change.
 - [ ] Switch RU / EN with the drawer open: it stays open, in the other language. Go to another card: still open. Reload: closed.
