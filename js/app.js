@@ -7650,6 +7650,7 @@ function trapData() {
   return state.trapLoad;
 }
 
+/** Trigger and features first: they are what the GM runs, and on a low window they must not start below the fold (PD-145). */
 function trapBodyHtml(trap) {
   const section = (key, text) => `<span class="section-label">${escapeHtml(t(key))}</span><p class="trap-line">${escapeHtml(text)}</p>`;
   const stat = (label, attr, value, cls = '') => `<span class="dm-item"><span class="dm-k">${escapeHtml(label)}</span><span class="dm-dash">—</span><span class="dm-v${cls}"${attr}>${value}</span></span>`;
@@ -7669,13 +7670,13 @@ function trapBodyHtml(trap) {
       ${stat(t('stress_label'), '', trap.stress)}
       ${stat(t('filter_type'), '', escapeHtml(t('trap_type_' + trap.type)), ' dm-v-text')}
     </div>
-    ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
     <span class="section-label">${escapeHtml(t('trap_trigger_label'))}</span>
     <p class="trap-line dot-row">${trap.triggers.map(x => `<span>${escapeHtml(bilingual(x.text))}</span>`).join(' ')}</p>
-    <span class="section-label">${escapeHtml(t('trap_tells_label'))}</span>
-    <ul class="feature-bullets trap-tells">${trap.tells[state.lang].map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
     <span class="section-label">${escapeHtml(t('trap_features_label'))}</span>
     ${trap.features.map(featureHtml).join('')}
+    ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
+    <span class="section-label">${escapeHtml(t('trap_tells_label'))}</span>
+    <ul class="feature-bullets trap-tells">${trap.tells[state.lang].map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
     ${harder.length ? `<details class="story-seeds">
       <summary class="story-seeds-summary section-label">${escapeHtml(t('trap_harder_label'))} (${harder.length})</summary>
       <div class="story-seeds-body">${harder.map(featureHtml).join('')}</div>

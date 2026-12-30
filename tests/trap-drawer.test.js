@@ -91,3 +91,11 @@ test('a number with punctuation around it is not read as a change at another tie
   assert.deepEqual('Countdown (5). It takes 5d20+12'.match(re), ['5', '5d20+12']);
   assert.deepEqual('(5)'.match(re), ['5']);
 });
+
+test('trigger and features come before motives and tells', () => {
+  const body = block.slice(block.indexOf('function trapBodyHtml'), block.indexOf('function mountTrapDrawer'));
+  const at = key => body.indexOf(`'${key}'`);
+  const order = ['trap_trigger_label', 'trap_features_label', 'trap_motives_label', 'trap_tells_label', 'trap_harder_label'].map(at);
+  assert.ok(order.every(i => i > 0));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+});
