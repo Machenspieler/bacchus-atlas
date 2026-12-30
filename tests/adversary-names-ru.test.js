@@ -68,22 +68,28 @@ test('Secret-Keeper is «Хранитель Тайн» in Prep too (glossary, 20
   assert.equal(prepName.get('secret-keeper'), 'Хранитель Тайн');
 });
 
-test('No clipped names: these groups never leave a member as a bare adjective or genitive', () => {
-  /* Families whose members are told apart by an adjective or a genitive («Зелёная», «Гнева»). Elsewhere a word with
-   * such an ending is a noun («Командующий», «Дозорный»). */
-  const families = /(?:^| )(?:Элементали|Слизи|Демоны|Великаны|Титаны|Крокодилы|Мерцекрылк[аи]|Трэнты?|Зомби|Черви)$/;
-  const bare = m => m.split(' ').every(w => /(?:ый|ий|ой|ая|яя|ые|ие)$/.test(w)) || /^[а-яё]+$/i.test(m);
-  const oneWordNames = new Set(['любые']);
-  const clipped = [];
+test('A Russian group mirrors the printed English one: short where it is short, full where it is full', () => {
+  /* The family's own word, English and Russian: a member either has it in both languages or in neither. */
+  const families = {
+    Elementals: [/elemental(?! spark)/i, /элементал/i], Oozes: [/ooze/i, /слиз/i], Demons: [/demon/i, /демон/i], Guards: [/guard/i, /страж/i],
+    Cultists: [/cult/i, /культ/i], Skeletons: [/skelet/i, /скелет/i], Zombies: [/zombie/i, /зомби/i], Zombie: [/zombie/i, /зомби/i],
+    Pirates: [/pirate/i, /пират/i], Assassins: [/assassin/i, /убийца (?!ростом)/i], 'Jagged Knife Bandits': [/jagged/i, /зазубр/i],
+    Giants: [/giant/i, /великан/i], Titans: [/titan/i, /титан/i], 'Vault Guardians': [/vault/i, /хранилищ/i],
+  };
+  const wrong = [];
   let seen = 0;
   for (const env of environments) {
-    for (const entry of env.potential_adversaries?.ru || []) {
-      const { label, members, isGroup } = parsePotentialAdversaryEntry(entry);
-      if (!isGroup || !families.test(label)) continue;
+    const { en = [], ru = [] } = env.potential_adversaries || {};
+    en.forEach((entry, i) => {
+      const a = parsePotentialAdversaryEntry(entry);
+      const b = parsePotentialAdversaryEntry(ru[i]);
+      const family = a.isGroup && Object.keys(families).find(f => a.label === f || a.label.endsWith(` ${f}`));
+      if (!family) return;
       seen++;
-      clipped.push(...members.filter(m => bare(m) && !oneWordNames.has(m.replace('Любые', 'любые'))).map(m => `${env.id}: ${label} (${m})`));
-    }
+      const [inEn, inRu] = families[family];
+      if (a.members.some((m, k) => inEn.test(m) !== inRu.test(b.members[k] || ''))) wrong.push(`${env.id}: ${entry} / ${ru[i]}`);
+    });
   }
-  assert.ok(seen > 30, `only ${seen} groups checked`);
-  assert.deepEqual(clipped, []);
+  assert.ok(seen > 60, `only ${seen} groups checked`);
+  assert.deepEqual(wrong, []);
 });

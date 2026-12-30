@@ -370,3 +370,10 @@ test('Spectral Ghosts (bare or "(all)") is the catalogue ghost roster', () => {
   const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
   roster.forEach(name => assert.ok(catalogue.has(name), name));
 });
+
+test('groups stay as the book prints them, and still resolve (PD-082, 2026-12-30)', () => {
+  assert.deepEqual(names('Spectral Forces (Archer, Captain, Guardian)'), ['Spectral Archer', 'Spectral Captain', 'Spectral Guardian']);
+  assert.deepEqual(names('Automated Security (Vault Guardians)'), ['Vault Guardian Gaoler', 'Vault Guardian Sentinel', 'Vault Guardian Turret']);
+  assert.deepEqual(names('Skeletons (Skello, Hoard of Bones)'), ['Skello', 'Hoard of Bones']);
+  assert.deepEqual(names('Skeletons (Archer, Bonewright)'), ['Skeleton Archer', 'Skeleton Bonewright']);
+});

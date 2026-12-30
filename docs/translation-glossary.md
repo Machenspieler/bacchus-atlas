@@ -232,13 +232,12 @@ Environment text, settled by the 2026-10-27 proofreading pass:
   on, in lists and feature text alike. Plurals, capitals, hyphens and book
   group forms («Культисты (Адепт, Клык)») stay as written.
   `tests/adversary-names-ru.test.js` guards it.
-- **No clipped names in a Russian group** (owner, 2026-12-30): a member that
-  is only an adjective or a genitive repeats the noun, even when the group's
-  label has it: «Элементали (Малый Земляной Элементаль, Земляной Элементаль)»,
-  «Слизи (Зелёная Слизь, Алая Слизь)», «Демоны (Демон Алчности, Демон
-  Гнева)», never «Элементали (Малый Земляной, Земляной)». A noun that reads on
-  its own stays short: «Культисты (Адепт, Клык)», «Скелеты (Лучник, Воин)».
-  The English keeps the book's form.
+- **Text keeps the book's own wording and style** (owner, 2026-12-30): fix
+  typos and punctuation, never restyle what makes sense. A Russian adversary
+  group mirrors the book: short where the book is short («Элементали (Малый
+  Земляной, Земляной)», «Слизи (Зелёная, Алая)», «Стражники (Мечник,
+  Капитан)»), full where it is full ("Cultists (Cult Adept, …)" = «Культисты
+  (Адепт Культа, …)»). Repeating the noun everywhere was tried and undone.
 - **Downtime move (settled 2026-10-30, owner confirmed):** «Ход Отдыха»
   (plural «Ходы Отдыха», capitalised like the other rest terms) — never
   «ход/действие простоя», «действие отдыха» or lowercase «ход отдыха».

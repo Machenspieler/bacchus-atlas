@@ -42,9 +42,10 @@ for the environment schema in full before editing `data/environments.json`.
   Troop, Warlord: Realm-Breaker)") only where
   `js/potential-adversary-utils.js` already expands it to the full names —
   check with `envAdversaryNames()` that every member resolves. The Russian
-  member repeats the noun when it would otherwise be a bare adjective or
-  genitive («Слизи (Зелёная Слизь, Алая Слизь)», not «Слизи (Зелёная,
-  Алая)»; see the glossary, "No clipped names").
+  mirrors the book's form, short or full, member by member. **When the
+  parser can't expand a group the book prints, teach the parser, don't
+  reword the data** (owner, 2026-12-30: text keeps the book's wording and
+  style; only typos and punctuation are fixed).
 - **Audits fix; they don't just list** (owner decision, 2026-10-27, after a
   309-environment proofreading pass). Every obvious defect found in a
   review — typos, punctuation, agreement, stray spaces or a Latin letter

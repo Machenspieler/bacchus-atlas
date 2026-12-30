@@ -119,12 +119,19 @@
     Skeletons: 'Skeleton',
     Spectral: 'Spectral',
     'Spectral Warriors': 'Spectral',
+    'Spectral Forces': 'Spectral',
     Pirates: 'Pirate',
     Cultists: 'Cult',
     Demons: 'Demon of',
     'Vault Guardians': 'Vault Guardian',
     Hallowed: 'Hallowed',
     Fallen: 'Fallen',
+  };
+
+  /** Members whose printed name is already the whole one, in a group that otherwise wants the prefix: Slay Bells' own skeletons
+   * are "Skello" and "Collector", not "Skeleton Skello". Kept here so the data can keep the book's group. */
+  const COMPLETE_MEMBER_NAMES = {
+    Skeletons: new Set(['Collector', 'Skello', 'Hoard of Bones', 'Skull of Christmas Past', 'Knee-High Killer']),
   };
 
   /** A few groups don't follow the prefix pattern above at all — "Guards (Head,
@@ -189,7 +196,7 @@
     const alias = ADVERSARY_GROUP_MEMBER_ALIASES[String(groupLabel).replace(/[‘’]/g, "'")]?.[String(memberName).replace(/[‘’]/g, "'")];
     if (alias) return alias;
     const prefix = ADVERSARY_GROUP_NAME_PREFIXES[groupLabel];
-    if (!prefix) return memberName;
+    if (!prefix || COMPLETE_MEMBER_NAMES[groupLabel]?.has(memberName)) return memberName;
     return memberName === prefix || memberName.startsWith(`${prefix} `) ? memberName : `${prefix} ${memberName}`;
   }
 
