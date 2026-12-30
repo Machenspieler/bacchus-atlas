@@ -225,6 +225,13 @@ Environment text, settled by the 2026-10-27 proofreading pass:
   participle «ведущий» — "leading" — and «Ведущий персонаж» are ordinary
   words and stay); Secret-Keeper = «Хранитель Тайн», not «Культист-Хранитель
   Тайн» (the name `prep.json` and the other environments use).
+- **Adversary names on cards were re-aligned with `prep.json` on
+  2026-12-30** (owner request): Harrier = «Налётчик», Sellsword = «Наёмник»,
+  Ravenous Mockery = «Прожорливая Пересмешница», Redcap Biters = «Кусачие
+  Редкапы», Outer Realms Corrupter = «Искуситель из внешних миров», and so
+  on, in lists and feature text alike. Plurals, capitals, hyphens and book
+  group forms («Культисты (Адепт, Клык)») stay as written.
+  `tests/adversary-names-ru.test.js` guards it.
 - **Downtime move (settled 2026-10-30, owner confirmed):** «Ход Отдыха»
   (plural «Ходы Отдыха», capitalised like the other rest terms) — never
   «ход/действие простоя», «действие отдыха» or lowercase «ход отдыха».

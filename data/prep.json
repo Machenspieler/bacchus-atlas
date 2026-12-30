@@ -2140,7 +2140,7 @@
       "id": "secret-keeper",
       "name": {
         "en": "Secret-Keeper",
-        "ru": "Культист - Хранитель Тайн"
+        "ru": "Хранитель Тайн"
       },
       "tier": 2,
       "type": "leader"
