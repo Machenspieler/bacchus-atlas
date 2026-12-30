@@ -1,8 +1,8 @@
 # Data contract: `data/traps.json`
 
 The trap base (PD-143): trap stat blocks from Stealth Wyrm Games' *Traps!* (24) and
-*Ghosts!* (2). It is a store only: **no page reads it yet**. It exists so that traps can
-later be offered for fitting environments. The authority for the shape is `validateTraps()`
+*Ghosts!* (2). It is a store only: **no page reads it yet**. Which environment
+offers which trap is a separate file, described at the end of this page. The authority for the shape is `validateTraps()`
 in `scripts/validate-data.js` (`tests/traps.test.js`).
 
 ```json
@@ -27,7 +27,7 @@ Every text needs both languages; paired lists have the same length. Traps are or
 
 | Field | Notes |
 | --- | --- |
-| `id` | Slug of the English name; stable. A future mapping refers to it. |
+| `id` | Slug of the English name; stable. `data/environment-traps.json` refers to it. |
 | `type` | As printed: `damaging`, `weakening`, `binding`, `barring`, `displacing`, `social`, `mechanism`. The book's rules list the first six; `mechanism` is what Simple Alarm prints. The book's "Adversary" sub-type (Spider’s Web, Riddle Guardian) is not stored. |
 | `motives` | "Motives & Tactics". House style of impulses: first entry capitalised, the rest lowercase. |
 | `stress` | How much Stress the trap takes. A trap that marks its last Stress is Disarmed. |
@@ -66,8 +66,30 @@ quotes, range names, roll outcomes as bullets, obvious typos fixed and reported.
 - `enthralling-text` and `thiefbane-lock` have Stress, but no feature that marks it.
 - `soul-siphon`, Soul Repository prints no feature type; stored as `passive`.
 
-## For the future environment mapping
+## Which environment offers which trap: `data/environment-traps.json` (PD-144)
 
-The only pairing an author has made is `haunted-house`: its `potential_adversaries` list "Seizing Spirits (Trap)",
-"Poisoned Food (Trap)" and "Forgery (Trap)", i.e. `seizing-spirits`, `poisoned-food` and `forgery`. When the mapping is built, judge a trap by the character of the place, as ambience and Darkheart
-suitability do, never by words in the text, and keep it in its own sidecar keyed by ids.
+```json
+{ "version": 1, "environments": { "endless-catacombs": ["seizing-spirits", "poison-blowdarts", "cave-in"], "lightning": [] } }
+```
+
+A hand-made list, keyed by environment id, of the one to three traps that suit the place **equally well**. The site scores
+nothing: `js/trap-match.js` (`candidates()`, `createDealer()`) reads the list and, when it holds several, deals one at
+random and keeps it until the page is reloaded. `index.html` loads the module, but no page
+fetches either data file yet; the trap drawer will.
+
+How to choose (judgement, not word matching):
+
+1. **Judge the place.** Read the whole environment and ask who would have set this trap here, and why. A word in the text
+   is not a reason; a trap the text itself describes (a spike pit, swinging scythes, a web across the path) is.
+2. **Only equals.** If one trap is clearly better, it stands alone. Three is the most.
+3. **`[]` is a real answer.** Weather, open water, a chase, a battle in space, a peaceful glade: nobody set a trap there.
+   The environment then has no trap drawer. A stretched trap is worse than none.
+4. **Tier does not filter.** A trap has no tier of its own on screen; its numbers follow the environment's. The exception is
+   `hellish-gate`, `rusting-aura`, `soul-siphon` and `villainous-morass`: what they do does not scale, so they need an
+   environment of Tier 3 or 4 (`HIGH_TIER_TRAPS`). `temporal-anomaly` costs only time and may go anywhere.
+5. **The author's own pairing wins.** A trap named in an environment's `potential_adversaries` must be in its list:
+   `haunted-house` (Seizing Spirits, Poisoned Food, Forgery), `the-squealing-boar-tavern-brawl` (Faux Pas),
+   `long-journey` (Pit Trap).
+
+`validateEnvironmentTraps()` (`tests/environment-traps.test.js`) fails the build on an environment without a line, an unknown
+id, a repeat, a fourth trap, or a break of rules 4 and 5; a trap no environment offers is a warning.

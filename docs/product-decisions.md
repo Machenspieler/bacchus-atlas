@@ -2366,3 +2366,15 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 **Division.** By the source's own two axes, tier and type; no taxonomy of our own was added. Thematic tags wait for the mapping, which will show which ones are needed.
 
 **Text.** English follows the book with obvious typos fixed (as for environments); Russian follows the glossary. Contract, source quirks and the notes for the mapping: [docs/data-contracts/traps.md](data-contracts/traps.md). Checks: `validateTraps()` in `scripts/validate-data.js`, `tests/traps.test.js`.
+
+## PD-144: Each environment lists its traps by hand; the site deals one
+
+**Decision (owner, 2026-12-30).** An environment offers exactly one trap, the best fit; when several fit equally well, one is dealt at random and stays until the page is reloaded. The link is an explicit list, `data/environment-traps.json` (environment id → one to three trap ids), not a score.
+
+**Why not the ambience tags.** Tried on all 507 environments: they describe mood, while a trap depends on floors, walls, owners and who would have set it. The Endless Catacombs got only Healing Void, a chase got a Bear Trap, and Time Loop got nothing although Temporal Anomaly is made for it.
+
+**No trap is an answer.** Where nothing honestly fits (storms, open water, chases, space battles, peaceful places) the list is `[]` and the environment shows no trap drawer (owner's choice over "always the nearest one"). At the first pass: 332 environments with a trap, 175 without.
+
+**Tier.** A trap follows the environment's tier and shows none of its own, so tier does not filter. Four Tier 4 traps whose cost cannot scale (a soul, armor, weapons, a Fear die) are kept to Tier 3–4 environments.
+
+**Not on the site yet.** The drawer exists only as a mockup. Where: `js/trap-match.js`, `validateEnvironmentTraps()` in `scripts/validate-data.js`, `tests/environment-traps.test.js`; rules for choosing: [docs/data-contracts/traps.md](data-contracts/traps.md).

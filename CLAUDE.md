@@ -225,7 +225,7 @@ Each environment card carries an Ambience block of three plain links to hour-lon
 
 ### Trap base
 
-`data/traps.json` holds 26 bilingual trap stat blocks (tier + the book's own type), traps only, no adversaries. It is a store only: nothing in the app reads or fetches it yet; it waits for a trap → environment mapping, which will be a separate sidecar keyed by ids. Decision record: [docs/product-decisions.md](docs/product-decisions.md) PD-143, contract: [docs/data-contracts/traps.md](docs/data-contracts/traps.md).
+`data/traps.json` holds 26 bilingual trap stat blocks (tier + the book's own type), traps only, no adversaries. Which environment offers which trap is a hand-made list, `data/environment-traps.json` (one to three equally fitting traps per environment, `[]` = none fits and no trap drawer; never scored or guessed); the pure `js/trap-match.js` deals one at random and keeps it until reload. Every environment needs a line (`validate-data` fails without it; `/add-environment` step 9b). The module is loaded, but nothing fetches either data file yet: the drawer is still a mockup. Decision records: [docs/product-decisions.md](docs/product-decisions.md) PD-143/PD-144, contract: [docs/data-contracts/traps.md](docs/data-contracts/traps.md).
 
 ### Prep thumbnails
 

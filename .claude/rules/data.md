@@ -183,5 +183,11 @@ for the environment schema in full before editing `data/environments.json`.
   The biome + type fallback is a safety net, not a profile. Check that
   `Ambience.candidates()` gives at least three fitting recordings; fix the
   profile, never the matcher (PD-124, `/add-environment` step 9a).
+- **New environments get a trap list.** Every environment has a line in
+  `data/environment-traps.json`: one to three equally fitting trap ids, or `[]`
+  when none honestly fits. Chosen by hand from the character of the place,
+  never scored; `validate-data` fails without it (PD-144,
+  [docs/data-contracts/traps.md](../../docs/data-contracts/traps.md),
+  `/add-environment` step 9b).
 - **Run `node scripts/validate-data.js`** after any change under `data/`;
   it's the same check CI runs before every deploy.

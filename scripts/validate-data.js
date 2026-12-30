@@ -23,6 +23,7 @@ const DarkheartSuitability = require('./lib/darkheart-suitability.js');
 const ListCoverArt = require('../js/list-cover-art.js');
 const CatalogArt = require('../js/catalog-art.js');
 const Ambience = require('../js/ambience.js');
+const TrapMatch = require('../js/trap-match.js');
 
 /* ---------------- generic helpers ---------------- */
 
@@ -1684,9 +1685,16 @@ function validateRepositoryData(rootPath) {
 
   // Trap base (optional file, PD-143): self-contained, references nothing else
   let trapSummary = null;
+  let trapMapSummary = null;
   if (fs.existsSync(path.join(rootPath, TRAPS_FILE))) {
     const traps = readJsonFile(path.join(rootPath, TRAPS_FILE), TRAPS_FILE, diagnostics);
     if (traps !== null) trapSummary = validateTraps(traps, TRAPS_FILE, diagnostics);
+    // Environment -> trap mapping (PD-144): needs the base, references environment and trap ids
+    if (traps !== null && fs.existsSync(path.join(rootPath, ENVIRONMENT_TRAPS_FILE))) {
+      const map = readJsonFile(path.join(rootPath, ENVIRONMENT_TRAPS_FILE), ENVIRONMENT_TRAPS_FILE, diagnostics);
+      const envList = loaded.environments && Array.isArray(loaded.environments.environments) ? loaded.environments.environments : [];
+      if (map !== null) trapMapSummary = validateEnvironmentTraps(map, ENVIRONMENT_TRAPS_FILE, diagnostics, envList, traps);
+    }
   }
 
   // cross-file: featured adversary references
@@ -1730,7 +1738,7 @@ function validateRepositoryData(rootPath) {
   sortDiagnostics(diagnostics);
   const errorCount = diagnostics.filter(d => d.severity === 'error').length;
   const warningCount = diagnostics.filter(d => d.severity === 'warning').length;
-  return { diagnostics, errorCount, warningCount, darkheartCoverage, darkheartSuitability, ambience: ambienceSummary, traps: trapSummary };
+  return { diagnostics, errorCount, warningCount, darkheartCoverage, darkheartSuitability, ambience: ambienceSummary, traps: trapSummary, environmentTraps: trapMapSummary };
 }
 
 
@@ -1891,6 +1899,49 @@ function validateTraps(data, file, diagnostics) {
   return { traps: ids.size, byTier };
 }
 
+/* ---------------- data/environment-traps.json ---------------- */
+
+const ENVIRONMENT_TRAPS_FILE = 'data/environment-traps.json';
+
+/** The environment -> trap mapping (PD-144, docs/data-contracts/traps.md): every environment is listed (an empty list is
+ * the reviewed answer "none fits"), every id is real, and a trap the environment's own author names is in its list. */
+function validateEnvironmentTraps(data, file, diagnostics, environments, base) {
+  const reporter = createReporter(file, diagnostics);
+  if (!isPlainObject(data) || !isPlainObject(data.environments)) { reporter.error('$', 'Must be an object with an "environments" object.'); return null; }
+  checkDangerousKeys(data, '$', reporter);
+  if (data.version !== 1) reporter.error('$.version', 'Must be 1.');
+  const traps = (isPlainObject(base) && Array.isArray(base.traps) ? base.traps : []).filter(isPlainObject);
+  const trapIds = new Set(traps.map(t => t.id));
+  const envs = new Map(environments.filter(isPlainObject).map(e => [e.id, e]));
+  const used = new Set();
+  let empty = 0;
+  Object.entries(data.environments).forEach(([envId, list]) => {
+    const p = `$.environments.${envId}`;
+    const env = envs.get(envId);
+    if (!env) reporter.error(p, `Unknown environment id "${envId}".`, envId);
+    if (!Array.isArray(list)) { reporter.error(p, `Must be an array of trap ids, got ${describeType(list)}.`, envId); return; }
+    if (!list.length) empty++;
+    if (list.length > TrapMatch.MAX_PER_ENVIRONMENT) reporter.error(p, `At most ${TrapMatch.MAX_PER_ENVIRONMENT} traps per environment, got ${list.length}.`, envId);
+    if (new Set(list).size !== list.length) reporter.error(p, `Environment "${envId}" lists a trap twice.`, envId);
+    list.forEach((id, i) => {
+      if (!trapIds.has(id)) { reporter.error(`${p}[${i}]`, `Unknown trap id ${JSON.stringify(id)} (not in ${TRAPS_FILE}).`, envId); return; }
+      used.add(id);
+      if (env && TrapMatch.HIGH_TIER_TRAPS.includes(id) && env.tier < TrapMatch.HIGH_TIER_MIN) reporter.error(`${p}[${i}]`, `Trap "${id}" needs an environment of Tier ${TrapMatch.HIGH_TIER_MIN} or higher; "${envId}" is Tier ${env.tier}.`, envId);
+    });
+  });
+  envs.forEach((env, envId) => {
+    if (!Object.prototype.hasOwnProperty.call(data.environments, envId)) { reporter.error('$.environments', `Environment "${envId}" has no trap list yet (use [] when no trap fits).`, envId); return; }
+    const list = data.environments[envId];
+    const named = isPlainObject(env.potential_adversaries) && Array.isArray(env.potential_adversaries.en) ? env.potential_adversaries.en : [];
+    traps.forEach(t => {
+      const name = isPlainObject(t.name) ? t.name.en : null;
+      if (Array.isArray(list) && name && !list.includes(t.id) && named.some(n => n === name || n === `${name} (Trap)`)) reporter.error(`$.environments.${envId}`, `The environment's own Potential Adversaries name "${name}", so its list must contain "${t.id}".`, envId);
+    });
+  });
+  trapIds.forEach(id => { if (!used.has(id)) reporter.warning('$.environments', `Trap "${id}" is offered by no environment.`, id); });
+  return { environments: Object.keys(data.environments).length, empty };
+}
+
 /* ---------------- CLI ---------------- */
 
 function formatDiagnostics(diagnostics) {
@@ -1914,6 +1965,7 @@ function main() {
   }
   if (result.ambience) console.log(`Ambience: ${result.ambience.tracks} recordings, ${result.ambience.profiles} environment profiles, ${result.ambience.skipped} skipped (combat, off-theme, out of scope), ${result.ambience.unlisted} environments without a profile.`);
   if (result.traps) console.log(`Traps: ${result.traps.traps} traps (${Object.entries(result.traps.byTier).map(([k, v]) => `tier ${k}: ${v}`).join(', ')}).`);
+  if (result.environmentTraps) console.log(`Environment traps: ${result.environmentTraps.environments} environments mapped, ${result.environmentTraps.empty} of them with no fitting trap.`);
   console.log(`Data validation complete: ${result.errorCount} errors, ${result.warningCount} warnings.`);
   process.exitCode = result.errorCount > 0 ? 1 : 0;
 }
@@ -1934,6 +1986,7 @@ module.exports = {
   validateDarkheartSuitability,
   validateAmbience,
   validateTraps,
+  validateEnvironmentTraps,
   readJsonFile,
   normalizeItemKey,
   normalizeDisplayName,

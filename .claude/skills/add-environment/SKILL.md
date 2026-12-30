@@ -95,6 +95,13 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
     fewer, or one plainly wrong, adjust the tags (never the matcher or a
     recording's tags just for this environment). A correction that changes
     the place's character re-checks its existing profile too.
+9b. **Give it its traps** (PD-144) — a line in `environments` of
+    `data/environment-traps.json`, in the file's order (append a new id at the
+    end): the one to three traps of `data/traps.json` that suit the place
+    equally well, or `[]` when nobody would have set a trap there. Follow the
+    rules in [docs/data-contracts/traps.md](../../../docs/data-contracts/traps.md);
+    `validate-data` fails without the line. A correction that changes the
+    place's character re-checks its line.
 10. **Don't add the environment to a region** (`data/regions.json`) and
     don't ask about it, unless the owner supplies the membership.
 11. **Don't reorder unrelated environment records** in the JSON file.
@@ -132,7 +139,7 @@ Import or correct the Environment Stat Block described by `$ARGUMENTS` in
     has failed to listen), serve the repo with a tiny Node static server
     on `127.0.0.1` instead, and stop it afterwards.
 14. **Report**: files changed; the environment `id`; validation results; the Darkheart review-queue result;
-    the chosen biome and why; the ambience tags and the best match they give; every author error fixed; which optional
+    the chosen biome and why; the ambience tags and the best match they give; the traps chosen (or why none); every author error fixed; which optional
     fields are intentionally absent and why; any source ambiguity left
     unresolved (an odd phrasing, an uncertain translation choice) rather
     than silently picked.
