@@ -111,6 +111,7 @@ locally") before starting.
       the window closes it and the content is back in the drawer. On a phone held sideways (812x375) the best match's button is in view at once. A first visit shows one popover with both hints and a single "Got it".
 - [ ] A running countdown covers nothing of the drawer or sheet (`#/env/cult-ritual`: start one, then both, and open the music): 1280, 1440, 1024, 768, 375, 320px and 667×375. The drawer grows back when the countdown closes. `#/env/dangerous-dungeon` with three on a phone: the row scrolls sideways.
 - [ ] Without a drawer open, `#/env/dangerous-dungeon` with 3, 5 and 7 countdowns at 1280×720, 768×1024, 375×812, 320×568 and 667×375: none leaves the window, the newest is in view, the card's buttons stay free.
+- [ ] Desktop, a card with both tabs: open both drawers, press Escape three times: the second drawer, the first one, the card. Leave a drawer open, go to another card, Escape: the card closes at once.
 - [ ] Keyboard: Tab reaches the ♫ tab after the trap tab, Enter opens it, the next Tab lands in the panel (×, list, best match, rows, Random). A closed drawer takes no focus.
 
 ## Environment quick actions (catalog and Lists cards) — RU and EN

@@ -46,3 +46,20 @@ test('running countdowns stay inside the window at every shape of screen (PD-147
 test('a confirmation stays a small card on a phone (PD-147)', () => {
   assert.match(css, /\.modal\[role="alertdialog"\] \{\s*max-width: 400px; margin: auto; min-height: 0;/);
 });
+
+test('Escape folds a drawer opened on this card before it closes the card (PD-147)', () => {
+  const key = app.slice(app.indexOf('function onKeyDown(e) {\n    if (overlayStack[overlayStack.length - 1]'));
+  const order = ['_dismiss)', '_dismissSideDrawer?.()', 'closeFn();'].map(s => key.indexOf(s));
+  assert.ok(order.every((n, i) => n > 0 && (!i || n > order[i - 1])), 'countdown, drawer, card');
+});
+
+test('the catalogue has one visible counter (PD-147)', () => {
+  assert.match(app, /<p class="sr-only" role="status" aria-live="polite">\$\{escapeHtml\(statusText\)\}/);
+  for (const lang of ['en', 'ru']) assert.doesNotMatch(i18n[lang].count_showing, /\{total\}/);
+});
+
+test('the Expedition card really stands last in one column, so Tab follows the eye (PD-147)', () => {
+  const dh = fs.readFileSync(path.join(__dirname, '..', 'js/darkheart-view.js'), 'utf8');
+  assert.match(dh, /function syncCampaignPlace\(\)/);
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'css/darkheart.css'), 'utf8'), /display: contents|\border: \d/);
+});

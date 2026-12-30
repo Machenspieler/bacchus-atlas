@@ -4187,12 +4187,23 @@
       if (inst.disposed || !cameraReady || !store || !data) return;
       saveUiPrefs();
     }
+    /** The closer first look a phone needs, or null (Geo.phoneStart decides). Only what the link itself reveals goes in. */
+    function phoneStart(vw) {
+      const snap = playerLoad && playerLoad.snap;
+      if (!snap) return null;
+      const centre = id => { const c = Geo.parseCellId(id); return data.grid.cellCenter(c.q, c.r); };
+      return Geo.phoneStart({ viewW: vw, hexPx: data.grid.shortDimensionPx, view: snap.view, party: snap.party ? centre(snap.party) : null, points: (snap.tiles.length ? snap.tiles.map(x => x.cell) : snap.revealed).map(centre) });
+    }
     /** Applies the stored camera (or Fit) once the viewport has a real size — at startup, or from the first resize if the layout was not ready yet. Returns whether it ran. */
     function restoreCamera() {
       const [vw, vh] = viewSize();
       if (cameraReady || !vw || !vh) return cameraReady;
       const v = savedView, pv = playerMode && playerLoad && playerLoad.snap && playerLoad.snap.view;
-      if (pv) {                                              // the player page opens on the GM's camera: the same world centre and the same width of world on THIS screen
+      const near = playerMode && isPhoneWidth() ? phoneStart(vw) : null;
+      if (near) {                                            // a phone, and the GM's framing would be too small to read (PD-052 amendment): closer, on the party
+        const mid = (vh - bottomInset()) / 2;                // the middle of what the bottom bar leaves free
+        setCamera({ scale: near.scale, tx: vw / 2 - near.x * near.scale, ty: mid - near.y * near.scale });
+      } else if (pv) {                                       // the player page opens on the GM's camera: the same world centre and the same width of world on THIS screen
         const scale = Math.min(MAX_ZOOM, Math.max(Math.min(minScale(), Geo.ZOOM_STEPS[0]), vw / pv.width));
         setCamera({ scale: scale, tx: vw / 2 - pv.cx * scale, ty: vh / 2 - pv.cy * scale });
       } else if (v && !v.fit) {

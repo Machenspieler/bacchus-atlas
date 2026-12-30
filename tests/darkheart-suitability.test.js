@@ -114,7 +114,7 @@ test('an environment with no NPC can serve both NPC outcomes, and the NPC’s pr
     const g = Guidance.guidanceFor({ outcome, env: e, profile: suitability.profiles[e.id], npc });
     const first = g.items[0];
     assert.ok(first.text.en.includes(npc.name.en), `${outcome}: the guidance speaks about the generated NPC`);
-    assert.ok(/[«»]/.test(first.text.en), 'and anchors them to a feature of the place');
+    assert.ok(/[“”]/.test(first.text.en), 'and anchors them to a feature of the place');
   }
   // the predicament follows the place: a bog drowns, a ruin collapses, a fire burns
   assert.ok(Suit.npcSituations({ tags: ['bog', 'wild'] }, 'in-peril').includes('bog'));
@@ -324,14 +324,14 @@ test('guidance is specific to the place: it varies across environments and alway
   for (const e of profiled.slice(0, 40)) {
     const g = Guidance.guidanceFor({ outcome: 'hazard-fail-fear', env: e, profile: suitability.profiles[e.id] });
     const names = (e.features || []).map(f => f.name.en);
-    assert.ok(g.items.some(i => names.some(n => i.text.en.includes('«' + n + '»'))) || !names.length, e.id);
+    assert.ok(g.items.some(i => names.some(n => i.text.en.includes('“' + n + '”'))) || !names.length, e.id);
   }
   // a fragment points only at what it shows
   const e = env('briar-thicket');
   const only = [e.features[1]];
   const g = Guidance.guidanceFor({ outcome: 'hazard-fail-hope', env: e, profile: suitability.profiles[e.id], features: only });
-  assert.ok(g.items.some(i => i.text.en.includes('«' + only[0].name.en + '»')));
-  assert.ok(!g.items.some(i => i.text.en.includes('«' + e.features[0].name.en + '»')));
+  assert.ok(g.items.some(i => i.text.en.includes('“' + only[0].name.en + '”')));
+  assert.ok(!g.items.some(i => i.text.en.includes('“' + e.features[0].name.en + '”')));
   assert.deepEqual(Guidance.guidanceFor({ outcome: 'hazard-fail-hope', env: e, profile: suitability.profiles[e.id] }), Guidance.guidanceFor({ outcome: 'hazard-fail-hope', env: e, profile: suitability.profiles[e.id] }));
 });
 

@@ -1206,6 +1206,7 @@ function registerOverlay(overlay, closeFn) {
       // and hands focus back to its button; the next one closes the card.
       const countdowns = overlay._countdownOverlays || [];
       if (countdowns.length && countdowns[countdowns.length - 1]._dismiss) { countdowns[countdowns.length - 1]._dismiss(); return; }
+      if (overlay._dismissSideDrawer?.()) return;
       closeFn();
       return;
     }
@@ -2516,8 +2517,9 @@ function renderCatalogMore(view) {
     : t('catalog_all_shown').replace('{total}', total);
   const nextCount = CatalogProgressive.calculateNextVisibleCount(visible, total, columnCount) - visible;
 
+  // The count above the grid is the page's one visible counter; how far the list is unfolded is said to screen readers only.
   el.innerHTML = `
-    <p class="catalog-more-status" role="status" aria-live="polite">${escapeHtml(statusText)}</p>
+    <p class="sr-only" role="status" aria-live="polite">${escapeHtml(statusText)}</p>
     ${showButton ? `<button type="button" class="btn btn-sm" id="catalog-more-btn" aria-controls="grid-wrap">${escapeHtml(t('catalog_show_more').replace('{n}', nextCount))}</button>` : ''}`;
   if (showButton) document.getElementById('catalog-more-btn').addEventListener('click', handleCatalogShowMore);
 }
@@ -2566,9 +2568,9 @@ function renderGrid() {
    * and each space would be swapped for a 12px gap. */
   /* With filters on, both texts are shorter: the longer row wrapped under the
    * controls at some widths and pushed every card down with the first filter. */
-  const filtered = hasActiveFilters() && list.length;
+  const filtered = hasActiveFilters();
   countBar.innerHTML = `<span class="count-text">${t(filtered ? 'count_filtered' : 'count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}</span>` +
-    (filtered ? `<button id="clear-filters-btn" aria-label="${t('clear_filters')}">${t('clear_filters_short')}</button>` : '');
+    (filtered && list.length ? `<button id="clear-filters-btn" aria-label="${t('clear_filters')}">${t('clear_filters_short')}</button>` : '');
   const clearBtn = document.getElementById('clear-filters-btn');
   if (clearBtn) clearBtn.addEventListener('click', clearAllFilters);
   if (window.RibbonFlow) RibbonFlow.update(); // the status text changed width
@@ -7629,6 +7631,9 @@ function replaceEnv(envId) {
  * content opens in a bottom sheet from a button in the card's action group. The CSS switches at the same width. */
 const SIDE_DRAWER_WIDE = '(min-width: 1280px)';
 const trapDealer = TrapMatch.createDealer();   // one trap per environment, the same one until the page is reloaded
+/* The drawers opened by hand on one card, oldest first: { envId, kinds }. Escape folds these before it closes the card; a drawer that
+ * merely stayed open from an earlier card is part of the card and goes with it (unless the focus is inside it). */
+let drawersOpenedOn = { envId: null, kinds: [] };
 let trapDrawerOpen = false;                    // left open, it is open on the next card too
 let ambienceDrawerOpen = false;                // the same for the ambience drawer on the right
 let trapIconSeq = 0;
@@ -7721,9 +7726,24 @@ function sideHeadHtml(kind, closeClass, title) {
 function wireSideDrawer(overlay, rail, isOpen, setOpen) {
   const tab = rail.querySelector('.side-tab');
   const sync = () => { rail.classList.toggle('is-open', isOpen()); tab.setAttribute('aria-expanded', String(isOpen())); };
-  const set = open => { overlay._closeSideHints?.(); setOpen(open); sync(); };
+  const kind = rail.dataset.side;
+  const set = open => {
+    overlay._closeSideHints?.();
+    setOpen(open);
+    const others = drawersOpenedOn.envId === openDetailId ? drawersOpenedOn.kinds.filter(k => k !== kind) : [];
+    drawersOpenedOn = { envId: openDetailId, kinds: open ? [...others, kind] : others };
+    sync();
+  };
+  const fold = () => { set(false); tab.focus({ preventScroll: true }); dropTip(); };
+  rail._foldIfOpen = () => { if (!isOpen()) return false; fold(); return true; };
+  overlay._dismissSideDrawer = () => {
+    if (!window.matchMedia(SIDE_DRAWER_WIDE).matches) return false;   // narrower, the content is a sheet with an Escape of its own
+    const focused = document.activeElement?.closest?.('.side-rail')?.dataset.side;
+    const opened = drawersOpenedOn.envId === openDetailId ? [...drawersOpenedOn.kinds].reverse() : [];
+    return [focused, ...opened].some(k => !!overlay.querySelector(`.side-rail[data-side="${k}"]`)?._foldIfOpen());
+  };
   tab.addEventListener('click', () => set(!isOpen()));   // no tooltip: the word on the tab already says it
-  rail.querySelector('.side-close').addEventListener('click', () => { set(false); tab.focus({ preventScroll: true }); dropTip(); });
+  rail.querySelector('.side-close').addEventListener('click', fold);
   sync();
   return sync;
 }

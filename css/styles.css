@@ -1034,8 +1034,8 @@ body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
   display: flex; flex-direction: column; align-items: center; gap: var(--s-3);
   margin-top: var(--s-6); text-align: center;
 }
+.catalog-more:not(:has(.btn)) { margin-top: 0; }   /* everything is shown: nothing visible is left here */
 .catalog-more:empty { display: none; }
-.catalog-more-status { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
 
 /* ---------- card grid ---------- */
 /* A column carries the 95px picture panel plus a text column wide enough for a
@@ -2348,16 +2348,16 @@ html[data-boot-route="lists"] #grid-wrap > .sk-card { display: none; }
  * further step adds one more 340px card plus its 16px gap (356px) so wide
  * monitors gain columns instead of sitting on empty side margins. */
 @media (min-width: 1480px) {
-  .shell { max-width: 1480px; }
+  .shell, .site-footer { max-width: 1480px; }
 }
 @media (min-width: 1836px) {
-  .shell { max-width: 1836px; }
+  .shell, .site-footer { max-width: 1836px; }
 }
 @media (min-width: 2192px) {
-  .shell { max-width: 2192px; }
+  .shell, .site-footer { max-width: 2192px; }
 }
 @media (min-width: 2548px) {
-  .shell { max-width: 2548px; }
+  .shell, .site-footer { max-width: 2548px; }
 }
 
 /* The title needs ~830px beside four ribbons and the utilities, ~940px with the fifth (PD-099); narrower, it was

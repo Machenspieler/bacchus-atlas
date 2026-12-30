@@ -12,7 +12,7 @@
 
    Variables: {env} the environment's name, {feat} the name of one of its source
    features (the places the party can interact with), {npc} the generated NPC's
-   name. They are put in «guillemets», so the Russian never needs a case ending.
+   name. They stand in quotation marks («» in Russian, “” in English), so the Russian never needs a case ending.
    ============================================================ */
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
@@ -269,10 +269,10 @@
     return (h >>> 0);
   }
 
-  /* English templates leave {env}/{feat} bare and get «guillemets» here; Russian templates already carry them
+  /* English templates leave {env}/{feat} bare and get “quotation marks” here; Russian templates already carry them
    * around the placeholder, so the name is dropped in as it is and never needs a case ending. */
   function fill(text, vars, quote) {
-    var q = function (s) { return quote ? '«' + s + '»' : s; };
+    var q = function (s) { return quote ? '“' + s + '”' : s; };
     return text.split('{env}').join(q(vars.env)).split('{feat}').join(q(vars.feat)).split('{npc}').join(vars.npc);
   }
   function filled(b, vars) { return { en: fill(b.en, vars.en, true), ru: fill(b.ru, vars.ru, false) }; }

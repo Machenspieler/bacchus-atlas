@@ -194,3 +194,15 @@ test('camera: the GM link carries the camera and the player page opens on it at 
   assert.match(restore, /pv = playerMode && playerLoad && playerLoad\.snap && playerLoad\.snap\.view/);
   assert.match(restore, /vw \/ pv\.width/, 'the scale follows THIS screen width, so a tablet shows the same width of world');
 });
+
+test('a phone opens a link too small to read closer, on the party (PD-052 amendment)', () => {
+  const { phoneStart } = require('../js/journey2-geometry.js');
+  const base = { viewW: 350, hexPx: 60, points: [[1000, 1000], [1100, 1000], [1200, 1000], [1700, 1000]] };
+  assert.equal(phoneStart({ ...base, view: { cx: 900, cy: 900, width: 1400 }, party: [900, 900] }), null, 'a readable framing is the GM\'s to keep');
+  assert.deepEqual(phoneStart({ ...base, view: { cx: 2000, cy: 1500, width: 4000 }, party: [900, 900] }), { x: 900, y: 900, scale: 0.4 }, 'the party inside the frame');
+  assert.deepEqual(phoneStart({ ...base, view: { cx: 4000, cy: 1500, width: 2000 }, party: [900, 900] }), { x: 4000, y: 1500, scale: 0.4 }, 'a party the GM did not frame does not pull the camera away');
+  assert.deepEqual(phoneStart({ ...base, view: null, party: [900, 900] }), { x: 900, y: 900, scale: 0.4 }, 'the whole map');
+  assert.deepEqual(phoneStart({ ...base, view: null, party: null }), { x: 1200, y: 1000, scale: 0.4 }, 'no party: a known hex nearest the middle of the known land');
+  assert.equal(phoneStart({ ...base, view: null, party: null, points: [] }), null, 'nothing known: the whole map stays');
+  assert.match(fn('restoreCamera', 'setCamera'), /playerMode && isPhoneWidth\(\) \? phoneStart\(vw\) : null/, 'phones only');
+});

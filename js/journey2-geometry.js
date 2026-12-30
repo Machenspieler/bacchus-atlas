@@ -400,6 +400,25 @@
     return { scale: scale, tx: (viewW - worldW * scale) / 2, ty: (viewH - worldH * scale) / 2 };
   }
 
+  /** On a phone the width of a desktop map leaves hexes of 4-8 px: nothing can be read or tapped. Below MIN the player page opens at COMFORT instead. */
+  const PHONE_HEX_MIN_PX = 12, PHONE_HEX_COMFORT_PX = 24;
+  /**
+   * Where a phone opens a link whose own framing would be too small to read: { x, y, scale } in world px, or null when `view` is readable as it is
+   * (or there is nothing to look at). `view` = the GM's { cx, cy, width } or null for the whole map; `party` = [x, y] or null; `points` = the
+   * centres of the known hexes. The party when it is inside what the GM framed, else the GM's own centre, else the middle of the known land.
+   */
+  function phoneStart(o) {
+    const scale = PHONE_HEX_COMFORT_PX / o.hexPx, v = o.view;
+    if (v && o.hexPx * o.viewW / v.width >= PHONE_HEX_MIN_PX) return null;
+    const p = o.party, at = c => ({ x: c[0], y: c[1], scale: scale });
+    if (p && (!v || (Math.abs(p[0] - v.cx) <= v.width / 2 && Math.abs(p[1] - v.cy) <= v.width / 2))) return at(p);
+    if (v) return at([v.cx, v.cy]);
+    if (!o.points || !o.points.length) return null;
+    const mean = i => o.points.reduce((sum, c) => sum + c[i], 0) / o.points.length;   // the mean, so a lone far sanctuary does not pull it off the land
+    const m = [mean(0), mean(1)];
+    return at(o.points.reduce((best, c) => (Math.hypot(c[0] - m[0], c[1] - m[1]) < Math.hypot(best[0] - m[0], best[1] - m[1]) ? c : best)));   // a known hex, not the gap between two patches
+  }
+
   /** Zooms by `factor` keeping the world point under screen (sx, sy) fixed. Scale is clamped. */
   function zoomAt(cam, sx, sy, factor, minScale, maxScale) {
     const next = Math.min(maxScale, Math.max(minScale, cam.scale * factor));
@@ -759,7 +778,7 @@
     screenToWorld: screenToWorld,
     fitCamera: fitCamera,
     zoomAt: zoomAt,
-    ZOOM_STEPS: ZOOM_STEPS,
+    ZOOM_STEPS: ZOOM_STEPS, phoneStart: phoneStart,
     stepZoom: stepZoom,
     clampCamera: clampCamera,
     revealShift: revealShift,

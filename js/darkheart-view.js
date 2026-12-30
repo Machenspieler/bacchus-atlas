@@ -26,7 +26,7 @@ const DarkheartView = (function () {
   let deps = null;
   let data = { status: 'loading' };      // { status: 'loading'|'ready'|'error', selectable, withheld, ctx }
   let ui = null;                          // transient view state (never persisted)
-  let onClick = null, onInput = null, onChange = null, onKey = null, onStorage = null, onFocus = null, railObserver = null;
+  let onClick = null, onInput = null, onChange = null, onKey = null, onStorage = null, onFocus = null, railObserver = null, oneColumn = null;
   let mountToken = 0;
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1091,6 +1091,23 @@ const DarkheartView = (function () {
     if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
   }
 
+  /** In one column the Expedition card is the page's last block (PD-110). It really stands there, so Tab and a screen reader meet the
+   * page in the order the eye does; on two columns it is under the roll. Moved only when the width crosses 900px. */
+  function placeCampaign() {
+    if (!window.matchMedia) return;
+    oneColumn = window.matchMedia('(max-width: 900px)');
+    oneColumn.addEventListener('change', syncCampaignPlace);
+    syncCampaignPlace();
+  }
+  function syncCampaignPlace() {
+    const card = host && host.querySelector('#dh-campaign');
+    const home = host && host.querySelector(oneColumn && oneColumn.matches ? '.dh-layout' : '.dh-side');
+    if (!card || !home || card.parentNode === home) return;
+    const focused = card.contains(document.activeElement) ? document.activeElement : null;
+    home.appendChild(card);
+    if (focused) focused.focus({ preventScroll: true });
+  }
+
   function focusCancel() { const b = host && host.querySelector('[data-dh-act="confirm-no"]'); if (b) b.focus(); }
   /** BUG-DHF-303: Cancel hands focus back to the very control that asked (the menu's New expedition / New campaign, or the
    * Bastion card's New campaign), falling back to the Expedition… toggle. */
@@ -1392,6 +1409,7 @@ const DarkheartView = (function () {
         </div>
       </div>`;
     bindEvents();
+    placeCampaign();
     // PD-110: the sticky rail's height feeds its `top` (css/darkheart.css), so a rail taller than the window sticks by its bottom
     // instead of needing a scrollbar of its own.
     const rail = host.querySelector('.dh-side');
@@ -1411,6 +1429,7 @@ const DarkheartView = (function () {
     host.removeEventListener('input', onInput);
     host.removeEventListener('change', onChange);
     if (railObserver) { railObserver.disconnect(); railObserver = null; }
+    if (oneColumn) { oneColumn.removeEventListener('change', syncCampaignPlace); oneColumn = null; }
     window.removeEventListener('storage', onStorage);
     window.removeEventListener('focus', onFocus);
     document.removeEventListener('visibilitychange', onFocus);
