@@ -67,3 +67,23 @@ test('Groups with bare members use the word Prep uses', () => {
 test('Secret-Keeper is «Хранитель Тайн» in Prep too (glossary, 2026-10-28)', () => {
   assert.equal(prepName.get('secret-keeper'), 'Хранитель Тайн');
 });
+
+test('No clipped names: these groups never leave a member as a bare adjective or genitive', () => {
+  /* Families whose members are told apart by an adjective or a genitive («Зелёная», «Гнева»). Elsewhere a word with
+   * such an ending is a noun («Командующий», «Дозорный»). */
+  const families = /(?:^| )(?:Элементали|Слизи|Демоны|Великаны|Титаны|Крокодилы|Мерцекрылк[аи]|Трэнты?|Зомби|Черви)$/;
+  const bare = m => m.split(' ').every(w => /(?:ый|ий|ой|ая|яя|ые|ие)$/.test(w)) || /^[а-яё]+$/i.test(m);
+  const oneWordNames = new Set(['любые']);
+  const clipped = [];
+  let seen = 0;
+  for (const env of environments) {
+    for (const entry of env.potential_adversaries?.ru || []) {
+      const { label, members, isGroup } = parsePotentialAdversaryEntry(entry);
+      if (!isGroup || !families.test(label)) continue;
+      seen++;
+      clipped.push(...members.filter(m => bare(m) && !oneWordNames.has(m.replace('Любые', 'любые'))).map(m => `${env.id}: ${label} (${m})`));
+    }
+  }
+  assert.ok(seen > 30, `only ${seen} groups checked`);
+  assert.deepEqual(clipped, []);
+});

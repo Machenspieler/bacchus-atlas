@@ -41,7 +41,10 @@ for the environment schema in full before editing `data/environments.json`.
   `potential_adversaries`, keep the book's group form ("Fallen (Shock
   Troop, Warlord: Realm-Breaker)") only where
   `js/potential-adversary-utils.js` already expands it to the full names —
-  check with `envAdversaryNames()` that every member resolves.
+  check with `envAdversaryNames()` that every member resolves. The Russian
+  member repeats the noun when it would otherwise be a bare adjective or
+  genitive («Слизи (Зелёная Слизь, Алая Слизь)», not «Слизи (Зелёная,
+  Алая)»; see the glossary, "No clipped names").
 - **Audits fix; they don't just list** (owner decision, 2026-10-27, after a
   309-environment proofreading pass). Every obvious defect found in a
   review — typos, punctuation, agreement, stray spaces or a Latin letter

@@ -92,10 +92,10 @@ test('a number with punctuation around it is not read as a change at another tie
   assert.deepEqual('(5)'.match(re), ['5']);
 });
 
-test('trigger and features come before motives and tells', () => {
+test('the sections keep the order of the stat block', () => {
   const body = block.slice(block.indexOf('function trapBodyHtml'), block.indexOf('function mountTrapDrawer'));
   const at = key => body.indexOf(`'${key}'`);
-  const order = ['trap_trigger_label', 'trap_features_label', 'trap_motives_label', 'trap_tells_label', 'trap_harder_label'].map(at);
+  const order = ['trap_motives_label', 'trap_trigger_label', 'trap_tells_label', 'trap_features_label', 'trap_harder_label'].map(at);
   assert.ok(order.every(i => i > 0));
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
 });

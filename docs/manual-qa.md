@@ -82,7 +82,7 @@ locally") before starting.
 - [ ] Desktop >= 1280px, `#/env/endless-catacombs`: a bear-trap tab stands on the card's left edge; a click slides the drawer out and turns the
       icon gold, a second click or the × closes it; the tab has no tooltip (its word says it). At 1280px "Difficulty / Stress" may take two lines, with no dot left hanging. At 1080px and taller
       the drawer uses the window's height. Scroll the card to its end: the drawer stays in view and ends above the rounded corner; the same on a short card (`#/env/ambushed`).
-- [ ] Section order: description, Difficulty / Stress / type, Trigger, Features, Motives & Tactics, Tells, Increase the Difficulty (folded). At 1280×720 the first feature is in view without scrolling.
+- [ ] Section order is the stat block's: description, Difficulty / Stress / type, Motives & Tactics, Trigger, Tells, Features, Increase the Difficulty (folded).
 - [ ] Switch the tier: Difficulty and damage in the drawer change with the card's haze; countdowns and Stress don't. Nothing in the trap text links to an item.
 - [ ] A card whose only trap is one of the four high-tier ones: at tier 1–2 the tab and button are gone, at 3–4 they are back (an open drawer reopens). A card that lists another trap too shows that one instead.
 - [ ] Close and reopen the card: the same trap. Reload a few times: another of its three.
