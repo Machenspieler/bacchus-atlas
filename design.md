@@ -324,6 +324,8 @@ every other dialog. Both drawers and both sheets have one title line (`.side-tit
 (the trap's is the trap's own name in `--parchment`, wrapping if long; the ambience's is `--parchment-dim`), so it doesn't read as one more teal section label, and a × at its end (the tab has moved away from the pointer by then).
 Facts on one line are a `.dot-row`: the dot stands in the gap before its fact, so a wrapped line neither ends nor starts with one.
 The one-time hint uses the small informational surface with a gold edge (`.tier-hint`).
+A drawer or sheet never lies under a running countdown (`--cd-room` in `css/styles.css`): the open music drawer ends above it (1280–1799px), a sheet
+moves left of it (641–859px and a phone held sideways) or stands above it (upright phone). While one is open several countdowns share one row.
 
 ### Ambience drawer (PD-146)
 The trap drawer's mirror on the card's right edge (`.side-rail--right`): the same tab, panel, insets, fade and sheet, flipped; the tab stands against

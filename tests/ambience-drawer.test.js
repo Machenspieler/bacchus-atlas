@@ -82,3 +82,11 @@ test('it reads as something to listen to: a word on both tabs, a listen button, 
   assert.match(block, /class="ambience-play" aria-hidden="true">\$\{ICON_PLAY\}/);
   ['en', 'ru'].forEach(lang => ['ambience_intro', 'ambience_listen'].forEach(k => assert.match(i18n[lang][k], /YouTube/)));
 });
+
+test('an open drawer or sheet leaves room for running countdowns', () => {
+  const rules = fs.readFileSync(path.join(__dirname, '..', 'css/styles.css'), 'utf8');
+  assert.match(rules, /body:has\(\.countdown-overlay\) \{ --cd-room:/);
+  assert.match(rules, /body:has\(\.countdown-overlay\) \.side-rail--right\.is-open \.side-unit \{ height: [^}]*var\(--cd-room\)/);
+  assert.match(rules, /body:has\(\.countdown-overlay\) \.side-sheet \{ margin-bottom: var\(--cd-room\)/);
+  assert.ok(rules.indexOf('body:has(.countdown-overlay) .side-sheet') > rules.indexOf('\n.side-sheet {'), 'after the sheet\'s own size');
+});

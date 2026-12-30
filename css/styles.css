@@ -4644,6 +4644,25 @@ body.is-prep-dragging .tooltip { display: none !important; }
 }
 @keyframes side-sheet-in { from { transform: translateY(24px); opacity: 0; } }
 
+/* Running countdowns keep their corner; a drawer or sheet open there gives way, so they never cover its buttons. --cd-room is the
+ * height they take: their offset, the tallest one (a name on two lines) and a gap. In a row, several take no more than one. */
+body:has(.countdown-overlay) { --cd-room: calc(var(--s-5) + 146px + var(--s-3) + env(safe-area-inset-bottom)); }
+/* Beside the card: the music drawer ends above them (its top is at 116px). From 1800px they stand clear of it. */
+@media (min-width: 1280px) and (max-width: 1799px) {
+  body:has(.countdown-overlay) .side-rail--right.is-open .side-unit { height: min(960px, calc(100vh - 116px - var(--cd-room)), 100%); }
+  body:has(.side-rail--right.is-open) .countdown-stack { flex-direction: row-reverse; }
+}
+/* A tablet, or a phone held sideways, has room beside the sheet: it moves over. From 860px the centred sheet is clear of them. */
+@media (min-width: 641px) and (max-width: 859px), (max-width: 640px) and (max-height: 480px) {
+  body:has(.countdown-overlay) .side-sheet { width: min(460px, calc(100% - 212px - env(safe-area-inset-right))); margin-right: calc(200px + env(safe-area-inset-right)); }
+}
+/* An upright phone: the sheet stands above them; two share the row, more scroll sideways. */
+@media (max-width: 640px) and (min-height: 481px) {
+  body:has(.countdown-overlay) .side-sheet { margin-bottom: var(--cd-room); max-height: min(76dvh, 600px, calc(100dvh - var(--cd-room) - var(--s-3))); }
+  body:has(.side-sheet) .countdown-stack { flex-direction: row-reverse; max-width: calc(100vw - 2 * var(--s-5)); overflow-x: auto; scrollbar-width: none; }
+  body:has(.side-sheet) .countdown-overlay { flex: 0 1 auto; }
+}
+
 /* One-time hints, on the same surface as .tier-hint. */
 .side-hint {
   position: absolute; z-index: 40; padding: var(--s-2) var(--s-3); background: var(--ink-raised);

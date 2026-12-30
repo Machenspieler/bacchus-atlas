@@ -2429,6 +2429,8 @@ Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `t
 
 **Amended 2026-12-30 (second design audit):** the tabs lost their tooltips (the word on the tab says it); from 641px a sheet may be 760px tall, and on a window under 480px tall it takes the whole height, so the best match's button is in view; a roll result anywhere on the site is placed by its real size and opens above the die when there is no room below.
 
+**Amended 2026-12-30 (owner): a running countdown covered "Random recording"** at every width up to about 1780px, phones included. The countdown keeps its corner, because it is what the GM keeps clicking; the drawer or sheet gives way: the drawer ends above it, a sheet moves aside or stands above it. Several countdowns line up in one row while it is open, so they take the height of one.
+
 Where: "Trap drawer" / "Ambience links" in `js/app.js` (`mountAmbience`, `buildAmbienceDrawer`, `openSideSheet`, `maybeShowSideHints`) and `css/styles.css` ("ambience drawer"), `tests/ambience-drawer.test.js`.
 
 ## PD-147: Site-wide rules from the second design audit

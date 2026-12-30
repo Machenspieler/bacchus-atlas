@@ -9423,6 +9423,7 @@ function openCountdownOverlay(btn) {
     document.body.appendChild(stack);
   }
   stack.appendChild(panel);
+  stack.scrollLeft = -stack.scrollWidth;   // on a phone with a drawer's sheet open they are one row that scrolls: show the new one
   btn._countdownOverlay = panel;
   panel._btn = btn;
 
