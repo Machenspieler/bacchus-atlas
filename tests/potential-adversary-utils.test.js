@@ -377,3 +377,31 @@ test('groups stay as the book prints them, and still resolve (PD-082, 2026-12-30
   assert.deepEqual(names('Skeletons (Skello, Hoard of Bones)'), ['Skello', 'Hoard of Bones']);
   assert.deepEqual(names('Skeletons (Archer, Bonewright)'), ['Skeleton Archer', 'Skeleton Bonewright']);
 });
+
+/* The books print short group members ("Zombies (Brawny, Pack)"); the text stays as printed (PD-082), so the parser must know the full name. */
+test('short group members on real cards resolve to their catalogue adversaries', () => {
+  const envs = require('../data/environments.json').environments;
+  const catalogue = new Set(require('../data/prep.json').adversaries.map(a => a.name.en));
+  const expected = {
+    'wispy-wasteland': ['Adult Flickerfly', 'Juvenile Flickerfly'],
+    'chronon-pools': ['Adult Flickerfly', 'Juvenile Flickerfly'],
+    'thrumming-hives': ['Adult Flickerfly', 'Juvenile Flickerfly'],
+    jungle: ['Oak Treant', 'Treant Sapling'],
+    'the-spined-wastes': ['Fire Titan', 'Storm Titan'],
+    'tanglemist-outer-reaches': ['Cephilith Abomination', 'Cephilith Hatchling', 'Cephilith Novitiate', 'Cephilith Priest', 'Cephilith Titan'],
+    'tanglemist-awakened': ['Zombie Legion', 'Perfected Zombie'],
+    'cursed-valley': ['Brawny Zombie', 'Zombie Pack', 'Shambling Zombie', 'Patchwork Zombie Hulk'],
+    'blood-marsh': ['Zombie Pack', 'Rotted Zombie'],
+    'desecrated-graveyard': ['Brawny Zombie', 'Patchwork Zombie Hulk', 'Rotted Zombie', 'Zombie Pack'],
+    'gloaming-forest': ['Sylvan Soldier'],
+    'eternal-observatory': ['Outer Realms Corrupter', 'Outer Realms Abomination', 'Outer Realms Thrall'],
+    'undersea-trench': ['Electric Eels'],
+  };
+  for (const [id, list] of Object.entries(expected)) {
+    const got = PAU.envAdversaryNames(envs.find(e => e.id === id));
+    for (const name of list) {
+      assert.ok(catalogue.has(name), name);
+      assert.ok(got.includes(name), `${id}: ${name}`);
+    }
+  }
+});

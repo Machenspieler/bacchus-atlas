@@ -65,7 +65,8 @@ test('the player page hides every GM control and shows no way into the editor', 
   assert.match(css, /\.j2-ctl-preview\[hidden\], \.j2-side-scroll\[hidden\], \.j2-rail-grp\[hidden\], \.j2-rb\[hidden\] \{ display: none; \}/, 'hidden tools really hide');
   assert.match(css, /\.j2\[data-player\] \.j2-side > :not\(\.j2-about\):not\(\.j2-legend\) \{ display: none; \}/, 'the player page panel is the title and the legend only');
   assert.match(view, /ui\.legendBtn\.hidden = false/, 'the Legend tool exists on the player page only');
-  assert.match(view, /sideCollapsed = playerMode \? isPhoneWidth\(\)/, 'the legend is open on a desktop and folded on a phone');
+  assert.match(view, /sideCollapsed = playerMode \? legendStartsFolded\(\)/, 'the legend is open on a desktop and folded on a phone or tablet');
+  assert.match(view, /function legendStartsFolded\(\) \{ return isPhoneWidth\(\) \|\| .*max-width: 900px/);
   for (const k of ['journey2_rail_legend', 'journey2_legend_title', 'journey2_legend_party', 'journey2_legend_sanctuary', 'journey2_legend_shadow', 'journey2_legend_echo', 'journey2_legend_unknown', 'journey2_legend_controls_touch']) assert.ok(i18n.en[k] && i18n.ru[k], k);
   assert.doesNotMatch(css, /\.j2\[data-player\] \.j2-mapbar \{[^}]*flex-direction: column/, 'a desktop player page shares the GM view\'s horizontal camera bar (no player-only column)');
   assert.match(css, /\.j2\[data-player\] \.j2-mapbar \[data-j2-zoom\] \{ display: none; \}/, 'a phone keeps only Fit');

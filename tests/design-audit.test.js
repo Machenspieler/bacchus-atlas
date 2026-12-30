@@ -33,3 +33,16 @@ test('the keyboard keeps its place when the header language or a tier rebuilds t
 test('Prep section headers stick only inside their own scroll area', () => {
   assert.match(css, /@media \(max-width: 1199px\) \{ \.prep-central-head \{ position: static; \} \}/);
 });
+
+test('running countdowns stay inside the window at every shape of screen (PD-147)', () => {
+  const stack = css.slice(css.indexOf('\n.countdown-stack {'), css.indexOf('\n.countdown-overlay {'));
+  assert.match(stack, /flex-wrap: wrap-reverse/);
+  assert.match(stack, /max-height: calc\(100dvh - var\(--s-5\) - 100px/);
+  assert.match(stack, /pointer-events: none/, 'the empty box around the trackers takes no clicks');
+  assert.match(stack, /@media \(max-height: 480px\) \{[^@]*row-reverse nowrap; overflow-x: auto/);
+  assert.match(stack, /:has\(\.countdown-overlay:nth-child\(3\)\) \{\s*display: grid/);
+});
+
+test('a confirmation stays a small card on a phone (PD-147)', () => {
+  assert.match(css, /\.modal\[role="alertdialog"\] \{\s*max-width: 400px; margin: auto; min-height: 0;/);
+});

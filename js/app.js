@@ -9423,7 +9423,9 @@ function openCountdownOverlay(btn) {
     document.body.appendChild(stack);
   }
   stack.appendChild(panel);
-  stack.scrollLeft = -stack.scrollWidth;   // on a phone with a drawer's sheet open they are one row that scrolls: show the new one
+  // Many of them scroll: sideways in the row a phone shows under a drawer's sheet, up and down elsewhere. Show the new one.
+  stack.scrollLeft = -stack.scrollWidth;
+  stack.scrollTop = getComputedStyle(stack).display === 'grid' ? stack.scrollHeight : -stack.scrollHeight;
   btn._countdownOverlay = panel;
   panel._btn = btn;
 

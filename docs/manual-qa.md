@@ -110,6 +110,7 @@ locally") before starting.
 - [ ] 320, 375 and 1024px: no side tabs; the ♫ button (right after the trap button) opens a sheet with the same content (at the bottom edge on a phone, centred from 641px); × / Escape / a tap outside closes it; widening
       the window closes it and the content is back in the drawer. On a phone held sideways (812x375) the best match's button is in view at once. A first visit shows one popover with both hints and a single "Got it".
 - [ ] A running countdown covers nothing of the drawer or sheet (`#/env/cult-ritual`: start one, then both, and open the music): 1280, 1440, 1024, 768, 375, 320px and 667×375. The drawer grows back when the countdown closes. `#/env/dangerous-dungeon` with three on a phone: the row scrolls sideways.
+- [ ] Without a drawer open, `#/env/dangerous-dungeon` with 3, 5 and 7 countdowns at 1280×720, 768×1024, 375×812, 320×568 and 667×375: none leaves the window, the newest is in view, the card's buttons stay free.
 - [ ] Keyboard: Tab reaches the ♫ tab after the trap tab, Enter opens it, the next Tab lands in the panel (×, list, best match, rows, Random). A closed drawer takes no focus.
 
 ## Environment quick actions (catalog and Lists cards) — RU and EN
@@ -152,7 +153,7 @@ locally") before starting.
 - [ ] The "Add to list" popup closes on Back/Forward or any route change; it never stays over another route.
 - [ ] Empty state (no lists yet).
 - [ ] Populated: cover art, environment counts, open/delete controls work.
-- [ ] Delete opens an in-site alertdialog naming the list (Cancel focused, Esc/backdrop cancel, no native confirm); confirming removes the list and its memberships.
+- [ ] Delete opens an in-site alertdialog naming the list (Cancel focused, Esc/backdrop cancel, no native confirm), a small centred card at every width, phones included; confirming removes the list and its memberships.
 - [ ] Rename: valid rename persists; empty/whitespace-only input restores
       the previous name and shows the inline error; Escape cancels without
       persisting.
@@ -572,7 +573,7 @@ private window, or accept that it writes the four `dhcodex_journey2_*` keys.
       clicking any valid hex — also one under a sanctuary icon, a tile or an Environment badge — starts the compass: a popover beside that hex, the needle spins two turns and settles on the true bearing, then
       "The compass points …" + `NNE · North-northeast` + the GM reminder appear (not before). No name, distance, route or target is shown, fog and names are unchanged and Undo gains no entry.
       On an Echo sanctuary's own hex it says "The nearest Soul Echo is here." and the centre pulses. **Choose another location** returns to selecting, **Close** (or Esc) returns focus to the button.
-      Open an Echo sanctuary: the Soul Echo strip shows **Mark collected** → **Unmark collected** (overlay and scroll stay, one Undo each; the map marker turns into the static spent drawing — a hollow core and a frozen broken ripple, no motion, still easy to find at 100 %; the legend's "Soul Echo collected" swatch is the same drawing). Locate skips collected Echoes.
+      Open an Echo sanctuary: the Soul Echo strip shows **Mark Echo collected** → **Unmark Echo collected** (overlay and scroll stay, one Undo each; the map marker turns into the static spent drawing — a hollow core and a frozen broken ripple, no motion, still easy to find at 100 %; the legend's "Soul Echo collected" swatch is the same drawing). Locate skips collected Echoes.
       Undo/Redo or regenerating Echoes while a result is open closes it. With reduced motion the needle jumps straight to the bearing. Player Preview and Print Preview show none of it; the JSON backup keeps the collected state; EN/RU.
 - [ ] Shadowblight FX (PD-072), GM view, Player Preview and a player link (phone width too): Shadowblighted hexes show the living Hybrid shadow (moving at 100 %, continuous across touching hexes and regions, no X); Fully Shadowblighted hexes are one torn hole per connected group onto the Nebula (no skull, no shadow inside, no hex outline); pan and zoom — the Nebula never moves or scales, the tear edges stay on their hexes; a printed icon next to a tear stays on parchment; after Locate '+' the walked X's shadow moves with it; in Player Preview a hidden blighted hex or tear shows nothing (no shadow, hole or rim edge leaks it); Print player map shows the X's and skulls and no FX; with reduced motion the shadow is still and the holes stay; the legend shows the two swatches.
 - [ ] Shadowblight control (GM only, PD-041): with no Shadowblighted or fully overtaken region on the map, Locate shows only the compass (no red frame, no bubble). With at least one: after the needle starts, the party's hex has a A blocked front X lets the X's behind it slide round it (never back and forth); when **+** is disabled its tooltip says "The Shadowblight has reached the party" (an X on or next to the party's hex) or "The way is blocked…" (nothing can get closer), and the old "No further steps available" only at the 20-step cap.

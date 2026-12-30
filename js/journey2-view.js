@@ -990,7 +990,7 @@
       ui.side = container.querySelector('.j2-side');
       ui.sidewrap = container.querySelector('[data-j2-sidewrap]');
       ui.stage = container.querySelector('[data-j2-stage]');
-      if (playerMode && isPhoneWidth()) ui.stage.setAttribute('data-side', 'collapsed');   // a phone's legend starts folded from the first paint (no fade-out on load)
+      if (playerMode && legendStartsFolded()) ui.stage.setAttribute('data-side', 'collapsed');   // a phone's or tablet's legend starts folded from the first paint (no fade-out on load)
       ui.rail = container.querySelector('[data-j2-rail]');
       ui.railCount = container.querySelector('[data-j2-rail-count]');
       ui.placeHint = container.querySelector('[data-j2-place-hint]');
@@ -1089,7 +1089,7 @@
       });
       listen(window, 'focus', () => { if (!inst.disposed && !conflict) conflictBlocks(); });
       const prefs = store.loadUi();
-      sideCollapsed = playerMode ? isPhoneWidth() : !!prefs.sideCollapsed;   // the player page's panel is its legend: open on a desktop, folded on a phone; never stored
+      sideCollapsed = playerMode ? legendStartsFolded() : !!prefs.sideCollapsed;   // the player page's panel is its legend: open on a desktop, folded on a phone and in a narrow window; never stored
       // the player page starts from the GM's link (its defaults) and keeps any change for this session only; the GM's view and preview use the stored preferences (PD-065)
       const linked = playerMode && playerLoad && playerLoad.snap ? playerLoad.snap : null;
       showBiome = linked ? linked.biomeColors !== false : prefs.showBiomeColors !== false;
@@ -1331,6 +1331,8 @@
 
     /** The player page's phone composition (css/journey2.css: <= 640px wide, or a short touch screen — a phone held sideways): a bottom bar and a legend that opens above it. */
     function isPhoneWidth() { return !!(window.matchMedia && window.matchMedia(PHONE_MQ).matches); }
+    /** Up to 900px the open legend takes over a third of the map and can hide the very spot the link was sent for (the party), so it waits behind its rail button. */
+    function legendStartsFolded() { return isPhoneWidth() || !!(window.matchMedia && window.matchMedia('(max-width: 900px)').matches); }
 
     function applySideState(persistIt) {
       ui.stage.setAttribute('data-side', sideCollapsed ? 'collapsed' : 'expanded');

@@ -326,6 +326,8 @@ Facts on one line are a `.dot-row`: the dot stands in the gap before its fact, s
 The one-time hint uses the small informational surface with a gold edge (`.tier-hint`).
 A drawer or sheet never lies under a running countdown (`--cd-room` in `css/styles.css`): the open music drawer ends above it (1280–1799px), a sheet
 moves left of it (641–859px and a phone held sideways) or stands above it (upright phone). While one is open several countdowns share one row.
+On their own they form a column that wraps to the left; an upright phone shows them two in a row, a phone held sideways in one row along the bottom.
+On a phone a dialog fills the screen, except a confirmation (`role="alertdialog"`), which stays a small centred card.
 
 ### Ambience drawer (PD-146)
 The trap drawer's mirror on the card's right edge (`.side-rail--right`): the same tab, panel, insets, fade and sheet, flipped; the tab stands against

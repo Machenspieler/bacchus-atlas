@@ -126,6 +126,7 @@
     'Vault Guardians': 'Vault Guardian',
     Hallowed: 'Hallowed',
     Fallen: 'Fallen',
+    Cephiliths: 'Cephilith',
   };
 
   /** Members whose printed name is already the whole one, in a group that otherwise wants the prefix: Slay Bells' own skeletons
@@ -149,6 +150,11 @@
     Captain: 'Head Guard',
     Archer: 'Archer Guard',
     Bladed: 'Bladed Guard',
+  };
+  const FLICKERFLY_MEMBER_ALIASES = { Adult: 'Adult Flickerfly', Juvenile: 'Juvenile Flickerfly' };
+  const ZOMBIE_MEMBER_ALIASES = {
+    Brawny: 'Brawny Zombie', Legion: 'Zombie Legion', Pack: 'Zombie Pack', 'Patchwork Hulk': 'Patchwork Zombie Hulk',
+    Perfected: 'Perfected Zombie', Rotted: 'Rotted Zombie', Shambling: 'Shambling Zombie',
   };
   const ADVERSARY_GROUP_MEMBER_ALIASES = {
     Guards: GUARD_GROUP_MEMBER_ALIASES,
@@ -181,6 +187,18 @@
      * subtitled variants. Confirmed this environment (Fortress) means the
      * "Realm-Breaker" one specifically. */
     Fallen: { Warlord: 'Fallen Warlord: Realm-Breaker' },
+    /* Groups printed with bare role names whose catalogue name puts the noun on
+     * either side. Only members the catalogue holds are here; the others in the
+     * same groups (Noxious and Beast zombies, the Sylvan Warden) stay as printed. */
+    Flickerflies: FLICKERFLY_MEMBER_ALIASES,
+    Flickerfly: FLICKERFLY_MEMBER_ALIASES,
+    Treant: { Oak: 'Oak Treant', Sapling: 'Treant Sapling' },
+    Titans: { Fire: 'Fire Titan', Storm: 'Storm Titan' },
+    Zombie: ZOMBIE_MEMBER_ALIASES,
+    Zombies: ZOMBIE_MEMBER_ALIASES,
+    'Sylvan Warriors': { Soldier: 'Sylvan Soldier' },
+    'Creatures of the Beyond': { Corrupter: 'Outer Realms Corrupter', Thrall: 'Outer Realms Thrall' },
+    'Undersea creatures': { 'Electric Eel': 'Electric Eels' },
   };
 
   /** The FreshCutGrass-recognizable name for one member of a Potential

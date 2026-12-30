@@ -296,6 +296,11 @@ what it explicitly rules out, and — when identifiable — what it replaced.
     the family when listed as a member of some other group (e.g. `Outlaws
     (Bandits, Pirates, …)`); the singular `Bandit` inside a group stays the
     one Jagged Knife Bandit (`Jagged Knife Bandits (Bandit, Hexer, …)`).
+  - **Short group members find their full names** (added 2026-12-30): `Zombies
+    (Brawny, Pack)`, `Flickerflies (Adult, Juvenile)`, `Cephiliths (Priest, …)`,
+    `Titans (Fire, Storm)` and the like stay as the books print them (PD-082);
+    the parser's alias tables know which catalogue adversary each one is, by
+    explicit entry only. A member the catalogue doesn't hold stays plain text.
   - **Bare Zombie(s) means the seven-zombie roster** (added 2026-10-28:
     Possessed Abode lists a bare `Zombie` that matched no adversary, so
     nothing rendered; showing every zombie beats showing none). Same rules as
@@ -990,7 +995,7 @@ what it explicitly rules out, and — when identifiable — what it replaced.
   animation and the text. If the party's hex is the Echo sanctuary's mapped hex the answer is **"The nearest Soul Echo is here."** — no random direction, the centre crystal pulses.
 - **Decision (collected state):** `doc.soulEchoes = { anchorIds, collectedAnchorIds }`. Collected is a sorted subset of the distribution, missing = every Echo Available (`schemaVersion`
   stays 1). It belongs to the **fixed anchor**, not to generated sanctuary data: rerolling or deleting a sanctuary's characteristics changes nothing. The sanctuary overlay shows a GM-only
-  **Soul Echo** strip (one real button, *Mark collected* / *Unmark collected*, whose label is the next action — the spent marker on the map (PD-071; originally the dimmed crystal) is the state cue; no heading or status text; one command, one Undo entry, overlay and camera stay) only for a sanctuary that holds
+  **Soul Echo** strip (one real button, *Mark Echo collected* / *Unmark Echo collected* (it names the Echo since 2026-12-30), whose label is the next action — the spent marker on the map (PD-071; originally the dimmed crystal) is the state cue; no heading or status text; one command, one Undo entry, overlay and camera stay) only for a sanctuary that holds
   an Echo. Because the state lives on the anchor, the overlay also opens for an Echo sanctuary whose characteristics were deleted (it then shows just that row). Generating or removing Echoes
   clears the collected state in the same command; Undo restores both. A collected Echo is drawn as its own static, spent marker on the GM map (look: PD-071; originally a smaller, flat, dim crystal). Locate only offers **Available** Echoes: the button
   is unavailable (with a reason) with no distribution ("Generate Soul Echoes first.") or when all are collected.
@@ -1401,7 +1406,7 @@ A visitor arriving on `#/journey` (or a player on `#/map/<link>`) used to see an
 - **Status:** Active
 - **Date:** 2026-10-14
 - **Why:** the player page's title floated over the map as a chip and its zoom bar hung off the rail with a gap; players (mostly on a phone) also had no key to the map's marks. The page reuses the GM view's own components (design.md: no new panel widths or patterns) and spends no vertical space on a header.
-- **Decision:** `.j2-side` stays on `#/map/<link>` as title + one-line purpose (`journey2_about_*_pl`) + a **legend** (party, sanctuary, Shadowblight, collected Echo, unknown ground) + controls hint. A labelled **Legend** tool in the rail (icon `info` — the system's help glyph, key I) folds it; Escape closes it. Desktop: open at load; the zoom bar is the same horizontal bar as the GM view's, right of the legend (amended by the Journey UI unification pass — it was a column under the rail). Phone (≤640px): the bottom bar of labelled tools (Route, Legend), the legend opens above it at map width and starts folded, the map bar keeps only Fit (a pinch zooms). The state is never stored (the page touches no storage).
+- **Decision:** `.j2-side` stays on `#/map/<link>` as title + one-line purpose (`journey2_about_*_pl`) + a **legend** (party, sanctuary, Shadowblight, collected Echo, unknown ground) + controls hint. A labelled **Legend** tool in the rail (icon `info` — the system's help glyph, key I) folds it; Escape closes it. Desktop: open at load (folded up to 900px since 2026-12-30, PD-147); the zoom bar is the same horizontal bar as the GM view's, right of the legend (amended by the Journey UI unification pass — it was a column under the rail). Phone (≤640px): the bottom bar of labelled tools (Route, Legend), the legend opens above it at map width and starts folded, the map bar keeps only Fit (a pinch zooms). The state is never stored (the page touches no storage).
 - **Where:** `js/journey2-view.js` (`buildSurface`, `isPhoneWidth`, `syncSideToggle`, `onToolHotkey`), `css/journey2.css` (`.j2-legend*`, `.j2[data-player]`), `data/i18n.json` (`journey2_rail_legend`, `journey2_legend_*`), `tests/journey2-player-page.test.js`.
 
 - **Addendum (2026-10-14):** the legend's glyphs are the map's own, not look-alikes: the party star and Shadowblight X reuse the map's drawing code and classes' values (`partyStarPath`, halo + ink; since PD-072 the Shadowblight and Fully Shadowblighted rows show the screen FX swatches instead, the X / skull only where the FX cannot draw), the Echo is `ECHO_CRYSTAL` with the map's gradients, "unknown" is the Player Preview veil's grey, and the sanctuary is the printed icon itself — a transparent ink crop of mk-001 from the base map (`img/journey2/legend-sanctuary.webp`). All sit on the same parchment tile as a region card's symbol. If a map glyph changes, change it here too.
@@ -2445,5 +2450,8 @@ Where: "Trap drawer" / "Ambience links" in `js/app.js` (`mountAmbience`, `buildA
 5. **The resting gold ribbon is dimmed 4%, not 16%**: its label is dark, so the dim took contrast away (median about 3.6:1 → 4.4:1 on the cloth, plus a light glow round the letters).
 6. **Journey's route tool says "Cancel" / «Отмена»**, and its messages over the map no longer collapse into a narrow column beside an open panel.
 7. **The Darkheart page brings the roll back into view on a phone** after an undo, a retreat or a new expedition, and says when a rest stops at Forest Difficulty 15.
+8. **Running countdowns never leave the window or cover the card's buttons** (2026-12-30). A column stops 100px below the top and a further tracker starts a new column to the left; on an upright phone three or more stand two in a row and scroll past four; on a phone held sideways they are one row along the bottom that scrolls. The newest is always in view. Beside an open drawer or sheet PD-146 applies.
+9. **A confirmation is a small card on a phone too** (`role="alertdialog"`: delete a list, delete a prep, add a shared session). Only surfaces to read or to pick from fill the screen.
+10. **The player page's legend starts folded up to 900px**, not only on a phone: open, it covered the party the link was sent for. From 901px it is open as before (amends PD-065).
 
 Where: `js/app.js` (tooltips, `renderGrid`, `setLang`), `js/ribbon-flow.js`, `js/darkheart-view.js` (`revealRoll`), `js/journey2-view.js` (`sideInset`), `css/styles.css`; `tests/design-audit.test.js`; checks in [docs/manual-qa.md](manual-qa.md).
