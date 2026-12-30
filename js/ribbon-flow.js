@@ -55,9 +55,10 @@
           el.style.maxWidth = ((left - b.left) / zoom) + 'px';
           continue;
         }
-        /* The narrow-layout search field grows to fill the row: stop it at the ribbon
-         * rather than pushing it past (unless that would leave it too small). */
-        if (window.innerWidth < 901 && el.classList.contains('search-field') && b.left + 140 * zoom <= left) {
+        /* Up to two columns of cards, the search field stops at the ribbon rather than
+         * being pushed past it, which left a hole at the row's start (unless that would
+         * leave it too small). */
+        if (window.innerWidth < 1092 && el.classList.contains('search-field') && b.left + 140 * zoom <= left) {
           el.style.maxWidth = 'min(420px, ' + ((left - b.left) / zoom) + 'px)';
           continue;
         }

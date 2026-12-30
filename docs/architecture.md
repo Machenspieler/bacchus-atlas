@@ -61,7 +61,7 @@ The DOM-bound files — `js/soundboard-ui.js`, `js/battle-points-ui.js`, `js/pre
 `#toolbar` and `#result-count` are siblings inside `.catalog-bar` (itself inside
 `.catalog-bar-wrap`, the container-query target). `#toolbar` is
 `display: contents`, so the filter `.toolbar` and the status
-(`Showing X of Y · Clear filters`) are grid items. From 901px up the grid is
+(`Showing X of Y`, or `X of Y · Clear` while filtered) are grid items. From 901px up the grid is
 `1fr auto 1fr`: the controls sit in the middle column, centred on the content
 area regardless of the status, which sits right-aligned in the third column.
 When the wrap is narrower than 1440px (942px controls plus a ~234px status

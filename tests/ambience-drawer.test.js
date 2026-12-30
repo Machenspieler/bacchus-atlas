@@ -59,10 +59,11 @@ test('"60 min · music" never breaks', () => {
   assert.ok(css.includes('.ambience-item-meta > :last-child { white-space: nowrap; }'));
 });
 
-test('both drawers close by their tab or their ×, and the tab leaves no tooltip behind', () => {
+test('both drawers close by their tab or their ×, and a tab has no tooltip: its word already says it', () => {
   assert.equal(app.split('wireSideDrawer(overlay, rail, ').length, 4, 'the function and its two callers');
   const wire = app.slice(app.indexOf('function wireSideDrawer'), app.indexOf('function buildTrapDrawer'));
-  assert.equal(wire.split('dropTip()').length, 3);
+  assert.equal(wire.split('dropTip()').length, 2);
+  assert.doesNotMatch(app, /class="side-tab"[^>]*data-tip/);
   assert.match(wire, /tab\.focus\(/);
 });
 

@@ -258,7 +258,7 @@
     return [V([], 'Roll on your own loot tables, or offer a boon instead. The app does not roll a reward for you.', 'Бросайте по своим таблицам добычи или предложите дар. Приложение само награду не определяет.')];
   }
   function CLUE() {
-    return [V([], 'Players may take a quest clue in place of a material reward. Tie it to the party’s current quest; you know it, and this page does not track it.', 'Игроки могут взять зацепку для задания вместо материальной награды. Свяжите её с текущим заданием отряда; оно вам известно, а эта страница заданий не отслеживает.')];
+    return [V([], 'Players may take a quest clue in place of a material reward. Tie it to the party’s current quest; if it helps a quest on the page, lower Wallwatchers or Dark Heart by 1.', 'Игроки могут взять зацепку для задания вместо материальной награды. Свяжите её с текущим заданием отряда; если она помогает заданию на этой странице, уменьшите «Стражей стены» или «Тёмное Сердце» на 1.')];
   }
 
   /* ---------------- selection ---------------- */

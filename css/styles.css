@@ -396,6 +396,8 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
   transition: height 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 .ribbon[data-ribbon="catalog"] { --rb: var(--rb-catalog); }
+/* Dark ink on gold: the resting dim takes contrast away here (3.6:1), while it adds some under the light labels. */
+.ribbon[data-ribbon="catalog"]:not(.on) { --rb-dim: 0.04; }
 .ribbon[data-ribbon="lists"]   { --rb: var(--rb-lists);   --rb-ink: var(--parchment); --rb-ts: 0 1px 1px rgba(0,0,0,0.6); }
 .ribbon[data-ribbon="prep"]    { --rb: var(--rb-prep);    --rb-ink: var(--parchment); --rb-ts: 0 1px 1px rgba(0,0,0,0.6); }
 .ribbon[data-ribbon="journey"] { --rb: var(--rb-journey); --rb-ink: var(--parchment); --rb-ts: 0 1px 1px rgba(0,0,0,0.6); }
@@ -463,7 +465,7 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
     #8a5c14;
 }
 :root[data-ribbon-skin="fabric"] .ribbon[data-ribbon="catalog"] .ribbon-cut { display: none; } /* the photo has its own stitched hem */
-:root[data-ribbon-skin="fabric"] .ribbon[data-ribbon="catalog"] { --rb-ts: 0 1px 0 rgba(255,236,170,0.45), 0 0 3px rgba(255,214,120,0.35); }
+:root[data-ribbon-skin="fabric"] .ribbon[data-ribbon="catalog"] { --rb-ts: 0 1px 0 rgba(255,236,170,0.45), 0 0 4px rgba(255,214,120,0.7), 0 0 2px rgba(255,214,120,0.5); }
 :root[data-ribbon-skin="fabric"] .ribbon[data-ribbon="lists"] .ribbon-fab {
   background:
     url("../img/ui/ribbon-fabric/lists-hem.webp") 0 100% / 100% auto no-repeat,
@@ -752,7 +754,7 @@ html { overflow-x: clip; }   /* the filter bar's glass runs edge to edge (100vw)
 }
 
 .toolbar-filters {
-  display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: center;
+  display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center;
 }
 /* The disclosure only exists on a phone, where three filter groups cost more
  * screen than the cards they filter. */
@@ -986,6 +988,13 @@ body[data-route="catalog"] #grid-wrap,
 body[data-route="list"] #grid-wrap { padding-top: var(--s-1); }
 .catalog-bar .toolbar { margin: var(--s-2) 0; flex: 0 1 auto; justify-content: flex-start; }
 .catalog-bar .list-context-bar { margin: var(--s-2) 0; }
+@media (max-width: 640px) {
+  /* A full row, open or closed: sized to its content, it stopped short of the cards' edge and Filters moved when tapped. */
+  .catalog-bar .toolbar { flex: 1 1 100%; }
+  /* The current ribbon's tail hangs over this row: the way back starts below it. */
+  .catalog-bar .list-context-bar { margin-top: calc((var(--rb-t2) + var(--s-2)) / var(--bar-zoom)); }
+  .catalog-bar .list-context-bar .btn { min-height: var(--h-md); }
+}
 @media (min-width: 901px) {
   /* Catalogue and lists: the filter controls and the status are flat items of
    * .catalog-bar, one wrapping row in reading order. The current page's ribbon
@@ -1554,7 +1563,7 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   font-family: var(--font-mono); font-size: var(--fs-micro);
   letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted);
 }
-.dm-dash, .dm-sep { color: var(--muted); }
+.dm-dash { color: var(--muted); }
 .dm-v { font-family: var(--font-mono); font-size: var(--fs-md); color: var(--hope-soft); }
 .dm-v-text { font-family: var(--font-body); font-size: var(--fs-base); color: var(--parchment); }
 
@@ -1632,6 +1641,7 @@ body.has-env-backdrop .modal-overlay[data-overlay-kind="detail"] {
   transition: opacity var(--t-fast) var(--ease-out);
 }
 .ext-icon svg { display: block; width: 100%; height: 100%; }
+.ext-tail { white-space: nowrap; }
 a:hover .ext-icon, a:focus-visible .ext-icon { opacity: 1; }
 
 /* The two "Open Encounter" actions (Environment text action, Prep bordered
@@ -1918,7 +1928,7 @@ ol.feature-bullets { list-style: decimal; }
  * needs beyond that lives here: the artwork, the chip row, the craft chain. */
 .loot-modal { max-width: 520px; }
 .loot-modal .modal-header { flex-wrap: nowrap; }
-.loot-modal .modal-title-row { flex: 1 1 0; }
+.loot-modal .modal-title-row { flex: 1 1 0; hyphens: auto; }
 .loot-media {
   width: 100%; aspect-ratio: 1; max-height: 360px; margin: 0 0 var(--s-4);
   background: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden;
@@ -2214,7 +2224,7 @@ ol.feature-bullets { list-style: decimal; }
 .atl-row {
   display: flex; align-items: center; gap: var(--s-3);
   min-height: var(--h-md); font-size: var(--fs-base); padding: var(--s-1) 0; cursor: pointer;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-sm); overflow-wrap: anywhere;
 }
 .atl-row:hover { color: var(--hope-soft); }
 /* The OS checkbox rendered light-on-light against the card; this is the same
@@ -2307,6 +2317,9 @@ html[data-boot-route="lists"] #grid-wrap > .sk-card { display: none; }
  * tracks; an overlay-scrollbar viewport switches exactly at 1092. */
 @media (min-width: 641px) and (max-width: 1091px) {
   .grid { max-width: calc(420px * 2 + var(--s-4)); margin-inline: auto; }
+  /* The filter row starts and ends with the cards under it (the bar is zoomed, so its own px are smaller). */
+  body[data-route="catalog"] .catalog-bar,
+  body[data-route="list"] .catalog-bar { max-width: calc((420px * 2 + var(--s-4)) / var(--bar-zoom)); margin-inline: auto; }
 }
 
 /* .shell's 1180px cap holds exactly three 340px cards; four 340px cards plus
@@ -2524,6 +2537,10 @@ html[data-boot-route="lists"] #grid-wrap > .sk-card { display: none; }
   .toast { animation-name: toast-in-top; }
   @keyframes toast-in-top { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 }
+/* The caption and the four 44px tiers in one row: the Russian caption leaves no room for the usual gap at 360px (the fourth tier fell to
+ * a line of its own), and below 350px it stands above the tiers. */
+@media (max-width: 374px) { #detail-modal .detail-tier-pills { gap: var(--s-1); } }
+@media (max-width: 350px) { #detail-modal .detail-tier-pills::before { flex-basis: 100%; margin: 0; } }
 
 /* ---------- Prep (#/prep) ----------
    Every rule here is prefixed .prep- to stay clear of the rest of the
@@ -2776,9 +2793,10 @@ body[data-route="prep"] {
 }
 
 /* Delete confirmation (reuses .modal / .modal-sm / .modal-header). */
-.prep-confirm-body { margin: 0 0 var(--s-5); color: var(--parchment-dim); font-family: var(--font-ui); font-size: var(--fs-base); line-height: var(--lh-base); }
+.prep-confirm-body { margin: 0 0 var(--s-5); color: var(--parchment-dim); font-size: var(--fs-base); line-height: var(--lh-base); }
 .prep-confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--s-2); }
-.prep-confirm-actions .btn { font-family: var(--font-ui); }
+/* The list dialog shares this recipe but is not on Prep, the only page set in the system font (design.md). */
+body[data-route="prep"] :is(.prep-confirm-body, .prep-confirm-actions .btn) { font-family: var(--font-ui); }
 
 /* Touch: 40px visible controls whose hit area reaches 44px via ::after. */
 @media (max-width: 760px), (pointer: coarse) {
@@ -3322,6 +3340,8 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
   background: var(--ink-raised);
   display: flex; align-items: center; gap: var(--pc-gap);
 }
+/* Below 1200px the page itself scrolls, under the site header and its ribbons: a header stuck at 0 would hide behind them. */
+@media (max-width: 1199px) { .prep-central-head { position: static; } }
 .prep-central-title {
   flex: 1 1 auto; min-width: 0; margin: 0; display: flex; align-items: center; gap: var(--pc-dense);
   font-family: var(--font-display); font-weight: 400; font-size: var(--pc-title-size); line-height: 1.2;
@@ -3455,7 +3475,7 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
 .bp-summary.is-over .bp-spent { color: var(--hope-soft); text-decoration: underline dotted; text-underline-offset: 3px; }
 
 /* Constrained container (laptop): drop the label, keep the numbers. */
-@container prep-central (max-width: 752px) {
+@container prep-central (max-width: 820px) {
   .bp-pc-label { display: none; }
   .bp-step { width: 24px; }
   .bp-pc-input { width: 2.2em; }
@@ -3466,7 +3486,7 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
    actions (★ +N and Open Encounter) tighten together — same padding, same
    height, and the Prep encounter button drops its verb ("Столкновение ↗") —
    instead of the section title being ellipsized or Battle Points overlapping. */
-@container prep-central (max-width: 600px) {
+@container prep-central (max-width: 712px) {
   .encounter-label-full { display: none; }
   .encounter-label-short { display: inline; }
   .prep-recommend-btn, .prep-freshcutgrass-link { padding-inline: var(--pc-dense); }
@@ -3479,15 +3499,16 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
    section icons (aria-hidden; the title names the section) step aside in
    every header at once rather than only in the full one; Battle Points
    trims its own padding/step width for the headroom a two-digit count needs. */
-@container prep-central (max-width: 560px) {
+@container prep-central (max-width: 620px) {
   .prep-central-title .prep-central-icon { display: none; }
   .bp-summary { padding-inline: var(--pc-dense); }
   .bp-step { width: 24px; }   /* never under the 24px minimum target (WCAG 2.5.8, BUG-PRP-501) */
   .bp-pc-input { width: 2em; }
+  .prep-central-head--mid .prep-music-btn { margin-inline: -6px; }   /* a borderless icon: its box is mostly air, and the row needs those pixels */
 }
-/* 1200px, the narrowest three-column width: the button collapses to its icon
+/* 1200-1320px, the narrowest three-column widths: the button collapses to its icon
    alone. The tooltip and aria-label still carry the whole sentence. */
-@container prep-central (max-width: 520px) {
+@container prep-central (max-width: 540px) {
   .prep-freshcutgrass-link .encounter-label-short { display: none; }
   .prep-freshcutgrass-link { padding-inline: var(--s-2); }
 }
@@ -3575,7 +3596,7 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
 .prep-sel-name {
   font-size: var(--pc-name-size); line-height: var(--pc-name-lh); font-weight: 500; color: var(--parchment);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
-  overflow: hidden; overflow-wrap: anywhere;
+  overflow: hidden; overflow-wrap: anywhere; hyphens: auto;
 }
 .prep-sel-meta {
   margin-top: 1px; font-size: var(--pc-meta-size); line-height: var(--pc-meta-lh); color: var(--muted);
@@ -4186,7 +4207,7 @@ body[data-route="prep"][data-sp-header-mode="expanded"] .prep-bar {
 @container prep-items-panel (max-width: 1100px) {
   .item-toolbar { display: flex; flex-wrap: wrap; row-gap: var(--s-2); }
   .item-toolbar .item-toolbar-search { flex: 1 1 160px; }
-  .item-toolbar-group, .item-toolbar-count { border-left: none; padding-left: 0; margin-left: 0; }
+  .item-toolbar > .item-toolbar-group.item-toolbar-group, .item-toolbar > .item-toolbar-count.item-toolbar-count { border-left: none; padding-left: 0; margin-left: 0; }
   /* The dice buttons are five across; on a phone they wrap rather than push the page sideways. */
   .item-toolbar-group { flex-wrap: wrap; max-width: 100%; }
 }
@@ -4429,7 +4450,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
   .header-inner { gap: var(--s-2); }
 }
 @media (max-width: 374px) {
-  .brand-mark { display: none; }
+  body:not([data-route="playermap"]) .brand-mark { display: none; }   /* the player page has no ribbons to make room for */
 }
 @media (max-width: 340px) {
   /* a 320px phone: even without the mark the five ribbons and the utilities were 10px too wide */
@@ -4504,7 +4525,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .side-rail.is-open .side-panel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .modal.retiered .side-panel, .modal.retiered .side-tab { border-color: var(--hope-border); }
 .side-head {
-  flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px;
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 48px;
   padding: var(--s-1) var(--s-4); border-bottom: 1px solid var(--line);
 }
 /* The drawer's own name, not one more teal section label: the tab's icon and the display face, a step quieter than what the drawer holds. */
@@ -4531,7 +4552,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .side-scroll:focus-visible { outline: var(--focus-ring); outline-offset: -4px; -webkit-mask-image: none; mask-image: none; }
 /* The trap's drawer is titled with the trap's name, as the card is with the place's. */
 .side-rail[data-side="trap"] .side-title, .side-sheet .side-title:has(> .trap-icon) { color: var(--parchment); overflow-wrap: anywhere; }
-.trap-body .env-lore { margin: var(--s-2) 0 var(--s-3); font-size: var(--fs-card-copy); line-height: 1.5; }
+.trap-body .env-lore { margin: 0 0 var(--s-3); font-size: var(--fs-card-copy); line-height: 1.5; }
 .trap-body .section-label, #detail-modal .trap-body .section-label { margin: var(--s-5) 0 var(--s-1); }
 .trap-line { margin: 0; }
 .trap-line, .trap-tells, .trap-body .feature-desc { font-size: var(--fs-card-copy); line-height: 1.5; color: var(--parchment-dim); }
@@ -4554,7 +4575,7 @@ body.is-prep-dragging .tooltip { display: none !important; }
 .side-rail--right .side-tab { border: 1px solid var(--line); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
 .side-rail--right .side-panel { border: 1px solid var(--line); border-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
 .modal.retiered .side-rail--right .side-panel, .modal.retiered .side-rail--right .side-tab { border-color: var(--hope-border); }
-.side-foot { flex: none; padding: var(--s-3) var(--s-4) var(--s-1); border-top: 1px solid var(--line); }
+.side-foot { flex: none; padding: var(--s-3) var(--s-4) var(--s-2); border-top: 1px solid var(--line); }
 .side-foot .btn { width: 100%; justify-content: center; gap: var(--inline-control-gap); --ext-icon-size: var(--icon-sm); }
 .side-foot .ext-icon { margin-left: 0; vertical-align: 0; }
 .side-sheet .side-foot .btn { min-height: 44px; }
@@ -4611,7 +4632,15 @@ body.is-prep-dragging .tooltip { display: none !important; }
 /* Room to spare: centred, like every other dialog over the card. */
 @media (min-width: 641px) {
   .side-sheet-overlay { align-items: center; }
-  .side-sheet { margin-block: auto; }
+  .side-sheet { margin-block: auto; max-height: min(calc(100dvh - 2 * var(--s-7)), 760px); }
+}
+/* A phone held sideways: every line counts, so the sheet takes the window's height and the best match's button is in view at once. */
+@media (max-height: 480px) {
+  .side-sheet { max-height: calc(100dvh - 2 * var(--s-2)); }
+  .side-sheet .side-head { min-height: 40px; }
+  .side-sheet .side-scroll { padding-top: var(--s-2); }
+  .side-sheet .side-foot { padding-block: var(--s-2); }
+  .side-sheet .ambience-note:empty { display: none; }
 }
 @keyframes side-sheet-in { from { transform: translateY(24px); opacity: 0; } }
 

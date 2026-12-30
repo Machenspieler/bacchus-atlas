@@ -525,7 +525,7 @@ const DarkheartView = (function () {
     const last = s.lastRest;
     const lastLine = last ? `<p class="dh-rest-last" role="status">${esc(fill('dh_rest_result_' + last.kind + (last.fdBy ? '' : '_nofd'), {
       fd: last.fdBy, fear: last.fearBy, d4: last.fearRoll == null ? '–' : last.fearRoll, d2: last.fdRoll == null ? '–' : last.fdRoll, heroes: s.heroes,
-    }))}${last.whisper ? '' : ' ' + esc(t('dh_rest_no_whisper'))}${last.fearCapped ? ' ' + esc(t('dh_rest_capped')) : ''}</p>` : '';
+    }))}${last.whisper ? '' : ' ' + esc(t('dh_rest_no_whisper'))}${last.whisper && last.fdBy < (last.kind === 'long' ? last.fdRoll + 1 : 1) ? ' ' + esc(t('dh_rest_floor')) : ''}${last.fearCapped ? ' ' + esc(t('dh_rest_capped')) : ''}</p>` : '';
     // The whole Rest section is one closed-by-default disclosure: reading the confirmed scene never means scrolling past rest settings.
     // Its open state is view state (ui.restOpen), so a rest, a re-render or a resize never resets it, and it never touches the campaign.
     return `
@@ -794,13 +794,13 @@ const DarkheartView = (function () {
     const suitRule = DarkheartSuitability.OUTCOME_RULES[outcome];
     const fitTags = scene.derived && profile && suitRule ? (profile.tags || []).filter(tg => suitRule.any === '*' || suitRule.any.indexOf(tg) !== -1) : [];
     const lore = parts.whole && env.lore ? `<p class="dh-lore">${esc(bi(env.lore))}</p>` : '';
-    const fdLine = fill(sf.pending ? 'dh_fd_on_arrival' : 'dh_fd_checks_now', { fd: sf.fd })
+    const fdLine = fill(sf.pending ? 'dh_fd_on_arrival' : 'dh_fd_checks_now', { fd: sf.fd, tier: X.envReadTier(s) })
       + (sf.pending && rule.penalty > 0 ? ' ' + fill('dh_fd_may_rise', { n: rule.penalty }) : '');
     const adaptation = entry.adaptation ? `
       <section class="dh-adapt" aria-labelledby="dh-adapt-h">
         <h4 id="dh-adapt-h" class="dh-block-label">${esc(t('dh_adapted_label'))}</h4>
         <p>${esc(bi(entry.adaptation.summary))}</p>
-        <ul class="dh-changes">${entry.adaptation.changes.map(c => `<li><span class="dh-change-src">${esc(t('dh_source_says'))}: “${esc(c.source)}”</span><span class="dh-change-new">${esc(t('dh_use_instead'))}: ${esc(bi(c.adapted))}</span></li>`).join('')}</ul>
+        <ul class="dh-adapt-changes">${entry.adaptation.changes.map(c => `<li><span class="dh-change-src">${esc(t('dh_source_says'))}: “${esc(c.source)}”</span><span class="dh-change-new">${esc(t('dh_use_instead'))}: ${esc(bi(c.adapted))}</span></li>`).join('')}</ul>
       </section>` : '';
     const guidance = '<div id="dh-gm">' + guidanceHtml(scene, env, outcome, entry) + '</div>';
     const leftOut = !parts.whole && parts.leftOut.length ? `<p class="dh-hint"><strong>${esc(t('dh_left_out'))}:</strong> ${esc(parts.leftOut.map(n => { const f = (env.features || []).find(x => x.name && x.name.en === n); return f ? bi(f.name) : n; }).join(', '))}</p>` : '';
@@ -929,7 +929,7 @@ const DarkheartView = (function () {
           <p class="dh-npc-anc"><span class="dh-chip">${esc(bi(ancestryName(npc)))}</span></p>
         </div>
       </div>
-      <blockquote class="dh-quote"><p>“${esc(bi(npc.line))}”</p></blockquote>
+      <blockquote class="dh-quote"><p>${deps.lang() === 'ru' ? '«' : '“'}${esc(bi(npc.line))}${deps.lang() === 'ru' ? '»' : '”'}</p></blockquote>
       <dl class="dh-npc-facts">
         <div><dt class="dh-field-label">${esc(t('dh_npc_look'))}</dt><dd>${esc(bi(npc.look))}</dd></div>
         <div><dt class="dh-field-label">${esc(t('dh_npc_need'))}</dt><dd>${esc(bi(npc.need))}</dd></div>
@@ -1082,6 +1082,15 @@ const DarkheartView = (function () {
   /** PD-110: the left rail may scroll on its own when the Expedition card's panels open; bring the opened panel into view. */
   function revealInRail(sel) { const el = host && host.querySelector(sel); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); }
 
+  /** One column (<= 900px): the Expedition card is the page's last block, so what its buttons change in the roll can be screens above the
+   * finger. Brings the roll back when its top is out of sight; on two columns it is beside the button already. */
+  function revealRoll() {
+    const el = region('roll');
+    if (!el || !window.matchMedia('(max-width: 900px)').matches) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'start' });
+  }
+
   function focusCancel() { const b = host && host.querySelector('[data-dh-act="confirm-no"]'); if (b) b.focus(); }
   /** BUG-DHF-303: Cancel hands focus back to the very control that asked (the menu's New expedition / New campaign, or the
    * Bastion card's New campaign), falling back to the Expedition… toggle. */
@@ -1119,7 +1128,10 @@ const DarkheartView = (function () {
         // BUG-DHF-305: an Undo that keeps the composition (a counter correction or a rest) keeps its open panels and typed dice too.
         const keepUi = X.undoKeepsComposition(s) ? { dieInput: ui.dieInput, penalty: ui.penalty, gainFear: ui.gainFear, npcOpen: ui.npcOpen, encOpen: ui.encOpen, cycled: ui.cycled } : {};
         ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }, keepUi);
-        return apply(X.undo(s));
+        const kept = X.undoKeepsComposition(s);
+        const undone = apply(X.undo(s));
+        if (undone && !kept) revealRoll();   // the restored roll may be screens above the button
+        return undone;
       }
       case 'help-toggle': ui.helpOpen = !ui.helpOpen; return renderStatus();
       case 'party-toggle': ui.partyOpen = !ui.partyOpen; renderStatus(); if (ui.partyOpen) revealInRail('#dh-party'); return;
@@ -1128,10 +1140,10 @@ const DarkheartView = (function () {
       case 'expedition-ask': ui.confirm = 'expedition'; ui.confirmFrom = 'menu'; ui.menuOpen = true; renderStatus(); focusCancel(); return;
       case 'campaign-ask': ui.confirm = 'campaign'; ui.confirmFrom = el && el.closest('.dh-bastion') ? 'bastion' : 'menu'; ui.sceneSig = ''; renderStatus(); renderScene(); focusCancel(); return;
       case 'confirm-no': return cancelConfirm();
-      case 'expedition-yes': ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }); return apply(X.startExpedition(s));
+      case 'expedition-yes': ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }); { const ok = apply(X.startExpedition(s)); if (ok) revealRoll(); return ok; }
       case 'campaign-yes': ui = Object.assign(freshUi(), { histOpen: ui.histOpen, partyOpen: ui.partyOpen }); return apply(X.newCampaign(s));
       // BUG-DHF-507: the retreat panel opens above the (now disabled) button, so focus moves into it; Cancel brings it back.
-      case 'retreat-open': { ui.menuOpen = false; const ok = apply(X.beginRetreat(s)); if (ok) focusIn('#dh-roll [role="radio"][tabindex="0"]'); return ok; }
+      case 'retreat-open': { ui.menuOpen = false; const ok = apply(X.beginRetreat(s)); if (ok) { focusIn('#dh-roll [role="radio"][tabindex="0"]'); revealRoll(); } return ok; }
       case 'retreat-cancel': { const ok = apply(X.cancelRetreat(s)); if (ok) focusIn('[data-dh-act="retreat-open"]'); return ok; }
       case 'retreat-danger': return apply(X.setRetreatDanger(s, value === 'yes'));
       case 'retreat-declare': case 'retreat-escape': {

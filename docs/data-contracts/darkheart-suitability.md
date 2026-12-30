@@ -62,7 +62,7 @@ Source countdowns, written treasure, named enemies, NPCs and campfires are never
   generated roster; that one is shown as an adapted line, and its original wording sits under Source and adaptation.
 - GM Guidance (`guidanceFor`): 2–6 short labelled lines per outcome, picked by the place's tags and one of its own features,
   bilingual, visibly optional. Resources: a presentation (chest, pack, hollow-tree cache, buried stash…), the Master's own loot
-  tables or a boon, a quest clue instead (tied to the party's current quest, which the page does not track); guarded resources
+  tables or a boon, a quest clue instead (tied to the party's current quest; if it helps one of the page's two countdowns, the Master lowers that one); guarded resources
   offer creature guards **or** a hazard, one is enough. No loot is rolled, no countdown tracked.
   The two creature fails carry a `stakes` line (PD-106): the hostile, deadly adversary suggests a Progress Countdown (6)
   against a Consequence Countdown (3), the neutral one two even countdowns (6 / 6) — a suggestion, never eligibility or a rule;

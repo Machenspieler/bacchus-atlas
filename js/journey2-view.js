@@ -1405,7 +1405,8 @@
       if (!ui.sidewrap) return 0;
       if (playerMode && getComputedStyle(ui.rail).flexDirection === 'row') return 0;   // the phone's bottom bar covers no side strip
       const w = sideCollapsed ? ui.rail.offsetWidth : ui.side.offsetLeft + ui.side.offsetWidth;
-      return Math.min(w + 2 * 8, viewSize()[0] * 0.5);
+      const vw = viewSize()[0];
+      return Math.min(w + 2 * 8, Math.max(vw * 0.5, vw - 240));   // a narrow window keeps at least 240px of map, else half
     }
 
     /* ============================================================
@@ -1625,9 +1626,9 @@
       }
       for (const [id, refs] of cardRefs) if (!seen.has(id)) { refs.root.remove(); cardRefs.delete(id); }
       ui.stockEmpty.hidden = list.length > 0;
-      ui.placeHint.hidden = list.length === 0;
       // the number answers "how much is left to place"; the region total lives in the tooltip / accessible name (D1)
       let left = 0; for (const b of list) left += counts.get(b.id).remaining;
+      ui.placeHint.hidden = left === 0;   // nothing left to place: no Place button for it to talk about
       const countAria = fillN('journey2_stock_count_aria', { r: n(list.length), n: n(left) }, [list.length, left]);
       ui.stockCount.textContent = !list.length ? '' : left ? fill('journey2_stock_left', { n: n(left) }) : t('journey2_stock_all_placed');
       ui.stockCount.classList.toggle('has-left', left > 0);
@@ -4773,7 +4774,7 @@
         '<div class="j2-pp-actions">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-pp-back>' + esc(t('journey2_pp_back')) + '</button>' +
         (pp.failed ? '<button type="button" class="btn btn-sm" data-pp-retry>' + esc(t('journey2_pp_retry')) + '</button>' : '') +
-        '<button type="button" class="btn btn-sm" data-pp-print' + (pp.ready && m ? '' : ' disabled') + '>' + esc(t('journey2_pp_print')) + '</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-pp-print' + (pp.ready && m ? '' : ' disabled') + '>' + esc(t('journey2_pp_print')) + '</button>' +
         '</div></div>' +
         '<p class="sr-only" data-pp-summary>' + esc(t('journey2_pp_two_page') + '. ' + summary) + '</p>' +
         '<div class="j2-print-root" data-pp-root>' + (m ? m.pages.map((pg, i) => printPageMarkup(pg, i, m.pages.length)).join('') : '') + '</div>';

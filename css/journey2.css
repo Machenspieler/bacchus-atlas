@@ -31,7 +31,7 @@ body[data-route="playermap"] { --fs-micro: var(--fs-xs); }
 }
 /* #grid-wrap is the card grid on every other route. */
 body[data-route="journey"] #grid-wrap,
-body[data-route="playermap"] #grid-wrap { display: block; }
+body[data-route="playermap"] #grid-wrap { display: block; max-width: none; }   /* nor the card grid's two-column cap at 641-1091px */
 
 .j2-host {
   height: calc(100dvh - var(--j2-header-h, 46px) - var(--s-3) - var(--s-3));
@@ -653,7 +653,8 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
   .j2-route-chip .j2-hint-key, .j2-route-chip .j2-hint-touch { grid-area: 2 / 3; }
   .j2-route-chip .btn { grid-column: 4; }
 }
-.j2-route-chip { width: max-content; }   /* shrink-to-fit would be squeezed by the percentage `left`: size to the text, capped by max-width */
+/* Shrink-to-fit would be squeezed by the percentage `left` (a tall chip over the very hexes being painted): size to the text, capped by max-width. */
+.j2-fog-chip { width: max-content; }
 .j2-route-chip .j2-fog-chip-hint { text-wrap: pretty; }
 .j2-route-chip .j2-hint-touch { display: none; }
 @media (hover: none), (max-width: 640px) { .j2-route-chip .j2-hint-key { display: none; } .j2-route-chip .j2-hint-touch { display: inline; } }
@@ -831,7 +832,7 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
   width: var(--j2-pop-w-wide); max-height: min(72vh, calc(100% - 2 * var(--s-3)));
   display: flex; flex-direction: column;
   background: var(--ink-raised); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--e-3);
-  font-family: var(--font-ui); color: var(--parchment); overscroll-behavior: contain;
+  font-family: var(--font-body); color: var(--parchment); overscroll-behavior: contain;
 }
 .j2-region-inspector[hidden] { display: none; }
 .j2-region-inspector[data-j2-inspector] { outline: 0; }
@@ -1038,7 +1039,7 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
 .j2-seek {
   position: absolute; left: 0; top: 0; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 3px;
   background: var(--ink-raised); border: 2px solid var(--fear); border-radius: var(--r-md); box-shadow: var(--e-2);
-  font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--parchment);
+  font-family: var(--font-body); font-size: var(--fs-sm); color: var(--parchment);
 }
 .j2-seek[hidden] { display: none; }
 .j2-seek.is-lifted { z-index: 7; }   /* over the compass (z 6) only where it found no spot clear of the bubble (narrow window, PD-041) */
@@ -1071,7 +1072,7 @@ body.j2-dragging, body.j2-dragging * { cursor: grabbing !important; user-select:
   width: var(--j2-side-w, 340px); max-height: calc(100% - 2 * var(--s-3));
   display: flex; flex-direction: column;
   background: var(--ink-raised); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--e-3);
-  font-family: var(--font-ui);
+  font-family: var(--font-body);
 }
 .j2-panel[hidden] { display: none; }
 .j2-panel-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line-faint); }
@@ -1217,7 +1218,7 @@ html[data-boot-route="journey2"] #grid-wrap > .sk-j2 {
 @page j2player { size: A4 portrait; margin: 0; }
 .j2-printpreview { position: fixed; inset: 0; z-index: 3000; overflow: auto; background: var(--ink); color: var(--parchment); padding: 0 var(--s-4) var(--s-6); }
 .j2-pp-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0 calc(-1 * var(--s-4)) var(--s-4); padding: var(--s-3) var(--s-4); background: var(--ink-raised); border-bottom: 1px solid var(--line); }
-.j2-pp-title { margin: 0; font-size: var(--fs-lg); font-weight: 600; }
+.j2-pp-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 400; letter-spacing: var(--tracking-display); }
 .j2-pp-title:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 .j2-pp-note { flex: 1 1 18rem; min-width: 0; margin: 0; font-size: var(--fs-sm); color: var(--parchment-dim); }
 .j2-pp-status { margin: 0; font-size: var(--fs-sm); color: var(--parchment-dim); }
@@ -1409,6 +1410,7 @@ html[data-boot-route="journey2"] #grid-wrap > .sk-j2 {
 .j2-route-body { padding: var(--s-3); }
 .j2-route-cmp { margin: 0 var(--s-3) var(--s-3); }
 .j2-route-warn { margin: 0 var(--s-3) var(--s-3); }
+.j2-route-body .j2-route-warn { margin-inline: 0; }   /* the body already pads it */
 /* footers: a lone action sits on the right, as the region's Return to stock does */
 .j2-sanc-foot > :only-child, .j2-sanc-foot [data-j2-sanc-reroll], .j2-sanc-foot [data-j2-dest-reroll] { margin-left: auto; }
 .j2-route-head { position: sticky; top: 0; z-index: 1; background: var(--ink-raised); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }   /* the long details scroll under their header */

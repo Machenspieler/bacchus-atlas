@@ -568,8 +568,6 @@ function encounterPartialTip(exp) {
   return `${head} ${t('encounter_partial_many').replace('{names}', () => list)}`;
 }
 
-const WORD_JOINER = String.fromCharCode(0x2060);
-
 /** THE external-link icon of the encounter integration — the only one: the
  * individual/group adversary links, Prep's picker and selected rows, and both
  * "Open Encounter" actions all render it through here (sizes differ by CSS
@@ -579,12 +577,11 @@ function extIconHtml(extraClass = '') {
   return `<span class="ext-icon${extraClass ? ' ' + extraClass : ''}" aria-hidden="true">${ITEM_EXT_ICON}</span>`;
 }
 
-/** The same icon inside running text: word joiners on both sides stop a wrap
- * from stranding it on a line of its own after a name, or from pushing the
- * following "," / ";" onto the next line. Only for inline text — in a flex
- * row the joiner would become a stray flex item (and an extra gap). */
-function inlineExtIconHtml() {
-  return `${WORD_JOINER}${extIconHtml()}${WORD_JOINER}`;
+/** A link's text with the same icon inside running text. The last word and the icon are one unbreakable box, so a wrap never strands the
+ * icon after a name nor the "," / ";" / ")" that follows it: browsers allow a break after an inline-block even with a word joiner there. */
+function inlineExtLabelHtml(label) {
+  const [, head, last] = /^([\s\S]*?)(\S*)$/.exec(label);
+  return `${escapeHtml(head)}<span class="ext-tail">${escapeHtml(last)}${extIconHtml()}</span>`;
 }
 
 /** The one tooltip + accessible-name sentence for a link that opens a named
@@ -611,7 +608,7 @@ function potentialAdversaryLinkHtml(visibleLabel, encounterName, adversaryNames)
   // No tooltip and no aria-label: the link styling + icon already say "this
   // opens something", the section hint explains what, and the visible name is
   // the accessible name.
-  return `<a class="adversary-encounter-link" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(visibleLabel)}${inlineExtIconHtml()}</a>`;
+  return `<a class="adversary-encounter-link" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${inlineExtLabelHtml(visibleLabel)}</a>`;
 }
 
 /** Renders one full potential_adversaries entry — "Beasts (Bear, Dire Wolf,
@@ -1103,12 +1100,16 @@ document.addEventListener('pointerout', e => {
 let tipFocusTarget = null;
 document.addEventListener('focusin', e => {
   const target = e.target.closest?.('[data-tip], [data-tip-rich]');
-  if (!target) return;
+  // Keyboard focus only: a click or a tap focuses its button too, and the
+  // tooltip would then stay over whatever that button has just opened.
+  if (!target || !e.target.matches(':focus-visible')) return;
   clearTimeout(tipTimer);
   tipFocusTarget = target;
   setTimeout(() => { if (tipFocusTarget === target) showTip(target); }, 0);
 });
 document.addEventListener('focusout', () => { tipFocusTarget = null; hideTip(); });
+// Using a trigger ends its hover tooltip as well; hovering it again brings it back.
+document.addEventListener('pointerdown', dropTip, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 // A focused trigger keeps its tooltip and takes it along; a hovered one loses
 // it, since the pointer has effectively left the element.
@@ -1298,6 +1299,7 @@ function setLang(lang) {
    * their place on it — and the first thing they want next is usually the way
    * back. */
   const fromFloat = document.getElementById('lang-float')?.contains(document.activeElement);
+  const fromHeader = !!document.activeElement?.closest?.('.site-header [data-lang]');
   state.lang = lang;
   persist(LS_KEYS.lang, state.lang);
   render();
@@ -1313,6 +1315,8 @@ function setLang(lang) {
   }
   if (fromFloat) {
     document.getElementById('lang-float')?.querySelector(`[data-lang="${lang}"]`)?.focus();
+  } else if (fromHeader) {
+    document.querySelector(`.site-header [data-lang="${lang}"]`)?.focus({ preventScroll: true });
   }
 }
 
@@ -2112,11 +2116,6 @@ function renderToolbar() {
     </div>`;
   })() : '';
 
-  // How many filter groups are narrowing the list right now. Only shown next to
-  // the phone-width disclosure, where the filters themselves are out of sight.
-  const activeGroups = (state.filters.tiers.size ? 1 : 0) + (state.filters.types.size ? 1 : 0)
-    + (state.filters.sources.size ? 1 : 0) + (state.filters.biomes.size ? 1 : 0) + (state.filters.regionOnly ? 1 : 0) + (state.filters.stormOnly ? 1 : 0);
-
   // The catalogue's page heading, for the outline only (BUG-CAT-504): the
   // brand is the h1 and every card title an h3, like the other pages' h2.
   const catalogHeading = state.route.name === 'catalog' ? `<h2 class="sr-only">${t('nav_catalog')}</h2>` : '';
@@ -2135,7 +2134,7 @@ function renderToolbar() {
       <button type="button" class="btn filter-toggle" id="f-toggle"
               aria-expanded="${state.filtersOpen}" aria-controls="toolbar-filters">
         ${t('filters_label')}
-        ${activeGroups ? `<span class="filter-count" aria-label="${t('filters_active').replace('{n}', activeGroups)}">${activeGroups}</span>` : ''}
+        ${filterCountHtml()}
       </button>
       <div class="toolbar-filters" id="toolbar-filters">
         ${usedTiers.length ? `
@@ -2240,6 +2239,7 @@ function renderToolbar() {
     toggleSetValue(state.filters.tiers, tier);
     resetCatalogVisibility();
     renderToolbar(); renderGrid();
+    document.querySelector(`#f-tiers [data-tier="${tier}"]`)?.focus({ preventScroll: true });   // the bar was rebuilt: keep the keyboard's place
   }));
   const typesField = document.getElementById('f-types-field');
   if (typesField) {
@@ -2280,6 +2280,22 @@ function renderToolbar() {
   }
   const backBtn = document.getElementById('btn-back-to-lists');
   if (backBtn) backBtn.addEventListener('click', () => navigate('#/lists'));
+}
+
+/** How many filter groups are narrowing the list right now. Only shown next to
+ * the phone-width disclosure, where the filters themselves are out of sight. */
+function filterCountHtml() {
+  const f = state.filters;
+  const n = [f.tiers.size, f.types.size, f.sources.size, f.biomes.size, f.regionOnly, f.stormOnly].filter(Boolean).length;
+  return n ? `<span class="filter-count" aria-label="${t('filters_active').replace('{n}', n)}">${n}</span>` : '';
+}
+
+/** The dropdowns change the filters without rebuilding the bar, so the badge follows on its own. */
+function syncFilterCount() {
+  const toggle = document.getElementById('f-toggle');
+  if (!toggle) return;
+  toggle.querySelector('.filter-count')?.remove();
+  toggle.insertAdjacentHTML('beforeend', filterCountHtml());
 }
 
 function toggleSetValue(set, value) { set.has(value) ? set.delete(value) : set.add(value); }
@@ -2535,6 +2551,7 @@ function renderGrid() {
   const list = sortedFilteredEnvs();
   const onCatalog = state.route.name === 'catalog';
   syncFiltersToUrl();
+  syncFilterCount();
 
   const countBar = document.getElementById('result-count');
   /* The number that says how many match turns over when a filter changes it (up for
@@ -2547,8 +2564,11 @@ function renderGrid() {
   /* One span round the whole sentence: the bar is a flex row with a gap (for the
    * Clear button), so bare text around the number would become three flex items
    * and each space would be swapped for a 12px gap. */
-  countBar.innerHTML = `<span class="count-text">${t('count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}</span>` +
-    (hasActiveFilters() && list.length ? `<button id="clear-filters-btn">${t('clear_filters')}</button>` : '');
+  /* With filters on, both texts are shorter: the longer row wrapped under the
+   * controls at some widths and pushed every card down with the first filter. */
+  const filtered = hasActiveFilters() && list.length;
+  countBar.innerHTML = `<span class="count-text">${t(filtered ? 'count_filtered' : 'count_showing').replace('{n}', `<span class="count-n ${countDir}">${list.length}</span>`).replace('{total}', total)}</span>` +
+    (filtered ? `<button id="clear-filters-btn" aria-label="${t('clear_filters')}">${t('clear_filters_short')}</button>` : '');
   const clearBtn = document.getElementById('clear-filters-btn');
   if (clearBtn) clearBtn.addEventListener('click', clearAllFilters);
   if (window.RibbonFlow) RibbonFlow.update(); // the status text changed width
@@ -2619,10 +2639,13 @@ function bindGridDelegation(el) {
 }
 
 function clearAllFilters() {
+  // The button that was pressed goes away with the filters. A keyboard goes on from the search field; a tap must not open a phone's keyboard.
+  const byKeyboard = !!document.activeElement?.matches?.('#clear-filters-btn:focus-visible, [data-clear-filters]:focus-visible');
   state.filters = emptyFilters();
   resetCatalogVisibility();
   renderToolbar();
   renderGrid();
+  if (byKeyboard) document.getElementById('f-search')?.focus();
 }
 
 function hasActiveFilters() {
@@ -7647,7 +7670,8 @@ function trapBodyHtml(trap) {
       ${stat(t('filter_type'), '', escapeHtml(t('trap_type_' + trap.type)), ' dm-v-text')}
     </div>
     ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
-    ${section('trap_trigger_label', trap.triggers.map(x => bilingual(x.text)).join(' · '))}
+    <span class="section-label">${escapeHtml(t('trap_trigger_label'))}</span>
+    <p class="trap-line dot-row">${trap.triggers.map(x => `<span>${escapeHtml(bilingual(x.text))}</span>`).join(' ')}</p>
     <span class="section-label">${escapeHtml(t('trap_tells_label'))}</span>
     <ul class="feature-bullets trap-tells">${trap.tells[state.lang].map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
     <span class="section-label">${escapeHtml(t('trap_features_label'))}</span>
@@ -7697,7 +7721,7 @@ function wireSideDrawer(overlay, rail, isOpen, setOpen) {
   const tab = rail.querySelector('.side-tab');
   const sync = () => { rail.classList.toggle('is-open', isOpen()); tab.setAttribute('aria-expanded', String(isOpen())); };
   const set = open => { overlay._closeSideHints?.(); setOpen(open); sync(); };
-  tab.addEventListener('click', () => { set(!isOpen()); dropTip(); });
+  tab.addEventListener('click', () => set(!isOpen()));   // no tooltip: the word on the tab already says it
   rail.querySelector('.side-close').addEventListener('click', () => { set(false); tab.focus({ preventScroll: true }); dropTip(); });
   sync();
   return sync;
@@ -7730,7 +7754,7 @@ function buildTrapDrawer(overlay, trap, getTier) {
   rail.dataset.side = 'trap';
   rail.innerHTML = `
     <div class="side-unit">
-      <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}" data-tip="${label}">${trapIconHtml()}<span class="side-tab-word">${label}</span></button>
+      <button type="button" class="side-tab" aria-controls="trap-panel" aria-label="${label}">${trapIconHtml()}<span class="side-tab-word">${label}</span></button>
       <div class="side-panel" id="trap-panel" role="region" aria-label="${escapeAttr(name)}">
         ${sideHeadHtml('trap', 'side-close', name)}
         <div class="side-scroll" tabindex="0" role="group" aria-label="${escapeAttr(name)}"></div>
@@ -7944,7 +7968,7 @@ function buildAmbienceDrawer(overlay, env, data, list) {
   rail.dataset.side = 'ambience';
   rail.innerHTML = `
     <div class="side-unit">
-      <button type="button" class="side-tab" aria-controls="ambience-panel" aria-label="${label}" data-tip="${label}">${ICON_MUSIC}<span class="side-tab-word">${escapeHtml(t('ambience_tab'))}</span></button>
+      <button type="button" class="side-tab" aria-controls="ambience-panel" aria-label="${label}">${ICON_MUSIC}<span class="side-tab-word">${escapeHtml(t('ambience_tab'))}</span></button>
       <div class="side-panel" id="ambience-panel" role="region" aria-label="${label}">
         ${sideHeadHtml('ambience', 'side-close')}
         <div class="side-scroll" tabindex="0" role="group" aria-label="${label}"></div>
@@ -8226,13 +8250,12 @@ function openDetailOverlay(envId, carry = null) {
       </div>
       <div class="modal-body">
         ${loreHtml}
-        <div class="detail-meta">
+        <div class="detail-meta dot-row">
           ${hasDifficulty(env) ? `
           <span class="dm-item">
             <span class="dm-k">${t(forest ? 'dh_forest_difficulty' : 'difficulty_label')}</span><span class="dm-dash">—</span>
             <span class="dm-v" id="detail-difficulty-value"></span>
-          </span>
-          <span class="dm-sep" aria-hidden="true">·</span>` : ''}
+          </span>` : ''}
           <span class="dm-item">
             <span class="dm-k">${t('filter_type')}</span><span class="dm-dash">—</span>
             <span class="dm-v dm-v-text">${t('type_' + env.type)}</span>
@@ -9481,8 +9504,6 @@ function showDiceResultPop(btn, label, rolls, mod, total, maxed = false) {
   const rect = btn.getBoundingClientRect();
   const pop = document.createElement('div');
   pop.className = maxed ? 'dice-result-pop is-max' : 'dice-result-pop';
-  pop.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 110)) + 'px';
-  pop.style.top = (rect.bottom + 8) + 'px';
   pop.innerHTML = `<div class="notation">${label}</div><div class="value">${total}</div>`;
   if (rolls.length > 1 || mod) {
     const bd = document.createElement('div');
@@ -9493,6 +9514,12 @@ function showDiceResultPop(btn, label, rolls, mod, total, maxed = false) {
     pop.appendChild(bd);
   }
   document.body.appendChild(pop);
+  /* Placed by its real size (offset*, which the opening animation doesn't scale): inside the window on both sides, and above the button
+     when there is no room below it — in a phone's sheet the die is often on the last visible line. */
+  const below = rect.bottom + 8;
+  const fits = below + pop.offsetHeight + 8 <= window.innerHeight;
+  pop.style.left = Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - pop.offsetWidth - 8)) + 'px';
+  pop.style.top = (fits ? below : Math.max(8, rect.top - pop.offsetHeight - 8)) + 'px';
   activeDicePop = pop;
   pop.addEventListener('click', dismissDiceResultPop);
   pop._timer = setTimeout(dismissDiceResultPop, 2600);

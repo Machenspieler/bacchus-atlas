@@ -343,7 +343,7 @@ test('resource guidance covers placement, the player’s own loot tables, boons 
     assert.match(text, /your own loot tables/);
     assert.match(text, /boon/);
     assert.match(text, /quest clue in place of a material reward/);
-    assert.match(text, /current quest; you know it, and this page does not track it/);
+    assert.match(text, /current quest; if it helps a quest on the page, lower Wallwatchers or Dark Heart by 1/);
     assert.doesNotMatch(text, /automatic|roll for you\.\s*Roll/, 'no automatic loot roll');
   }
   const fear = Guidance.guidanceFor({ outcome: 'resource-success-fear', env: env('hunter-or-hunted'), profile: suitability.profiles['hunter-or-hunted'] });

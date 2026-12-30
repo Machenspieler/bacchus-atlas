@@ -108,7 +108,9 @@ test('L5-04 / L5-05 / L5-07 / L5-08 / L5-17: Russian terminology, hint, compass 
   assert.equal(i18n.en.journey2_gen_hint, 'Random habitat, size, terrain, encounter, and rumor');
   assert.deepEqual(['wsw', 'wnw', 'ene', 'ese'].map(d => ru['journey2_loc_dir_' + d]), ['Запад-юго-запад', 'Запад-северо-запад', 'Восток-северо-восток', 'Восток-юго-восток']);
   assert.equal(ru.journey2_status_placed.replace('{placed}', 0).replace('{total}', 3) + ' · ' + ru.journey2_status_left.replace('{n}', 3), 'Размещено 0/3 · осталось 3');
-  assert.match(ru.journey2_loc_reminder, /Искатели‑в‑Тени/);
+  assert.match(ru.journey2_loc_reminder, /Ищущие‑в‑Тенях/);   // the name the encounter table (data/journey.json) uses
+  assert.match(read('data/journey.json'), /Ищущие-в-Тенях/);
+  assert.ok(ru.journey2_route_touch_hint.includes('«' + ru.journey2_route_cancel + '»'), 'the touch hint names the button as it is written');
   assert.equal(i18n.en.journey2_loc_reminder_label, 'GM reminder:');
   assert.match(read('docs/translation-glossary.md'), /Мастер/);
 });

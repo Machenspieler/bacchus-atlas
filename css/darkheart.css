@@ -97,11 +97,18 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 @keyframes dh-alarm { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
 /* A newly dealt scene settles onto the table (js renderScene): a short rise with a hair of tilt. */
 #dh-scene.is-dealt { animation: dh-deal 360ms var(--ease-out) both; }
+/* Tablet: title, counters and "?" do not fit one row, and flex wrapped the "?" alone under the title. The title takes its own row. */
+@media (min-width: 601px) and (max-width: 840px) { .dh-hero-bar > .dh-title { flex-basis: 100%; } }
 @keyframes dh-deal { from { opacity: 0; transform: translateY(14px) rotate(-0.6deg); } to { opacity: 1; transform: none; } }
 .dh-counter--fd .dh-counter-num { color: var(--hope-soft); }
 .dh-counter--fd.is-danger .dh-counter-num, .dh-counter--fd.is-trapped .dh-counter-num { color: var(--fear-soft); }
 /* BUG-DHF-513 (WCAG 1.4.1): danger is also a sign and a word beside the caption, not only the digits' colour. */
 .dh-counter-flag { color: var(--parchment); white-space: nowrap; }
+/* Above the caption, out of the flow: in the line it widened the counter at 25, so "+" jumped away from under the pointer. */
+@media (min-width: 601px) {
+  .dh-hero-counters .dh-counter--fd { position: relative; }
+  .dh-hero-counters .dh-counter-flag { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; line-height: 1.3; }
+}
 .dh-counter-flag svg { display: inline-block; width: 1.15em; height: 1.15em; margin-inline-end: 2px; vertical-align: -0.2em; color: var(--fear-soft); }
 .dh-counter--fear .dh-counter-num { color: var(--fear-soft); }
 /* PD-111: the two Quest Board countdowns read as countdowns (teal, structural); a finished one turns gold (the one affirmative). */
@@ -145,6 +152,7 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-why-off--scene { margin-top: calc(-1 * var(--s-2)); text-align: end; }
 .dh-menu-btn[aria-expanded="true"] { border-color: var(--hope-border); color: var(--hope-soft); background: var(--hope-selected-bg); }
 .dh-confirm { display: grid; gap: var(--s-2); padding: var(--s-2); border: 1px solid var(--fear); border-radius: var(--r-sm); background: var(--fear-tint); font-size: var(--fs-sm); }
+.dh-changes + .dh-trapped, .dh-hint + .dh-enc-bar, .dh-hint + .btn { margin-top: var(--s-3); }
 .dh-trapped { margin: 0; padding: var(--s-3); border: 1px solid var(--fear); border-radius: var(--r-sm); background: var(--fear-tint); color: var(--parchment); }
 
 .dh-step-btn {
@@ -216,6 +224,8 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-dice .dh-die:hover { border-color: var(--line-strong); }
 .dh-dice .dh-die:focus-within { border-color: var(--hope); box-shadow: 0 0 0 1px var(--hope); }
 .dh-dice .dh-die--fear:focus-within { border-color: #a58ce6; box-shadow: 0 0 0 1px #a58ce6; }
+/* "Fix the highlighted value" needs a highlight; it stays while the die is being corrected. */
+.dh-dice .dh-die:has([aria-invalid="true"]), .dh-dice .dh-die:has([aria-invalid="true"]):focus-within { border-color: var(--fear-soft); box-shadow: 0 0 0 1px var(--fear-soft); }
 .dh-dice .dh-die:has(.dh-input:disabled) { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .dh-die-face { display: block; flex: none; line-height: 0; }
 .dh-die-face img { display: block; width: var(--s-7); height: var(--s-7); object-fit: contain; }
@@ -267,8 +277,7 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 /* FD and Fear changes together, with the GM's choices (kept interactive) just above the summary line */
 .dh-changes { display: grid; gap: 0; margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--parchment-dim); }
 .dh-result .dh-changes { margin-top: 0; }
-.dh-result .dh-changes-line { padding-inline: 0; }
-.dh-changes-line { margin: 0; padding-inline: var(--s-3); display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+.dh-changes-line { margin: 0; font-size: var(--fs-sm); display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
 .dh-changes-state { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted); }
 .dh-changes-state.is-applied { color: var(--hope-soft); }
 .dh-changes strong, .dh-result .dh-changes strong { color: var(--parchment); font-family: var(--font-mono); }
@@ -377,8 +386,8 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-src-body { display: grid; gap: var(--s-3); padding-top: var(--s-2); }
 .dh-src-body .dh-hint { margin: 0; }
 .dh-adapt { padding: var(--s-3) var(--s-4); border: 1px dashed var(--line-strong); border-radius: var(--r-sm); }
-.dh-changes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--fs-sm); }
-.dh-changes li { display: grid; gap: var(--s-1); }
+.dh-adapt-changes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--fs-sm); }
+.dh-adapt-changes li { display: grid; gap: var(--s-1); }
 .dh-change-src { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
 .dh-change-new { color: var(--parchment); }
 .dh-envtier { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
@@ -430,6 +439,7 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-quote { margin: 0 0 var(--s-3); padding: var(--s-3) var(--s-4); border-left: 3px solid var(--hope-border); border-radius: var(--r-sm); background: color-mix(in srgb, var(--parchment) 9%, var(--ink-raised)); color: var(--parchment); font-style: italic; font-size: var(--fs-base); line-height: var(--lh-base); }
 .dh-quote p { margin: 0; }
 .dh-npc-facts { margin: 0; display: grid; gap: var(--s-2); }
+.dh-npc-facts dd::first-letter { text-transform: uppercase; }
 .dh-npc-facts dd { margin: 0; font-size: var(--fs-card-copy); line-height: var(--lh-sm); }
 .dh-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-3); }
 .dh-lock.is-on { border-color: var(--hope-border); color: var(--hope-soft); background: var(--hope-selected-bg); }
@@ -474,7 +484,7 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
 .dh-why ul { margin: var(--s-2) 0 0; padding-left: var(--s-5); font-size: var(--fs-sm); color: var(--parchment-dim); display: grid; gap: var(--s-1); }
 
 /* ---------- 5. history ---------- */
-.dh-log { margin: var(--s-2) 0 0; padding-left: var(--s-6); display: grid; gap: var(--s-1); font-size: var(--fs-sm); color: var(--parchment-dim); }
+.dh-log { list-style: none; margin: var(--s-2) 0 0; padding-left: var(--s-5); display: grid; gap: var(--s-1); font-size: var(--fs-sm); color: var(--parchment-dim); }
 .dh-hist { padding: 0 var(--s-1); }
 
 /* ---------- rests, retreat, expedition menu, house rules (PD-101) ---------- */
@@ -533,7 +543,7 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
   .dh-hero-bar { gap: var(--s-2); }
   .dh-hero-counters { gap: var(--s-4); }
   .dh-hero-counters .dh-step-btn { width: var(--h-tap); height: var(--h-tap); }   /* a 44px touch target; the box is invisible, so only the sign shows */
-  .dh-hero-counters .dh-help-btn { width: var(--h-sm); height: var(--h-sm); margin: calc((var(--h-tap) - var(--h-sm)) / 2) 0; }
+  .dh-help-slot .dh-help-btn { width: var(--h-sm); height: var(--h-sm); margin: 0; }
   .dh-counter-row { gap: var(--s-1); }
   .dh-counter-num { min-width: 2ch; }
 
@@ -554,6 +564,8 @@ body[data-route="darkheart"] .catalog-bar-wrap { display: none; }
   .dh-bp { max-width: none; flex-basis: auto; }
   .dh-segs { display: flex; }
   .dh-segs .dh-seg { flex: 1 1 0; }
+  .dh-envtier .dh-segs { width: 100%; }
+  .dh-envtier .dh-seg { flex: 1 0 auto; white-space: nowrap; }
   .dh-scene-actions { flex: 1 1 100%; }
   .dh-scene-actions .btn { flex: 1 1 0; justify-content: center; }
   .dh-why-off--scene { text-align: start; }

@@ -36,3 +36,16 @@ test('a search of spaces alone is not an active filter, and a skipped transition
   assert.match(app, /return f\.search\.trim\(\) \|\| f\.tiers\.size/);
   assert.strictEqual(app.match(/transition\.ready\.catch\(/g).length, app.match(/document\.startViewTransition\(\(/g).length);
 });
+
+test('a roll result is placed by its real size and opens above the die when there is no room below', () => {
+  const body = app.match(/function showDiceResultPop\([\s\S]*?\n\}/)[0];
+  assert.match(body, /pop\.offsetHeight/);
+  assert.match(body, /pop\.offsetWidth/);
+  assert.ok(body.indexOf('appendChild(pop)') < body.indexOf('pop.offsetHeight'), 'measured once it is in the page');
+  assert.match(body, /rect\.top - pop\.offsetHeight/);
+});
+
+test('the last word of an encounter link and its icon never part, so no "," or ")" is stranded on the next line', () => {
+  assert.match(app, /<span class="ext-tail">\$\{escapeHtml\(last\)\}\$\{extIconHtml\(\)\}<\/span>/);
+  assert.match(read('css/styles.css'), /\.ext-tail \{ white-space: nowrap; \}/);
+});

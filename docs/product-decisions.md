@@ -2427,4 +2427,20 @@ Where: "Trap drawer" in `js/app.js` and `css/styles.css`, `js/trap-match.js`, `t
 - One line at the top of the content says these are for this scene and open on YouTube in a new tab. The foot's "Recordings open on YouTube" line is gone (`ambience_note` removed); the line is held empty for "Opened: …".
 - The best match has a gold **Listen on YouTube** button; every other row leads with a ▶ instead of ending with the external-link icon. Still plain links: nothing plays on the site.
 
+**Amended 2026-12-30 (second design audit):** the tabs lost their tooltips (the word on the tab says it); from 641px a sheet may be 760px tall, and on a window under 480px tall it takes the whole height, so the best match's button is in view; a roll result anywhere on the site is placed by its real size and opens above the die when there is no room below.
+
 Where: "Trap drawer" / "Ambience links" in `js/app.js` (`mountAmbience`, `buildAmbienceDrawer`, `openSideSheet`, `maybeShowSideHints`) and `css/styles.css` ("ambience drawer"), `tests/ambience-drawer.test.js`.
+
+## PD-147: Site-wide rules from the second design audit
+
+**Decision (2026-12-30, defects found by the audit; no feature changed).**
+
+1. **Tooltips are for hovering and for the keyboard.** A click or a tap never opens one, and pressing a trigger closes the one it had: it used to stay over whatever the button opened.
+2. **The filtered catalogue status is short** ("191 of 507 · Clear" / «191 из 507 · Сброс», full name in `aria-label`), so the first filter never adds a row and pushes the cards down.
+3. **The filter row is as wide as the cards under it** (641–1091px included), and its search field gives way to the ribbon instead of leaving a hole.
+4. **Prep's section headers stick only from 1200px**, inside the panel's own scroll. On a page that scrolls as a whole they would hide under the site header.
+5. **The resting gold ribbon is dimmed 4%, not 16%**: its label is dark, so the dim took contrast away (median about 3.6:1 → 4.4:1 on the cloth, plus a light glow round the letters).
+6. **Journey's route tool says "Cancel" / «Отмена»**, and its messages over the map no longer collapse into a narrow column beside an open panel.
+7. **The Darkheart page brings the roll back into view on a phone** after an undo, a retreat or a new expedition, and says when a rest stops at Forest Difficulty 15.
+
+Where: `js/app.js` (tooltips, `renderGrid`, `setLang`), `js/ribbon-flow.js`, `js/darkheart-view.js` (`revealRoll`), `js/journey2-view.js` (`sideInset`), `css/styles.css`; `tests/design-audit.test.js`; checks in [docs/manual-qa.md](manual-qa.md).

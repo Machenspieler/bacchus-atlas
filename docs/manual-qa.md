@@ -34,6 +34,10 @@ locally") before starting.
 
 ## Catalog
 
+- [ ] Press a tier at 1100, 1200, 1280, 1366 and 1440px, RU and EN: the cards do not move down. The status reads "191 of 507 · Clear" / «191 из 507 · Сброс».
+- [ ] 901–1091px: the filter row starts and ends with the cards, with no hole at its start. Phone: Filters stays where it is when tapped, and its badge follows every choice.
+- [ ] Keyboard: focus stays on the tier and on RU / EN after pressing them; "Clear" sends it to the search field.
+- [ ] Click or tap anything with a tooltip (bookmark, Prep, Soundboard, a Prep item): no tooltip stays over what opened. Tab still shows it.
 - [ ] Loading: skeleton shell shows before data arrives, no environment
       data visible.
 - [ ] Populated: cards render, filters/search work, tier/type/biome/source
@@ -65,7 +69,8 @@ locally") before starting.
       "Заброшенная мастерская алхимика") and in English: the name takes the full
       width and wraps at hyphenation points, not mid-word; only a ~56px bar
       (Prep, bookmark, ×) stays pinned while scrolling, with the × beside the
-      language pill and never overlapping it or wrapping; the name and tier
+      language pill and never overlapping it or wrapping; the four tiers stay
+      in one row (at 320px their caption stands above them); the name and tier
       row scroll away; no sideways page scroll; the × closes the card; at
       >=641px the card is unchanged (sticky header with the title, tier row
       and ×).
@@ -75,7 +80,7 @@ locally") before starting.
 ## Trap drawer (PD-145)
 
 - [ ] Desktop >= 1280px, `#/env/endless-catacombs`: a bear-trap tab stands on the card's left edge; a click slides the drawer out and turns the
-      icon gold, a second click or the × closes it; no "Trap" tooltip stays behind over the text. At 1280px "Difficulty / Stress" may take two lines, with no dot left hanging. At 1080px and taller
+      icon gold, a second click or the × closes it; the tab has no tooltip (its word says it). At 1280px "Difficulty / Stress" may take two lines, with no dot left hanging. At 1080px and taller
       the drawer uses the window's height. Scroll the card to its end: the drawer stays in view and ends above the rounded corner; the same on a short card (`#/env/ambushed`).
 - [ ] Switch the tier: Difficulty and damage in the drawer change with the card's haze; countdowns and Stress don't. Nothing in the trap text links to an item.
 - [ ] A card whose only trap is one of the four high-tier ones: at tier 1–2 the tab and button are gone, at 3–4 they are back (an open drawer reopens). A card that lists another trap too shows that one instead.
@@ -84,6 +89,7 @@ locally") before starting.
 - [ ] Switch RU / EN with the drawer open, "Increase the Difficulty" unfolded and a countdown running: all three stay as they were.
 - [ ] First visit (delete `dhcodex_trap_hint_seen` and `dhcodex_tier_hint_seen`): the trap hint shows on the first card with a trap, a language switch re-words it, a click
       anywhere closes it, and the tier hint comes with the next card. On a phone it has the trap icon and "Got it" (and see "Ambience drawer": both hints come together).
+- [ ] Roll a die on the last visible line of the sheet (375px) and of the drawer: the result opens above it, whole, never past the window's edge.
 - [ ] 320, 375 and 1024px: the bear-trap button opens a sheet (at the bottom edge on a phone, centred from 641px); × / Escape / a tap outside closes it and focus returns to the button; the browser's Back closes card and sheet. The action buttons do not touch the language pill.
 - [ ] Keyboard: Tab reaches the tab right after the card's ×, Enter opens it, the next Tab lands on the drawer's own ×, the one after in its text (the focus ring is whole) and arrows scroll it. The drawer's × hands focus back to the tab. A closed drawer takes no focus.
 
@@ -101,7 +107,7 @@ locally") before starting.
       switch re-words them, a click anywhere closes them, the tier hint waits for the next card. `#/env/harsh-desert` (no trap): only the ambience hint, and the trap's
       comes at the first card that has a trap.
 - [ ] 320, 375 and 1024px: no side tabs; the ♫ button (right after the trap button) opens a sheet with the same content (at the bottom edge on a phone, centred from 641px); × / Escape / a tap outside closes it; widening
-      the window closes it and the content is back in the drawer. A first visit shows one popover with both hints and a single "Got it".
+      the window closes it and the content is back in the drawer. On a phone held sideways (812x375) the best match's button is in view at once. A first visit shows one popover with both hints and a single "Got it".
 - [ ] Keyboard: Tab reaches the ♫ tab after the trap tab, Enter opens it, the next Tab lands in the panel (×, list, best match, rows, Random). A closed drawer takes no focus.
 
 ## Environment quick actions (catalog and Lists cards) — RU and EN
@@ -153,6 +159,7 @@ locally") before starting.
 
 ## Prep
 
+- [ ] Below 1200px, scroll: no section header hides under the site header. RU with 10 adversaries, 1320–1920px: «Противники» is whole and nothing overlaps the Battle Points box.
 - [ ] Empty (no selections yet): all three counters read zero, no stray
       "selected" styling anywhere.
 - [ ] Partial (one or two environments, some adversaries/items selected).
@@ -651,6 +658,8 @@ what changes at each):
       with a breakpoint there)
 
 ### Route Planner (PD-031)
+
+- [ ] At 768, 901 and 1024px with the panel open, the tool's message over the map is a compact block (under ~130px tall), not a tall narrow column, and its button reads "Cancel" / «Отмена», as the touch hint calls it.
 - [ ] **Plan route** (RU «Проложить маршрут») is a real button in the GM toolbar; absent in Player Preview and Print Preview. Pressing it shows "Select the starting hex." and a crosshair; hovering a hex shows a ghost **A**.
 - [ ] Click A, then B (a wilderness hex, an ungenerated hex, a sanctuary icon — the icon selects its hex and the overlay does not open). A drag pans without selecting. Escape: B-selection -> A-selection -> closed.
 - [ ] With mixed Terrain regions two lines of the same thickness run side by side (golden blue = Fastest, reddish gold = Shortest), each with a bubble above it ("12 hexes · 15 days"). Zoom and pan: the gap stays
@@ -695,11 +704,14 @@ what changes at each):
 - [ ] Reload, and open the same address in a new tab: the same toolbar state (pressed rank, ticked biome/source, search text) and the same result count; switch RU/EN and the filters and address stay.
 - [ ] Open a card from the filtered grid: the address is `#/?…/env/<id>`; × / Escape returns to the same filtered grid; opening that address cold shows the grid filtered, the card open.
 - [ ] Paste a different filter address into the same tab: the toolbar and grid follow it. Open Lists, then Back: the filters are back.
-- [ ] "Clear filters" returns the address to `#/`. Hand-edit a rank to `tier=9`, a biome to `biome=nope`, a source to a name that does not exist, or a malformed `%E0%A4%A`: nothing breaks, the bad pieces are ignored and the address is repaired.
+- [ ] "Clear" (or "Clear filters" in the empty result) returns the address to `#/`. Hand-edit a rank to `tier=9`, a biome to `biome=nope`, a source to a name that does not exist, or a malformed `%E0%A4%A`: nothing breaks, the bad pieces are ignored and the address is repaired.
 - [ ] `#/lists/<id>` filters do not touch the address.
 
 ## The Darkheart Forest page (PD-099)
 
+- [ ] Forest Difficulty 24 → 25 from 601px up: "Danger" appears above the caption and "+" stays under the pointer. From 601 to 840px the title has its own row and "?" stands beside the counters, never alone.
+- [ ] Phone: Undo of an arrival, opening the retreat and starting a new expedition bring the roll back into view.
+- [ ] A rest that would take the Forest Difficulty below 15 says it stops there.
 - [ ] The fifth bookmark "Darkheart" (ember orange) sits after Journey; it drops in and sways like the others, is marked by length and `aria-current="page"`, and the header does not overflow at 1440, 1040, 800, 640, 375 and 360px (title gone below 1040px, icons only below 641px). The other four ribbons look unchanged.
 - [ ] Typing both dice shows total vs Forest Difficulty, Success/Failure, with Hope/Fear (or Critical), the category and the outcome, and the consequences (FD → next value, Fear). Nothing in the counters changes until **Confirm Arrival**; typing a die never loses focus.
 - [ ] All twelve dice outcomes (see tests/darkheart-playable.test.js for a table), matching dice (critical), a modifier that crosses the threshold, a value of 0 or 13 or a modifier of 25 (red message, Confirm absent; a reload afterwards shows no storage warning and never a clamped roll), a decimal, a blank field; a negative total reads with a typographic minus (−16).
