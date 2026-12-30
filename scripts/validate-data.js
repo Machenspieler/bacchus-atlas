@@ -1682,11 +1682,11 @@ function validateRepositoryData(rootPath) {
     }
   }
 
-  // Trap base (optional file, PD-143): self-contained, its adversary ids never collide with data/adversaries.json
+  // Trap base (optional file, PD-143): self-contained, references nothing else
   let trapSummary = null;
   if (fs.existsSync(path.join(rootPath, TRAPS_FILE))) {
     const traps = readJsonFile(path.join(rootPath, TRAPS_FILE), TRAPS_FILE, diagnostics);
-    if (traps !== null) trapSummary = validateTraps(traps, TRAPS_FILE, diagnostics, advFacts.ids);
+    if (traps !== null) trapSummary = validateTraps(traps, TRAPS_FILE, diagnostics);
   }
 
   // cross-file: featured adversary references
@@ -1826,8 +1826,8 @@ const TRAP_FEATURE_TYPES = ['on_trigger', 'passive', 'action', 'reaction', 'weak
 const CYRILLIC_DICE_RE = /\d[кдКД]\d/;
 
 /** The trap base (PD-143, docs/data-contracts/traps.md): every text is bilingual on both sides, triggers and features use
- * fixed vocabularies, and a trap's own adversaries live in the same file and are each used by a trap. */
-function validateTraps(data, file, diagnostics, mainAdversaryIds = new Set()) {
+ * fixed vocabularies. */
+function validateTraps(data, file, diagnostics) {
   const reporter = createReporter(file, diagnostics);
   if (!isPlainObject(data)) { reporter.error('$', `Top-level value must be an object, got ${describeType(data)}.`); return null; }
   checkDangerousKeys(data, '$', reporter);
@@ -1851,27 +1851,7 @@ function validateTraps(data, file, diagnostics, mainAdversaryIds = new Set()) {
     text(f.name, `${p}.name`, id);
     text(f.description, `${p}.description`, id);
   };
-  const houseStyle = (record, p, id, noun) => {
-    warnStraightQuotes(record, p, reporter, id, noun);
-    checkRuRangeNames(record, p, reporter, id, noun);
-  };
-
-  // Trap adversaries share the data/adversaries.json shape, plus a description, motives, a source and a Horde's "horde".
-  const advList = Array.isArray(data.adversaries) ? data.adversaries : [];
-  const advIds = validateAdversaries({ adversaries: data.adversaries }, file, diagnostics).ids;
-  advList.forEach((adv, i) => {
-    if (!isPlainObject(adv)) return;
-    const p = `$.adversaries[${i}]`;
-    if (mainAdversaryIds.has(adv.id)) reporter.error(`${p}.id`, `Adversary id "${adv.id}" is already used in data/adversaries.json.`, adv.id);
-    text(adv.description, `${p}.description`, adv.id);
-    textList(adv.motives, `${p}.motives`, adv.id);
-    if (!isNonEmptyString(adv.source)) reporter.error(`${p}.source`, 'Must be a non-empty string.', adv.id);
-    if (adv.horde !== undefined && !/^\d+\/HP$/.test(adv.horde)) reporter.error(`${p}.horde`, 'Must read like "1/HP".', adv.id);
-    houseStyle(adv, p, adv.id, 'Trap adversary');
-  });
-
   const ids = new Set();
-  const usedAdversaries = new Set();
   const byTier = {};
   if (!Array.isArray(data.traps) || !data.traps.length) reporter.error('$.traps', 'Must be a non-empty array.');
   (Array.isArray(data.traps) ? data.traps : []).forEach((trap, i) => {
@@ -1905,17 +1885,10 @@ function validateTraps(data, file, diagnostics, mainAdversaryIds = new Set()) {
       if (!Array.isArray(trap.increase_difficulty) || !trap.increase_difficulty.length) reporter.error(`${p}.increase_difficulty`, 'Must be a non-empty array when present.', id);
       else trap.increase_difficulty.forEach((f, fi) => feature(f, `${p}.increase_difficulty[${fi}]`, id, false));
     }
-    if (trap.adversaries !== undefined) {
-      if (!Array.isArray(trap.adversaries) || !trap.adversaries.length) reporter.error(`${p}.adversaries`, 'Must be a non-empty array of adversary ids when present.', id);
-      else trap.adversaries.forEach((advId, ai) => {
-        if (!advIds.has(advId)) reporter.error(`${p}.adversaries[${ai}]`, `Unknown trap adversary "${advId}" (not in this file's adversaries).`, id);
-        usedAdversaries.add(advId);
-      });
-    }
-    houseStyle(trap, p, id, 'Trap');
+    warnStraightQuotes(trap, p, reporter, id, 'Trap');
+    checkRuRangeNames(trap, p, reporter, id, 'Trap');
   });
-  advIds.forEach(advId => { if (!usedAdversaries.has(advId)) reporter.error('$.adversaries', `Trap adversary "${advId}" is not used by any trap.`, advId); });
-  return { traps: ids.size, adversaries: advIds.size, byTier };
+  return { traps: ids.size, byTier };
 }
 
 /* ---------------- CLI ---------------- */
@@ -1940,7 +1913,7 @@ function main() {
     console.log(`Darkheart suitability: ${su.profiles} profiled environments, ${su.exclusions} excluded, ${su.overrides} overrides; environments per outcome: ${Object.entries(su.byOutcome).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
   }
   if (result.ambience) console.log(`Ambience: ${result.ambience.tracks} recordings, ${result.ambience.profiles} environment profiles, ${result.ambience.skipped} skipped (combat, off-theme, out of scope), ${result.ambience.unlisted} environments without a profile.`);
-  if (result.traps) console.log(`Traps: ${result.traps.traps} traps (${Object.entries(result.traps.byTier).map(([k, v]) => `tier ${k}: ${v}`).join(', ')}), ${result.traps.adversaries} trap adversaries.`);
+  if (result.traps) console.log(`Traps: ${result.traps.traps} traps (${Object.entries(result.traps.byTier).map(([k, v]) => `tier ${k}: ${v}`).join(', ')}).`);
   console.log(`Data validation complete: ${result.errorCount} errors, ${result.warningCount} warnings.`);
   process.exitCode = result.errorCount > 0 ? 1 : 0;
 }

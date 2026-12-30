@@ -19,8 +19,7 @@ in `scripts/validate-data.js` (`tests/traps.test.js`).
     "features": [{ "type": "on_trigger", "name": {}, "description": {} }],
     "increase_difficulty": [{ "name": {}, "description": {} }],
     "source": "Traps"
-  }],
-  "adversaries": []
+  }]
 }
 ```
 
@@ -29,18 +28,13 @@ Every text needs both languages; paired lists have the same length. Traps are or
 | Field | Notes |
 | --- | --- |
 | `id` | Slug of the English name; stable. A future mapping refers to it. |
-| `type` | As printed: `damaging`, `weakening`, `binding`, `barring`, `displacing`, `social`, `mechanism`. The book's rules list the first six; `mechanism` is what Simple Alarm prints. The book's "Adversary" sub-type is the `adversaries` field, not a type. |
+| `type` | As printed: `damaging`, `weakening`, `binding`, `barring`, `displacing`, `social`, `mechanism`. The book's rules list the first six; `mechanism` is what Simple Alarm prints. The book's "Adversary" sub-type (Spider’s Web, Riddle Guardian) is not stored. |
 | `motives` | "Motives & Tactics". House style of impulses: first entry capitalised, the rest lowercase. |
 | `stress` | How much Stress the trap takes. A trap that marks its last Stress is Disarmed. |
 | `triggers[]` | `kind`: `tripwire`, `pressure_plate`, `adversary`, `continuous` (the book's four standard triggers) or `specific` (anything else). `text` is the printed wording; several entries are alternatives to pick from. |
 | `tells` | Lines the GM may read out. Stored without the surrounding quotation marks. |
 | `features[].type` | `on_trigger`, `passive`, `action`, `reaction`, `weakness` (printed "Passive Weakness") or `condition` (a condition the trap defines). |
 | `increase_difficulty[]` | Optional upgrades; `type` only when the book prints one. |
-| `adversaries` | Optional ids into this file's own `adversaries`. |
-
-`adversaries[]` has the `data/adversaries.json` shape plus `description`, `motives`, `source` and, for a Horde,
-`horde` (`"1/HP"`). They live here because they only make sense with their trap; their ids must not collide with
-`data/adversaries.json`, and each must be used by a trap. A trap and its adversary may share an id (`riddle-guardian`).
 
 Text rules are those of environments ([.claude/rules/data.md](../../.claude/rules/data.md)): Latin dice, curly
 quotes, range names, roll outcomes as bullets, obvious typos fixed and reported.
@@ -61,6 +55,9 @@ quotes, range names, roll outcomes as bullets, obvious typos fixed and reported.
   repository, and refers to the Haunted House environment (`haunted-house` in `data/environments.json`).
 - `snare` and `spiders-web` refer to the Ambushed environment (`ambushed` in `data/environments.json`);
   `riddle-guardian` to Oracle of Doom (`oracle-of-doom` in `data/prep.json`).
+- `spiders-web` mentions Giant Spider and Giant Spiderlings, and `riddle-guardian` sets Riddle Guardian adversaries on
+  the PCs. *Traps!* prints their stat blocks, but the base keeps traps only (owner decision 2026-12-30): no page has a
+  place to show them. The GM picks a suitable adversary.
 
 ## Known source quirks, kept as printed
 

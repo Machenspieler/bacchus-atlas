@@ -225,7 +225,7 @@ Each environment card carries an Ambience block of three plain links to hour-lon
 
 ### Trap base
 
-`data/traps.json` holds 26 bilingual trap stat blocks (tier + the book's own type) and the three adversaries tied to them. It is a store only: nothing in the app reads or fetches it yet; it waits for a trap → environment mapping, which will be a separate sidecar keyed by ids. Decision record: [docs/product-decisions.md](docs/product-decisions.md) PD-143, contract: [docs/data-contracts/traps.md](docs/data-contracts/traps.md).
+`data/traps.json` holds 26 bilingual trap stat blocks (tier + the book's own type), traps only, no adversaries. It is a store only: nothing in the app reads or fetches it yet; it waits for a trap → environment mapping, which will be a separate sidecar keyed by ids. Decision record: [docs/product-decisions.md](docs/product-decisions.md) PD-143, contract: [docs/data-contracts/traps.md](docs/data-contracts/traps.md).
 
 ### Prep thumbnails
 

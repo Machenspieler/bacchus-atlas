@@ -18,24 +18,23 @@ const read = rel => JSON.parse(fs.readFileSync(path.join(__dirname, '..', rel), 
 const PRODUCTION = read('data/traps.json');
 
 /** Diagnostics for a deep copy of the production base after `mutate`. */
-function check(mutate = () => {}, mainIds) {
+function check(mutate = () => {}) {
   const data = structuredClone(PRODUCTION);
   mutate(data);
   const diagnostics = [];
-  const summary = validateTraps(data, 'data/traps.json', diagnostics, mainIds);
+  const summary = validateTraps(data, 'data/traps.json', diagnostics);
   return { diagnostics, summary };
 }
 const trap = (data, id) => data.traps.find(t => t.id === id);
-function fails(mutate, re, mainIds) {
-  const { diagnostics } = check(mutate, mainIds);
+function fails(mutate, re) {
+  const { diagnostics } = check(mutate);
   assert.ok(diagnostics.some(d => d.severity === 'error' && re.test(`${d.path} ${d.message}`)), JSON.stringify(diagnostics));
 }
 
-test('the production base is clean and complete: 26 traps, 3 trap adversaries', () => {
-  const mainIds = new Set(read('data/adversaries.json').adversaries.map(a => a.id));
-  const { diagnostics, summary } = check(undefined, mainIds);
+test('the production base is clean and complete: 26 traps', () => {
+  const { diagnostics, summary } = check();
   assert.deepEqual(diagnostics, []);
-  assert.deepEqual(summary, { traps: 26, adversaries: 3, byTier: { 1: 10, 2: 6, 3: 5, 4: 5 } });
+  assert.deepEqual(summary, { traps: 26, byTier: { 1: 10, 2: 6, 3: 5, 4: 5 } });
 });
 
 test('a duplicate id, an unknown type, trigger kind or feature type fails', () => {
@@ -60,12 +59,6 @@ test('Cyrillic dice, wrong range names and run-on outcomes fail', () => {
   fails(d => { d.traps[0].features[0].description.ru = 'Урон 2к4.'; }, /Latin/);
   fails(d => { d.traps[0].features[0].description.ru = 'На Дальней дистанции.'; }, /Trap "bear-trap".*Дальн/);
   fails(d => { trap(d, 'poisoned-food').features[0].description.en = 'Roll. On a failure, they fall. On a success, they stand.'; }, /run-on prose/);
-});
-
-test('trap adversaries: unknown, unused and colliding ids fail', () => {
-  fails(d => { trap(d, 'spiders-web').adversaries = ['giant-moth']; }, /Unknown trap adversary "giant-moth"/);
-  fails(d => { delete trap(d, 'riddle-guardian').adversaries; }, /"riddle-guardian" is not used/);
-  fails(() => {}, /already used in data\/adversaries\.json/, new Set(['giant-spider']));
 });
 
 test('a straight quote in English text is a warning, not an error', () => {

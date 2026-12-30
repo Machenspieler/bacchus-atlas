@@ -2361,7 +2361,7 @@ Tropical, Wetland and Forest were three near-identical greens, so two neighbouri
 
 ## PD-143: A trap base, stored before it is shown
 
-**Decision (owner, 2026-12-30).** Trap stat blocks get their own bilingual base, `data/traps.json`: 24 from *Traps!* and 2 from *Ghosts!* (both Stealth Wyrm Games), plus the three adversaries that belong to two of them. For now it is data only: no page, menu or search reads it, and nothing fetches it. Its purpose is a later mapping that offers fitting traps for an environment by meaning, style and theme.
+**Decision (owner, 2026-12-30).** Trap stat blocks get their own bilingual base, `data/traps.json`: 24 from *Traps!* and 2 from *Ghosts!* (both Stealth Wyrm Games). Traps only: the three adversary stat blocks *Traps!* prints beside Spider’s Web and Riddle Guardian were left out, because no page has a place to show them. For now it is data only: no page, menu or search reads it, and nothing fetches it. Its purpose is a later mapping that offers fitting traps for an environment by meaning, style and theme.
 
 **Division.** By the source's own two axes, tier and type; no taxonomy of our own was added. Thematic tags wait for the mapping, which will show which ones are needed.
 
