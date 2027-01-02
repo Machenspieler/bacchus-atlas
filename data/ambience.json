@@ -17812,6 +17812,29 @@
    "library",
    "mysterious",
    "tense"
+  ],
+  "sedgewick": [
+   "village",
+   "coast",
+   "peaceful",
+   "mysterious"
+  ],
+  "greywick-fen": [
+   "swamp",
+   "tense",
+   "eerie"
+  ],
+  "the-old-house": [
+   "ruins",
+   "swamp",
+   "haunted",
+   "sorrowful"
+  ],
+  "the-willow": [
+   "fey",
+   "swamp",
+   "mysterious",
+   "tense"
   ]
  },
  "skipped": [

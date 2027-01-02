@@ -516,6 +516,10 @@
     "queens-tomb": ["seizing-spirits"],
     "the-last-stand-of-the-living": ["soul-siphon", "healing-void"],
     "the-pool-above-the-weir": [],
-    "the-wardens-house": ["simple-alarm"]
+    "the-wardens-house": ["simple-alarm"],
+    "sedgewick": [],
+    "greywick-fen": [],
+    "the-old-house": [],
+    "the-willow": []
   }
 }

@@ -56283,7 +56283,7 @@
           },
           "description": {
             "en": "Spend a Fear when the party pushes for more than Rue can give, or threatens her outright. The reversed current surges toward the nearest PC, who must make an Agility Reaction Roll (11).\n- **On a failure,** they’re pulled to the pool’s edge and take 1d6+1 physical damage.\n- **On a success,** they mark a Stress instead.",
-            "ru": "Потратьте Страх, когда отряд требует от Рю больше, чем она может дать, или откровенно ей угрожает. Обращённое течение бросается к ближайшему персонажу, который должен совершить Бросок Реакции Проворности (11).\n- **При неудаче** его утягивает к краю пруда, и он получает 1d6+1 физического урона.\n- **При успехе** он вместо этого отмечает Стресс."
+            "ru": "Потратьте Страх, когда отряд требует от Рю больше, чем она может дать, или откровенно ей угрожает. Обращённое течение бросается к ближайшему персонажу, который должен совершить Бросок Реакции на Проворность (11).\n- **При неудаче** его утягивает к краю пруда, и он получает 1d6+1 физического урона.\n- **При успехе** он вместо этого отмечает Стресс."
           },
           "prompt": {
             "en": "What does the water do that tells you it’s angry?",
@@ -56411,6 +56411,398 @@
       ],
       "biomes": [
         "forest"
+      ],
+      "source": "Nothing Truly Lost"
+    },
+    {
+      "id": "sedgewick",
+      "tier": 1,
+      "type": "social",
+      "difficulty": 11,
+      "name": {
+        "en": "Sedgewick",
+        "ru": "Седжвик"
+      },
+      "lore": {
+        "en": "A fishing town on stilts where everyone knows everyone, and nearly everyone has kind words about the marsh woman.",
+        "ru": "Рыбацкий городок на сваях, где все знают друг друга и почти у каждого находятся добрые слова для болотной женщины."
+      },
+      "impulses": {
+        "en": [
+          "Spread news fast",
+          "close ranks around Fiona",
+          "keep the red flowers blooming"
+        ],
+        "ru": [
+          "Быстро разносить вести",
+          "смыкать ряды вокруг Фионы",
+          "следить, чтобы красные цветы цвели"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Word Travels",
+            "ru": "Слухи ходят быстро"
+          },
+          "description": {
+            "en": "Whatever the party says to one villager reaches the rest within the hour. A PC who was kind to one Sedgewick NPC has advantage on their next roll involving Sedgewick villagers. A PC who was rude has disadvantage on theirs.",
+            "ru": "Всё, что отряд говорит одному жителю, в течение часа доходит до остальных. Персонаж, проявивший доброту к одному из НИП Седжвика, получает преимущество на следующий бросок, связанный с жителями Седжвика. Персонаж, который был груб, получает помеху на свой."
+          },
+          "prompt": {
+            "en": "Who carried the story, and how much did it grow on the way?",
+            "ru": "Кто разнёс историю и насколько она разрослась по пути?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Red on Every Doorstep",
+            "ru": "Красное на каждом пороге"
+          },
+          "description": {
+            "en": "Any villager will part with a cardinal flower for a stranger who asks politely, and Nan sells them by the bundle. Holding or wearing one matters out in the fen (see Shies from Red on the Fen Light stat block). A flower used for advantage on a roll wilts afterward and no longer counts; the fen lights’ fear of red never wilts one.",
+            "ru": "Любой житель охотно отдаст кардинальскую лобелию чужаку, который вежливо попросит, а Нэн продаёт их пучками. Держать или носить её важно в топях (см. «Сторонится красного» в стат-блоке Болотного Огонька). Цветок, использованный ради преимущества на броске, после этого вянет и больше не считается; страх болотных огоньков перед красным цветок никогда не увядает."
+          },
+          "prompt": {
+            "en": "Which doorstep gives first, and who answers?",
+            "ru": "Какой порог уступит первым и кто откроет дверь?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "A Line Gives Way",
+            "ru": "Трос не выдерживает"
+          },
+          "description": {
+            "en": "At any point while the party is at the dock, Ellen Reed’s old skiff snaps its mooring line. See A Line Gives Way, below.",
+            "ru": "В любой момент, пока отряд находится на причале, старая лодка Эллен Рид обрывает швартовый трос. См. «Трос не выдерживает» ниже."
+          },
+          "prompt": {
+            "en": "Who on the dock is closest, and who is quickest?",
+            "ru": "Кто на причале ближе всех и кто расторопнее?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Not in Front of Us",
+            "ru": "Только не при нас"
+          },
+          "description": {
+            "en": "When a PC speaks ill of Fiona where a villager can hear, that PC’s next roll involving Sedgewick’s villagers (other than Corwin) has disadvantage until that PC makes amends.",
+            "ru": "Когда персонаж дурно отзывается о Фионе там, где его может услышать житель, следующий бросок этого персонажа, связанный с жителями Седжвика (кроме Корвина), совершается с помехой, пока он не загладит вину."
+          },
+          "prompt": {
+            "en": "What does it take to win them back?",
+            "ru": "Что нужно, чтобы вернуть их расположение?"
+          }
+        }
+      ],
+      "biomes": [
+        "settlement",
+        "wetland"
+      ],
+      "source": "Nothing Truly Lost"
+    },
+    {
+      "id": "greywick-fen",
+      "tier": 1,
+      "type": "traversal",
+      "difficulty": 12,
+      "name": {
+        "en": "Greywick Fen",
+        "ru": "Болото Грейвик"
+      },
+      "lore": {
+        "en": "Black water, tall reeds, and planks patched more times than anyone can count.",
+        "ru": "Чёрная вода, высокий тростник и мостки, залатанные больше раз, чем кто-либо сумеет сосчитать."
+      },
+      "impulses": {
+        "en": [
+          "Swallow a careless step",
+          "hide what lurks beneath",
+          "shy away from red"
+        ],
+        "ru": [
+          "Поглощать неосторожный шаг",
+          "скрывать то, что таится внизу",
+          "сторониться красного"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Fen Lights",
+          "Kelpie"
+        ],
+        "ru": [
+          "Болотные Огоньки",
+          "Келпи"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Patched Planks",
+            "ru": "Залатанные мостки"
+          },
+          "description": {
+            "en": "A PC who leaves the reed path wades through waist-deep water and tangled hummocks. Moving farther than Close range off the path in one action takes an Agility Roll (12).\n- **On a failure,** they’re Restrained until another PC helps them out, and both mark a Stress.\n- **On a success with Fear,** they make it, but the mud keeps something: an item of the GM’s choice sinks out of reach unless an ally spends their next move fishing it out.",
+            "ru": "Персонаж, сошедший с тростниковой тропы, бредёт по пояс в воде среди спутанных кочек. Чтобы отойти от тропы дальше Близкой дистанции за одно действие, нужен Бросок Проворности (12).\n- **При неудаче** он Обездвижен, пока другой персонаж не вытащит его, и оба отмечают Стресс.\n- **При успехе со Страхом** он справляется, но грязь что-то забирает: предмет по выбору Мастера уходит на дно вне досягаемости, если союзник не потратит свой следующий ход, чтобы его выловить."
+          },
+          "prompt": {
+            "en": "Which stretch of planks looks newer than the rest, and who keeps it patched?",
+            "ru": "Какой участок мостков выглядит новее остальных и кто его латает?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Red Warding",
+            "ru": "Красный оберег"
+          },
+          "description": {
+            "en": "The fen’s dangers shy from red. A PC holding or wearing a cardinal flower has advantage on rolls to cross the fen safely. A flower used this way wilts afterward.",
+            "ru": "Опасности топи сторонятся красного. Персонаж, который держит или носит кардинальскую лобелию, получает преимущество на броски, чтобы безопасно пересечь топь. Цветок, использованный таким образом, после этого вянет."
+          },
+          "prompt": {
+            "en": "What else in the fen turns away from that color?",
+            "ru": "Что ещё в топи отворачивается от этого цвета?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Something in the Reeds",
+            "ru": "Что-то в тростнике"
+          },
+          "description": {
+            "en": "Spend a Fear to have the kelpie make itself known: a shape in the water pacing the party, the reeds parting and closing again. Each PC marks a Stress unless they succeed on an Instinct Reaction Roll (12).",
+            "ru": "Потратьте Страх, чтобы келпи дал о себе знать: тёмная фигура в воде идёт вровень с отрядом, тростник расступается и смыкается вновь. Каждый персонаж отмечает Стресс, если не преуспеет в Броске Реакции на Инстинкт (12)."
+          },
+          "prompt": {
+            "en": "When the reeds part to let something massive through, what does it sound like?",
+            "ru": "Когда тростник расступается, пропуская нечто огромное, как это звучит?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "A Light Where None Should Be",
+            "ru": "Огонёк там, где его быть не должно"
+          },
+          "description": {
+            "en": "Spend a Fear to show the party a fen light far off in the reeds, there and gone. The next PC who looks for it makes an Instinct Reaction Roll (12). On a failure, they mark a Stress and their next move takes them toward the light.",
+            "ru": "Потратьте Страх, чтобы показать отряду далёкий болотный огонёк в тростнике — то вспыхнет, то пропадёт. Следующий персонаж, который станет его искать, совершает Бросок Реакции на Инстинкт (12). При неудаче он отмечает Стресс, и его следующий ход уводит его к огоньку."
+          },
+          "prompt": {
+            "en": "When that PC sees the light, what do they see?",
+            "ru": "Что видит этот персонаж, когда замечает огонёк?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland"
+      ],
+      "source": "Nothing Truly Lost"
+    },
+    {
+      "id": "the-old-house",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 12,
+      "name": {
+        "en": "The Old House",
+        "ru": "Старый дом"
+      },
+      "lore": {
+        "en": "A roofless fieldstone house where grief has soaked into the stones, and something is drawn to it.",
+        "ru": "Дом из полевого камня без крыши, где горе впиталось в стены, а нечто тянется к нему."
+      },
+      "impulses": {
+        "en": [
+          "Draw the grieving close",
+          "guard the hearth",
+          "swallow a hapless victim"
+        ],
+        "ru": [
+          "Привлекать скорбящих",
+          "охранять очаг",
+          "поглощать несчастную жертву"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Fen Lights"
+        ],
+        "ru": [
+          "Болотные Огоньки"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Mire",
+            "ru": "Трясина"
+          },
+          "description": {
+            "en": "Mire surrounds the house out to Close range on every side except near the path. When a PC first enters the mire, they make a Strength Reaction Roll (14). On a failure, they’re Restrained until they break free with a successful Strength Roll (14). Fen lights hover and ignore the mire.",
+            "ru": "Трясина окружает дом до Близкой дистанции со всех сторон, кроме стороны у тропы. Когда персонаж впервые входит в трясину, он совершает Бросок Реакции на Силу (14). При неудаче он Обездвижен, пока не вырвется успешным Броском Силы (14). Болотные огоньки парят над трясиной и не замечают её."
+          },
+          "prompt": {
+            "en": "What grips like a vise in the mire?",
+            "ru": "Что держит тисками в трясине?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Half-Fallen Walls",
+            "ru": "Полуразрушенные стены"
+          },
+          "description": {
+            "en": "The walls stand between waist and shoulder height. A PC crouched behind a wall can’t be targeted by a fen light’s Lure and Shock until they stand, move, or attack.",
+            "ru": "Стены стоят высотой от пояса до плеча. Персонаж, присевший за стеной, не может быть целью «Приманки и Разряда» болотного огонька, пока не встанет, не сдвинется с места и не атакует."
+          },
+          "prompt": {
+            "en": "Which stretch of wall still has a window in it, and what can you see through it?",
+            "ru": "В каком участке стены ещё остался оконный проём и что видно сквозь него?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Grief in the Stones",
+            "ru": "Горе в камнях"
+          },
+          "description": {
+            "en": "Spend a Fear. A cold wash of sorrow that doesn’t belong to the party roils from the hearth. Each PC within Close range of it makes an Instinct Reaction Roll (12) or marks a Stress.",
+            "ru": "Потратьте Страх. Холодная волна скорби, не принадлежащей отряду, поднимается от очага. Каждый персонаж в пределах Близкой дистанции от него совершает Бросок Реакции на Инстинкт (12) или отмечает Стресс."
+          },
+          "prompt": {
+            "en": "What does one PC hear in it, just for a moment?",
+            "ru": "Что один из персонажей слышит в ней — лишь на миг?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Another Light Kindles",
+            "ru": "Загорается ещё один огонёк"
+          },
+          "description": {
+            "en": "Spend a Fear to add 1 Fen Light at the hearth. Use this once per scene.",
+            "ru": "Потратьте Страх, чтобы добавить 1 Болотный Огонёк у очага. Используйте это один раз за сцену."
+          },
+          "prompt": {
+            "en": "What drew this one here?",
+            "ru": "Что привлекло сюда именно этот?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland"
+      ],
+      "source": "Nothing Truly Lost"
+    },
+    {
+      "id": "the-willow",
+      "tier": 1,
+      "type": "social",
+      "difficulty": 14,
+      "name": {
+        "en": "The Willow",
+        "ru": "Ива"
+      },
+      "lore": {
+        "en": "A living house full of other people’s treasures, and a hearing already running out of time.",
+        "ru": "Живой дом, полный чужих сокровищ, и слушание, у которого уже истекает время."
+      },
+      "impulses": {
+        "en": [
+          "Keep every jar safe",
+          "hold its breath",
+          "let the truth out"
+        ],
+        "ru": [
+          "Беречь каждую банку",
+          "затаить дыхание",
+          "выпустить правду наружу"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "The Censor",
+          "Fiona",
+          "Kelpie"
+        ],
+        "ru": [
+          "Цензор",
+          "Фиона",
+          "Келпи"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Shelves of Partings",
+            "ru": "Полки расставаний"
+          },
+          "description": {
+            "en": "Every jar on Fiona’s shelves is labeled in her hand with the name of whoever traded it and what they gave. A PC who takes a moment to read the labels can name one specific trade in an argument, gaining advantage on that roll.",
+            "ru": "Каждая банка на полках Фионы подписана её рукой: имя того, кто её обменял, и что он отдал. Персонаж, который уделит время чтению надписей, может назвать в споре одну конкретную сделку и получает преимущество на этот бросок."
+          },
+          "prompt": {
+            "en": "Whose name on these labels does someone at the table recognize?",
+            "ru": "Чьё имя на этих этикетках узнаёт кто-то из сидящих за столом?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Open Notebook",
+            "ru": "Открытый блокнот"
+          },
+          "description": {
+            "en": "The Censor’s notebook lies open on Fiona’s table, every trade and every piece of Sedgewick’s testimony recorded in a neat hand. She lets anyone read it. A PC who does has advantage on the lullaby argument (see Building the Case).",
+            "ru": "Блокнот Цензора лежит раскрытым на столе Фионы: каждая сделка и каждое свидетельство жителей Седжвика записаны аккуратным почерком. Она позволяет читать его любому. Персонаж, который его прочёл, получает преимущество на довод о колыбельной (см. «Построение дела»)."
+          },
+          "prompt": {
+            "en": "What does the Censor’s handwriting give away that her voice never would?",
+            "ru": "Что выдаёт почерк Цензора такого, чего никогда не выдал бы её голос?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "The Willow Holds Its Breath",
+            "ru": "Ива затаила дыхание"
+          },
+          "description": {
+            "en": "When either countdown moves by 2 or more on a single roll, the willow responds: the leaf-curtain stills, a jar’s light flares or gutters, the roots creak underfoot.",
+            "ru": "Когда любой из отсчётов сдвигается на 2 или больше за один бросок, ива отзывается: завеса листвы замирает, свет в банке вспыхивает или меркнет, корни скрипят под ногами."
+          },
+          "prompt": {
+            "en": "Which jar reacts, and what’s inside it?",
+            "ru": "Какая банка реагирует и что в ней лежит?"
+          }
+        }
+      ],
+      "biomes": [
+        "wetland"
       ],
       "source": "Nothing Truly Lost"
     }
