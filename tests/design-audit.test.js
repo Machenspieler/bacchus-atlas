@@ -48,7 +48,8 @@ test('a confirmation stays a small card on a phone (PD-147)', () => {
 });
 
 test('Escape folds a drawer opened on this card before it closes the card (PD-147)', () => {
-  const key = app.slice(app.indexOf('function onKeyDown(e) {\n    if (overlayStack[overlayStack.length - 1]'));
+  const lf = app.replace(/\r\n/g, "\n");
+  const key = lf.slice(lf.indexOf("function onKeyDown(e) {\n    if (overlayStack[overlayStack.length - 1]"));
   const order = ['_dismiss)', '_dismissSideDrawer?.()', 'closeFn();'].map(s => key.indexOf(s));
   assert.ok(order.every((n, i) => n > 0 && (!i || n > order[i - 1])), 'countdown, drawer, card');
 });
