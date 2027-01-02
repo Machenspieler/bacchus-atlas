@@ -514,6 +514,8 @@
     "blighted-village-era-of-shadows": ["simple-alarm"],
     "the-flesh-mound": [],
     "queens-tomb": ["seizing-spirits"],
-    "the-last-stand-of-the-living": ["soul-siphon", "healing-void"]
+    "the-last-stand-of-the-living": ["soul-siphon", "healing-void"],
+    "the-pool-above-the-weir": [],
+    "the-wardens-house": ["simple-alarm"]
   }
 }
