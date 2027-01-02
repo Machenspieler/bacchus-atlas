@@ -273,6 +273,12 @@
   },
   "hewtallow-grove": {
    "tags": ["haunted", "dark", "uncanny", "tragic"]
+  },
+  "the-pool-above-the-weir": {
+   "tags": ["fey", "serene", "tragic", "uncanny"]
+  },
+  "the-wardens-house": {
+   "tags": ["lair", "uncanny", "hard"]
   }
  },
  "exclusions": [

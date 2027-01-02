@@ -56225,6 +56225,194 @@
         "universal"
       ],
       "source": "Colossus of Fire and Shadow"
+    },
+    {
+      "id": "the-pool-above-the-weir",
+      "tier": 1,
+      "type": "social",
+      "difficulty": 11,
+      "name": {
+        "en": "The Pool Above the Weir",
+        "ru": "Пруд над запрудой"
+      },
+      "lore": {
+        "en": "The water answers for her when she can’t. Calm one breath, churning the next.",
+        "ru": "Вода говорит за неё, когда она сама не может. То спокойная, то бурлящая — в одно дыхание."
+      },
+      "impulses": {
+        "en": [
+          "Answer distress with the water itself",
+          "escalate when pushed",
+          "protect Rue from herself as much as from the party"
+        ],
+        "ru": [
+          "Отвечать на тревогу самой водой",
+          "усиливать напор, когда давят",
+          "защищать Рю от неё самой не меньше, чем от отряда"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "None"
+        ],
+        "ru": [
+          "Нет"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "Living Water",
+            "ru": "Живая вода"
+          },
+          "description": {
+            "en": "The pool shows what Rue can’t say. A PC who marks a Stress to watch the surface instead of pressing her for words catches one extra true detail the GM chooses, something her broken speech couldn’t finish.",
+            "ru": "Пруд показывает то, что Рю не может сказать. Персонаж, который отмечает Стресс, чтобы наблюдать за гладью, а не давить на неё ради слов, замечает одну дополнительную правдивую деталь по выбору Мастера — то, что её сбивчивая речь не смогла договорить."
+          },
+          "prompt": {
+            "en": "What does the water reveal that she can’t find the words for?",
+            "ru": "Что вода открывает такого, для чего у неё не находится слов?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Backwash",
+            "ru": "Обратный поток"
+          },
+          "description": {
+            "en": "Spend a Fear when the party pushes for more than Rue can give, or threatens her outright. The reversed current surges toward the nearest PC, who must make an Agility Reaction Roll (11).\n- **On a failure,** they’re pulled to the pool’s edge and take 1d6+1 physical damage.\n- **On a success,** they mark a Stress instead.",
+            "ru": "Потратьте Страх, когда отряд требует от Рю больше, чем она может дать, или откровенно ей угрожает. Обращённое течение бросается к ближайшему персонажу, который должен совершить Бросок Реакции Проворности (11).\n- **При неудаче** его утягивает к краю пруда, и он получает 1d6+1 физического урона.\n- **При успехе** он вместо этого отмечает Стресс."
+          },
+          "prompt": {
+            "en": "What does the water do that tells you it’s angry?",
+            "ru": "Что делает вода, показывая, что она гневается?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "The Water Remembers",
+            "ru": "Вода помнит"
+          },
+          "description": {
+            "en": "Spend a Fear to tick the Progress Countdown up by 1, undoing recent progress, as the pool reacts to how it’s being handled or what’s being said. Usable once per scene, only after the party has made some progress, and only while the countdown reads 3 or higher. Use it to punish a bad approach.",
+            "ru": "Потратьте Страх, чтобы увеличить Отсчёт Прогресса на 1, отменяя недавний успех: пруд отзывается на то, как с ним обращаются и что говорят. Можно использовать один раз за сцену, только после того, как отряд добился некоторого прогресса, и только пока отсчёт показывает 3 или больше. Используйте это, чтобы наказать неудачный подход."
+          },
+          "prompt": {
+            "en": "What does the party do differently once they realize the water is keeping score?",
+            "ru": "Что отряд делает иначе, поняв, что вода ведёт счёт?"
+          }
+        }
+      ],
+      "biomes": [
+        "forest",
+        "aquatic"
+      ],
+      "source": "Where the Watermint Grows"
+    },
+    {
+      "id": "the-wardens-house",
+      "tier": 1,
+      "type": "exploration",
+      "difficulty": 14,
+      "name": {
+        "en": "The Warden’s House",
+        "ru": "Дом Смотрителя"
+      },
+      "lore": {
+        "en": "Thirty years of careful cataloging built into the walls, tensely watchful, and quietly protective of what’s inside.",
+        "ru": "Тридцать лет кропотливой каталогизации, вросшие в стены: напряжённо-бдительный дом, тихо оберегающий то, что хранит."
+      },
+      "impulses": {
+        "en": [
+          "Keep everything in its place",
+          "notice what doesn’t belong",
+          "protect the Collection before protecting Voss himself"
+        ],
+        "ru": [
+          "Держать всё на своих местах",
+          "замечать то, чему здесь не место",
+          "защищать Коллекцию прежде, чем самого Восса"
+        ]
+      },
+      "potential_adversaries": {
+        "en": [
+          "Voss Aldren",
+          "Clarence the donkey, tethered outside, no threat but impossible to ignore"
+        ],
+        "ru": [
+          "Восс Олдрен",
+          "Осёл Кларенс, привязанный снаружи: угрозы не представляет, но не заметить его невозможно"
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "The Ward",
+            "ru": "Защитные чары"
+          },
+          "description": {
+            "en": "Anyone other than Voss who takes a jar from a shelf must succeed on a Finesse Roll (14), or every jar in the room rattles, audible through the whole house, and the Consequence Countdown ticks down by 1. Voss knows exactly what’s happening and where.",
+            "ru": "Любой, кроме Восса, кто снимает банку с полки, должен преуспеть в Броске Искусности (14); иначе все банки в комнате гремят, и этот звук слышен по всему дому, а Отсчёт Последствий уменьшается на 1. Восс точно знает, что происходит и где."
+          },
+          "prompt": {
+            "en": "When Voss hears the sound of jars rattling, how does he react?",
+            "ru": "Как реагирует Восс, услышав грохот банок?"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Cataloged Shelves",
+            "ru": "Каталогизированные полки"
+          },
+          "description": {
+            "en": "A PC who stops to read the shelf markers before searching gains advantage on the roll to find the jar labeled “Iris.”",
+            "ru": "Персонаж, который останавливается прочесть метки на полках, прежде чем искать, получает преимущество на бросок поиска банки с этикеткой «Айрис»."
+          },
+          "prompt": {
+            "en": "Who in this party would think to inspect his system?",
+            "ru": "Кто в этом отряде догадается изучить его систему?"
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Clarence’s Alarm",
+            "ru": "Тревога Кларенса"
+          },
+          "description": {
+            "en": "Spend a Fear to have the donkey outside bray, loudly and with great enthusiasm, at exactly the wrong moment. Voss, if he’s elsewhere in the house, immediately knows something’s happening outside, moves to investigate, and gains advantage on his next roll to notice or intercept the party.",
+            "ru": "Потратьте Страх, чтобы осёл снаружи заревел — громко и с величайшим энтузиазмом — в самый неподходящий момент. Если Восс находится в другой части дома, он сразу понимает, что снаружи что-то происходит, идёт проверить и получает преимущество на свой следующий бросок, чтобы заметить или перехватить отряд."
+          },
+          "prompt": {
+            "en": "How does the party attempt to keep Clarence quiet?",
+            "ru": "Как отряд пытается утихомирить Кларенса?"
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Something Shifts",
+            "ru": "Что-то меняется"
+          },
+          "description": {
+            "en": "When either countdown moves by 2 or more on a single roll, the house responds: a draft through the Collection Room, a jar’s light flickering, the fire guttering low.",
+            "ru": "Когда любой из отсчётов сдвигается на 2 или больше за один бросок, дом отзывается: сквозняк в Комнате Коллекции, мерцание света в банке, угасающий в очаге огонь."
+          },
+          "prompt": {
+            "en": "The house seems to notice that more is at risk. How does it protect what’s inside?",
+            "ru": "Дом словно чувствует, что на кону стало больше. Как он защищает то, что хранит?"
+          }
+        }
+      ],
+      "biomes": [
+        "forest"
+      ],
+      "source": "Where the Watermint Grows"
     }
   ]
 }

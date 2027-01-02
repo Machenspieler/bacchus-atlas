@@ -17800,6 +17800,18 @@
    "infernal",
    "combat",
    "heroic"
+  ],
+  "the-pool-above-the-weir": [
+   "fey",
+   "forest",
+   "mysterious",
+   "sorrowful"
+  ],
+  "the-wardens-house": [
+   "arcane",
+   "library",
+   "mysterious",
+   "tense"
   ]
  },
  "skipped": [
