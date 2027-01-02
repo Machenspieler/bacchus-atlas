@@ -7684,7 +7684,7 @@ function trapBodyHtml(trap) {
     <span class="section-label">${escapeHtml(t('trap_features_label'))}</span>
     ${trap.features.map(featureHtml).join('')}
     ${harder.length ? `<details class="story-seeds">
-      <summary class="story-seeds-summary section-label">${escapeHtml(t('trap_harder_label'))} (${harder.length})</summary>
+      <summary class="story-seeds-summary section-label">${escapeHtml(t(`trap_harder_label_${PrepUtils.pluralForm(harder.length, state.lang)}`))} (${harder.length})</summary>
       <div class="story-seeds-body">${harder.map(featureHtml).join('')}</div>
     </details>` : ''}`;
 }
