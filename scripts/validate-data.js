@@ -1829,7 +1829,7 @@ function validateAmbience(data, file, diagnostics, envIds, adversaryIds) {
 
 const TRAPS_FILE = 'data/traps.json';
 const TRAP_TYPES = ['damaging', 'weakening', 'binding', 'barring', 'displacing', 'social', 'mechanism'];
-const TRAP_TRIGGER_KINDS = ['tripwire', 'pressure_plate', 'adversary', 'continuous', 'specific'];
+const TRAP_TRIGGER_KINDS = ['tripwire', 'pressure_plate', 'proximity', 'adversary', 'continuous', 'specific'];
 const TRAP_FEATURE_TYPES = ['on_trigger', 'passive', 'action', 'reaction', 'weakness', 'condition'];
 const CYRILLIC_DICE_RE = /\d[кдКД]\d/;
 
@@ -1873,7 +1873,9 @@ function validateTraps(data, file, diagnostics) {
     else byTier[trap.tier] = (byTier[trap.tier] || 0) + 1;
     if (!TRAP_TYPES.includes(trap.type)) reporter.error(`${p}.type`, `Unsupported trap type ${JSON.stringify(trap.type)}.`, id);
     if (!isFiniteInteger(trap.difficulty) || trap.difficulty < DIFFICULTY_MIN || trap.difficulty > DIFFICULTY_MAX) reporter.error(`${p}.difficulty`, `Must be an integer from ${DIFFICULTY_MIN} to ${DIFFICULTY_MAX}.`, id);
-    if (!isFiniteInteger(trap.stress) || trap.stress < 1) reporter.error(`${p}.stress`, 'Must be a positive integer.', id);
+    // Stress is the older books' rule (Ghosts!); Traps 2.0 traps have none and say how they are disarmed instead.
+    if (trap.stress !== undefined && (!isFiniteInteger(trap.stress) || trap.stress < 1)) reporter.error(`${p}.stress`, 'Must be a positive integer when present.', id);
+    if (trap.disarm !== undefined) text(trap.disarm, `${p}.disarm`, id);
     text(trap.name, `${p}.name`, id);
     text(trap.description, `${p}.description`, id);
     textList(trap.motives, `${p}.motives`, id);

@@ -65,6 +65,12 @@ test('trap damage going up keeps its surplus over the tier instead of multiplyin
   assert.deepEqual(retierTrapDamage(1, 4, caveIn), { count: 5, sides: 12, mod: 5, changed: true });
   assert.deepEqual(retierTrapDamage(1, 1, caveIn), { ...caveIn, changed: false });
 
+  // The book's own ladder (Traps 2.0): a tier 1 hit is 2d10, a tier 2 one 3d10 (Swinging Blades, Dangerous Knowledge) and Pit Trap's
+  // printed "Increased Damage" is 3d10 as well. The surplus rule lands on exactly those dice, so no per-trap table is needed.
+  const fallIn = { count: 2, sides: 10, mod: 0 };
+  assert.deepEqual(retierTrapDamage(1, 2, fallIn), { count: 3, sides: 10, mod: 0, changed: true });
+  assert.deepEqual(retierTrapDamage(1, 3, fallIn), { count: 4, sides: 10, mod: 0, changed: true });
+
   let above = 0;
   traps.forEach(t => [...t.features, ...(t.increase_difficulty || [])].forEach(f => {
     for (const m of f.description.en.matchAll(/(\d*)d(\d+)(?:\+(\d+))?(?=[^.;:]{0,40}damage)/g)) {

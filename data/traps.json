@@ -4,7 +4,7 @@
     {
       "id": "bear-trap",
       "tier": 1,
-      "type": "weakening",
+      "type": "damaging",
       "name": {
         "en": "Bear Trap",
         "ru": "Медвежий капкан"
@@ -24,16 +24,19 @@
         ]
       },
       "difficulty": 12,
-      "stress": 1,
       "triggers": [
         {
-          "kind": "specific",
+          "kind": "proximity",
           "text": {
-            "en": "A PC walks over the Bear Trap",
-            "ru": "Персонаж наступает на Капкан"
+            "en": "Proximity – Melee",
+            "ru": "Приближение – Вплотную"
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger",
+        "ru": "При срабатывании"
+      },
       "tells": {
         "en": [
           "There is an indent in the tall grass ahead.",
@@ -52,8 +55,8 @@
             "ru": "Мёртвая хватка"
           },
           "description": {
-            "en": "The triggering PC must make a Finesse Reaction Roll. On a failure, the PC takes 1d10+4 physical damage and makes Agility Rolls at Disadvantage until they clear 1 HP. The Bear Trap marks 1 Stress and is Disarmed.",
-            "ru": "Персонаж, вызвавший срабатывание, должен совершить Бросок Реакции на Искусность. При неудаче он получает 1d10+4 физического урона и совершает Броски на Проворность с помехой, пока не снимет 1 Рану. Капкан отмечает 1 Стресс и становится Обезвреженным."
+            "en": "The triggering PC must make a Finesse Reaction Roll. On a failure, the PC takes 2d10+4 physical damage and makes Agility Rolls at Disadvantage until they clear 1 HP.",
+            "ru": "Персонаж, вызвавший срабатывание, должен совершить Бросок Реакции на Искусность. При неудаче он получает 2d10+4 физического урона и совершает Броски на Проворность с помехой, пока не снимет 1 Рану."
           }
         }
       ],
@@ -64,7 +67,7 @@
             "ru": "Какого же размера эти медведи?"
           },
           "description": {
-            "en": "The trap is intended for much larger creatures than bears. Clamp Down instead does 3d12+10 physical damage on a failed Reaction Roll.",
+            "en": "The trap is intended for much larger creatures than bears. Clamp Down instead deals 3d12+10 physical damage on a failed Reaction Roll.",
             "ru": "Капкан рассчитан на существ куда крупнее медведя. При проваленном Броске Реакции «Мёртвая хватка» наносит 3d12+10 физического урона."
           }
         },
@@ -192,21 +195,20 @@
         "ru": "Обвал"
       },
       "description": {
-        "en": "A structural weakness in a cave system, intentionally sabotaged.",
-        "ru": "Слабое место в системе пещер, намеренно подточенное."
+        "en": "A structural weakness in a cave system, possibly sabotage.",
+        "ru": "Слабое место в системе пещер, возможно, намеренно подточенное."
       },
       "motives": {
         "en": [
-          "Strand",
+          "Bury",
           "make impassable"
         ],
         "ru": [
-          "Отрезать путь",
+          "Похоронить",
           "сделать непроходимым"
         ]
       },
       "difficulty": 12,
-      "stress": 1,
       "triggers": [
         {
           "kind": "tripwire",
@@ -216,6 +218,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger",
+        "ru": "При срабатывании"
+      },
       "tells": {
         "en": [
           "The wooden supports in the mine look ancient.",
@@ -234,8 +240,8 @@
             "ru": "Обрушение"
           },
           "description": {
-            "en": "A portion of the cave in the path where the PCs just walked becomes blocked by falling rocks. A PC in the space of the collapse must make an Agility Reaction Roll.\n- **On a failure,** they take 2d12+4 physical damage and barely make it out toward their allies.\n- **On a success,** they take no damage and may choose which direction to move out from the Collapse.\n\nThe blocked path is impassable, but may be cleared with a check made as a downtime move. The Cave In marks 1 Stress and is Disarmed.",
-            "ru": "Часть пещеры, по которой только что прошли персонажи, заваливает падающими камнями. Персонаж, оказавшийся в месте обрушения, должен совершить Бросок Реакции на Проворность.\n- **При неудаче** он получает 2d12+4 физического урона и едва успевает выбраться к союзникам.\n- **При успехе** он не получает урона и может выбрать, в какую сторону выбраться из-под Обрушения.\n\nЗаваленный путь непроходим, но его можно расчистить проверкой, совершаемой как Ход Отдыха. Обвал отмечает 1 Стресс и становится Обезвреженным."
+            "en": "A portion of the cave in the path on either side of the tripwire becomes blocked by falling rocks. A PC in the space of the collapse must make an Agility Reaction Roll.\n- **On a failure,** they take 2d12+4 physical damage and barely make it out toward their allies.\n- **On a success,** they take no damage and may choose which direction to move out from the collapse.\n\nThe blocked path is impassable, but may be cleared with a check made as a downtime move.",
+            "ru": "Часть пещеры по обе стороны от растяжки заваливает падающими камнями. Персонаж, оказавшийся в месте обрушения, должен совершить Бросок Реакции на Проворность.\n- **При неудаче** он получает 2d12+4 физического урона и едва успевает выбраться к союзникам.\n- **При успехе** он не получает урона и может выбрать, в какую сторону выбраться из-под обрушения.\n\nЗаваленный путь непроходим, но его можно расчистить проверкой, совершаемой как Ход Отдыха."
           }
         }
       ],
@@ -247,8 +253,8 @@
             "ru": "Обвал всей пещеры"
           },
           "description": {
-            "en": "Countdown (d6/d6). The entire cave system begins to collapse. The PCs must rush to escape lest they be trapped or crushed. Mark one countdown as the collapse and the other as the escape. The collapse countdown may tick down as a GM move in response to a failed roll or a roll with Fear. The escape countdown ticks down with each successful roll or roll with Hope to escape. If the escape countdown triggers first, the PCs successfully escape the collapse. If the collapse countdown triggers first, the PCs take damage as in Collapse and are Restrained. Someone must come to rescue the PCs before too much time passes.",
-            "ru": "Отсчёт (d6/d6). Вся система пещер начинает рушиться. Персонажи должны спешно выбираться, иначе их запрёт или раздавит. Обозначьте один отсчёт как обрушение, а другой — как побег. Отсчёт обрушения может уменьшаться ходом Мастера в ответ на проваленный бросок или бросок со Страхом. Отсчёт побега уменьшается с каждым успешным броском или броском с Надеждой, совершённым ради побега. Если первым срабатывает отсчёт побега, персонажи успешно спасаются от обрушения. Если первым срабатывает отсчёт обрушения, персонажи получают урон, как в «Обрушении», и становятся Обездвиженными. Кто-то должен прийти им на помощь, пока не прошло слишком много времени."
+            "en": "Countdown (d6/d6). The entire cave system begins to collapse. The PCs must rush to escape lest they be trapped or crushed. Mark one Countdown as the Consequence Countdown to collapse and the other as a Progress Countdown to escape. If the escape Countdown triggers first, the PCs successfully escape the collapse. If the collapse Countdown triggers first, the PCs take damage as in Collapse and are Restrained. Someone must come to rescue the PCs before too much time passes.",
+            "ru": "Отсчёт (d6/d6). Вся система пещер начинает рушиться. Персонажи должны спешно выбираться, иначе их запрёт или раздавит. Обозначьте один отсчёт как Отсчёт последствий — обрушение, а другой — как Отсчёт прогресса — побег. Если первым срабатывает отсчёт побега, персонажи успешно спасаются от обрушения. Если первым срабатывает отсчёт обрушения, персонажи получают урон, как в «Обрушении», и становятся Обездвиженными. Кто-то должен прийти им на помощь, пока не прошло слишком много времени."
           }
         },
         {
@@ -257,7 +263,7 @@
             "ru": "Разделить отряд"
           },
           "description": {
-            "en": "The trap was set to separate the PCs from one another. On Trigger, Collapse blocks the path between the PCs. Instead of a collapsing cave, the separation could be a door shutting and locking, a falling portcullis or something similar.",
+            "en": "The trap was set to separate the PCs from one another. On Trigger, Collapse blocks the path between the PCs. Instead of a collapsing cave, the separation could be a door shutting and locking, a falling portcullis, or something similar.",
             "ru": "Ловушку поставили, чтобы отделить персонажей друг от друга. При срабатывании «Обрушение» перекрывает путь между персонажами. Вместо обвала в пещере их может разделить захлопнувшаяся и запертая дверь, упавшая решётка или что-то подобное."
           }
         }
@@ -278,25 +284,28 @@
       },
       "motives": {
         "en": [
-          "Humiliate",
-          "discredit"
+          "Discredit",
+          "humiliate"
         ],
         "ru": [
-          "Унизить",
-          "дискредитировать"
+          "Дискредитировать",
+          "унизить"
         ]
       },
       "difficulty": 12,
-      "stress": 1,
       "triggers": [
         {
           "kind": "adversary",
           "text": {
-            "en": "Adversary",
-            "ru": "Противник"
+            "en": "“Did They Just…?” (Adversary)",
+            "ru": "«Они что, только что…?» (Противник)"
           }
         }
       ],
+      "disarm": {
+        "en": "“Handled with Grace”",
+        "ru": "«Достойный выход»"
+      },
       "tells": {
         "en": [
           "Their clothing and food is unfamiliar here.",
@@ -309,14 +318,14 @@
       },
       "features": [
         {
-          "type": "on_trigger",
+          "type": "reaction",
           "name": {
             "en": "Did They Just…?",
             "ru": "Они что, только что…?"
           },
           "description": {
-            "en": "When a PC fails a Presence Roll or succeeds with Fear, the triggering adversary may call the PC out for their indiscretion, forcing the PC to mark 2 Stress and other NPCs in the scene may become less friendly to the PC.",
-            "ru": "Когда персонаж проваливает Бросок на Влияние или преуспевает со Страхом, противник, вызвавший срабатывание, может прилюдно указать ему на оплошность. Персонаж вынужден отметить 2 Стресса, а другие НИП в сцене могут стать к нему менее дружелюбны."
+            "en": "When a PC makes a Presence Roll with Fear, the triggering adversary may call the PC out for their indiscretion, forcing the PC to mark 1 Stress while other NPCs balk.",
+            "ru": "Когда персонаж совершает Бросок на Влияние со Страхом, противник, вызвавший срабатывание, может прилюдно указать ему на оплошность, вынуждая отметить 1 Стресс, пока другие НИП смущённо отшатываются."
           }
         },
         {
@@ -326,8 +335,8 @@
             "ru": "Достойный выход"
           },
           "description": {
-            "en": "When the PC marks Stress as a result of “Did They Just…?”, they may attempt a Presence Reaction Roll.\n- **On a success,** they clear the marked Stress and other NPCs will think little of the slip.\n- **On a failure,** the PC marks a Stress as they fail to recover.",
-            "ru": "Когда персонаж отмечает Стресс из-за «Они что, только что…?», он может попытаться совершить Бросок Реакции на Влияние.\n- **При успехе** он снимает отмеченный Стресс, а другие НИП не придают оплошности значения.\n- **При неудаче** персонаж отмечает Стресс: загладить неловкость не удалось."
+            "en": "When the PC marks Stress as a result of “Did They Just…?”, they may attempt a Presence Reaction Roll.\n- **On a success,** they clear the marked Stress, the triggering adversary may not trigger Faux Pas again, and other NPCs will think little of the slip.\n- **On a failure,** the PC marks a Stress as they fail to recover.",
+            "ru": "Когда персонаж отмечает Стресс из-за «Они что, только что…?», он может попытаться совершить Бросок Реакции на Влияние.\n- **При успехе** он снимает отмеченный Стресс, противник, вызвавший срабатывание, больше не может вызвать «Бестактность», а другие НИП не придают оплошности значения.\n- **При неудаче** персонаж отмечает Стресс: загладить неловкость не удалось."
           }
         }
       ],
@@ -338,8 +347,8 @@
             "ru": "Обидчивый собеседник"
           },
           "description": {
-            "en": "Countdown (3). The triggering adversary is deliberately intending to undermine the PCs. They may trigger Faux Pas at any move the PCs make. The countdown ticks down each time a PC succeeds at the Handled with Grace Reaction Roll. When the countdown triggers, the adversary cannot call the PCs out again.",
-            "ru": "Отсчёт (3). Противник, вызывающий срабатывание, намеренно стремится подорвать репутацию персонажей. Он может вызвать срабатывание «Бестактности» при любом ходе персонажей. Отсчёт уменьшается каждый раз, когда персонаж преуспевает в Броске Реакции от «Достойного выхода». Когда отсчёт срабатывает, противник больше не может указывать персонажам на оплошности."
+            "en": "Countdown (3/3). The triggering adversary is deliberately intending to undermine the PCs. “Handled with Grace” does not stop the adversary from triggering another Faux Pas. Start two Countdowns: the first represents the PCs comporting themselves, and ticks down each time a PC succeeds on the “Handled with Grace” Reaction Roll. The second represents the adversary tarnishing the PCs’ image, and ticks down each time they fail the Reaction Roll. If the first Countdown triggers first, other NPCs in the scene are impressed with how the PCs handle themselves and the PCs gain Advantage on all Presence Rolls until the end of the scene and Faux Pas can’t be triggered again. If the second Countdown triggers first, the PCs are utterly embarrassed and gain Disadvantage on all Presence Rolls until the end of the scene.",
+            "ru": "Отсчёт (3/3). Противник, вызывающий срабатывание, намеренно стремится подорвать репутацию персонажей. «Достойный выход» не мешает противнику вызвать ещё одну «Бестактность». Запустите два отсчёта: первый показывает, как персонажи держат себя в руках, и уменьшается каждый раз, когда персонаж преуспевает в Броске Реакции от «Достойного выхода». Второй показывает, как противник пятнает репутацию персонажей, и уменьшается каждый раз, когда они проваливают Бросок Реакции. Если первым срабатывает первый отсчёт, другие НИП в сцене впечатлены тем, как держатся персонажи, персонажи получают преимущество на все Броски на Влияние до конца сцены, а «Бестактность» больше не может сработать. Если первым срабатывает второй отсчёт, персонажи полностью опозорены и получают помеху на все Броски на Влияние до конца сцены."
           }
         }
       ],
@@ -368,7 +377,6 @@
         ]
       },
       "difficulty": 12,
-      "stress": 1,
       "triggers": [
         {
           "kind": "specific",
@@ -378,14 +386,18 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Suspicion”",
+        "ru": "«Подозрение»"
+      },
       "tells": {
         "en": [
           "The seal on this letter unsticks instead of breaks.",
-          "Something about the signature on this note catches your eye."
+          "Something about the signature catches your eye."
         ],
         "ru": [
           "Печать на этом письме отклеивается, а не ломается.",
-          "Что-то в подписи под этой запиской привлекает ваше внимание."
+          "Что-то в подписи привлекает ваше внимание."
         ]
       },
       "features": [
@@ -396,8 +408,19 @@
             "ru": "Ложные сведения"
           },
           "description": {
-            "en": "A PC that reads a Forgery without suspicion gains misinformation that will lead them counter to their goals. If a PC expresses suspicion, they may roll a Knowledge or Instinct Reaction Roll. On a success, they determine that the Forgery is false, and it marks 1 Stress and is Disarmed.",
-            "ru": "Персонаж, который читает Подделку, ничего не заподозрив, получает ложные сведения, уводящие его от цели. Если персонаж выражает подозрение, он может совершить Бросок Реакции на Знание или Инстинкт. При успехе он понимает, что это Подделка, — она отмечает 1 Стресс и становится Обезвреженной."
+            "en": "A PC that reads a Forgery without suspicion gains misinformation that will lead them counter to their goals.",
+            "ru": "Персонаж, который читает Подделку, ничего не заподозрив, получает ложные сведения, уводящие его от цели."
+          }
+        },
+        {
+          "type": "weakness",
+          "name": {
+            "en": "Suspicion",
+            "ru": "Подозрение"
+          },
+          "description": {
+            "en": "If a PC expresses suspicion, they may roll a Knowledge or Instinct Reaction Roll. On a success, they determine that the Forgery is a falsified document.",
+            "ru": "Если персонаж выражает подозрение, он может совершить Бросок Реакции на Знание или Инстинкт. При успехе он понимает, что это поддельный документ."
           }
         }
       ],
@@ -418,8 +441,8 @@
             "ru": "Иллюзорное письмо"
           },
           "description": {
-            "en": "The Forgery is a work of illusion, and is indistinguishable from a real document. It is impossible to determine if the Forgery is false simply from observation. An Instinct Roll may discern that magic is at play, but only magic that dispels illusions may remove the magic.",
-            "ru": "Подделка создана иллюзией и неотличима от настоящего документа. Простым осмотром определить её ложность невозможно. Бросок на Инстинкт может выявить, что здесь замешана магия, но снять её может только магия, рассеивающая иллюзии."
+            "en": "The Forgery is a work of illusion, and is indistinguishable from a real document. It is impossible to determine if the Forgery is false simply from observation and a PC can only exploit the “Suspicion” weakness by magical means.",
+            "ru": "Подделка создана иллюзией и неотличима от настоящего документа. Определить её ложность простым осмотром невозможно, а воспользоваться слабым местом «Подозрение» персонаж может только магическими средствами."
           }
         }
       ],
@@ -434,7 +457,7 @@
         "ru": "Яма-ловушка"
       },
       "description": {
-        "en": "A hole concealed by forest floor refuse, or a loosened set of boards.",
+        "en": "A hole concealed by forest floor refuse or a loosened set of boards.",
         "ru": "Яма, скрытая под лесной подстилкой, или расшатанные доски пола."
       },
       "motives": {
@@ -450,16 +473,19 @@
         ]
       },
       "difficulty": 10,
-      "stress": 1,
       "triggers": [
         {
-          "kind": "specific",
+          "kind": "proximity",
           "text": {
-            "en": "One or more targets walk onto the concealed surface",
-            "ru": "Одна или несколько целей наступают на скрытую поверхность"
+            "en": "Proximity – Very Close",
+            "ru": "Приближение – Близкая дистанция"
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger, “Delicate”",
+        "ru": "При срабатывании, «Хрупкая»"
+      },
       "tells": {
         "en": [
           "That pile of leaves seems unnaturally accumulated.",
@@ -474,12 +500,12 @@
         {
           "type": "on_trigger",
           "name": {
-            "en": "Collapse",
-            "ru": "Обрушение"
+            "en": "Fall In",
+            "ru": "Падение"
           },
           "description": {
-            "en": "Targets on the Pit must make a Finesse Reaction Roll or fall to the bottom of the Pit, taking 1d10 physical damage. The Pit marks a Stress and is Disarmed.",
-            "ru": "Цели, стоящие на Яме, должны совершить Бросок Реакции на Искусность, иначе падают на дно Ямы и получают 1d10 физического урона. Яма отмечает Стресс и становится Обезвреженной."
+            "en": "Targets in Very Close range of the Pit must make a Finesse Reaction Roll or fall to the bottom of the Pit, taking 2d10 physical damage.",
+            "ru": "Цели в пределах Близкой дистанции от Ямы должны совершить Бросок Реакции на Искусность, иначе падают на дно Ямы и получают 2d10 физического урона."
           }
         },
         {
@@ -501,8 +527,8 @@
             "ru": "Больше урона"
           },
           "description": {
-            "en": "The Pit is deeper or has spikes at the bottom. Collapse deals 2d10 physical damage. Increase the Pit’s Difficulty to 12.",
-            "ru": "Яма глубже, или на её дне торчат колья. «Обрушение» наносит 2d10 физического урона. Увеличьте Сложность до 12."
+            "en": "The Pit is deeper or has spikes at the bottom. Fall In deals 3d10 physical damage. Increase the Pit’s Difficulty to 12.",
+            "ru": "Яма глубже, или на её дне торчат колья. «Падение» наносит 3d10 физического урона. Увеличьте Сложность до 12."
           }
         },
         {
@@ -532,16 +558,15 @@
       },
       "motives": {
         "en": [
-          "Poison",
-          "disorient"
+          "Disorient",
+          "poison"
         ],
         "ru": [
-          "Отравить",
-          "дезориентировать"
+          "Дезориентировать",
+          "отравить"
         ]
       },
       "difficulty": 12,
-      "stress": 1,
       "triggers": [
         {
           "kind": "tripwire",
@@ -558,6 +583,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger",
+        "ru": "При срабатывании"
+      },
       "tells": {
         "en": [
           "There are small holes in the wall ahead.",
@@ -576,8 +605,8 @@
             "ru": "Ядовитые уколы"
           },
           "description": {
-            "en": "Any PC in the path of the Blowdarts must make a Finesse Reaction Roll. On a failure, they take 1d10 direct physical damage and become Vulnerable, dizzy and unfocused, until they rest or spend 2 Hope to clear the condition. The Blowdarts mark 1 Stress and are Disarmed.",
-            "ru": "Каждый персонаж на пути Дротиков должен совершить Бросок Реакции на Искусность. При неудаче он получает 1d10 прямого физического урона и становится Уязвимым — у него кружится голова и рассеивается внимание, — пока не отдохнёт или не потратит 2 Надежды, чтобы снять это состояние. Дротики отмечают 1 Стресс и становятся Обезвреженными."
+            "en": "Any PC in the path of the Blowdarts must make a Finesse Reaction Roll. On a failure, they take 2d10 direct physical damage and become Vulnerable, dizzy and unfocused, until they rest or spend 2 Hope to clear the condition.",
+            "ru": "Каждый персонаж на пути Дротиков должен совершить Бросок Реакции на Искусность. При неудаче он получает 2d10 прямого физического урона и становится Уязвимым — у него кружится голова и рассеивается внимание, — пока не отдохнёт или не потратит 2 Надежды, чтобы снять это состояние."
           }
         }
       ],
@@ -588,8 +617,8 @@
             "ru": "Перезарядка"
           },
           "description": {
-            "en": "The mechanism reloads and readies another round of darts. The Blowdarts instead have 3 Stress and can be triggered 3 times before becoming Disarmed instead of once. A PC who fails the Reaction Roll on Poison Stings a second time can only clear the Vulnerable condition as a downtime move on a rest.",
-            "ru": "Механизм перезаряжается и готовит новый залп. У Дротиков 3 Стресса, и они могут сработать 3 раза, а не один, прежде чем станут Обезвреженными. Персонаж, который проваливает Бросок Реакции от «Ядовитых уколов» во второй раз, может снять состояние Уязвимости только Ходом Отдыха во время отдыха."
+            "en": "The mechanism reloads and readies another round of darts. The Blowdarts can instead be triggered 3 times before disarming. A PC who fails the Reaction Roll on “Poison Stings” a second time can only clear the Vulnerable condition as a downtime move on a rest.",
+            "ru": "Механизм перезаряжается и готовит новый залп. Дротики могут сработать 3 раза, а не один, прежде чем будут обезврежены. Персонаж, который проваливает Бросок Реакции от «Ядовитых уколов» во второй раз, может снять состояние Уязвимости только Ходом Отдыха во время отдыха."
           }
         },
         {
@@ -598,7 +627,7 @@
             "ru": "Блокирующее магию зелье"
           },
           "description": {
-            "en": "The poison in the Blowdarts is a special concoction which blocks the victim from using magic. While Vulnerable from Poison Stings, a PC cannot make Spellcast Rolls or use Spell domain cards.",
+            "en": "The poison in the Blowdarts is a special concoction which blocks the victim from using magic. While Vulnerable from “Poison Stings”, a PC cannot make Spellcast Rolls or use spell domain cards.",
             "ru": "Яд в Дротиках — особое зелье, не дающее жертве пользоваться магией. Пока персонаж Уязвим из-за «Ядовитых уколов», он не может совершать Броски Заклинания и использовать карты доменов типа «Заклинание»."
           }
         }
@@ -608,7 +637,7 @@
     {
       "id": "simple-alarm",
       "tier": 1,
-      "type": "mechanism",
+      "type": "weakening",
       "name": {
         "en": "Simple Alarm",
         "ru": "Простая сигнализация"
@@ -628,7 +657,6 @@
         ]
       },
       "difficulty": 10,
-      "stress": 1,
       "triggers": [
         {
           "kind": "tripwire",
@@ -645,13 +673,17 @@
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger",
+        "ru": "При срабатывании"
+      },
       "tells": {
         "en": [
-          "Piles of precarious junk are strewn about.",
+          "Piles of noisy junk are strewn about, ready to fall at the slightest perturbation.",
           "The den’s sleeping barracks are nearby."
         ],
         "ru": [
-          "Повсюду громоздятся шаткие кучи хлама.",
+          "Повсюду громоздятся кучи шумного хлама, готовые рухнуть от малейшего толчка.",
           "Совсем рядом — спальные помещения логова."
         ]
       },
@@ -663,7 +695,7 @@
             "ru": "Поднялся грохот"
           },
           "description": {
-            "en": "A pile of junk, metal, and glass falls over making a loud noise, alerting nearby adversaries.",
+            "en": "A pile of junk, metal, and glass falls over, making a loud noise and alerting nearby adversaries.",
             "ru": "Куча хлама, металла и стекла с грохотом обрушивается, привлекая внимание противников поблизости."
           }
         },
@@ -674,8 +706,8 @@
             "ru": "Осторожнее"
           },
           "description": {
-            "en": "A PC traversing the space occupied by the Simple Alarm can make a Finesse Roll to attempt to move through without triggering the trap. The outcome of their roll affects the device based on the following criteria:\n- **Success with Hope:** The PC makes it through the space without triggering the alarm.\n- **Success with Fear:** The PC makes it through, but they mark a Stress.\n- **Failure:** The Alarm is triggered.",
-            "ru": "Персонаж, пересекающий пространство, занятое Сигнализацией, может совершить Бросок на Искусность, чтобы попытаться пройти, не вызвав срабатывания. Исход броска определяет, что произойдёт:\n- **Успех с Надеждой:** Персонаж проходит, не потревожив сигнализацию.\n- **Успех со Страхом:** Персонаж проходит, но отмечает Стресс.\n- **Неудача:** Сигнализация срабатывает."
+            "en": "A PC traversing the space occupied by the Simple Alarm can make a Finesse Roll to attempt to move through without triggering the trap. The outcome is decided by the following criteria:\n- **Success with Hope:** The PC makes it through the space without triggering the alarm.\n- **Success with Fear:** The PC makes it through, but they mark a Stress.\n- **Failure:** The Alarm is triggered.",
+            "ru": "Персонаж, пересекающий пространство, занятое Сигнализацией, может совершить Бросок на Искусность, чтобы попытаться пройти, не вызвав срабатывания. Исход определяется так:\n- **Успех с Надеждой:** Персонаж проходит, не потревожив сигнализацию.\n- **Успех со Страхом:** Персонаж проходит, но отмечает Стресс.\n- **Неудача:** Сигнализация срабатывает."
           }
         }
       ],
@@ -702,8 +734,8 @@
         "ru": "Силок"
       },
       "description": {
-        "en": "A cleverly hidden rope trap used for hunting.",
-        "ru": "Хитро спрятанная верёвочная ловушка для охоты."
+        "en": "A cleverly hidden trap used for hunting.",
+        "ru": "Хитро спрятанная охотничья ловушка."
       },
       "motives": {
         "en": [
@@ -716,16 +748,19 @@
         ]
       },
       "difficulty": 10,
-      "stress": 1,
       "triggers": [
         {
-          "kind": "specific",
+          "kind": "proximity",
           "text": {
-            "en": "A PC walks over the hidden snare",
-            "ru": "Персонаж наступает на спрятанный силок"
+            "en": "Proximity – Melee",
+            "ru": "Приближение – Вплотную"
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger",
+        "ru": "При срабатывании"
+      },
       "tells": {
         "en": [
           "You barely notice a rope tracing up the side of a nearby tree.",
@@ -744,8 +779,8 @@
             "ru": "Захват"
           },
           "description": {
-            "en": "The triggering PC must make a Finesse Reaction Roll or be hoisted into the air by their feet. They are Restrained. Attempts by the trapped PC to remove the Restrained condition are done with Disadvantage. The Snare marks 1 Stress and is Disarmed.",
-            "ru": "Персонаж, вызвавший срабатывание, должен совершить Бросок Реакции на Искусность, иначе его вздёргивает в воздух за ноги. Он Обездвижен. Попытки пойманного персонажа снять состояние Обездвиженности совершаются с помехой. Силок отмечает 1 Стресс и становится Обезвреженным."
+            "en": "The triggering PC must make a Finesse Reaction Roll or be hoisted into the air by their feet. They are Restrained until someone succeeds on an action to end the condition. Attempts by the trapped PC to remove the Restrained condition are done with Disadvantage.",
+            "ru": "Персонаж, вызвавший срабатывание, должен совершить Бросок Реакции на Искусность, иначе его вздёргивает в воздух за ноги. Он Обездвижен, пока кто-нибудь не совершит успешное действие, чтобы снять это состояние. Попытки пойманного персонажа снять состояние Обездвиженности совершаются с помехой."
           }
         }
       ],
@@ -756,8 +791,8 @@
             "ru": "Магический силок"
           },
           "description": {
-            "en": "The Snare is an Enchantment instead of a Mechanism, hidden as a faint magical glyph on the ground instead of a rope. A PC restrained by the Magical Snare cannot make moves to attempt to remove the Restrained condition.",
-            "ru": "Силок — это Чары, а не Механизм: вместо верёвки на земле скрыт едва заметный магический глиф. Персонаж, обездвиженный Магическим силком, не может совершать ходы, чтобы попытаться снять состояние Обездвиженности."
+            "en": "The Snare is an enchantment instead of a rope, hidden as a faint magical glyph on the ground. A PC Restrained by the Magical Snare cannot take actions.",
+            "ru": "Силок — это чары, а не верёвка: вместо неё на земле скрыт едва заметный магический глиф. Персонаж, Обездвиженный Магическим силком, не может совершать действия."
           }
         },
         {
@@ -787,16 +822,15 @@
       },
       "motives": {
         "en": [
-          "Secure",
-          "entrap"
+          "Entrap",
+          "secure"
         ],
         "ru": [
-          "Охранять",
-          "заманить в ловушку"
+          "Заманить в ловушку",
+          "охранять"
         ]
       },
       "difficulty": 12,
-      "stress": 1,
       "triggers": [
         {
           "kind": "specific",
@@ -806,9 +840,13 @@
           }
         }
       ],
+      "disarm": {
+        "en": "The lock is picked successfully",
+        "ru": "Замок успешно взломан"
+      },
       "tells": {
         "en": [
-          "This lock is branded ‘Margrave Locks’, from the tinker’s guild.",
+          "This lock is branded ‘Margrave Locks’, from the tinkers’ guild.",
           "The lock is inset a hand’s length into the door."
         ],
         "ru": [
@@ -824,8 +862,19 @@
             "ru": "Зажим"
           },
           "description": {
-            "en": "When a PC fails to pick a lock with the Thiefbane trap on it, a spring-loaded mechanism clamps down on one of their hands. The PC is Restrained. The key that unlocks this door can be used to reopen and rearm the trap. A PC can make a Strength Roll against the Lock to attempt to unbind the trap. On a success, the PC is no longer Restrained but the lock breaks such that it can’t be picked. The Restrained PC makes this Strength Roll at Disadvantage.",
-            "ru": "Когда персонажу не удаётся взломать замок с ловушкой «Гроза воров», пружинный механизм зажимает ему кисть. Персонаж Обездвижен. Ключом от этой двери можно разжать и заново взвести ловушку. Персонаж может совершить Бросок на Силу против Замка, чтобы попытаться разжать ловушку. При успехе персонаж больше не Обездвижен, но замок ломается так, что взломать его уже нельзя. Обездвиженный персонаж совершает этот Бросок на Силу с помехой."
+            "en": "When a PC fails to pick a lock with the Thiefbane trap on it, a spring-loaded mechanism clamps down on one of their hands. The PC is Restrained. A PC can make a Strength Roll against the Lock to attempt to end the condition. On a success, the PC is no longer Restrained, but the Lock breaks such that it can’t be unlocked. The Restrained PC makes this Strength Roll at Disadvantage.",
+            "ru": "Когда персонажу не удаётся взломать замок с ловушкой «Гроза воров», пружинный механизм зажимает ему кисть. Персонаж Обездвижен. Персонаж может совершить Бросок на Силу против Замка, чтобы попытаться снять это состояние. При успехе персонаж больше не Обездвижен, но замок ломается так, что открыть его уже нельзя. Обездвиженный персонаж совершает этот Бросок на Силу с помехой."
+          }
+        },
+        {
+          "type": "action",
+          "name": {
+            "en": "Rearm",
+            "ru": "Перезарядка"
+          },
+          "description": {
+            "en": "The Lock can be rearmed with the key that opens it.",
+            "ru": "Замок можно снова взвести ключом, который его открывает."
           }
         }
       ],
@@ -836,8 +885,8 @@
             "ru": "Скорое правосудие"
           },
           "description": {
-            "en": "Instead of a clamp, the Thiefbane Lock is a hand-severing guillotine. When a PC fails to pick the lock, they must make a Finesse Reaction Roll. On a failure, they take 2d10+5 direct physical damage and they make Finesse Rolls at Disadvantage until they clear all of their HP.",
-            "ru": "Вместо зажима в Замке скрыта гильотина, отсекающая кисть. Когда персонажу не удаётся взломать замок, он должен совершить Бросок Реакции на Искусность. При неудаче он получает 2d10+5 прямого физического урона и совершает Броски на Искусность с помехой, пока не снимет все свои Раны."
+            "en": "Instead of a clamp, the Thiefbane Lock is a hand-severing guillotine. When a PC fails to pick the lock, they must succeed on a Finesse Reaction Roll or take 2d10+5 direct physical damage and they make Finesse Rolls at Disadvantage until they clear all of their HP.",
+            "ru": "Вместо зажима в Замке скрыта гильотина, отсекающая кисть. Когда персонажу не удаётся взломать замок, он должен преуспеть в Броске Реакции на Искусность, иначе получит 2d10+5 прямого физического урона и будет совершать Броски на Искусность с помехой, пока не снимет все свои Раны."
           }
         },
         {
@@ -876,7 +925,6 @@
         ]
       },
       "difficulty": 16,
-      "stress": 1,
       "triggers": [
         {
           "kind": "specific",
@@ -886,6 +934,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger, “Delicate”",
+        "ru": "При срабатывании, «Хрупкая»"
+      },
       "tells": {
         "en": [
           "Your adversary appears to pull a cord as they collapse to the ground.",
@@ -915,8 +967,8 @@
             "ru": "Предсмертная агония"
           },
           "description": {
-            "en": "Countdown (2). It ticks down when a PC makes a move. When it triggers, any PC in Close range must make a Finesse Reaction Roll or take 2d12+6 physical damage. The Affixed adversary and their equipment are destroyed. The Failsafe marks 1 Stress and is Disarmed.",
-            "ru": "Отсчёт (2). Он уменьшается, когда персонаж совершает ход. Когда он срабатывает, каждый персонаж в пределах Средней дистанции должен совершить Бросок Реакции на Искусность или получить 2d12+6 физического урона. Противник, на котором Закреплена Страховка, и его снаряжение уничтожаются. Страховка отмечает 1 Стресс и становится Обезвреженной."
+            "en": "Countdown (2). When it triggers, all creatures in Close range must make a Finesse Reaction Roll.\n- **On a failure,** they take 3d12+6 physical damage.\n- **On a success,** they take half damage.\n\nThe Affixed adversary and their equipment are destroyed.",
+            "ru": "Отсчёт (2). Когда он срабатывает, все существа в пределах Средней дистанции должны совершить Бросок Реакции на Искусность.\n- **При неудаче** они получают 3d12+6 физического урона.\n- **При успехе** они получают половину урона.\n\nПротивник, на котором Закреплена Страховка, и его снаряжение уничтожаются."
           }
         },
         {
@@ -926,7 +978,7 @@
             "ru": "Хрупкая"
           },
           "description": {
-            "en": "A PC that is aware of the Failsafe on the Affixed adversary can target it with attacks. The Difficulty to target the Failsafe while the adversary is alive is the Difficulty of the adversary or the Failsafe (whichever is higher) with a +2 bonus. Damage directly targeting the Failsafe causes it to detonate as described in Death Throes, without destroying the adversary and their equipment.",
+            "en": "A PC that is aware of the Failsafe on the Affixed adversary can target it with attacks. The Difficulty to target the Failsafe while the adversary is alive is the Difficulty of the adversary or the Failsafe (whichever is higher) with a +2 bonus. Damage directly targeting the Failsafe causes it to detonate as described in “Death Throes”, without destroying the adversary and their equipment.",
             "ru": "Персонаж, знающий о Страховке, Закреплённой на противнике, может атаковать её. Пока противник жив, Сложность попадания по Страховке равна Сложности противника или Страховки (смотря что выше) с бонусом +2. Урон, направленный непосредственно на Страховку, вызывает её детонацию, как описано в «Предсмертной агонии», но не уничтожает противника и его снаряжение."
           }
         }
@@ -938,8 +990,8 @@
             "ru": "Страховка для побега"
           },
           "description": {
-            "en": "Instead of an explosive, the Failsafe is a magical device which teleports the Affixed adversary to Very Far range. You must spend a Fear to trigger the Failsafe. When the Failsafe is triggered or takes damage directly, it marks 1 Stress and is Disarmed.",
-            "ru": "Страховка — не взрывчатка, а магическое устройство, которое телепортирует противника, на котором оно Закреплено, на Очень Далёкую дистанцию. Вы должны потратить Страх, чтобы Страховка сработала. Когда Страховка срабатывает или получает прямой урон, она отмечает 1 Стресс и становится Обезвреженной."
+            "en": "Instead of an explosive, the Failsafe is a magical device which teleports the Affixed adversary to Very Far range. The Escape Failsafe triggers when you spend a Fear to have the adversary use it and it cannot be triggered if it has taken damage directly.",
+            "ru": "Страховка — не взрывчатка, а магическое устройство, которое телепортирует противника, на котором оно Закреплено, на Очень Далёкую дистанцию. Страховка для побега срабатывает, когда вы тратите Страх, чтобы противник её использовал, и не может сработать, если получила прямой урон."
           }
         }
       ],
@@ -968,23 +1020,26 @@
         ]
       },
       "difficulty": 14,
-      "stress": 3,
       "triggers": [
         {
           "kind": "specific",
           "text": {
-            "en": "A PC reads the enchanted text",
-            "ru": "Персонаж читает зачарованный текст"
+            "en": "A PC reads the Enthralling Text",
+            "ru": "Персонаж читает Завораживающий текст"
           }
         }
       ],
+      "disarm": {
+        "en": "None",
+        "ru": "Нет"
+      },
       "tells": {
         "en": [
-          "The ink on these words has a slight purple hue to it.",
+          "The ink on those words has a slight shimmering purple hue to it.",
           "You glance at the words and find it hard to blink."
         ],
         "ru": [
-          "У чернил, которыми написаны эти слова, лёгкий фиолетовый оттенок.",
+          "У чернил, которыми написаны эти слова, лёгкий мерцающий фиолетовый оттенок.",
           "Вы бросаете взгляд на слова и чувствуете, что вам трудно моргнуть."
         ]
       },
@@ -996,8 +1051,8 @@
             "ru": "Связывающие слова"
           },
           "description": {
-            "en": "The PC reading the text must make an Instinct Reaction Roll. On a failure, they become unconscious and Restrained, with their eyes fixated on the words. They remain this way until another PC makes a move to attempt to break their connection to the text.",
-            "ru": "Персонаж, читающий текст, должен совершить Бросок Реакции на Инстинкт. При неудаче он теряет сознание и становится Обездвиженным, а взгляд его прикован к словам. Он остаётся в таком состоянии, пока другой персонаж не совершит ход, чтобы попытаться разорвать его связь с текстом."
+            "en": "The PC reading the text must make an Instinct Reaction Roll. On a failure, they become unconscious and Restrained, with their eyes fixated on the words. They remain this way until another PC takes an action to attempt to break their connection to the text.",
+            "ru": "Персонаж, читающий текст, должен совершить Бросок Реакции на Инстинкт. При неудаче он теряет сознание и становится Обездвиженным, а взгляд его прикован к словам. Он остаётся в таком состоянии, пока другой персонаж не совершит действие, чтобы попытаться разорвать его связь с текстом."
           }
         }
       ],
@@ -1018,8 +1073,8 @@
             "ru": "Опасное знание"
           },
           "description": {
-            "en": "When a PC fails their Reaction Roll on Words That Bind, they also take 2d10 direct magic damage.",
-            "ru": "Когда персонаж проваливает Бросок Реакции от «Связывающих слов», он также получает 2d10 прямого магического урона."
+            "en": "When a PC fails their Reaction Roll on “Words That Bind”, they also take 3d10 direct magic damage.",
+            "ru": "Когда персонаж проваливает Бросок Реакции от «Связывающих слов», он также получает 3d10 прямого магического урона."
           }
         }
       ],
@@ -1048,16 +1103,19 @@
         ]
       },
       "difficulty": 14,
-      "stress": 1,
       "triggers": [
         {
           "kind": "specific",
           "text": {
-            "en": "The Food is consumed by a PC",
-            "ru": "Персонаж съедает Еду"
+            "en": "The Food is consumed by a target",
+            "ru": "Цель съедает Еду"
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger, “Neutralizing Substance”",
+        "ru": "При срабатывании, «Нейтрализующее вещество»"
+      },
       "tells": {
         "en": [
           "Your host only pretends to drink their wine.",
@@ -1076,8 +1134,8 @@
             "ru": "Смертельное удушье"
           },
           "description": {
-            "en": "The triggering PC must make a Strength Reaction Roll.\n- **On a failure,** they take 2d20+10 direct physical damage and are Vulnerable until they spend 2 Hope to clear the condition.\n- **On a success,** they take only half damage.",
-            "ru": "Персонаж, вызвавший срабатывание, должен совершить Бросок Реакции на Силу.\n- **При неудаче** он получает 2d20+10 прямого физического урона и становится Уязвимым, пока не потратит 2 Надежды, чтобы снять это состояние.\n- **При успехе** он получает только половину урона."
+            "en": "The triggering PC must make a Strength Reaction Roll.\n- **On a failure,** they take 3d20+10 direct physical damage and are Vulnerable until they spend 2 Hope to clear the condition.\n- **On a success,** they take only half damage.",
+            "ru": "Персонаж, вызвавший срабатывание, должен совершить Бросок Реакции на Силу.\n- **При неудаче** он получает 3d20+10 прямого физического урона и становится Уязвимым, пока не потратит 2 Надежды, чтобы снять это состояние.\n- **При успехе** он получает только половину урона."
           }
         },
         {
@@ -1087,8 +1145,8 @@
             "ru": "Нейтрализующее вещество"
           },
           "description": {
-            "en": "A PC aware of the Poison can make a Knowledge Roll to recall or discern a substance which would negate the poison. Acquiring and using that substance just before ingesting the Poisoned Food causes it to mark 1 Stress and become Disarmed.",
-            "ru": "Персонаж, знающий о Яде, может совершить Бросок на Знание, чтобы вспомнить или определить вещество, которое его нейтрализует. Если добыть это вещество и применить его непосредственно перед тем, как съесть Отравленную еду, она отмечает 1 Стресс и становится Обезвреженной."
+            "en": "A PC aware of the Poisoned Food can make a Knowledge Roll to recall or discern a substance which would negate the poison. Acquiring and using that substance just before ingesting the Poisoned Food disarms it.",
+            "ru": "Персонаж, знающий об Отравленной еде, может совершить Бросок на Знание, чтобы вспомнить или определить вещество, которое нейтрализует яд. Если добыть это вещество и применить его непосредственно перед тем, как съесть Отравленную еду, она будет обезврежена."
           }
         }
       ],
@@ -1099,7 +1157,7 @@
             "ru": "Полуночная угроза"
           },
           "description": {
-            "en": "A special poison is used that remains undetected until hours later. After the Poisoned Food is consumed by a PC, the Choking Death feature does not trigger until the PC finishes a long rest.",
+            "en": "A special poison is used that remains undetected until hours later. After the Poisoned Food is consumed by a PC, the “Choking Death” feature does not trigger until the PC finishes a long rest.",
             "ru": "Используется особый яд, который остаётся незамеченным ещё несколько часов. После того как персонаж съел Отравленную еду, «Смертельное удушье» не срабатывает, пока он не завершит Продолжительный Отдых."
           }
         },
@@ -1109,8 +1167,8 @@
             "ru": "Стойкие токсины"
           },
           "description": {
-            "en": "A more potent poison is applied that guarantees an eventual death. Instead of Choking Death, on trigger, the Poisoned Food deals 1d6 direct physical damage to the PC. You can spend a Fear to trigger this damage again until the PC takes a Neutralizing Substance.",
-            "ru": "Используется более сильный яд, который рано или поздно гарантированно убивает. При срабатывании вместо «Смертельного удушья» Отравленная еда наносит персонажу 1d6 прямого физического урона. Вы можете потратить Страх, чтобы нанести этот урон снова, пока персонаж не примет Нейтрализующее вещество."
+            "en": "A more potent poison is applied that guarantees an eventual death. Instead of “Choking Death”, on trigger, the Poisoned Food deals 2d6 direct physical damage to the PC. You can spend a Fear to trigger this damage again until the PC uses a “Neutralizing Substance”.",
+            "ru": "Используется более сильный яд, который рано или поздно гарантированно убивает. При срабатывании вместо «Смертельного удушья» Отравленная еда наносит персонажу 2d6 прямого физического урона. Вы можете потратить Страх, чтобы нанести этот урон снова, пока персонаж не применит «Нейтрализующее вещество»."
           }
         }
       ],
@@ -1232,32 +1290,35 @@
       },
       "motives": {
         "en": [
-          "Trap prey",
-          "alert denizens"
+          "Alert denizens",
+          "trap prey"
         ],
         "ru": [
-          "Поймать добычу",
-          "предупредить обитателей"
+          "Предупредить обитателей",
+          "поймать добычу"
         ]
       },
       "difficulty": 15,
-      "stress": 1,
       "triggers": [
         {
-          "kind": "specific",
+          "kind": "proximity",
           "text": {
-            "en": "A PC walks into the Web",
-            "ru": "Персонаж попадает в Паутину"
+            "en": "Proximity – Close",
+            "ru": "Приближение – Средняя дистанция"
           }
         }
       ],
+      "disarm": {
+        "en": "“Cut Down”",
+        "ru": "«Разрубить»"
+      },
       "tells": {
         "en": [
-          "Don’t go in those woods, there’re spiders the size of dogs out there.",
+          "Don’t go in those woods! There’re spiders the size of dogs out there.",
           "Few insects or birds flit about here."
         ],
         "ru": [
-          "Не ходите в тот лес: там водятся пауки размером с собаку.",
+          "Не ходите в тот лес! Там водятся пауки размером с собаку.",
           "Насекомых и птиц здесь почти не видно."
         ]
       },
@@ -1269,8 +1330,8 @@
             "ru": "Стать добычей"
           },
           "description": {
-            "en": "When a PC triggers the Web, they are immediately Restrained and mark a Stress. A PC restrained in this way must make a successful Strength Roll to break free of the webbing.",
-            "ru": "Когда персонаж вызывает срабатывание Паутины, он немедленно становится Обездвиженным и отмечает Стресс. Обездвиженный таким образом персонаж должен совершить успешный Бросок на Силу, чтобы вырваться из паутины."
+            "en": "When a PC triggers the Web, they are immediately Restrained and mark a Stress. A PC Restrained in this way must make a successful Strength Roll to break free of the Web.",
+            "ru": "Когда персонаж вызывает срабатывание Паутины, он немедленно становится Обездвиженным и отмечает Стресс. Обездвиженный таким образом персонаж должен совершить успешный Бросок на Силу, чтобы вырваться из Паутины."
           }
         },
         {
@@ -1280,8 +1341,8 @@
             "ru": "Тревожные вибрации"
           },
           "description": {
-            "en": "Any Giant Spider or group of Spiderlings on the web become aware of the presence and position of a restrained target in the Web.",
-            "ru": "Каждый Гигантский Паук и каждая группа Паучат на паутине узнают о присутствии и местоположении обездвиженной цели в Паутине."
+            "en": "Any Giant Spider or group of Spiderlings on the Web become aware of the presence and position of a Restrained target on the Web.",
+            "ru": "Каждый Гигантский Паук и каждая группа Паучат на Паутине узнают о присутствии и местоположении Обездвиженной цели на Паутине."
           }
         },
         {
@@ -1291,20 +1352,20 @@
             "ru": "Разрубить"
           },
           "description": {
-            "en": "A PC aware of, but not Restrained by, the Web can use a sword or similar weapon to cut the Web, causing it to mark 1 Stress and become Disarmed. Doing this still alerts nearby spiders as in Alerting Vibrations.",
-            "ru": "Персонаж, который знает о Паутине, но не Обездвижен ею, может разрубить её мечом или похожим оружием: Паутина отмечает 1 Стресс и становится Обезвреженной. Это всё равно привлекает пауков поблизости, как в «Тревожных вибрациях»."
+            "en": "A PC aware of, but not Restrained by, the Web can make an attack using a sword or similar weapon. On a success, the Web is cut down. Doing this still alerts nearby spiders as in “Alerting Vibrations”.",
+            "ru": "Персонаж, который знает о Паутине, но не Обездвижен ею, может совершить атаку мечом или похожим оружием. При успехе Паутина разрублена. Это всё равно привлекает пауков поблизости, как в «Тревожных вибрациях»."
           }
         }
       ],
       "increase_difficulty": [
         {
           "name": {
-            "en": "Burrow Spiders",
+            "en": "Burrowing Spiders",
             "ru": "Норные пауки"
           },
           "description": {
-            "en": "Instead of vast webs meant to capture prey, these webs only warn a spider waiting underground. A Giant Spider alerted in this way gains the benefits of the Ambushed environment.",
-            "ru": "Это не огромные сети для ловли добычи: такая паутина лишь предупреждает паука, ждущего под землёй. Предупреждённый таким образом Гигантский Паук получает преимущества окружения «Засада»."
+            "en": "Instead of vast webs meant to capture prey, these webs only warn a spider waiting underground. Remove the “Made Prey” feature. A Giant Spider alerted by “Alerting Vibrations” gains the benefits of the Ambushed environment.",
+            "ru": "Это не огромные сети для ловли добычи: такая паутина лишь предупреждает паука, ждущего под землёй. Уберите свойство «Стать добычей». Гигантский Паук, предупреждённый «Тревожными вибрациями», получает преимущества окружения «Засада»."
           }
         },
         {
@@ -1313,8 +1374,8 @@
             "ru": "Зловещие корни"
           },
           "description": {
-            "en": "Instead of webs accompanied by spiders, this trap is coiling tree roots of a cursed forest or carnivorous plant. The roots are much harder to cut through. Increase the Difficulty to 18 and Stress to 5. Every successful attack that targets the Roots causes them to mark 1 Stress. Remove the Alerting Vibrations feature.",
-            "ru": "Вместо паутины с пауками эта ловушка — извивающиеся корни деревьев проклятого леса или плотоядного растения. Прорубиться сквозь них гораздо труднее. Увеличьте Сложность до 18, а Стресс — до 5. Каждая успешная атака по Корням заставляет их отметить 1 Стресс. Уберите свойство «Тревожные вибрации»."
+            "en": "Instead of webs accompanied by spiders, this trap is coiling tree roots of a cursed forest or carnivorous plant. The roots are much harder to cut through. Increase the Difficulty to 18 and remove the “Alerting Vibrations” feature.",
+            "ru": "Вместо паутины с пауками эта ловушка — извивающиеся корни деревьев проклятого леса или плотоядного растения. Прорубиться сквозь них гораздо труднее. Увеличьте Сложность до 18 и уберите свойство «Тревожные вибрации»."
           }
         }
       ],
@@ -1343,7 +1404,6 @@
         ]
       },
       "difficulty": 12,
-      "stress": 3,
       "triggers": [
         {
           "kind": "tripwire",
@@ -1367,6 +1427,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Exposed Mechanism”",
+        "ru": "«Открытый механизм»"
+      },
       "tells": {
         "en": [
           "What are the slots in the wall for?",
@@ -1385,8 +1449,8 @@
             "ru": "Спустить лезвия"
           },
           "description": {
-            "en": "The Blades begin swinging and continue to until they are Disarmed.",
-            "ru": "Лезвия начинают раскачиваться и не останавливаются, пока не будут Обезврежены."
+            "en": "The Blades begin swinging and continue to until they are disarmed.",
+            "ru": "Лезвия начинают раскачиваться и не останавливаются, пока не будут обезврежены."
           }
         },
         {
@@ -1396,8 +1460,8 @@
             "ru": "Ритмичные удары"
           },
           "description": {
-            "en": "When a PC enters the space occupied by the Blades, they must make a Finesse Reaction Roll or take 2d10 physical damage. If the PC remains in the Blades’ space, each time a PC or the GM makes a move, they must repeat the Reaction Roll or take the damage. A PC that makes a Death Move in the Blades’ space automatically takes a scar.",
-            "ru": "Когда персонаж входит в пространство, занятое Лезвиями, он должен совершить Бросок Реакции на Искусность или получить 2d10 физического урона. Если персонаж остаётся в пространстве Лезвий, то каждый раз, когда персонаж или Мастер совершает ход, он должен повторить Бросок Реакции или получить этот урон. Персонаж, совершающий Предсмертный ход в пространстве Лезвий, автоматически получает шрам."
+            "en": "When a PC enters the space occupied by the Blades, they must succeed on a Finesse Reaction Roll or take 3d10 physical damage. If the PC remains in the Blades’ space, each time a PC or GM takes the spotlight, they must repeat the Reaction Roll or take the damage. A PC that makes a Death Move in the Blades’ space automatically takes a scar.",
+            "ru": "Когда персонаж входит в пространство, занятое Лезвиями, он должен преуспеть в Броске Реакции на Искусность, иначе получит 3d10 физического урона. Если персонаж остаётся в пространстве Лезвий, то каждый раз, когда персонаж или Мастер получает Активацию, он должен повторить Бросок Реакции или получить этот урон. Персонаж, совершающий Предсмертный ход в пространстве Лезвий, автоматически получает шрам."
           }
         },
         {
@@ -1407,8 +1471,8 @@
             "ru": "Открытый механизм"
           },
           "description": {
-            "en": "A PC in the Blades’ space can make moves to attempt to disarm the Blades, with each success causing the Blades to mark 1 Stress and become Disarmed.",
-            "ru": "Персонаж в пространстве Лезвий может совершать ходы, чтобы попытаться их обезвредить: при каждом успехе Лезвия отмечают 1 Стресс и становятся Обезвреженными."
+            "en": "A PC in the Blades’ space can take an action to jam the swinging mechanism.\n- **On a success,** the Blades are disarmed.\n- **On a roll with Fear,** the PC marks a Stress.",
+            "ru": "Персонаж в пространстве Лезвий может совершить действие, чтобы заклинить качающийся механизм.\n- **При успехе** Лезвия обезврежены.\n- **При броске со Страхом** персонаж отмечает Стресс."
           }
         }
       ],
@@ -1429,8 +1493,8 @@
             "ru": "Парящие лезвия"
           },
           "description": {
-            "en": "The Blades are an Enchantment instead of a Mechanism. The Difficulty goes up by 2 and the Blades do not have the Exposed Mechanism weakness.",
-            "ru": "Лезвия — это Чары, а не Механизм. Сложность увеличивается на 2, и у Лезвий нет слабого места «Открытый механизм»."
+            "en": "The Blades are swinging due to an enchantment instead of a mechanism. The Difficulty goes up by 2 and the Blades do not have the “Exposed Mechanism” weakness.",
+            "ru": "Лезвия качаются из-за чар, а не механизма. Сложность увеличивается на 2, и у Лезвий нет слабого места «Открытый механизм»."
           }
         }
       ],
@@ -1450,25 +1514,28 @@
       },
       "motives": {
         "en": [
-          "Disfigure",
-          "assassinate"
+          "Assassinate",
+          "disfigure"
         ],
         "ru": [
-          "Изуродовать",
-          "убить исподтишка"
+          "Убить исподтишка",
+          "изуродовать"
         ]
       },
       "difficulty": 17,
-      "stress": 1,
       "triggers": [
         {
           "kind": "specific",
           "text": {
-            "en": "A PC dons the clothing",
-            "ru": "Персонаж надевает одежду"
+            "en": "A target dons the clothing",
+            "ru": "Цель надевает одежду"
           }
         }
       ],
+      "disarm": {
+        "en": "“Obvious on Inspection”",
+        "ru": "«Заметно при осмотре»"
+      },
       "tells": {
         "en": [
           "This is a gift from your rival… How strange.",
@@ -1487,19 +1554,8 @@
             "ru": "Убийственный наряд"
           },
           "description": {
-            "en": "The triggering PC takes 3d20+10 direct physical damage and they are Burnt. If the PC attempts to remove the Clothing, they may make a Finesse Roll.\n- **On a failure,** they take 2d20 physical damage and must try again.\n- **On a success with Fear,** they mark a Stress.\n\nIf the PC continues to wear the Clothing, you may spend a Fear to trigger the Clothing again.",
-            "ru": "Персонаж, вызвавший срабатывание, получает 3d20+10 прямого физического урона и становится Обожжённым. Если персонаж пытается снять Одежду, он может совершить Бросок на Искусность.\n- **При неудаче** он получает 2d20 физического урона и должен попробовать снова.\n- **При успехе со Страхом** он отмечает Стресс.\n\nЕсли персонаж продолжает носить Одежду, вы можете потратить Страх, чтобы она сработала снова."
-          }
-        },
-        {
-          "type": "condition",
-          "name": {
-            "en": "Burnt",
-            "ru": "Обожжён"
-          },
-          "description": {
-            "en": "While Burnt, a PC cannot effectively use armor due to their wounded skin. Until the Burnt PC clears all HP or takes a long rest, they cannot mark Armor Slots to reduce damage.",
-            "ru": "Пока персонаж Обожжён, он не может полноценно пользоваться бронёй из-за израненной кожи. Пока Обожжённый персонаж не снимет все Раны или не совершит Продолжительный Отдых, он не может отмечать Ячейки Брони, чтобы уменьшить урон."
+            "en": "Consequence Countdown (Loop 3). The triggering target takes 3d12+10 direct physical damage. Start the Countdown. The target must take an action to remove the clothing, taking 2d12 direct physical damage on a failure. If the Countdown triggers before the target successfully removes the Clothing, one of the following occurs:\n- **If the target is a PC:** The PC permanently decreases their armor score by 1, scarred by the acid.\n- **If the target is an adversary:** They mark 1d4 Stress.\n- **If the target is an NPC:** They die.",
+            "ru": "Отсчёт последствий (Цикл 3). Цель, вызвавшая срабатывание, получает 3d12+10 прямого физического урона. Запустите отсчёт. Цель должна совершить действие, чтобы снять одежду, и при неудаче получает 2d12 прямого физического урона. Если отсчёт срабатывает раньше, чем цель успешно снимет Одежду, происходит одно из следующего:\n- **Если цель — персонаж:** Персонаж навсегда уменьшает показатель брони на 1: кислота оставила шрамы.\n- **Если цель — противник:** Он отмечает 1d4 Стресса.\n- **Если цель — НИП:** Он умирает."
           }
         },
         {
@@ -1509,8 +1565,8 @@
             "ru": "Заметно при осмотре"
           },
           "description": {
-            "en": "A suspicious PC can make an Instinct Roll to determine if there is anything wrong with the Clothing. On a success, the PC finds that the Clothing is laden with acid and the Clothing marks 1 Stress and is Disarmed.",
-            "ru": "Персонаж, заподозривший неладное, может совершить Бросок на Инстинкт, чтобы понять, всё ли в порядке с Одеждой. При успехе он обнаруживает, что Одежда пропитана кислотой, а Одежда отмечает 1 Стресс и становится Обезвреженной."
+            "en": "A suspicious PC can make an Instinct Roll to determine if there is anything wrong with the Clothing. On a success, the PC finds that the Clothing is a trap.",
+            "ru": "Персонаж, заподозривший неладное, может совершить Бросок на Инстинкт, чтобы понять, всё ли в порядке с Одеждой. При успехе он обнаруживает, что Одежда — ловушка."
           }
         }
       ],
@@ -1521,8 +1577,8 @@
             "ru": "Знакомые вещи с подвохом"
           },
           "description": {
-            "en": "An adversary instead applies acid to an object a PC owns, such as their weapon or armor, so that the PC may be less suspicious. If the acid is applied to a weapon or held object, the triggering PC instead only takes 1d20 direct physical damage and the Burnt condition causes them to make attacks with Disadvantage until it is cleared.",
-            "ru": "Вместо этого противник наносит кислоту на вещь самого персонажа — например, на оружие или броню, — чтобы вызвать меньше подозрений. Если кислота нанесена на оружие или предмет, который держат в руках, персонаж, вызвавший срабатывание, получает только 1d20 прямого физического урона, а состояние «Обожжён» заставляет его совершать атаки с помехой, пока оно не снято."
+            "en": "The acid is instead applied to an object a PC owns, such as their weapon or armor. If the acid is applied to a weapon or held object, the triggering PC instead only takes 1d20 direct physical damage and they make attacks with Disadvantage until they take a rest.",
+            "ru": "Вместо этого кислота наносится на вещь самого персонажа — например, на оружие или броню. Если кислота нанесена на оружие или предмет, который держат в руках, персонаж, вызвавший срабатывание, получает только 1d20 прямого физического урона и совершает атаки с помехой, пока не отдохнёт."
           }
         }
       ],
@@ -1551,7 +1607,6 @@
         ]
       },
       "difficulty": 17,
-      "stress": 3,
       "triggers": [
         {
           "kind": "continuous",
@@ -1561,6 +1616,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Magic Undone” (HP: 3, Thresholds: 25/50)",
+        "ru": "«Развеянная магия» (Раны: 3, Пороги: 25/50)"
+      },
       "tells": {
         "en": [
           "Your heart beats a sluggish rhythm in your chest.",
@@ -1579,8 +1638,8 @@
             "ru": "Подавление исцеления"
           },
           "description": {
-            "en": "The Void exists in a space within Far range of a necromantic charm or glyph in the area. While in this space, magic or potions that would clear HP are ineffective and wasted when used.",
-            "ru": "Зона охватывает пространство в пределах Далёкой дистанции от некромантического амулета или глифа. В этом пространстве магия и зелья, которые должны снимать Раны, не действуют и при использовании тратятся впустую."
+            "en": "The Void exists in a space within Far range of a necromantic charm or glyph. While in this space, effects that would clear HP are ineffective and wasted when used.",
+            "ru": "Зона охватывает пространство в пределах Далёкой дистанции от некромантического амулета или глифа. В этом пространстве эффекты, которые должны снимать Раны, не действуют и при использовании тратятся впустую."
           }
         },
         {
@@ -1590,8 +1649,8 @@
             "ru": "Развеянная магия"
           },
           "description": {
-            "en": "The source of the Void can be damaged and destroyed. Damage targeting the Void’s source causes it to mark 1 Stress. When it marks its last Stress and is Disarmed, all PCs in the Void clear 2 HP.",
-            "ru": "Источник Зоны можно повредить и уничтожить. Урон, направленный на источник, заставляет Зону отметить 1 Стресс. Когда она отмечает последний Стресс и становится Обезвреженной, все персонажи в Зоне снимают 2 Раны."
+            "en": "The source of the Void can be damaged and destroyed. The glyph or charm the Void originates from has 3 HP, Thresholds of 25/50, and resistance to physical damage. When the Void marks its last HP, it is disarmed.",
+            "ru": "Источник Зоны можно повредить и уничтожить. У глифа или амулета, из которого исходит Зона, 3 Раны, Пороги 25/50 и сопротивление физическому урону. Когда Зона отмечает последнюю Рану, она обезврежена."
           }
         }
       ],
@@ -1602,8 +1661,8 @@
             "ru": "Конёк некроманта"
           },
           "description": {
-            "en": "The adversary who created the charm is present in the Void. When a PC attempts to heal HP while in the Void, you gain a Fear. When the adversary is spotlighted, you may spend a Fear to clear a Stress on the Void.",
-            "ru": "Противник, создавший амулет, находится в Зоне. Когда персонаж в Зоне пытается исцелить Раны, вы получаете Страх. Когда противник получает Активацию, вы можете потратить Страх, чтобы снять Стресс с Зоны."
+            "en": "The adversary who created the charm is present in the Void. When a PC attempts to heal HP while in the Void, you gain a Fear and the adversary clears a HP.",
+            "ru": "Противник, создавший амулет, находится в Зоне. Когда персонаж в Зоне пытается исцелить Раны, вы получаете Страх, а противник снимает 1 Рану."
           }
         },
         {
@@ -1612,7 +1671,7 @@
             "ru": "Обратное исцеление"
           },
           "description": {
-            "en": "When a PC would clear an HP while in the Void, they instead mark an HP.",
+            "en": "When a PC would clear a HP while in the Void, they instead mark a HP.",
             "ru": "Когда персонаж в Зоне должен снять Рану, он вместо этого отмечает Рану."
           }
         }
@@ -1642,30 +1701,33 @@
         ]
       },
       "difficulty": 16,
-      "stress": 3,
       "triggers": [
         {
-          "kind": "adversary",
+          "kind": "specific",
           "text": {
-            "en": "Adversary",
-            "ru": "Противник"
+            "en": "“Affixed”",
+            "ru": "«Закреплена»"
+          }
+        },
+        {
+          "kind": "specific",
+          "text": {
+            "en": "“Cut the Blue Wire”",
+            "ru": "«Перерезать синий провод»"
           }
         },
         {
           "kind": "pressure_plate",
           "text": {
-            "en": "Removing an Object from a Pressure Plate",
-            "ru": "Снятие предмета с Нажимной плиты"
-          }
-        },
-        {
-          "kind": "tripwire",
-          "text": {
-            "en": "Tripwire",
-            "ru": "Растяжка"
+            "en": "Pressure Plate",
+            "ru": "Нажимная плита"
           }
         }
       ],
+      "disarm": {
+        "en": "On Trigger",
+        "ru": "При срабатывании"
+      },
       "tells": {
         "en": [
           "You smell sulfur.",
@@ -1684,8 +1746,8 @@
             "ru": "Закреплена"
           },
           "description": {
-            "en": "The Explosive is attached to an object or structural feature. Attempts to remove the Explosive before it is Disarmed trigger it.",
-            "ru": "Взрывчатка прикреплена к предмету или элементу постройки. Попытки снять Взрывчатку, пока она не Обезврежена, вызывают срабатывание."
+            "en": "The Explosive is attached to an object or structural feature. Attempts to remove the Explosive before it is disarmed trigger it.",
+            "ru": "Взрывчатка прикреплена к предмету или элементу постройки. Попытки снять Взрывчатку, пока она не обезврежена, вызывают срабатывание."
           }
         },
         {
@@ -1695,19 +1757,19 @@
             "ru": "Взрыв"
           },
           "description": {
-            "en": "Countdown (5). It ticks down when a PC makes a move. When the countdown triggers, all targets within Far range must make a Finesse Reaction Roll.\n- **Targets who fail** take 3d20+10 direct physical damage.\n- **Targets who succeed** take half damage (not direct).\n\nThe object or structure that the Explosive was affixed to is completely destroyed.",
-            "ru": "Отсчёт (5). Он уменьшается, когда персонаж совершает ход. Когда отсчёт срабатывает, все цели в пределах Далёкой дистанции должны совершить Бросок Реакции на Искусность.\n- **Цели, провалившие бросок,** получают 3d20+10 прямого физического урона.\n- **Цели, преуспевшие в броске,** получают половину урона (не прямого).\n\nПредмет или постройка, на которой была закреплена Взрывчатка, полностью уничтожается."
+            "en": "Countdown (5). When the Countdown triggers, all targets within Far range must make a Finesse Reaction Roll.\n- **On a failure,** targets take 3d20+10 direct physical damage.\n- **On a success,** targets take half damage (not direct).\n\nThe object or structure that the Explosive was affixed to is utterly destroyed.",
+            "ru": "Отсчёт (5). Когда отсчёт срабатывает, все цели в пределах Далёкой дистанции должны совершить Бросок Реакции на Искусность.\n- **При неудаче** цели получают 3d20+10 прямого физического урона.\n- **При успехе** цели получают половину урона (не прямого).\n\nПредмет или постройка, на которой была закреплена Взрывчатка, полностью уничтожается."
           }
         },
         {
           "type": "weakness",
           "name": {
-            "en": "Disarm",
-            "ru": "Обезвреживание"
+            "en": "Cut the Blue Wire",
+            "ru": "Перерезать синий провод"
           },
           "description": {
-            "en": "A PC in Melee range of the Explosive can make a move to attempt to disarm it. Successful rolls cause the Explosive to mark 1 Stress. Rolls with Fear cause the PC to mark 1 Stress.",
-            "ru": "Персонаж Вплотную к Взрывчатке может совершить ход, чтобы попытаться её обезвредить. Успешные броски заставляют Взрывчатку отметить 1 Стресс. Броски со Страхом заставляют персонажа отметить 1 Стресс."
+            "en": "A PC in Melee range of the Explosive can make a move to attempt to disarm it.\n- **On a success,** the Explosive is disarmed.\n- **On a roll with Fear,** the PC marks a Stress.\n- **On a failure,** the Explosive triggers.",
+            "ru": "Персонаж Вплотную к Взрывчатке может совершить ход, чтобы попытаться её обезвредить.\n- **При успехе** Взрывчатка обезврежена.\n- **При броске со Страхом** персонаж отмечает Стресс.\n- **При неудаче** Взрывчатка срабатывает."
           }
         },
         {
@@ -1717,126 +1779,30 @@
             "ru": "Хрупкая"
           },
           "description": {
-            "en": "Any amount of damage targeting the Explosive causes it to detonate as described in Explosion.",
-            "ru": "Любой урон, направленный на Взрывчатку, вызывает её детонацию, как описано во «Взрыве»."
+            "en": "Any amount of damage targeting the explosive causes it to trigger.",
+            "ru": "Любой урон, направленный на взрывчатку, вызывает её срабатывание."
           }
         }
       ],
       "increase_difficulty": [
         {
           "name": {
-            "en": "You’re Going Down With Me",
-            "ru": "Ты сгинешь вместе со мной"
+            "en": "Held Hostage",
+            "ru": "Заложник"
           },
           "description": {
-            "en": "An adversary has the Explosive affixed to their body.",
-            "ru": "Взрывчатка закреплена на теле противника."
+            "en": "The Explosive is affixed to a PC or NPC. Only the adversary who set the trap can remove the trap without it triggering and the adversary can trigger the trap remotely.",
+            "ru": "Взрывчатка закреплена на персонаже или НИП. Только противник, установивший ловушку, может снять её, не вызвав срабатывания, и он может привести её в действие дистанционно."
           }
         },
         {
           "name": {
-            "en": "The Whole Place Is Coming Down",
+            "en": "It’s All Coming Down",
             "ru": "Здесь всё сейчас рухнет"
           },
           "description": {
-            "en": "The entire surrounding structure is rigged to blow. Disarming can only be attempted as a Downtime move. On trigger, escape is the only safety.",
-            "ru": "Вся постройка вокруг заминирована. Попытаться обезвредить взрывчатку можно только Ходом Отдыха. При срабатывании единственное спасение — бегство."
-          }
-        }
-      ],
-      "source": "Traps"
-    },
-    {
-      "id": "riddle-guardian",
-      "tier": 3,
-      "type": "barring",
-      "name": {
-        "en": "Riddle Guardian",
-        "ru": "Страж загадок"
-      },
-      "description": {
-        "en": "Sentinels expecting a password or clever answer.",
-        "ru": "Часовые, ожидающие пароль или остроумный ответ."
-      },
-      "motives": {
-        "en": [
-          "Guard",
-          "test for worthiness"
-        ],
-        "ru": [
-          "Охранять",
-          "испытать достоинство"
-        ]
-      },
-      "difficulty": 18,
-      "stress": 1,
-      "triggers": [
-        {
-          "kind": "specific",
-          "text": {
-            "en": "A Test",
-            "ru": "Испытание"
-          }
-        },
-        {
-          "kind": "specific",
-          "text": {
-            "en": "A PC attempts to pass without passing A Test",
-            "ru": "Персонаж пытается пройти, не выдержав «Испытание»"
-          }
-        }
-      ],
-      "tells": {
-        "en": [
-          "Legends have spoken of stone guardians who judge the worthiness of those who wish to enter."
-        ],
-        "ru": [
-          "Легенды рассказывают о каменных стражах, которые решают, достоин ли войти тот, кто этого желает."
-        ]
-      },
-      "features": [
-        {
-          "type": "reaction",
-          "name": {
-            "en": "A Test",
-            "ru": "Испытание"
-          },
-          "description": {
-            "en": "Countdown (3). When the PCs encounter the Guardian, the Guardian poses a test of worthiness before allowing the PCs to pass. The countdown ticks down with each failed attempt at the test. When the countdown triggers, the Riddle Guardian trap triggers. Some tests could be:\n- An explicit password that the PCs must learn from somewhere in the world. These are difficult to intuit.\n- A real-world riddle or logic puzzle. These can be difficult to implement in your game; consider letting PCs make Knowledge Rolls to gain clues or suggest an NPC that might be able to help them.\n- An abstract, in-game riddle. Instead of posing a real riddle that your players must solve, the PCs may solve an abstract riddle using Knowledge Rolls or other methods against the Guardian’s Difficulty.\n- A physical challenge, e.g., using magic to accomplish a specific task; successfully shooting difficult-to-hit targets in succession; slaying a nearby beast and bringing its head to the Guardian.",
-            "ru": "Отсчёт (3). Когда персонажи встречают Стража, он устраивает им испытание на достоинство, прежде чем позволит пройти. Отсчёт уменьшается с каждой неудачной попыткой пройти испытание. Когда отсчёт срабатывает, срабатывает ловушка «Страж загадок». Возможные испытания:\n- Конкретный пароль, который персонажи должны узнать где-то в мире. Угадать его трудно.\n- Загадка или логическая головоломка из реального мира. Такие бывает трудно вписать в игру; подумайте о том, чтобы позволить персонажам совершать Броски на Знание ради подсказок, или предложите НИП, который мог бы им помочь.\n- Абстрактная внутриигровая загадка. Вместо настоящей загадки, которую должны разгадать игроки, персонажи могут решить абстрактную загадку Бросками на Знание или другими способами против Сложности Стража.\n- Физическое испытание: например, выполнить определённую задачу с помощью магии; поразить подряд несколько трудных мишеней; убить зверя, обитающего поблизости, и принести Стражу его голову."
-          }
-        },
-        {
-          "type": "on_trigger",
-          "name": {
-            "en": "Slay the Unworthy",
-            "ru": "Убить недостойных"
-          },
-          "description": {
-            "en": "All Riddle Guardian adversaries in the scene begin to attack the PCs with intent to kill. If all Riddle Guardians are defeated, this trap marks 1 Stress and is Disarmed.",
-            "ru": "Все противники «Страж Загадок» в сцене начинают атаковать персонажей с намерением убить. Если все Стражи Загадок побеждены, эта ловушка отмечает 1 Стресс и становится Обезвреженной."
-          }
-        }
-      ],
-      "increase_difficulty": [
-        {
-          "name": {
-            "en": "Brutal Guardian",
-            "ru": "Жестокий страж"
-          },
-          "description": {
-            "en": "Increase the Difficulty of the Riddle Guardian adversary stat block or use a higher tier adversary, like the Oracle of Doom, to make the ensuing battle more deadly.",
-            "ru": "Увеличьте Сложность в статблоке противника «Страж Загадок» или используйте противника более высокого Ранга, например Оракула Погибели, чтобы сделать последующий бой смертоноснее."
-          }
-        },
-        {
-          "name": {
-            "en": "Merely Unworthy",
-            "ru": "Всего лишь недостойны"
-          },
-          "description": {
-            "en": "Instead of attacking the PCs on a failed test, the way guarded by the Guardian becomes permanently impassable. Use this alternative to guard optional treasures and boons.",
-            "ru": "При проваленном испытании Страж не атакует персонажей — вместо этого путь, который он охраняет, навсегда становится непроходимым. Используйте этот вариант, чтобы охранять необязательные сокровища и дары."
+            "en": "The entire surrounding structure is rigged to blow. Disarming can only be attempted as a Downtime move. On trigger, the Explosion affects all targets within Very Far range within the structure.",
+            "ru": "Вся постройка вокруг заминирована. Попытаться обезвредить взрывчатку можно только Ходом Отдыха. При срабатывании Взрыв действует на все цели в пределах Очень Далёкой дистанции внутри постройки."
           }
         }
       ],
@@ -1856,25 +1822,28 @@
       },
       "motives": {
         "en": [
-          "Pander",
-          "maintain expectations"
+          "Maintain expectations",
+          "pander"
         ],
         "ru": [
-          "Угодить",
-          "оправдать ожидания"
+          "Оправдать ожидания",
+          "угодить"
         ]
       },
       "difficulty": 18,
-      "stress": 3,
       "triggers": [
         {
-          "kind": "adversary",
+          "kind": "specific",
           "text": {
-            "en": "Adversary",
-            "ru": "Противник"
+            "en": "Participating in the Competition",
+            "ru": "Участие в Состязании"
           }
         }
       ],
+      "disarm": {
+        "en": "“Decisive Win”, “Out Cheat the Cheaters”",
+        "ru": "«Решительная победа», «Переиграть жуликов»"
+      },
       "tells": {
         "en": [
           "The prince has never been defeated!",
@@ -1887,25 +1856,47 @@
       },
       "features": [
         {
-          "type": "on_trigger",
+          "type": "passive",
           "name": {
-            "en": "Unwinnable",
-            "ru": "Победа невозможна"
+            "en": "The Competition",
+            "ru": "Состязание"
           },
           "description": {
-            "en": "A competition a PC engages in cannot be won. If the contest is judged, the judges will always side against the PC in favor of a particular NPC. If the contest involves making competing moves against an adversary, the adversary will always “roll” at least 1 more than the PC due to suspicious circumstances or explicit cheating.",
-            "ru": "Состязание, в котором участвует персонаж, невозможно выиграть. Если победителя определяют судьи, они всегда выступают против персонажа в пользу определённого НИП. Если в состязании нужно совершать ходы наперегонки с противником, у противника всегда «выпадает» как минимум на 1 больше, чем у персонажа, — из-за подозрительных обстоятельств или открытого жульничества."
+            "en": "Two teams participate. The Competition is won by the team that wins 3 of the 5 challenges. Pick a trait to represent a given challenge. Each team selects one individual to compete. Each challenge participant rolls for that trait, rerolling on a tie. The higher roll wins the challenge.",
+            "ru": "Участвуют две команды. Состязание выигрывает команда, выигравшая 3 из 5 испытаний. Выберите характеристику для каждого испытания. Каждая команда выбирает одного участника. Каждый участник испытания совершает бросок на эту характеристику, при ничьей бросая заново. Испытание выигрывает тот, у кого бросок выше."
+          }
+        },
+        {
+          "type": "on_trigger",
+          "name": {
+            "en": "Cheaters",
+            "ru": "Жулики"
+          },
+          "description": {
+            "en": "In each challenge, the participant competing against the PCs always “rolls” 1 higher than what the competing PC rolled.",
+            "ru": "В каждом испытании участник, состязающийся с персонажами, всегда «выбрасывает» на 1 больше, чем выбросил состязающийся персонаж."
           }
         },
         {
           "type": "weakness",
           "name": {
-            "en": "Out-Corrupt the Competition",
+            "en": "Decisive Win",
+            "ru": "Решительная победа"
+          },
+          "description": {
+            "en": "It would become obvious the Competition is rigged if the PCs won decisively. After the PCs realize the Competition is rigged, if the competing PC would win their roll by 10, their opponents cannot cheat.",
+            "ru": "Если бы персонажи победили решительно, стало бы очевидно, что Состязание подстроено. После того как персонажи поймут, что Состязание подстроено, если состязающийся персонаж выиграл бы свой бросок на 10, его противники не могут жульничать."
+          }
+        },
+        {
+          "type": "weakness",
+          "name": {
+            "en": "Out Cheat the Cheaters",
             "ru": "Переиграть жуликов"
           },
           "description": {
-            "en": "A PC can appeal to the corrupt nature of the competition. The PC must make a Presence Roll. The outcome of their roll affects the circumstance based on the following criteria:\n- **Critical Success:** In competition, subtly cheating creates an undeniable display of victory. Against corrupt judges, fear of threats or the efficacy of bribes is greatly effective. The Competition marks 3 Stress and is Disarmed.\n- **Success with Hope:** In competition, playing the adversary’s game levels the playing field and you no longer cheat the adversary’s rolls. Each successful roll against the adversary causes the Competition to mark 1 Stress. Against corrupt judges, they are open to bribes. The Competition marks 1 Stress per 2 handfuls of gold provided.\n- **Success with Fear:** In competition, as in Success with Hope, cheating becomes effective, but the crowd becomes aware and the PCs lose their favor, even if the PCs win the competition. Against corrupt judges, the bribes are less effective and the Competition only marks 1 Stress per 4 handfuls of gold provided.\n- **Failure with Hope:** The Competition remains unwinnable, but the PC has gotten the crowd on their side.\n- **Failure with Fear:** The Competition remains unwinnable; no one becomes aware that the system is rigged.",
-            "ru": "Персонаж может сыграть на продажности состязания. Он должен совершить Бросок на Влияние. Исход броска меняет положение дел следующим образом:\n- **Критический успех:** В поединке тонкое жульничество приносит бесспорную победу. На продажных судей отлично действуют страх перед угрозами или взятки. Состязание отмечает 3 Стресса и становится Обезвреженным.\n- **Успех с Надеждой:** В поединке игра по правилам противника уравнивает шансы, и вы больше не подтасовываете его броски. Каждый успешный бросок против противника заставляет Состязание отметить 1 Стресс. Продажные судьи готовы брать взятки: Состязание отмечает 1 Стресс за каждые 2 горсти золота.\n- **Успех со Страхом:** В поединке жульничество действует так же, как при Успехе с Надеждой, но толпа замечает его, и персонажи теряют её расположение, даже если выигрывают состязание. На продажных судей взятки действуют хуже: Состязание отмечает лишь 1 Стресс за каждые 4 горсти золота.\n- **Неудача с Надеждой:** Состязание по-прежнему невозможно выиграть, но персонаж привлёк толпу на свою сторону.\n- **Неудача со Страхом:** Состязание по-прежнему невозможно выиграть, и никто не замечает, что всё подстроено."
+            "en": "Progress Countdown (5). When the PCs realize the Competition is rigged, they can decide to also cheat. Start the Countdown, which ticks down based on the success of actions to cheat, bribe, and out-corrupt the competition. When it triggers, their opponents cannot cheat.",
+            "ru": "Отсчёт прогресса (5). Когда персонажи понимают, что Состязание подстроено, они могут решить тоже жульничать. Запустите отсчёт, который уменьшается в зависимости от успеха действий: сжульничать, подкупить, переиграть в продажности. Когда он срабатывает, противники больше не могут жульничать."
           }
         }
       ],
@@ -1916,18 +1907,117 @@
             "ru": "Суд поединком"
           },
           "description": {
-            "en": "The stakes of the Competition are death. If the Competition is lost, the competing PC or an NPC they were representing will be put to death.",
-            "ru": "Ставка в Состязании — смерть. Если Состязание проиграно, участвовавшего в нём персонажа или НИП, которого он представлял, казнят."
+            "en": "The stakes of the Competition are death. If the Competition is lost, one of the PCs or an NPC will be put to death.",
+            "ru": "Ставка в Состязании — смерть. Если Состязание проиграно, одного из персонажей или НИП казнят."
           }
         },
         {
           "name": {
-            "en": "Making Enemies",
-            "ru": "Нажить врагов"
+            "en": "More Complexity",
+            "ru": "Больше сложности"
           },
           "description": {
-            "en": "If the PCs win the Competition, the thwarted adversaries become major threats to the PCs, making plans to kill them when the public is no longer watching.",
-            "ru": "Если персонажи выигрывают Состязание, посрамлённые противники становятся для них серьёзной угрозой и замышляют убить их, когда рядом не будет публики."
+            "en": "“The Competition” is a simplified way of representing challenges during the competition and can be replaced with more involved challenges like combat or creative skill challenges.",
+            "ru": "«Состязание» — упрощённый способ представить испытания во время состязания; его можно заменить более сложными испытаниями, например боем или творческими состязаниями в мастерстве."
+          }
+        }
+      ],
+      "source": "Traps"
+    },
+    {
+      "id": "test-of-the-ancients",
+      "tier": 3,
+      "type": "barring",
+      "name": {
+        "en": "Test of the Ancients",
+        "ru": "Испытание древних"
+      },
+      "description": {
+        "en": "A sentinel expects a password or clever answer.",
+        "ru": "Часовой ожидает пароль или остроумный ответ."
+      },
+      "motives": {
+        "en": [
+          "Guard",
+          "test for worthiness"
+        ],
+        "ru": [
+          "Охранять",
+          "испытать достоинство"
+        ]
+      },
+      "difficulty": 18,
+      "triggers": [
+        {
+          "kind": "specific",
+          "text": {
+            "en": "“A Challenge”",
+            "ru": "«Испытание»"
+          }
+        },
+        {
+          "kind": "specific",
+          "text": {
+            "en": "A PC attempts to pass without passing “A Challenge”",
+            "ru": "Персонаж пытается пройти, не выдержав «Испытание»"
+          }
+        }
+      ],
+      "disarm": {
+        "en": "“A Challenge”, all Riddle Guardians are slain",
+        "ru": "«Испытание», все Стражи загадок убиты"
+      },
+      "tells": {
+        "en": [
+          "Legends have spoken of stone guardians who judge the worthiness of those who wish to enter."
+        ],
+        "ru": [
+          "Легенды рассказывают о каменных стражах, которые решают, достоин ли войти тот, кто этого желает."
+        ]
+      },
+      "features": [
+        {
+          "type": "passive",
+          "name": {
+            "en": "A Challenge",
+            "ru": "Испытание"
+          },
+          "description": {
+            "en": "Countdown (3). When the PCs encounter the Test, a Riddle Guardian proposes a challenge of worthiness before allowing the PCs to pass. The Countdown ticks down with each failed attempt at the test. When the Countdown triggers, “Slay the Unworthy” triggers. Some challenges could be:\n- **A password:** A code or phrase the PCs must learn from somewhere in the world.\n- **A riddle or logic puzzle:** The test challenges the PCs’ wit or wisdom. PCs can attempt Knowledge or Instinct Rolls to solve the puzzle.\n- **A physical challenge:** Using magic to accomplish a specific task, successfully shooting difficult-to-hit targets in succession, or slaying a nearby beast and bringing its head to the Guardian.",
+            "ru": "Отсчёт (3). Когда персонажи встречают Испытание, Страж загадок предлагает им испытание на достоинство, прежде чем позволит пройти. Отсчёт уменьшается с каждой неудачной попыткой пройти испытание. Когда отсчёт срабатывает, срабатывает «Убить недостойных». Возможные испытания:\n- **Пароль:** Код или фраза, которые персонажи должны узнать где-то в мире.\n- **Загадка или логическая головоломка:** Испытание проверяет остроумие или мудрость персонажей. Персонажи могут совершать Броски на Знание или Инстинкт, чтобы решить головоломку.\n- **Физическое испытание:** Выполнить определённую задачу с помощью магии, поразить подряд несколько трудных мишеней или убить зверя, обитающего поблизости, и принести Стражу его голову."
+          }
+        },
+        {
+          "type": "on_trigger",
+          "name": {
+            "en": "Slay the Unworthy",
+            "ru": "Убить недостойных"
+          },
+          "description": {
+            "en": "All Riddle Guardians in the scene begin to attack the PCs with the intent to kill.",
+            "ru": "Все Стражи загадок в сцене начинают атаковать персонажей с намерением убить."
+          }
+        }
+      ],
+      "increase_difficulty": [
+        {
+          "name": {
+            "en": "Brutal Guardians",
+            "ru": "Жестокие стражи"
+          },
+          "description": {
+            "en": "Increase the Difficulty of the Riddle Guardian stat block or use a higher tier adversary, like the Oracle of Doom, to make the ensuing battle more deadly.",
+            "ru": "Увеличьте Сложность в статблоке «Страж загадок» или используйте противника более высокого Ранга, например Оракула Погибели, чтобы сделать последующий бой смертоноснее."
+          }
+        },
+        {
+          "name": {
+            "en": "Merely Unworthy",
+            "ru": "Всего лишь недостойны"
+          },
+          "description": {
+            "en": "Instead of attacking the PCs on a failed Test, the way guarded by the Test becomes permanently unpassable. Use this alternative to guard optional treasures and boons.",
+            "ru": "При проваленном Испытании Страж не атакует персонажей — вместо этого путь, который он охраняет, навсегда становится непроходимым. Используйте этот вариант, чтобы охранять необязательные сокровища и дары."
           }
         }
       ],
@@ -1942,50 +2032,53 @@
         "ru": "Адские врата"
       },
       "description": {
-        "en": "Runes break open into an engulfing portal to another dimension.",
-        "ru": "Руны разверзаются всепоглощающим порталом в другое измерение."
+        "en": "Runes break open into an engulfing portal to the Circles Below.",
+        "ru": "Руны разверзаются всепоглощающим порталом в Нижние Круги."
       },
       "motives": {
         "en": [
-          "Imprison",
-          "do away with"
+          "Contact beyond",
+          "imprison"
         ],
         "ru": [
-          "Заточить",
-          "избавиться"
+          "Вступить в контакт с потусторонним",
+          "заточить"
         ]
       },
       "difficulty": 20,
-      "stress": 1,
       "triggers": [
         {
           "kind": "adversary",
           "text": {
-            "en": "Adversary – Ritual",
-            "ru": "Противник – Ритуал"
+            "en": "Adversary – “Ritual”",
+            "ru": "Противник – «Ритуал»"
           }
         }
       ],
+      "disarm": {
+        "en": "“Ritual”",
+        "ru": "«Ритуал»"
+      },
       "tells": {
         "en": [
-          "The runes and diagrams painted in blood on the floor start to pulse.",
-          "Strange texts with infernal writing clutter the room."
+          "Strange texts with infernal writing clutter the room.",
+          "The runes and diagrams painted in blood on the floor start to pulse."
         ],
         "ru": [
-          "Руны и схемы, начертанные кровью на полу, начинают пульсировать.",
-          "Комната завалена странными текстами на инфернальном языке."
+          "Комната завалена странными текстами на инфернальном языке.",
+          "Руны и схемы, начертанные кровью на полу, начинают пульсировать."
         ]
       },
       "features": [
         {
-          "type": "reaction",
+          "type": "passive",
           "name": {
             "en": "Ritual",
             "ru": "Ритуал"
           },
           "description": {
-            "en": "Countdown (10). When the triggering adversary is in the spotlight for the first time, start the countdown. When any target in Close range of the Gate marks HP, tick down this countdown by the number of HP marked. When the countdown triggers, the Gate triggers. If the triggering adversary marks their last HP before the countdown triggers, the countdown ends without triggering.",
-            "ru": "Отсчёт (10). Когда противник, проводящий ритуал, впервые получает Активацию, начните отсчёт. Когда любая цель в пределах Средней дистанции от Врат отмечает Раны, уменьшите этот отсчёт на число отмеченных Ран. Когда отсчёт срабатывает, срабатывают Врата. Если противник, проводящий ритуал, отмечает последнюю Рану до того, как отсчёт сработает, отсчёт заканчивается без срабатывания."
+            "en": "Countdown (10). When the triggering adversary is in the spotlight for the first time, start the Countdown. When any target in Close range of the Gate marks HP, tick down this Countdown by the number of HP marked. When the Countdown triggers, the Gate triggers. If the triggering adversary marks their last HP before the Countdown triggers, the Countdown ends without triggering.",
+            "ru": "Отсчёт (10). Когда противник, вызывающий срабатывание, впервые получает Активацию, начните отсчёт. Когда любая цель в пределах Средней дистанции от Врат отмечает Раны, уменьшите этот отсчёт на число отмеченных Ран. Когда отсчёт срабатывает, срабатывают Врата. Если противник, вызывающий срабатывание, отмечает последнюю Рану до того, как отсчёт сработает, отсчёт заканчивается без срабатывания."
           }
         },
         {
@@ -1995,8 +2088,8 @@
             "ru": "Поглощающий портал"
           },
           "description": {
-            "en": "Countdown (4). The Gate begins to forcibly draw in all targets in Far range. Each time a PC enters the spotlight within Far range of the Gate, they must make a Strength Reaction Roll. On a failure, if the PC is farther than Very Close range to the Gate, they are pulled to Very Close range of the Gate. If the PC is already within Very Close range of the Gate, they are drawn into a new dimension and removed from the scene. The countdown ticks down when a PC rolls with Hope. When the countdown triggers, the Gate closes, it marks 1 Stress and is Disarmed.",
-            "ru": "Отсчёт (4). Врата начинают с силой затягивать все цели в пределах Далёкой дистанции. Каждый раз, когда персонаж в пределах Далёкой дистанции от Врат получает Активацию, он должен совершить Бросок Реакции на Силу. При неудаче, если персонаж находится дальше Близкой дистанции от Врат, его притягивает на Близкую дистанцию от них. Если персонаж уже в пределах Близкой дистанции от Врат, его затягивает в другое измерение и он выбывает из сцены. Отсчёт уменьшается, когда персонаж совершает бросок с Надеждой. Когда отсчёт срабатывает, Врата закрываются, отмечают 1 Стресс и становятся Обезвреженными."
+            "en": "Countdown (4). The Gate begins to forcibly draw in all targets in Far range. Each time a PC enters the spotlight within Far range of the Gate, they must make a Strength Reaction Roll. On a failure, if the PC is farther than Very Close range to the Gate, they are pulled to Very Close range. If the PC is already within Very Close range of the Gate, they are drawn into the Circles Below and removed from the scene. The Countdown ticks down when a PC rolls with Hope. When the Countdown triggers, the Gate closes.",
+            "ru": "Отсчёт (4). Врата начинают с силой затягивать все цели в пределах Далёкой дистанции. Каждый раз, когда персонаж в пределах Далёкой дистанции от Врат получает Активацию, он должен совершить Бросок Реакции на Силу. При неудаче, если персонаж находится дальше Близкой дистанции от Врат, его притягивает на Близкую дистанцию. Если персонаж уже в пределах Близкой дистанции от Врат, его затягивает в Нижние Круги и он выбывает из сцены. Отсчёт уменьшается, когда персонаж совершает бросок с Надеждой. Когда отсчёт срабатывает, Врата закрываются."
           }
         }
       ],
@@ -2017,8 +2110,8 @@
             "ru": "Угроза всему сущему"
           },
           "description": {
-            "en": "Instead of closing after the Consuming Portal countdown, the Gate continues to expand, consuming more and more of the world with each passing hour. The only way to disarm the Gate is to slay the triggering adversary who may use the Gate to escape into the other dimension, fleeing the confrontation so the Gate may end the world.",
-            "ru": "После отсчёта «Поглощающего портала» Врата не закрываются, а продолжают расширяться, с каждым часом поглощая всё большую часть мира. Единственный способ обезвредить Врата — убить противника, проводившего ритуал. Он может бежать через Врата в другое измерение, уклонившись от схватки, чтобы Врата уничтожили мир."
+            "en": "Instead of closing after the “Consuming Portal” Countdown, the Gate continues to expand, consuming more and more of the world with each passing hour. The only way to disarm the Gate is to defeat the triggering adversary who may use the Gate to escape to the Circles Below, fleeing the confrontation so the Gate may end the world.",
+            "ru": "После отсчёта «Поглощающего портала» Врата не закрываются, а продолжают расширяться, с каждым часом поглощая всё большую часть мира. Единственный способ обезвредить Врата — победить противника, вызвавшего срабатывание. Он может бежать через Врата в Нижние Круги, уклонившись от схватки, чтобы Врата уничтожили мир."
           }
         }
       ],
@@ -2047,7 +2140,6 @@
         ]
       },
       "difficulty": 18,
-      "stress": 1,
       "triggers": [
         {
           "kind": "continuous",
@@ -2057,6 +2149,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Enchanted Totem”",
+        "ru": "«Зачарованный тотем»"
+      },
       "tells": {
         "en": [
           "Rusty flakes and bladeless hilts litter the floor ahead.",
@@ -2071,12 +2167,12 @@
         {
           "type": "weakness",
           "name": {
-            "en": "Degrading Emanation",
-            "ru": "Разрушительное излучение"
+            "en": "Enchanted Totem",
+            "ru": "Зачарованный тотем"
           },
           "description": {
-            "en": "The Aura occupies a space within Far range of an enchanted totem from which the enchantment originates. If the totem takes 35 damage in a single attack, the Aura marks 1 Stress and is Disarmed as the totem is destroyed.",
-            "ru": "Аура занимает пространство в пределах Далёкой дистанции от зачарованного тотема, из которого исходят чары. Если тотем получает 35 урона от одной атаки, он уничтожается, а Аура отмечает 1 Стресс и становится Обезвреженной."
+            "en": "The Aura is an enchantment covering an area within Far range of an enchanted totem. If the totem takes 35 physical damage from a single attack, the Aura is destroyed.",
+            "ru": "Аура — это чары, накрывающие область в пределах Далёкой дистанции от зачарованного тотема. Если тотем получает 35 физического урона от одной атаки, Аура уничтожается."
           }
         },
         {
@@ -2086,8 +2182,8 @@
             "ru": "Разъедание"
           },
           "description": {
-            "en": "Every time a PC is spotlighted within the space occupied by the Aura, they must mark an Armor Slot. If they mark their last Armor Slot in this way, their armor is destroyed and cannot be repaired.",
-            "ru": "Каждый раз, когда персонаж получает Активацию в пространстве, занятом Аурой, он должен отметить Ячейку Брони. Если так он отмечает последнюю Ячейку Брони, его броня уничтожается и не подлежит починке."
+            "en": "Every time a PC is spotlighted within the Aura, they must mark an Armor Slot. If they mark their last Armor Slot in this way, their armor is destroyed and cannot be repaired.",
+            "ru": "Каждый раз, когда персонаж получает Активацию в Ауре, он должен отметить Ячейку Брони. Если так он отмечает последнюю Ячейку Брони, его броня уничтожается и не подлежит починке."
           }
         },
         {
@@ -2097,8 +2193,8 @@
             "ru": "Истлевающее оружие"
           },
           "description": {
-            "en": "Countdown (3). The countdown starts when a PC enters the Aura and ticks down each time they are spotlighted again. When the countdown triggers, any metal weapons on their person disintegrate irreparably.",
-            "ru": "Отсчёт (3). Отсчёт начинается, когда персонаж входит в Ауру, и уменьшается каждый раз, когда он снова получает Активацию. Когда отсчёт срабатывает, всё металлическое оружие, которое у него с собой, безвозвратно рассыпается."
+            "en": "Countdown (3). The Countdown starts when a PC enters the Aura and ticks down each time they are spotlighted in it again. When the Countdown triggers, any metal weapons on their person disintegrate irreparably.",
+            "ru": "Отсчёт (3). Отсчёт начинается, когда персонаж входит в Ауру, и уменьшается каждый раз, когда он снова получает в ней Активацию. Когда отсчёт срабатывает, всё металлическое оружие, которое у него с собой, безвозвратно рассыпается."
           }
         }
       ],
@@ -2109,7 +2205,7 @@
             "ru": "Неистребимая аура"
           },
           "description": {
-            "en": "The Aura is indestructible, and must simply be avoided or passed.",
+            "en": "The Aura is indestructible and must simply be avoided or passed.",
             "ru": "Ауру нельзя уничтожить — её можно только обойти или пройти насквозь."
           }
         },
@@ -2119,8 +2215,8 @@
             "ru": "Ржавящий враг"
           },
           "description": {
-            "en": "The Aura emanates from an adversary. The Aura is Disarmed if the adversary is defeated.",
-            "ru": "Аура исходит от противника. Если он побеждён, Аура становится Обезвреженной."
+            "en": "The Aura emanates from an adversary. The Aura is disarmed if the adversary is defeated.",
+            "ru": "Аура исходит от противника. Если он побеждён, Аура обезврежена."
           }
         }
       ],
@@ -2140,16 +2236,15 @@
       },
       "motives": {
         "en": [
-          "Prolong life",
-          "collect souls"
+          "Collect souls",
+          "prolong"
         ],
         "ru": [
-          "Продлить жизнь",
-          "собирать души"
+          "Собирать души",
+          "продлить жизнь"
         ]
       },
       "difficulty": 20,
-      "stress": 10,
       "triggers": [
         {
           "kind": "specific",
@@ -2159,6 +2254,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Not Indestructible” (HP: 10, Thresholds: 32/65)",
+        "ru": "«Не вечен» (Раны: 10, Пороги: 32/65)"
+      },
       "tells": {
         "en": [
           "You feel a tension on the very anchor of your soul.",
@@ -2188,19 +2287,8 @@
             "ru": "Хранилище душ"
           },
           "description": {
-            "en": "Place a number of tokens on the Siphon’s stat block equal to the number of souls held within. For each held soul, the Attuned adversary gains a +2 bonus to their Difficulty.",
-            "ru": "Поместите на статблок Похитителя столько жетонов, сколько душ в нём заключено. За каждую удерживаемую душу Настроенный противник получает бонус +2 к своей Сложности."
-          }
-        },
-        {
-          "type": "reaction",
-          "name": {
-            "en": "Soul Armor",
-            "ru": "Броня из душ"
-          },
-          "description": {
-            "en": "When the Attuned adversary is damaged by an attack, spend a Fear to negate all damage and remove one soul from the Siphon. The soul is destroyed.",
-            "ru": "Когда Настроенный противник получает урон от атаки, потратьте Страх, чтобы отменить весь урон и убрать одну душу из Похитителя. Эта душа уничтожается."
+            "en": "Place a number of tokens on this stat block equal to the number of souls held within the Siphon. For each held soul, the Attuned adversary gains a +2 bonus to their Difficulty.",
+            "ru": "Поместите на этот статблок столько жетонов, сколько душ заключено в Похитителе. За каждую удерживаемую душу Настроенный противник получает бонус +2 к своей Сложности."
           }
         },
         {
@@ -2210,8 +2298,19 @@
             "ru": "Поглощение души"
           },
           "description": {
-            "en": "Before making a Death Move, the PC must make a Reaction Roll using any trait.\n- **On a failure,** the PC makes no Death Moves, their soul is added to the Siphon and their body is destroyed.\n- **On a success,** they make a Death Move as normal and their soul is safe, even if the PC dies.",
-            "ru": "Прежде чем совершить Предсмертный ход, персонаж должен совершить Бросок Реакции с любой характеристикой.\n- **При неудаче** персонаж не совершает Предсмертный ход, его душа попадает в Похитителя, а тело уничтожается.\n- **При успехе** он совершает Предсмертный ход как обычно, и его душа в безопасности, даже если персонаж умирает."
+            "en": "When a PC within Far range of the Siphon would make a Death Move, the PC must first make a Reaction Roll using any trait.\n- **On a failure,** the PC makes no Death Moves, their soul is added to the Siphon and their body is destroyed.\n- **On a success,** they make a Death Move as normal and their soul is safe, even if the PC dies.",
+            "ru": "Когда персонаж в пределах Далёкой дистанции от Похитителя должен совершить Предсмертный ход, он сначала должен совершить Бросок Реакции с любой характеристикой.\n- **При неудаче** персонаж не совершает Предсмертный ход, его душа попадает в Похитителя, а тело уничтожается.\n- **При успехе** он совершает Предсмертный ход как обычно, и его душа в безопасности, даже если персонаж умирает."
+          }
+        },
+        {
+          "type": "reaction",
+          "name": {
+            "en": "Soul Armor",
+            "ru": "Броня из душ"
+          },
+          "description": {
+            "en": "When the Attuned adversary would take damage within Far range of the Siphon, spend a Fear to negate all damage and remove one soul token from the Siphon. The soul is destroyed.",
+            "ru": "Когда Настроенный противник должен получить урон в пределах Далёкой дистанции от Похитителя, потратьте Страх, чтобы отменить весь урон и убрать один жетон души из Похитителя. Эта душа уничтожается."
           }
         },
         {
@@ -2221,8 +2320,8 @@
             "ru": "Не вечен"
           },
           "description": {
-            "en": "The Siphon marks 1 Stress whenever it takes damage. When the Siphon marks its last Stress, it is Disarmed and destroyed and all souls are released.",
-            "ru": "Похититель отмечает 1 Стресс каждый раз, когда получает урон. Отметив последний Стресс, он становится Обезвреженным и уничтожается, а все души освобождаются."
+            "en": "The Siphon has 6 HP, Thresholds of 32/65, and resistance to physical damage. When the Siphon marks its last HP, it is destroyed and all souls are released.",
+            "ru": "У Похитителя 6 Ран, Пороги 32/65 и сопротивление физическому урону. Когда Похититель отмечает последнюю Рану, он уничтожается, а все души освобождаются."
           }
         }
       ],
@@ -2233,8 +2332,8 @@
             "ru": "Посох душ"
           },
           "description": {
-            "en": "The Soul Siphon is a component of the Attuned adversary’s weapon, moving with them. The Difficulty to target the Siphon with damage goes up by 2 while an adversary holds the weapon.",
-            "ru": "Похититель душ — часть оружия Настроенного противника и перемещается вместе с ним. Пока противник держит это оружие, Сложность попадания по Похитителю увеличивается на 2."
+            "en": "The Soul Siphon is a component of the Attuned adversary’s weapon, moving with them. The Difficulty to target the Siphon with an attack goes up by 2 while an adversary holds the weapon.",
+            "ru": "Похититель душ — часть оружия Настроенного противника и перемещается вместе с ним. Пока противник держит это оружие, Сложность попадания по Похитителю атакой увеличивается на 2."
           }
         },
         {
@@ -2243,8 +2342,8 @@
             "ru": "Поглотить мир"
           },
           "description": {
-            "en": "The Soul Siphon is a stationary structure which affects the environment around it for miles. The Consume Soul feature affects targets within 10 miles of the Siphon, but the Difficulty is reduced by 6 for the Reaction Roll to resist Consume Soul. The Attuned adversary may still only use the Siphon’s protections within Far range of the Siphon.",
-            "ru": "Похититель душ — неподвижное сооружение, которое влияет на всё вокруг на многие километры. «Поглощение души» действует на цели в пределах 16 км от Похитителя, но Сложность Броска Реакции против «Поглощения души» снижается на 6. Настроенный противник по-прежнему может пользоваться защитой Похитителя только в пределах Далёкой дистанции от него."
+            "en": "The Soul Siphon is a stationary structure which affects the environment around it for miles. The range of all of the Siphon’s effects extends to 10 miles from the Siphon. The “Consume Soul” Reaction Roll Difficulty is instead 15.",
+            "ru": "Похититель душ — неподвижное сооружение, которое влияет на всё вокруг на многие километры. Дальность всех эффектов Похитителя простирается до 16 км от него. Сложность Броска Реакции против «Поглощения души» при этом равна 15."
           }
         }
       ],
@@ -2264,16 +2363,15 @@
       },
       "motives": {
         "en": [
-          "Steal time",
-          "cause dread"
+          "Cause dread",
+          "steal time"
         ],
         "ru": [
-          "Красть время",
-          "вселять ужас"
+          "Вселять ужас",
+          "красть время"
         ]
       },
       "difficulty": 18,
-      "stress": 1,
       "triggers": [
         {
           "kind": "continuous",
@@ -2283,6 +2381,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Anomalous Source”",
+        "ru": "«Источник аномалии»"
+      },
       "tells": {
         "en": [
           "I’ve heard tales that time moves strangely in these realms.",
@@ -2312,8 +2414,8 @@
             "ru": "Источник аномалии"
           },
           "description": {
-            "en": "A magical singularity, a Fey monarch, or similar force is the source of the Anomaly. Entreating with or removing the source may Disarm the Anomaly, halting the addition of more tokens or reversing the lost time entirely.",
-            "ru": "Источник Аномалии — магическая сингулярность, фейский монарх или подобная сила. Если договориться с источником или устранить его, Аномалию можно Обезвредить: новые жетоны перестанут добавляться или потерянное время полностью вернётся."
+            "en": "A magical singularity, a Fey monarch, a divinity, or similar force is the source of the Anomaly. Entreating with or removing the source may disarm the Anomaly, halting the addition of more tokens or reversing the lost time entirely.",
+            "ru": "Источник Аномалии — магическая сингулярность, фейский монарх, божество или подобная сила. Если договориться с источником или устранить его, Аномалию можно обезвредить: новые жетоны перестанут добавляться или потерянное время полностью вернётся."
           }
         }
       ],
@@ -2334,8 +2436,8 @@
             "ru": "Управление временем"
           },
           "description": {
-            "en": "A PC can attempt to wrest control of the Anomaly’s magic to bend time to their own will. Increase the Difficulty to 22 and the Stress to 5. The PC can make Spellcast Rolls against the Anomalous Source.\n- **On a success with Hope,** the Anomaly marks a Stress.\n- **On a failure or roll with Fear,** the PC ages rapidly, aging a decade or more each time.\n\nIf a PC ages beyond a reasonable lifespan for their character, they wither and die. If the Anomaly marks its last Stress in this way, it is Disarmed, the effects of aging on the PC are undone, and the PC may control the flow of time, forward or backward, based on the number of tokens on this stat block. For instance, if there are 5 tokens when the Anomaly is Disarmed, the PC may choose to leave the Anomaly with no time lost, move back in time up to 5 days, or forward in time up to 5 days. If Devastating Passage is at play, those increments of time match.",
-            "ru": "Персонаж может попытаться перехватить контроль над магией Аномалии, чтобы подчинить время своей воле. Увеличьте Сложность до 22, а Стресс — до 5. Персонаж может совершать Броски Заклинания против Источника аномалии.\n- **При успехе с Надеждой** Аномалия отмечает Стресс.\n- **При неудаче или броске со Страхом** персонаж стремительно стареет — каждый раз на десять лет или больше.\n\nЕсли персонаж состарился сильнее, чем позволяет разумный срок его жизни, он увядает и умирает. Если таким образом Аномалия отмечает последний Стресс, она становится Обезвреженной, последствия старения персонажа исчезают, и он может управлять потоком времени, вперёд или назад, исходя из числа жетонов на этом статблоке. Например, если в момент Обезвреживания Аномалии на нём 5 жетонов, персонаж может покинуть Аномалию без потери времени, вернуться в прошлое на срок до 5 дней или переместиться в будущее на срок до 5 дней. Если действует «Опустошительный ход времени», используйте его промежутки времени."
+            "en": "A PC can attempt to wrest control of the Anomaly’s magic to bend time to their own will. Increase the Difficulty to 22 and start a Countdown (5). The PC can make Spellcast Rolls against the “Anomalous Source”.\n- **On a success with Hope,** the Countdown ticks down.\n- **On a failure or roll with Fear,** the PC ages rapidly, aging a decade or more each time.\n\nIf a PC ages beyond a reasonable lifespan for their character, they wither and die. If the Countdown triggers, the Anomaly is disarmed, the effects of aging on the PC are undone, and the PC may control the flow of time, forward or backward, based on the number of tokens on this stat block. For instance, if there are 5 tokens when the Anomaly is disarmed, the PC may choose to leave the Anomaly with no time lost, move back in time up to 5 days, or forward in time up to 5 days. If “Devastating Passage” is at play, those increments of time match.",
+            "ru": "Персонаж может попытаться перехватить контроль над магией Аномалии, чтобы подчинить время своей воле. Увеличьте Сложность до 22 и запустите отсчёт (5). Персонаж может совершать Броски Заклинания против «Источника аномалии».\n- **При успехе с Надеждой** отсчёт уменьшается.\n- **При неудаче или броске со Страхом** персонаж стремительно стареет — каждый раз на десять лет или больше.\n\nЕсли персонаж состарился сильнее, чем позволяет разумный срок его жизни, он увядает и умирает. Если отсчёт срабатывает, Аномалия обезврежена, последствия старения персонажа исчезают, и он может управлять потоком времени, вперёд или назад, исходя из числа жетонов на этом статблоке. Например, если в момент обезвреживания Аномалии на нём 5 жетонов, персонаж может покинуть Аномалию без потери времени, вернуться в прошлое на срок до 5 дней или переместиться в будущее на срок до 5 дней. Если действует «Опустошительный ход времени», используйте его промежутки времени."
           }
         }
       ],
@@ -2364,7 +2466,6 @@
         ]
       },
       "difficulty": 18,
-      "stress": 5,
       "triggers": [
         {
           "kind": "continuous",
@@ -2374,6 +2475,10 @@
           }
         }
       ],
+      "disarm": {
+        "en": "“Good Will Overcomes”",
+        "ru": "«Доброта побеждает»"
+      },
       "tells": {
         "en": [
           "Anger and irritation flare in your mind.",
@@ -2403,8 +2508,8 @@
             "ru": "Доброта побеждает"
           },
           "description": {
-            "en": "Each time a PC performs an act of kindness while in the Morass, they may make a Presence Reaction Roll. On a success, the Morass marks 1 Stress.",
-            "ru": "Каждый раз, когда персонаж совершает в Трясине добрый поступок, он может совершить Бросок Реакции на Влияние. При успехе Трясина отмечает 1 Стресс."
+            "en": "Countdown (3). Each time a PC performs an act of kindness while in the Morass, they may make a Presence Reaction Roll. The Countdown ticks down on a success and when it triggers, the Morass ends.",
+            "ru": "Отсчёт (3). Каждый раз, когда персонаж совершает в Трясине добрый поступок, он может совершить Бросок Реакции на Влияние. Отсчёт уменьшается при успехе, а когда он срабатывает, Трясина исчезает."
           }
         }
       ],
@@ -2415,8 +2520,8 @@
             "ru": "Та самая вещь"
           },
           "description": {
-            "en": "The Morass is tied to and moves with a magical artifact, like a ring. All PCs in Close range of the artifact are affected by Intoxicating Despair and if the Morass is Disarmed after marking its last Stress, it clears all Stress and stops being Disarmed at the start of a new day.",
-            "ru": "Трясина привязана к магическому артефакту, например к кольцу, и перемещается вместе с ним. На всех персонажей в пределах Средней дистанции от артефакта действует «Пьянящее отчаяние». Если Трясина становится Обезвреженной, отметив последний Стресс, то в начале нового дня она снимает весь Стресс и перестаёт быть Обезвреженной."
+            "en": "The Morass is tied to and moves with a magical artifact, like a ring. All PCs in Close range of the artifact are affected by “Intoxicating Despair” and if the Morass is disarmed, it triggers again at the start of a new day.",
+            "ru": "Трясина привязана к магическому артефакту, например к кольцу, и перемещается вместе с ним. На всех персонажей в пределах Средней дистанции от артефакта действует «Пьянящее отчаяние», а если Трясина обезврежена, она срабатывает снова в начале нового дня."
           }
         },
         {

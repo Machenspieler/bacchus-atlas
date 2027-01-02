@@ -1,7 +1,7 @@
 # Data contract: `data/traps.json`
 
-The trap base (PD-143): trap stat blocks from Stealth Wyrm Games' *Traps!* (24) and
-*Ghosts!* (2). The trap drawer beside an environment card reads it (PD-145). Which environment
+The trap base (PD-143): trap stat blocks from Stealth Wyrm Games' *Traps!* (24, brought to the
+*Traps: Rules 2.0* edition by PD-148) and *Ghosts!* (2, untouched by it: `bindings` and `seizing-spirits`). The trap drawer beside an environment card reads it (PD-145). Which environment
 offers which trap is a separate file, described at the end of this page. The authority for the shape is `validateTraps()`
 in `scripts/validate-data.js` (`tests/traps.test.js`).
 
@@ -13,8 +13,9 @@ in `scripts/validate-data.js` (`tests/traps.test.js`).
     "name": { "en": "…", "ru": "…" },
     "description": { "en": "…", "ru": "…" },
     "motives": { "en": ["Poison", "disorient"], "ru": ["Отравить", "дезориентировать"] },
-    "difficulty": 12, "stress": 1,
+    "difficulty": 12,
     "triggers": [{ "kind": "tripwire", "text": { "en": "Tripwire", "ru": "Растяжка" } }],
+    "disarm": { "en": "On Trigger", "ru": "При срабатывании" },
     "tells": { "en": ["…"], "ru": ["…"] },
     "features": [{ "type": "on_trigger", "name": {}, "description": {} }],
     "increase_difficulty": [{ "name": {}, "description": {} }],
@@ -28,10 +29,11 @@ Every text needs both languages; paired lists have the same length. Traps are or
 | Field | Notes |
 | --- | --- |
 | `id` | Slug of the English name; stable. `data/environment-traps.json` refers to it. |
-| `type` | As printed: `damaging`, `weakening`, `binding`, `barring`, `displacing`, `social`, `mechanism`. The book's rules list the first six; `mechanism` is what Simple Alarm prints. The book's "Adversary" sub-type (Spider’s Web, Riddle Guardian) is not stored. |
+| `type` | As printed: `damaging`, `weakening`, `binding`, `barring`, `displacing`, `social`. `mechanism` is still accepted (the 1.x Simple Alarm used it) but no trap wears it now. The book's "Adversary" sub-type (Spider’s Web, Riddle Guardian) is not stored. |
 | `motives` | "Motives & Tactics". House style of impulses: first entry capitalised, the rest lowercase. |
-| `stress` | How much Stress the trap takes. A trap that marks its last Stress is Disarmed. |
-| `triggers[]` | `kind`: `tripwire`, `pressure_plate`, `adversary`, `continuous` (the book's four standard triggers) or `specific` (anything else). `text` is the printed wording; several entries are alternatives to pick from. |
+| `stress` | Optional. The 1.x books gave a trap Stress and a trap that marked its last one was Disarmed; *Traps 2.0* dropped it, so only the two *Ghosts!* traps still carry it. The drawer shows it only where it exists. |
+| `disarm` | Optional, as printed on the stat block's "Disarm:" line ("On Trigger", a weakness's name in quotes, "None", or a sentence). Shown after the tells. `bindings` and `seizing-spirits` print none. |
+| `triggers[]` | `kind`: `tripwire`, `pressure_plate`, `proximity`, `adversary`, `continuous` (the book's five standard triggers; the range stays in the text: "Proximity – Melee") or `specific` (anything else). `text` is the printed wording; several entries are alternatives to pick from. |
 | `tells` | Lines the GM may read out. Stored without the surrounding quotation marks. |
 | `features[].type` | `on_trigger`, `passive`, `action`, `reaction`, `weakness` (printed "Passive Weakness") or `condition` (a condition the trap defines). |
 | `increase_difficulty[]` | Optional upgrades; `type` only when the book prints one. |
@@ -48,8 +50,7 @@ multiplying it (`retierTrapDamage()` in `js/app.js`). A DC in a trap's text is i
 ## How the book's rules read a trap
 
 - **Finding it, avoiding it and disarming it** all roll against the trap's Difficulty.
-- **Disarmed** traps do nothing until someone resets them as a downtime move (clearing their Stress).
-- Spells and features that make a target mark Stress do not affect traps.
+- **Disarm** says how a trap is put out of action: "On Trigger" means it can only go off once, a quoted name is the weakness that disarms it, a few traps cannot be disarmed at all and must simply be avoided. A disarmed trap does nothing; no Stress is counted (2.0).
 - **Tripwire:** a successful Finesse Roll disarms it; a failure sets it off. **Pressure plate:** hard to disarm by
   itself; it is avoided, or kept pressed. **Adversary:** set off remotely, usually as a GM move. **Continuous:** always on.
 - **Weaknesses** can be found by investigating, or guessed without a roll. Some traps have none.
@@ -60,17 +61,16 @@ multiplying it (`retierTrapDamage()` in `js/app.js`). A DC in a trap's text is i
   the spotlight, until a successful Presence Roll) and its Faint Feral Shade adversary, neither of which is in this
   repository, and refers to the Haunted House environment (`haunted-house` in `data/environments.json`).
 - `snare` and `spiders-web` refer to the Ambushed environment (`ambushed` in `data/environments.json`);
-  `riddle-guardian` to Oracle of Doom (`oracle-of-doom` in `data/prep.json`).
-- `spiders-web` mentions Giant Spider and Giant Spiderlings, and `riddle-guardian` sets Riddle Guardian adversaries on
+  `test-of-the-ancients` (1.x: Riddle Guardian) to Oracle of Doom (`oracle-of-doom` in `data/prep.json`).
+- `spiders-web` mentions Giant Spider and Giant Spiderlings, and `test-of-the-ancients` sets Riddle Guardian adversaries on
   the PCs. *Traps!* prints their stat blocks, but the base keeps traps only (owner decision 2026-12-30): no page has a
   place to show them. The GM picks a suitable adversary.
 
 ## Known source quirks, kept as printed
 
-- `swinging-blades`, Exposed Mechanism: each success makes the Blades "mark 1 Stress and become Disarmed", yet they
-  have 3 Stress. By the general rule they are Disarmed at the last Stress.
-- `enthralling-text` and `thiefbane-lock` have Stress, but no feature that marks it.
-- `soul-siphon`, Soul Repository prints no feature type; stored as `passive`.
+- `soul-siphon`: the Disarm line says "HP: 10", the weakness "Not Indestructible" says 6 HP (both with Thresholds 32/65). Both kept as printed.
+- `healing-void` and `soul-siphon` are the only traps whose Disarm line gives hit points; those numbers do not scale with the tier.
+- The 2.0 PDF's Pit Trap upgrade says "Increase the damage on Collapse"; the feature is called Fall In, so the text says "Fall In deals 3d10 physical damage" (which also keeps the wording the drawer reads, below).
 
 ## Which environment offers which trap: `data/environment-traps.json` (PD-144)
 

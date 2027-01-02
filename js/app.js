@@ -7672,7 +7672,7 @@ function trapBodyHtml(trap) {
     <p class="env-lore">${escapeHtml(bilingual(trap.description))}</p>
     <div class="detail-meta dot-row">
       ${stat(t('difficulty_label'), ' data-trap-difficulty', '')}
-      ${stat(t('stress_label'), '', trap.stress)}
+      ${trap.stress ? stat(t('stress_label'), '', trap.stress) : ''}
       ${stat(t('filter_type'), '', escapeHtml(t('trap_type_' + trap.type)), ' dm-v-text')}
     </div>
     ${section('trap_motives_label', trap.motives[state.lang].join(', '))}
@@ -7680,6 +7680,7 @@ function trapBodyHtml(trap) {
     <p class="trap-line dot-row">${trap.triggers.map(x => `<span>${escapeHtml(bilingual(x.text))}</span>`).join(' ')}</p>
     <span class="section-label">${escapeHtml(t('trap_tells_label'))}</span>
     <ul class="feature-bullets trap-tells">${trap.tells[state.lang].map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
+    ${trap.disarm ? section('trap_disarm_label', bilingual(trap.disarm)) : ''}
     <span class="section-label">${escapeHtml(t('trap_features_label'))}</span>
     ${trap.features.map(featureHtml).join('')}
     ${harder.length ? `<details class="story-seeds">
