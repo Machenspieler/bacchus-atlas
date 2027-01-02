@@ -31,10 +31,10 @@ function fails(mutate, re) {
   assert.ok(diagnostics.some(d => d.severity === 'error' && re.test(`${d.path} ${d.message}`)), JSON.stringify(diagnostics));
 }
 
-test('the production base is clean and complete: 26 traps', () => {
+test('the production base is clean and complete: 29 traps', () => {
   const { diagnostics, summary } = check();
   assert.deepEqual(diagnostics, []);
-  assert.deepEqual(summary, { traps: 26, byTier: { 1: 10, 2: 6, 3: 5, 4: 5 } });
+  assert.deepEqual(summary, { traps: 29, byTier: { 1: 10, 2: 7, 3: 6, 4: 6 } });
 });
 
 test('a duplicate id, an unknown type, trigger kind or feature type fails', () => {

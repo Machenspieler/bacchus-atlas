@@ -1081,6 +1081,99 @@
       "source": "Traps"
     },
     {
+      "id": "flooding-chamber",
+      "tier": 2,
+      "type": "barring",
+      "name": {
+        "en": "Flooding Chamber",
+        "ru": "Затопляемая камера"
+      },
+      "description": {
+        "en": "The room seals. Water starts to pour in. It’s only a matter of time before we’re all drowning.",
+        "ru": "Комната запечатывается. Начинает течь вода. Вопрос времени, когда мы все утонем."
+      },
+      "motives": {
+        "en": [
+          "Capture",
+          "drown",
+          "prolong death"
+        ],
+        "ru": [
+          "Поймать",
+          "утопить",
+          "продлить смерть"
+        ]
+      },
+      "difficulty": 14,
+      "stress": 5,
+      "triggers": [
+        {
+          "kind": "pressure_plate",
+          "text": {
+            "en": "Pressure Plate",
+            "ru": "Нажимная плита"
+          }
+        }
+      ],
+      "tells": {
+        "en": [
+          "Underwater buildings.",
+          "Sounds of rushing water."
+        ],
+        "ru": [
+          "Подводные постройки.",
+          "Шум несущейся воды."
+        ]
+      },
+      "features": [
+        {
+          "type": "on_trigger",
+          "name": {
+            "en": "Water Pours In",
+            "ru": "Вода прибывает"
+          },
+          "description": {
+            "en": "Consequence Countdown (3). The room becomes sealed and water starts to pour in. When the Countdown triggers, the Chamber is fully flooded. When a PC takes an action after the Chamber is flooded, they must mark a Stress.",
+            "ru": "Отсчёт Последствий (3). Комната запечатывается, и в неё начинает течь вода. Когда отсчёт срабатывает, Камера полностью затоплена. Когда персонаж совершает действие после затопления Камеры, он должен отметить Стресс."
+          }
+        },
+        {
+          "type": "weakness",
+          "name": {
+            "en": "Break Out",
+            "ru": "Вырваться"
+          },
+          "description": {
+            "en": "PCs must identify a potential weakness in the Chamber and then use the weakness to break their way out. Successful checks to do so cause the Chamber to mark a Stress. When all of the Chamber’s Stress have been marked, it is Disarmed and the PCs can leave the room or the water drains out.",
+            "ru": "Персонажи должны найти в Камере возможное слабое место, а затем с его помощью прорваться наружу. Успешные проверки для этого заставляют Камеру отметить Стресс. Когда отмечен весь Стресс Камеры, она Обезврежена, и персонажи могут покинуть комнату, либо вода уходит."
+          }
+        }
+      ],
+      "increase_difficulty": [
+        {
+          "name": {
+            "en": "Not Just Water",
+            "ru": "Не только вода"
+          },
+          "description": {
+            "en": "Adversaries capable of swimming underwater, such as Electric Eels, Sharks, or Sirens enter the Chamber when the “Water Pours In” Countdown triggers.",
+            "ru": "Противники, способные плавать под водой, например Электрические Угри, Акулы или Сирены, попадают в Камеру, когда срабатывает отсчёт «Вода прибывает»."
+          }
+        },
+        {
+          "name": {
+            "en": "Underwater Ruin",
+            "ru": "Подводные руины"
+          },
+          "description": {
+            "en": "Instead of an intentional trapped room, the Chamber is an underwater ruin just barely keeping the water out. “Water Pours In” instead triggers with a Consequence Countdown (5), which represents the PCs accidentally damaging the ruins as they progress through them.",
+            "ru": "Вместо намеренно устроенной комнаты-ловушки Камера — подводные руины, которые едва сдерживают воду. «Вода прибывает» вместо этого срабатывает с Отсчётом Последствий (5), который показывает, как персонажи невольно разрушают руины, продвигаясь по ним."
+          }
+        }
+      ],
+      "source": "Trap Keepers’ Guild"
+    },
+    {
       "id": "poisoned-food",
       "tier": 2,
       "type": "damaging",
@@ -1809,6 +1902,97 @@
       "source": "Traps"
     },
     {
+      "id": "ice-guardian",
+      "tier": 3,
+      "type": "binding",
+      "name": {
+        "en": "Ice Guardian",
+        "ru": "Ледяной страж"
+      },
+      "description": {
+        "en": "Icy crystals hover over top of delicate ice sculptures, charged with chilling magic.",
+        "ru": "Ледяные кристаллы парят над хрупкими ледяными скульптурами, наполненные леденящей магией."
+      },
+      "motives": {
+        "en": [
+          "Freeze enemies in place",
+          "guard ice-themed villains"
+        ],
+        "ru": [
+          "Заморозить врагов на месте",
+          "охранять ледяных злодеев"
+        ]
+      },
+      "difficulty": 17,
+      "stress": 3,
+      "triggers": [
+        {
+          "kind": "specific",
+          "text": {
+            "en": "“Ice Beam”",
+            "ru": "«Ледяной луч»"
+          }
+        }
+      ],
+      "tells": {
+        "en": [
+          "Eerily realistic ice statues.",
+          "Dramatic drops in temperature."
+        ],
+        "ru": [
+          "Жутко реалистичные ледяные статуи.",
+          "Резкое падение температуры."
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Ice Beam",
+            "ru": "Ледяной луч"
+          },
+          "description": {
+            "en": "The Guardian makes an attack roll (+3) against a target within Close range. On a success, the target takes 3d10 magic damage and gains a Freezing token. The target or one of their allies must succeed on an action to warm the target in order to remove one token. The target is subject to the following effects depending on how many Freezing tokens they have:\n- **1 Token:** The target deals half damage with standard attacks.\n- **2 Tokens:** The target must succeed on a Strength Roll in order to move up to Close range and has Disadvantage on Reaction Rolls.\n- **3 Tokens:** The target is frozen solid and cannot take actions. If the target would take Severe physical damage, you may spend a Fear to have the target shatter and die.",
+            "ru": "Страж совершает бросок атаки (+3) по цели в пределах Средней дистанции. При успехе цель получает 3d10 магического урона и получает жетон Обморожения. Цель или один из её союзников должен совершить успешное действие, чтобы согреть цель и убрать один жетон. В зависимости от числа жетонов Обморожения на цель действуют следующие эффекты:\n- **1 жетон:** Цель наносит половину урона стандартными атаками.\n- **2 жетона:** Чтобы переместиться в пределах Средней дистанции, цель должна преуспеть в Броске на Силу, а Броски Реакции она совершает с помехой.\n- **3 жетона:** Цель полностью заморожена и не может совершать действия. Если цель должна получить Тяжёлый физический урон, вы можете потратить Страх, чтобы цель разбилась вдребезги и погибла."
+          }
+        },
+        {
+          "type": "weakness",
+          "name": {
+            "en": "Brittle",
+            "ru": "Хрупкость"
+          },
+          "description": {
+            "en": "When the Guardian would take damage, it marks a Stress and becomes Disarmed when it marks its last Stress.",
+            "ru": "Когда Страж должен получить урон, он отмечает Стресс и становится Обезвреженным, когда отмечает последний Стресс."
+          }
+        }
+      ],
+      "increase_difficulty": [
+        {
+          "name": {
+            "en": "Magical Reassembly",
+            "ru": "Магическое восстановление"
+          },
+          "description": {
+            "en": "When the Guardian is Disarmed, start a Countdown (3). When it triggers, the Guardian is reassembled and clears all Stress.",
+            "ru": "Когда Страж Обезврежен, запустите Отсчёт (3). Когда он срабатывает, Страж собирается заново и снимает весь Стресс."
+          }
+        },
+        {
+          "name": {
+            "en": "Staff of Ice",
+            "ru": "Ледяной посох"
+          },
+          "description": {
+            "en": "The “Ice Beam” instead originates from an Adversary’s weapon, which they can use as a part of their spotlight. The trap can only be Disarmed if the Adversary is defeated.",
+            "ru": "«Ледяной луч» вместо этого исходит от оружия Противника, которым он может пользоваться в рамках своей Активации. Ловушку можно Обезвредить, только если Противник побеждён."
+          }
+        }
+      ],
+      "source": "Trap Keepers’ Guild"
+    },
+    {
       "id": "rigged-competition",
       "tier": 3,
       "type": "social",
@@ -2116,6 +2300,110 @@
         }
       ],
       "source": "Traps"
+    },
+    {
+      "id": "premium-membership",
+      "tier": 4,
+      "type": "binding",
+      "name": {
+        "en": "Premium Membership",
+        "ru": "Премиум-членство"
+      },
+      "description": {
+        "en": "Looks enticing at first, then you realize it might be impossible to escape from.",
+        "ru": "Поначалу выглядит заманчиво, а потом вы понимаете, что выбраться из этого, возможно, невозможно."
+      },
+      "motives": {
+        "en": [
+          "Tempt",
+          "lock you in",
+          "wring you for all you’ve got"
+        ],
+        "ru": [
+          "Соблазнить",
+          "запереть",
+          "выжать из вас всё до последнего"
+        ]
+      },
+      "difficulty": 20,
+      "stress": 5,
+      "triggers": [
+        {
+          "kind": "specific",
+          "text": {
+            "en": "“Sign on the Dotted Line”",
+            "ru": "«Подпишите на пунктире»"
+          }
+        }
+      ],
+      "tells": {
+        "en": [
+          "Fine print.",
+          "Offers too good to be true."
+        ],
+        "ru": [
+          "Мелкий шрифт.",
+          "Предложения, слишком хорошие, чтобы быть правдой."
+        ]
+      },
+      "features": [
+        {
+          "type": "action",
+          "name": {
+            "en": "Sign on the Dotted Line",
+            "ru": "Подпишите на пунктире"
+          },
+          "description": {
+            "en": "Spend a Fear to have an NPC offer a magical contract to a PC. If they sign it they become Ensigned. An Ensigned PC gains the benefits of the Membership. Select one of the benefits below or come up with your own:\n- **Armor Subscription:** At the end of every long rest, the Ensigned PC clears all Armor Slots.\n- **Potion Subscription:** At the end of every long rest, the Ensigned PC gains a selection of 3 random potions. They do not get new potions if they haven’t used the previous ones.\n- **Monster of the Day Club:** At the end of every long rest, the Ensigned PC gets a newsletter discussing an Adversary and gains Advantage on all rolls to target or learn about the given Adversary until the end of the next long rest. It also comes with a sticker!",
+            "ru": "Потратьте Страх, чтобы НИП предложил персонажу магический договор. Если персонаж его подпишет, он становится Подписавшимся. Подписавшийся персонаж получает преимущества Членства. Выберите одно из преимуществ ниже или придумайте своё:\n- **Подписка на броню:** В конце каждого Продолжительного Отдыха Подписавшийся персонаж снимает все Ячейки Брони.\n- **Подписка на зелья:** В конце каждого Продолжительного Отдыха Подписавшийся персонаж получает набор из 3 случайных зелий. Новых зелий он не получает, если не использовал предыдущие.\n- **Клуб «Монстр дня»:** В конце каждого Продолжительного Отдыха Подписавшийся персонаж получает рассылку о каком-нибудь Противнике и получает преимущество на все броски, чтобы выбрать этого Противника целью или узнать о нём, до конца следующего Продолжительного Отдыха. К рассылке прилагается стикер!"
+          }
+        },
+        {
+          "type": "passive",
+          "name": {
+            "en": "Subscription Collection",
+            "ru": "Взыскание по подписке"
+          },
+          "description": {
+            "en": "An Ensigned PC must pay 5 handfuls of gold at the end of each day. If they can’t pay gold, they lose all of their Hope. If they don’t have Hope, they mark half their Stress. If they have no unmarked Stress, they die.",
+            "ru": "Подписавшийся персонаж должен платить 5 горстей золота в конце каждого дня. Если он не может заплатить золотом, он теряет всю свою Надежду. Если у него нет Надежды, он отмечает половину своего Стресса. Если у него нет неотмеченного Стресса, он умирает."
+          }
+        },
+        {
+          "type": "weakness",
+          "name": {
+            "en": "Cancellation",
+            "ru": "Расторжение"
+          },
+          "description": {
+            "en": "To cancel their Membership, an Ensigned PC must spend the entirety of a long rest contacting their subscription holder and negotiating the end of the Membership. They cannot make any downtime moves and at the end of the long rest, the Membership marks a Stress. When the Membership marks its last Stress, it is Disarmed and the PC is no longer Ensigned.",
+            "ru": "Чтобы расторгнуть своё Членство, Подписавшийся персонаж должен потратить на связь со своим держателем подписки и обсуждение конца Членства весь Продолжительный Отдых. Он не может совершать Ходы Отдыха, а в конце Продолжительного Отдыха Членство отмечает Стресс. Когда Членство отмечает последний Стресс, оно Обезврежено, и персонаж больше не Подписавшийся."
+          }
+        }
+      ],
+      "increase_difficulty": [
+        {
+          "name": {
+            "en": "The Devil’s in the Details",
+            "ru": "Дьявол кроется в деталях"
+          },
+          "description": {
+            "en": "Start a Long-term Countdown (14). Until the Countdown triggers, the Ensigned PC gains the benefits of the Membership without needing to pay a “Subscription Collection”. When the Countdown triggers, the PC instead loses their soul to whoever owns the Membership.",
+            "ru": "Запустите Долгосрочный Отсчёт (14). Пока отсчёт не сработал, Подписавшийся персонаж получает преимущества Членства, не платя «Взыскание по подписке». Когда отсчёт срабатывает, персонаж вместо этого теряет душу в пользу того, кто владеет Членством."
+          }
+        },
+        {
+          "name": {
+            "en": "Sweeten the Deal",
+            "ru": "Подсластить сделку"
+          },
+          "description": {
+            "en": "When the PC starts a long rest and the Membership has only 1 unmarked Stress, the Membership owner offers the PC an added perk to their Membership. If the PC accepts, the Membership clears all Stress.",
+            "ru": "Когда персонаж начинает Продолжительный Отдых, а у Членства остался лишь 1 неотмеченный Стресс, владелец Членства предлагает персонажу дополнительную привилегию. Если персонаж соглашается, Членство снимает весь Стресс."
+          }
+        }
+      ],
+      "source": "Trap Keepers’ Guild"
     },
     {
       "id": "rusting-aura",

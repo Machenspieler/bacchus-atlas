@@ -1,7 +1,7 @@
 # Data contract: `data/traps.json`
 
 The trap base (PD-143): trap stat blocks from Stealth Wyrm Games' *Traps!* (24, brought to the
-*Traps: Rules 2.0* edition by PD-148) and *Ghosts!* (2, untouched by it: `bindings` and `seizing-spirits`). The trap drawer beside an environment card reads it (PD-145). Which environment
+*Traps: Rules 2.0* edition by PD-148), *Ghosts!* (2, untouched by it: `bindings` and `seizing-spirits`) and the *Trap Keepers’ Guild* (3: `flooding-chamber`, `ice-guardian`, `premium-membership`). The trap drawer beside an environment card reads it (PD-145). Which environment
 offers which trap is a separate file, described at the end of this page. The authority for the shape is `validateTraps()`
 in `scripts/validate-data.js` (`tests/traps.test.js`).
 
@@ -32,7 +32,7 @@ Every text needs both languages; paired lists have the same length. Traps are or
 | `type` | As printed: `damaging`, `weakening`, `binding`, `barring`, `displacing`, `social`. `mechanism` is still accepted (the 1.x Simple Alarm used it) but no trap wears it now. The book's "Adversary" sub-type (Spider’s Web, Riddle Guardian) is not stored. |
 | `motives` | "Motives & Tactics". House style of impulses: first entry capitalised, the rest lowercase. |
 | `stress` | Optional. The 1.x books gave a trap Stress and a trap that marked its last one was Disarmed; *Traps 2.0* dropped it, so only the two *Ghosts!* traps still carry it. The drawer shows it only where it exists. |
-| `disarm` | Optional, as printed on the stat block's "Disarm:" line ("On Trigger", a weakness's name in quotes, "None", or a sentence). Shown after the tells. `bindings` and `seizing-spirits` print none. |
+| `disarm` | Optional, as printed on the stat block's "Disarm:" line ("On Trigger", a weakness's name in quotes, "None", or a sentence). Shown after the tells. `bindings`, `seizing-spirits` and the three Trap Keepers’ Guild traps print none. |
 | `triggers[]` | `kind`: `tripwire`, `pressure_plate`, `proximity`, `adversary`, `continuous` (the book's five standard triggers; the range stays in the text: "Proximity – Melee") or `specific` (anything else). `text` is the printed wording; several entries are alternatives to pick from. |
 | `tells` | Lines the GM may read out. Stored without the surrounding quotation marks. |
 | `features[].type` | `on_trigger`, `passive`, `action`, `reaction`, `weakness` (printed "Passive Weakness") or `condition` (a condition the trap defines). |
